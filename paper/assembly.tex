@@ -1,0 +1,84 @@
+\section{Assembly and size of the mesh}\label{sec:assembly}
+
+\begin{proof}[Completion of the proof of \thmref{thm:main}]
+Fix the data of \lemref{lem:local} on the entire residual tetrahedralization
+before processing individual tetrahedra. On the lateral triangles use
+the weights from \secref{sec:332}. Give all other unassigned endpoint
+and singleton weights value one. Take the arithmetic mean for each still
+unspecified face center. All choices are invariant under local reversal
+of labels. Now use \lemref{lem:local} in every tetrahedron, \secref{sec:86}
+on each resulting piece and \secref{sec:332} on each frustum.
+
+\step{A gluing criterion}
+Suppose two filled regions intersect in the underlying space of the same
+subcomplex of their boundary meshes. For any final cells \(C,D\) on
+opposite sides and \(x\in C\cap D\), let \(E\) be the unique face of the
+common subcomplex with \(x\in\relint E\). The intersection \(C\cap E\)
+is a face of \(E\) containing a relative interior point of \(E\), hence
+is all of \(E\). The same holds for \(D\), so \(E\) is a face of both
+cells. Thus \(C\cap D\) is a union of complete faces on each side.
+The convex-set observation of \secref{sec:routing} makes any such nonempty
+intersection a single common face.
+
+\step{Checking the interfaces}
+Within a residual region, mixed triangles have identical weights on
+both sides. Monochromatic triangles have identical face fans with identical
+weights. On a shared edge alone, the two endpoint weights give the same
+split if its value is zero, and an edge of value one is unsplit.
+Within a parent, successive frusta have an entire common cap. The
+residual region and the chain meet in the matching subdivisions of all
+lateral triangles. Across parent cells a selected triangle has a common
+whole cap surrounded by the same seven subdivided triangles. Every
+unselected triangle also receives identical subdivisions on its two sides.
+Contacts along coarse edges alone depend only on their common edge value
+and, for zero edges, their common endpoint weights. The gluing criterion
+therefore applies at each stage.
+
+Every point of \(K\) is covered. Every prescribed quadrilateral occurs
+once as a whole exterior cap, and every original edge has value one and
+remains whole. All final cells are convex with the face lattice of a cube.
+
+\step{Arithmetic}
+For rational boundary data an initial triangulation with \(T\) tetrahedra
+can itself be made rational. Perturb its interior vertices to nearby rational
+points and interpolate the displacement affinely on each tetrahedron,
+extending it by zero outside \(K\). The field is continuous, and its
+finitely many linear parts have norms less than one for a sufficiently
+small perturbation. Restriction to any line segment gives the same global
+Lipschitz bound. Adding the field to the identity is a homeomorphism of
+\(\R^3\), since the inverse equation is a contraction for every target.
+This map fixes the exterior and the boundary, hence preserves \(K\).
+
+For rational data each nonempty open choice of a displacement or interior
+point admits a rational choice. Diagonal intersections, all homogeneous
+maps, and the linear equations for fixed directions use rational arithmetic.
+In the invariant chart for \(J\), choose a rational fixed origin, two
+rational basis vectors in the fixed plane and a rational reversed vector.
+For the regular tetrahedron the transposition likewise has rational
+eigenspaces. No normalization to unit length is needed. A rational choice
+of \(\eta\) in \eqref{eq:reflect} and rational weights complete the claim.
+
+\step{Number of cells}
+Start with \(T\) tetrahedra inducing the specified triangular boundary.
+When a diagonal is bisected and its midpoint displaced, each child
+tetrahedron outside the new pyramid loses one original endpoint of that
+diagonal. Each later diagonal still requires two original vertices.
+Thus a chain of such bisections has depth at most three, leaving at most
+\(8T\) tetrahedra. Resolving degree four increases their number at most
+fourfold. There are \(F\) pyramids. The initial tetrahedron adjacency
+graph is connected, so the number of interior triangles is at least \(T-1\).
+Counting \(4T\) incidences with \(2F\) boundary triangles gives \(F\le T+1\).
+
+There are only four reference geometries for the traversed parents, two
+tetrahedral passages and two pyramid turns. For each, fix one residual
+tetrahedralization from \lemref{lem:tet} and transport it projectively.
+Formula~\eqref{eq:mult} ensures that the \(M_i\) are the transported points.
+The number of residual tetrahedra per parent is therefore bounded by an
+absolute constant. Each contributes at most \(9\cdot86\) final cells and
+each frustum contributes \(332\). This proves the asserted \(O(T)\) bound.
+\end{proof}
+
+The variable \(T\) measures the size of a compatible input
+tetrahedralization. This estimate alone gives no linear bound in \(F\)
+for general \(K\), nor does it control the running time or the number
+of bits needed for coordinates.

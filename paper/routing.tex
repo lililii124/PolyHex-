@@ -1,0 +1,140 @@
+\section{A tetrahedralization with unchanged boundary}\label{sec:tet}
+
+For background on compatible tetrahedralizations, see Bern~\cite{bern}.
+We give the argument here because the same local operation will also
+produce a pyramid under each prescribed quadrilateral.
+
+\begin{lemma}\label{lem:tet}
+A compact polyhedral three-manifold embedded in \(\R^3\) with a specified straight
+triangulation of its boundary admits a finite tetrahedralization inducing
+exactly those triangles. All tetrahedra can be taken nondegenerate.
+Interior vertices are allowed.
+\end{lemma}
+
+\begin{proof}
+In a box containing the solid in its interior, form the arrangement of all
+boundary triangle planes. For each prescribed edge include one further
+plane through it, different from the incident face planes. This records
+even the seams between coplanar triangles. Every open three-cell lies
+entirely inside or entirely outside the solid. Take the closures of the
+inside cells and barycentrically subdivide the resulting convex cell
+complex. Its boundary refines the specified triangulation.
+
+\step{A visibility fact}
+Let \(A\) be a compact polyhedral solid with triangulated boundary.
+Suppose the open half-spaces locally inward of its boundary triangles
+have nonempty intersection \(W\). For \(x\in W\) and a generic interior point
+\(y\in A\), the segment from \(x\) to \(y\) avoids the boundary edges and
+vertices. At a crossing of any face it can pass only from the inside to
+the outside, by linearity of the face equation and its strict sign at \(x\).
+Since \(y\) is inside, there is no crossing. Density and closedness give
+\([x,y]\subset A\) for every \(y\in A\). For \(0\le t<1\), the open set
+\((1-t)W+ty\) lies in \(A\), so the segment short of \(y\) lies in
+\(\intr A\). Compactness now gives a unique boundary exit on every ray
+from \(x\). Coning the boundary triangles to \(x\) is conforming.
+
+\step{Removing one extra vertex}
+Let \(v\) be a boundary vertex absent from the specified triangulation.
+Its closed star \(A\) has boundary consisting of the boundary fan \(D\)
+at \(v\) and the disk \(L\) of opposite faces of the incident tetrahedra.
+The disk property follows from the link of a boundary vertex in a
+triangulated three-manifold. The two disks meet exactly in their common
+rim. A tetrahedron outside the star touches it only in \(L\), since a
+shared simplex cannot contain \(v\).
+
+If \(v\) lies in the interior of a prescribed triangle, retriangulate its
+planar fan from the rim vertices alone. If \(v\) lies inside a prescribed
+edge, replace the two consecutive subsegments through \(v\) by their union
+and triangulate the polygon on each side separately. Retain this seam even
+if the two faces are coplanar. The polygons are simple because the original
+fan is an embedded disk and the seam divides it into two fans. One may
+temporarily suppress collinear intermediate vertices on a polygon side and
+then reinsert them by splitting the incident triangle. The resulting disk
+\(D'\) has the same underlying space and the same subdivided rim as \(D\).
+
+The point \(v\) is strictly inward of every triangle of \(L\). Move it
+slightly into the common open inward half-spaces of the one or two
+prescribed faces supporting \(D\). For two faces the sum of their unit
+inward normals is a suitable direction, including at a reflex edge. The
+normals cannot be opposite in an embedded boundary fan. A sufficiently
+small step retains all strict inequalities for \(L\). By the visibility
+fact, coning \(L\cup D'\) to the displaced point retriangulates precisely
+\(A\). All exterior contacts in \(L\) are unchanged.
+
+Each step removes one extra boundary vertex. At termination each prescribed
+triangle has just its three corners and is recovered intact. The construction
+works component by component. For rational input, choose rational auxiliary
+planes, averages, and a rational displacement in the nonempty open set of
+permitted displacements.
+\end{proof}
+
+\section{Pairing boundary faces through the solid}\label{sec:routing}
+
+\subsection{One pyramid per quadrilateral}
+Apply \lemref{lem:tet} to the temporary boundary triangulation.
+For a face \(f=abcd\) with diagonal \(ac\), bisect all tetrahedra incident
+to \(ac\) at its midpoint. The boundary fan there is all of \(f\).
+Use the preceding displacement and coning argument with the two original
+triangles of \(f\). The two cones over those triangles combine into a
+convex pyramid with base \(f\) and an interior apex \(s_f\). The remaining
+cones are tetrahedra. No later diagonal is an edge of this pyramid or of
+its two tetrahedra. The apices are distinct, and different pyramids can
+meet only along a common base edge or vertex.
+
+We use the following elementary observation repeatedly. If a convex set
+\(C\) is a union of faces of a polytope \(P\) and \(C\ne\varnothing\),
+then \(C\) is one face. Indeed, choose \(x\in\relint C\). The minimal face
+of \(P\) containing \(x\) lies in a constituent face of \(C\). It contains
+every \(y\in C\), since for \(y\ne x\) the segment from \(y\) through \(x\)
+extends slightly past \(x\) in \(C\). Applying this on each side proves
+the corresponding statement for intersections. In merging the two cones,
+the open base diagonal meets no other cell. All remaining exterior contacts
+are unions of faces on the lateral boundary and base rim, so the resulting
+coarse decomposition is face to face.
+
+Temporarily split each pyramid again into its original two cones and solve
+\eqref{eq:cochain} on this triangulation. Align their labels on the common
+triangle. This gives local labels on the entire pyramid, alternating
+around the base.
+
+\subsection{Paths in the face adjacency graph}
+The coarse cells have connected face adjacency graph. A generic polygonal
+path through the interior between cell interiors can avoid all edges and
+vertices. Deleting the pyramids leaves the tetrahedron adjacency graph
+connected as well. Each pyramid has a tetrahedron across every lateral
+face. Two consecutive lateral faces meet along an edge from the apex to
+a base corner. Its open segment is interior to the solid. In the circular
+fan around it there is only one pyramid. Going around the other way
+connects the two outside neighbors through tetrahedra. This replaces any
+passage through a pyramid by a walk using only tetrahedra.
+
+Choose one lateral face of each pyramid so that the corresponding base
+edges are distinct. Any \(k\) bases have \(4k\) incidences with edges and
+each edge occurs at most twice. Their set of candidates therefore has
+size at least \(2k\). Hall's theorem~\cite{hall} supplies the choice.
+
+Take a spanning tree of the tetrahedron adjacency graph. Attach each
+pyramid as a leaf across its chosen face. Keep precisely those tree edges
+whose deletion puts an odd number of pyramid leaves on each side. Since
+\(F\) is even, all edges incident to pyramid leaves are kept. At a tetrahedron the numbers of
+pyramid leaves in the incident branches sum to \(F\), so its retained degree is
+\(0,2\) or \(4\). In the last case cone the four facets to the centroid,
+pair the four resulting tetrahedra arbitrarily, and select the common
+triangle within each pair. Each child inherits one retained outer facet.
+Either label at the centroid extends the edge values.
+
+The selected adjacencies now form \(F/2\) paths with pyramid endpoints
+and no shared coarse cells. A cycle would contract to a closed trail in
+the original tree with no repeated edge. Every traversed tetrahedron has
+exactly two selected faces. We call the coarse cells after this operation
+\emph{parent cells}.
+
+\subsection{A marked vertex on each selected face}\label{sec:mark}
+Between two selected faces of a tetrahedron use the bijection that fixes
+their common edge pointwise and takes the remaining vertex to its counterpart.
+The composite along a path is a bijection of its end triangles.
+Each end has two base vertices. Two two-element subsets of a three-element
+set intersect, so some initial base vertex maps to a final base vertex.
+Mark it and carry the mark along the path. Within a tetrahedron the mark
+either stays on the common edge or moves from the vertex unique to the incoming face to the one unique to
+the outgoing face.

@@ -1,0 +1,98 @@
+\section{The lateral triangulation and the remaining region}\label{sec:remaining}
+
+\subsection{An involution interchanging the two caps}\label{sec:inv}
+In this section \(X,Y\) denote the two caps of any one frustum, in its
+reference coordinates. Write \(C\) for a nonzero homogeneous vector
+representing the common center of the four longitudinal lines \(X_iY_i\).
+Use the point at infinity in the translation direction for a parallel
+step, and the homothety center in \secref{sec:turn} for the first pyramid
+step. Neither cap plane contains \(C\). Given homogeneous linear forms
+\(L_X,L_Y\) defining the planes, set
+\begin{equation}\label{eq:inv}
+ b=\frac{L_X}{L_X(C)}+\frac{L_Y}{L_Y(C)},\qquad
+ J=I-Cb .
+\end{equation}
+Here \(Cb\) is an outer product. Since \(b(C)=2\), we have \(J^2=I\).
+On the \(X\)-plane, \(J\) projects along \(C\) to the \(Y\)-plane.
+In particular \(J\wh X_i=\mu_i\wh Y_i\). For a parallel step the last
+coordinate is unchanged and \(\mu_i=1\). For the homothety,
+\(\wh Y_i=(\wh X_i+11C)/12\) with \(C\) normalized, giving \(\mu_i=12\).
+
+Under the homogeneous map \(A\) of \secref{sec:project}, let \(d_A(x)\)
+be the last coordinate of \(A\wh x\). The actual involution and multipliers are
+\begin{equation}\label{eq:mult}
+ J_{\rm act}=AJA^{-1},\qquad
+ \mu_{i,{\rm act}}=\mu_i\,d_A(Y_i)/d_A(X_i)>0 .
+\end{equation}
+Use the actual quantities from now on, dropping subscripts. Reversing the
+step replaces the multipliers by their reciprocals. Take the interior point
+\(M_i=[\wh X_i+\mu_i\wh Y_i]\) on each longitudinal edge. Its normalized
+representative is fixed by \(J\). Join consecutive \(M_i\)'s to cut each
+lateral quadrilateral into two strictly convex quadrilaterals. Of two
+adjacent column indices let \(e\) be even and \(w\) odd. For each
+\(Z\in\{X,Y\}\) take the triangles
+\begin{equation}\label{eq:side}
+ (Z_e,Z_w,M_w),\qquad (Z_e,M_w,M_e).
+\end{equation}
+There are sixteen lateral triangles per frustum. Both caps are intact.
+
+\subsection{The residual boundary is a triangulated surface}\label{sec:residual}
+In a traversed parent, the two terminal caps of the local chain are disjoint
+closed disks on its boundary. For a pyramid one disk is its entire base.
+All other end disks are strictly inside triangular faces. Removing the
+relative interiors of these two disks from the parent boundary leaves
+an annulus, triangulated using \eqref{eq:ring} and the untouched faces.
+The lateral triangles in \eqref{eq:side} form a second embedded annulus.
+Consecutive frusta meet in one whole cap, nonconsecutive ones are disjoint,
+and away from the two end caps the chain avoids the parent boundary.
+Thus the two annuli meet precisely along their common rim cycles,
+edge for edge. They form an embedded closed triangulated surface.
+
+Remove the closed frusta from the open parent. The boundary of the remaining
+open set is exactly this surface. In a face interior of the surface there
+is one remaining side. An internal cap interior is occupied on both sides,
+and an end cap interior has no remaining points on its inward side.
+These facts account for all possible boundary points away from edges and
+vertices. The surface is closed, and all of its lower-dimensional faces
+are limits of triangle interiors. At every surface point a sufficiently
+small sphere meets it in a simple closed polygonal curve, with arcs of
+great circles as edges. Its complementary regions on the sphere are two
+disks. The local sides are connected, so the face-interior test places
+exactly one side in the remaining set. Consequently the closure of the
+remaining set is a polyhedral three-manifold with the stated boundary.
+
+Apply \lemref{lem:tet} to this residual region separately in each parent.
+Keep every untraversed tetrahedron unchanged. The trace of a residual
+tetrahedron on a supporting plane of its parent, when nonempty, is a
+boundary simplex. Within the same parent its intersection with a frustum
+is a union of its faces in the prescribed lateral triangulation. Convexity
+and the minimal-face argument of \secref{sec:routing} make that intersection
+a single simplex whenever it is nonempty. We will refine the two touching
+boundaries together.
+
+\subsection{Propagating the labels}\label{sec:phase}
+On the corners of a selected aperture use
+\begin{equation}\label{eq:phase}
+ \ell(d_j)=\ell(a)\oplus\delta\oplus(j\bmod 2)
+\end{equation}
+where \(a\) is the marked vertex and \(\delta\) is a bit.
+Reversing the order of the two unmarked vertices preserves this rule.
+Start a path with \(\epsilon=\delta=0\). In a traversed tetrahedron retain
+\(\delta\) if the mark stays fixed. If it moves from \(a\) to \(a'\), use
+\(\delta'=\delta\oplus p(aa')\). Corresponding columns on the two caps
+now have the same label in the local labeling. At the final pyramid choose
+\(\epsilon=\delta\). Indeed, the label at \(d_{i+\delta}\) is
+\(\ell(a)\oplus(i\bmod2)\), exactly the label at base corner \(i\).
+Carry each column label through all intermediate pyramid caps.
+
+Within each frustum call the even columns black and the odd columns white,
+locally, and give all four \(M_i\) the white label of that frustum. Each
+triangle in \eqref{eq:side} has one black and two white corners.
+New interior vertices of residual tetrahedralizations may have either
+label. Assign to each edge the sum of its end labels in \(\FF\).
+On a shared selected face the old labels differ at most by simultaneous
+reversal, and \eqref{eq:phase} reverses the aperture labels by the same
+amount. The seven exterior triangles thus have matching edge values.
+Unselected faces and coarse edges inherit their original values.
+This defines a consistent distinction between equal and unequal labels
+on every relevant edge without making a global choice of black and white.

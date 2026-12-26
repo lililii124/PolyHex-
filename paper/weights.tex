@@ -1,0 +1,153 @@
+\section{A weighted triangle subdivision}\label{sec:weights}
+
+Call an edge with equal end labels a \emph{zero edge}, since \(p=0\)
+on it. A \emph{mixed triangle} has two vertices of one color and one of
+the other. It has a unique zero edge \(e=ij\), opposite a vertex \(s\)
+called its singleton. Give the edge two positive endpoint weights
+\(w_e(i),w_e(j)\), shared by all incident mixed triangles. Give this
+triangle its own positive singleton weight \(h_e(s)\). These are new
+parameters, separate from the parent maps of \secref{sec:project}.
+
+\subsection{Ten quadrilaterals on a mixed triangle}\label{sec:10}
+First take all weights equal to one. Let \(m\) be the midpoint of \(ij\)
+and bisect the median \(sm\). On one half use affine coordinates in which
+\(s,i,m\) are \((0,0),(10,0),(0,10)\), respectively. The fourth outer
+point, on \(sm\), is \((0,5)\). In the same cyclic order the inner ring is
+\[
+ (2,2),\qquad (6,2),\qquad (2,6),\qquad (1,4).
+\]
+Join corresponding points. For the inner quadrilateral followed by the
+four surrounding ones, the minimum determinants of consecutive oriented
+edge vectors are \(4,8,8,3,1\), respectively. The five quadrilaterals
+are strictly convex. Their oriented boundaries cancel internally and leave
+the outer circuit. Winding number gives single coverage. Repeat in the
+other half by interchanging \(i,j\).
+
+For general weights (\figref{fig:ten}), send a point with barycentric coordinates
+\((\alpha,\beta,\gamma)\) relative to \((s,i,j)\) to the point with
+coordinates proportional to
+\begin{equation}\label{eq:weight}
+ \big(\alpha h_e(s),\,\beta w_e(i),\,\gamma w_e(j)\big).
+\end{equation}
+This projective map preserves all contacts and strict convexity. The two
+edges with unequal end labels remain whole. The only split of \(e\) is at
+\([w_e(i)\wh i+w_e(j)\wh j]\), independent of \(s\). The image of the
+median is still made of two mesh edges. It is a Euclidean median precisely
+when the two endpoint weights agree. Swapping the equal-color vertices
+together with their weights gives the same subdivision.
+
+\input{figures/template}
+
+\subsection{Filling one frustum}\label{sec:332}
+Assign vertex weights \(1\) at every \(X_i,M_i\) and \(\mu_i\) at \(Y_i\)
+using \eqref{eq:mult}. Use these as the three weights for every triangle
+in \eqref{eq:side}. Since \(J\wh X_i=\mu_i\wh Y_i\) and
+\(J\wh M_i=\wh M_i\), the weighted barycentric formula intertwines the
+two half-face templates under \(J\). Each lateral zero edge has at least
+one endpoint \(M_i\) private to this frustum. No competing prescription
+arises on an adjacent frustum, and both caps stay whole.
+
+To apply \lemref{lem:reflect}, let \(\omega\) denote the last-coordinate
+functional and normalize homogeneous vectors in the affine chart
+\((\omega+\omega J)(v)=1\). This denominator is positive on the eight
+corners, hence on the whole frustum, and invariant under \(J\).
+The \(+1\) eigenspace of \(J\) has dimension three and the \(-1\)
+eigenspace has dimension one by \eqref{eq:inv}. In this affine chart \(J\)
+fixes a plane and reverses one transverse direction. Taking two axes in
+the plane and the third in the reversed direction makes \(J\) an ordinary
+reflection. The fixed plane meets the boundary precisely along the four
+segments \(M_iM_{i+1}\), each split once as a zero edge. The boundary has
+\(16\cdot10+2\) quadrilaterals. \lemref{lem:reflect} and the inverse
+projective map give
+\begin{equation}\label{eq:332}
+ 2(16\cdot 10+2)+8=332
+\end{equation}
+hexahedra with the required boundary.
+
+\subsection{Filling a tetrahedron with two vertices of each color}\label{sec:86}
+Call this label pattern \(2+2\). The two zero edges \(e=ij\), \(g=uv\)
+are opposite. Suppose
+\begin{equation}\label{eq:exchange}
+ \frac{h_e(u)}{w_g(u)}=\frac{h_e(v)}{w_g(v)}
+\end{equation}
+or the condition with the roles of \(e,g\) exchanged holds.
+Divide each vertex's barycentric coordinate by its weight on its own zero
+edge. Normalize and map to the regular tetrahedron with vertices
+\[
+ (1,1,1),\quad(1,-1,-1),\quad(-1,1,-1),\quad(-1,-1,1).
+\]
+Exchanging \(u,v\) is a reflection. Under \eqref{eq:exchange} it interchanges
+the two templates incident to \(e\). Each of the other templates is
+invariant because its two equal-color endpoint weights have become one.
+The trace consists of the two pieces of \(e\) and the medians in the two
+normalized faces containing \(g\), each subdivided into two mesh edges. Thus the four prescribed
+templates extend to
+\begin{equation}\label{eq:86}
+ 2\cdot40+6=86
+\end{equation}
+hexahedra by \lemref{lem:reflect} and inverse projection.
+
+\section{Independent local completion}\label{sec:local}
+
+We now remove the need to solve \eqref{eq:exchange} simultaneously
+throughout the residual mesh. A monochromatic triangle is given a point
+in its relative interior of the opposite color, called its face center.
+Joining that point to the three corners produces three mixed triangles.
+
+\begin{lemma}[Local completion]\label{lem:local}
+On a labeled tetrahedron prescribe a positive pair of endpoint weights
+on every zero edge and a positive singleton weight on every mixed face.
+On every monochromatic face prescribe a face center as above and the
+three resulting singleton weights. These data extend to a subdivision
+into at most nine \(2+2\) tetrahedra, each satisfying
+\eqref{eq:exchange} in one of the two orders. The only changes on the
+original boundary are the prescribed face fans.
+\end{lemma}
+
+\begin{proof}
+The cases are classified up to interchanging the colors.
+
+\step{Three vertices of one color and one of the other}
+Let \(A_0,A_1,A_2\) have one color and \(B\) the other. Let \(D\) be
+the prescribed center of \(A_0A_1A_2\). Cone the three small triangles
+to \(B\). For the new zero edge \(g=BD\), with \(e=A_0A_1\), choose
+\[
+ w_g(B)=h_e(B),\qquad w_g(D)=h_e(D).
+\]
+The tetrahedron \(BDA_0A_1\) satisfies \eqref{eq:exchange} for the
+exchange of \(B,D\). Set \(h_g(A_2)=1\) on the internal face \(BDA_2\),
+and on the other two internal faces set
+\[
+ h_g(A_i)=
+ \frac{w_{A_iA_2}(A_i)}{w_{A_iA_2}(A_2)},\qquad i=0,1 .
+\]
+The other two tetrahedra each allow the exchange of \(A_i,A_2\).
+The open edge \(BD\) and the relative interiors of all three new faces
+are internal to the original tetrahedron. This uses three tetrahedra.
+
+\step{Four vertices of one color}
+Write the tetrahedron as \(ABCE\) and take the prescribed center \(D\)
+on \(ABC\). Coning the other three faces to \(D\) gives the same
+three tetrahedra as coning \(DAB,DBC,DCA\) to \(E\), all nondegenerate.
+Their shared faces \(DEA,DEB,DEC\) are mixed, with zero edges
+\(EA,EB,EC\), respectively. Retain the prescribed endpoint weights of
+those edges and give each shared face one positive singleton weight at
+\(D\). Each of the three tetrahedra has pattern
+\(3+1\), so the preceding construction gives nine pieces altogether and
+preserves the four prescribed fans.
+
+\step{Two vertices of each color}
+If either exchange is available, keep the tetrahedron. The following
+eight-piece construction also works unconditionally. Write the two pairs
+as \(A_0,A_1\) and \(B_0,B_1\). Cone all four faces to an interior point
+\(P\) of color \(A\). Put \(g=B_0B_1\), set \(h_g(P)=1\), and take
+\[
+ w_{PA_i}(P)=1,\qquad w_{PA_i}(A_i)=h_g(A_i),\qquad i=0,1 .
+\]
+Both \(PA_iB_0B_1\) allow the exchange of \(P,A_i\). Give each of the
+four mixed faces \(PA_iB_j\) a singleton weight once. The two remaining
+tetrahedra \(PA_0A_1B_j\) have pattern \(3+1\) and share the monochromatic
+face \(PA_0A_1\). Choose one common face center and three common singleton
+weights there. Apply the first case on the two sides to obtain
+\(2+3+3=8\) pieces.
+\end{proof}

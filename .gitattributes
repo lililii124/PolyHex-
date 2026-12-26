@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.pdf binary
+*.png binary
+*.vtk binary
+*.gz binary
+# The input file's original bytes are part of the published read-back report.
+*.obj -text whitespace=cr-at-eol

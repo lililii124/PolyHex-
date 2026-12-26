@@ -1,0 +1,77 @@
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[line join=round,line cap=round,font=\small]
+\begin{scope}[xshift=3.0cm]
+\coordinate (L0) at (0.000000,3.230000);
+\coordinate (L1) at (-2.850000,0.000000);
+\coordinate (L2) at (0.000000,0.000000);
+\coordinate (L3) at (0.000000,1.615000);
+\coordinate (L4) at (-0.570000,1.938000);
+\coordinate (L5) at (-1.710000,0.646000);
+\coordinate (L6) at (-0.570000,0.646000);
+\coordinate (L7) at (-0.285000,1.615000);
+\draw[draw=ink!75,fill=mist] (L0)--(L1)--(L5)--(L4)--cycle;
+\draw[draw=ink!75,fill=mist!35] (L1)--(L2)--(L6)--(L5)--cycle;
+\draw[draw=ink!75,fill=mist] (L2)--(L3)--(L7)--(L6)--cycle;
+\draw[draw=ink!75,fill=mist!35] (L3)--(L0)--(L4)--(L7)--cycle;
+\draw[draw=ink!75,fill=aqua] (L4)--(L5)--(L6)--(L7)--cycle;
+\coordinate (R0) at (0.000000,3.230000);
+\coordinate (R1) at (2.850000,0.000000);
+\coordinate (R2) at (0.000000,0.000000);
+\coordinate (R3) at (0.000000,1.615000);
+\coordinate (R4) at (0.570000,1.938000);
+\coordinate (R5) at (1.710000,0.646000);
+\coordinate (R6) at (0.570000,0.646000);
+\coordinate (R7) at (0.285000,1.615000);
+\draw[draw=ink!75,fill=mist] (R0)--(R1)--(R5)--(R4)--cycle;
+\draw[draw=ink!75,fill=mist!35] (R1)--(R2)--(R6)--(R5)--cycle;
+\draw[draw=ink!75,fill=mist] (R2)--(R3)--(R7)--(R6)--cycle;
+\draw[draw=ink!75,fill=mist!35] (R3)--(R0)--(R4)--(R7)--cycle;
+\draw[draw=ink!75,fill=aqua] (R4)--(R5)--(R6)--(R7)--cycle;
+\draw[ink,thick] (L0)--(L1)--(R1)--cycle;
+\draw[sea,line width=1pt] (L0)--(L3)--(L2);
+\foreach \n in {L0,L2,L3}{\fill[sea] (\n) circle(1.6pt);}
+\node[above] at (L0) {\(s\)}; \node[left] at (L1) {\(i\)}; \node[right] at (R1) {\(j\)};
+\node[below] at (L2) {\(m\)};
+\node at (0,-.79) {\textbf{(a)}\enspace Unit weights};
+\end{scope}
+\begin{scope}[xshift=10.33cm]
+\coordinate (L0) at (0.000000,3.230000);
+\coordinate (L1) at (-2.850000,0.000000);
+\coordinate (L2) at (-1.425000,0.000000);
+\coordinate (L3) at (-0.712500,1.615000);
+\coordinate (L4) at (-1.036364,1.761818);
+\coordinate (L5) at (-2.192308,0.496923);
+\coordinate (L6) at (-1.554545,0.587273);
+\coordinate (L7) at (-0.950000,1.538095);
+\draw[draw=ink!75,fill=mist] (L0)--(L1)--(L5)--(L4)--cycle;
+\draw[draw=ink!75,fill=mist!35] (L1)--(L2)--(L6)--(L5)--cycle;
+\draw[draw=ink!75,fill=mist] (L2)--(L3)--(L7)--(L6)--cycle;
+\draw[draw=ink!75,fill=mist!35] (L3)--(L0)--(L4)--(L7)--cycle;
+\draw[draw=ink!75,fill=aqua] (L4)--(L5)--(L6)--(L7)--cycle;
+\coordinate (R0) at (0.000000,3.230000);
+\coordinate (R1) at (2.850000,0.000000);
+\coordinate (R2) at (-1.425000,0.000000);
+\coordinate (R3) at (-0.712500,1.615000);
+\coordinate (R4) at (0.000000,2.153333);
+\coordinate (R5) at (0.814286,0.922857);
+\coordinate (R6) at (-0.633333,0.717778);
+\coordinate (R7) at (-0.450000,1.700000);
+\draw[draw=ink!75,fill=mist] (R0)--(R1)--(R5)--(R4)--cycle;
+\draw[draw=ink!75,fill=mist!35] (R1)--(R2)--(R6)--(R5)--cycle;
+\draw[draw=ink!75,fill=mist] (R2)--(R3)--(R7)--(R6)--cycle;
+\draw[draw=ink!75,fill=mist!35] (R3)--(R0)--(R4)--(R7)--cycle;
+\draw[draw=ink!75,fill=aqua] (R4)--(R5)--(R6)--(R7)--cycle;
+\draw[ink,thick] (L0)--(L1)--(R1)--cycle;
+\draw[sea,line width=1pt] (L0)--(L3)--(L2);
+\foreach \n in {L0,L2,L3}{\fill[sea] (\n) circle(1.6pt);}
+\node[above] at (L0) {\(s\)}; \node[left] at (L1) {\(i\)}; \node[right] at (R1) {\(j\)};
+\node[below] at (L2) {\(m'\)};
+\node at (0,-.79) {\textbf{(b)}\enspace Weights \((2,3,1)\) at \((s,i,j)\)};
+\end{scope}
+\end{tikzpicture}
+\caption{The ten-quadrilateral template. The median \(sm\) in (a) maps to
+the two-edge path \(sm'\) in (b). Its endpoint moves toward \(i\) because
+\(i\) has the larger endpoint weight. Edges \(si\) and \(sj\) remain whole.}
+\label{fig:ten}
+\end{figure}

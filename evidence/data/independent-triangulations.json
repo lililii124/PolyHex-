@@ -1,0 +1,34 @@
+{
+  "T0": {
+    "vertices": 33,
+    "tetrahedra": 118,
+    "volume": "13/81",
+    "assignments": 16,
+    "terminal_tets": 8024,
+    "fallbacks": 376
+  },
+  "T2": {
+    "vertices": 29,
+    "tetrahedra": 93,
+    "volume": "13/81",
+    "assignments": 16,
+    "terminal_tets": 6122,
+    "fallbacks": 310
+  },
+  "P0": {
+    "vertices": 111,
+    "tetrahedra": 514,
+    "volume": "478859/444528",
+    "assignments": 2,
+    "terminal_tets": 4093,
+    "fallbacks": 207
+  },
+  "P1": {
+    "vertices": 106,
+    "tetrahedra": 499,
+    "volume": "696721/641601",
+    "assignments": 2,
+    "terminal_tets": 4084,
+    "fallbacks": 202
+  }
+}

@@ -1,0 +1,137 @@
+\section{Introduction and main result}\label{sec:main}
+
+Given a quadrilateral mesh on the boundary of a solid, when can we fill
+the solid with convex hexahedra while keeping each boundary face intact?
+For topological hexahedra the answer depends on the parity of the face
+count and the lengths of certain cycles of boundary edges~\cite{eppstein,erickson,mitchell}.
+The geometric question is whether convex cells with planar facets require
+further conditions. The difficulty is already visible in a
+convex solid with ten quadrilateral faces arranged like two cubes joined at
+a face. The four vertices around its waist need not be coplanar, so the
+apparent interface need not be a possible mesh face~\cite{bee,erickson}.
+
+Let \(K\subset\R^3\) be a compact, connected, embedded polyhedral
+three-manifold, and let \(Q\) be a finite face-to-face quadrangulation of
+\(\partial K\). Each face of \(Q\) is a planar convex quadrilateral with
+all angles strictly less than \(\pi\). We call such a face \emph{strictly
+convex}. Adjacent faces may be coplanar. The solid may be nonconvex and
+may have handles or cavities. Write \(F=|Q_2|\) for the total number of faces.
+
+A \emph{geometric hexahedral mesh} is a finite polyhedral complex with
+underlying space \(K\) whose maximal cells are convex three-polytopes with
+the face lattice of a cube. Two distinct cells meet, if at all, in one
+whole face of each, of any dimension. In particular all edges are straight
+and all facets are planar. The boundary complex must equal \(Q\) exactly.
+Interior vertices may be added.
+
+\smallskip
+\noindent In particular every prescribed edge, including each coplanar seam, must
+remain one whole edge. No additional boundary vertex is permitted.
+\clearpage
+\begin{theorem}[Prescribed boundary]\label{thm:main}
+A geometric hexahedral mesh of \(K\) with boundary \(Q\) exists if and only if
+the following conditions hold.
+\begin{enumerate}
+\setlength{\itemsep}{1pt}
+\item[\textup{(i)}] \(F\) is even.
+\item[\textup{(ii)}] Every mod-two cycle of edges of \(Q\) that is null-homologous
+in \(K\) contains an even number of edges.
+\end{enumerate}
+For rational input vertices the mesh can be chosen rational.
+If \(T\) tetrahedra suffice to triangulate \(K\) with each boundary face
+split by a prescribed diagonal and no other boundary changes, then \(O(T)\)
+hexahedra suffice.
+\end{theorem}
+
+All homology and cohomology groups below have coefficients in \(\FF\).
+A cycle in (ii) is an edge set of even degree at every vertex. It may
+have pieces on different components of \(\partial K\). Being null-homologous
+means bounding a two-chain in the solid.
+
+\begin{corollary}\label{cor:simple}
+For simply connected \(K\), evenness of \(F\) is necessary and sufficient.
+\end{corollary}
+\begin{proof}
+Poincar\'e--Lefschetz duality~\cite[Theorem 3.43]{hatcher} gives
+\(H_2(K,\partial K)\cong H^1(K)=0\). Exactness of
+\[
+ H_2(K,\partial K)\longrightarrow H_1(\partial K)\longrightarrow H_1(K)
+\]
+and \(H_1(K)=0\) imply \(H_1(\partial K)=0\). Every boundary cycle is
+therefore the mod-two sum of boundaries of quadrilaterals. Its length is even.
+\end{proof}
+
+\subsection{Relation to earlier work and scope}
+Mitchell~\cite{mitchell} established a topological criterion for the ball.
+Eppstein~\cite[Sections 4--7]{eppstein} gave a linear-size topological
+construction and asked about geometric realizability. Erickson's main
+theorem~\cite{erickson} gives conditions (i) and (ii) in the topological
+setting. We adopt the convex geometric model of \cite[Section 2]{erickson}.
+The contribution proposed here is the geometric sufficiency of these
+conditions. In particular, Corollary~\ref{cor:simple} addresses the planar-face
+question in Problem 27 of \emph{The Open Problems Project}~\cite{topp}
+under the stated hypotheses. The straight-edge construction of Carbonera and Shepherd~\cite{carbonera}
+is discussed in that entry. Straight edges alone do not imply planar faces.
+
+Bern, Eppstein and Erickson~\cite[Theorem 3]{bee} proposed a reduction
+involving the two-cube example, known as a \emph{bicuboid}.
+Erickson~\cite[Section 6]{erickson} discussed a conditional reduction for
+more general topology. We construct the mesh directly.
+Our use of reflection derives from the Hexhoop construction
+of Yamakawa and Shimada~\cite{hexhoop} and its generalization by
+Schwartz and Ziegler~\cite{schwartz,sz}. The relevant hypotheses and
+cell count are discussed in \secref{sec:reflection}.
+
+Both input restrictions matter. A prism over a concave quadrilateral has six
+faces and is simply connected, yet a prescribed concave base cannot be a
+facet of a convex cell. Conversely, if boundary refinement is allowed, each
+tetrahedron in a conforming tetrahedralization splits into four hexahedra
+by choosing the largest barycentric coordinate. The region for index \(i\)
+is parametrized by the three ratios \(\lambda_j/\lambda_i\in[0,1]\),
+\(j\ne i\). The inverse map is projective with positive denominator, and
+the traces agree across triangles. That construction subdivides the boundary.
+
+\subsection{Proof strategy}
+We first isolate the two uses of parity. A cocycle supplies local vertex
+labels even when a global two-coloring is impossible. An even number of
+boundary faces allows disjoint paths through a decomposition into pyramids and
+tetrahedra. Each path carries a chain of convex cells from one whole
+quadrilateral to another. The two possible turns in a pyramid accommodate a
+change of labels along a path. The lateral faces of each chain are subdivided
+so that the region left in each coarse cell has a prescribed triangular
+boundary. We then use one planar template and a reflection construction to
+fill both sides of every such boundary. A local subdivision makes arbitrary
+positive interface weights compatible. Finally, we verify intersections of
+closed cells, including contacts along edges and vertices.
+Sections~\ref{sec:pairs}--\ref{sec:tests} and \appref{sec:cert} give a
+second route for spheres, quantitative bounds and checks. The proof of
+\thmref{thm:main} is complete in \secref{sec:assembly}.
+
+\subsection{Necessity and the edge equations}\label{sec:cochain}
+If a mesh has \(H\) cells and \(I\) interior facets, counting incidences
+gives \(6H=2I+F\). Assigning \(1\) to every mesh edge gives a cellular
+one-cocycle, since the sum around each quadrilateral vanishes in \(\FF\).
+Its evaluation on any boundary of a two-chain vanishes. Restriction to \(Q\)
+proves (ii).
+
+For sufficiency, choose one diagonal in each face of \(Q\). On any
+tetrahedralization inducing exactly this triangulation on \(\partial K\),
+prescribe \(p=1\) on original edges and \(p=0\) on diagonals. We seek an
+extension to the other edges satisfying
+\begin{equation}\label{eq:cochain}
+ p(uv)+p(vw)+p(wu)=0
+ \qquad\text{for every triangle }uvw .
+\end{equation}
+If this system were inconsistent, a sum of equations over \(\FF\) would
+cancel all unknowns and leave a known sum of \(1\). The corresponding sum
+of triangles has boundary supported on prescribed edges. For each diagonal
+in this boundary, add one of its incident boundary triangles. This removes
+the diagonal and toggles two original edges, preserving the known sum.
+The result contradicts (ii). Here the cellular and simplicial descriptions
+give the same homology classes under subdivision.
+
+On any tetrahedron choose a label \(\ell\in\FF\) at one vertex and extend
+along its edges. Equation~\eqref{eq:cochain} gives
+\(p(uv)=\ell(u)\oplus\ell(v)\) throughout, where \(\oplus\) denotes addition
+in \(\FF\). Labels on a shared triangle agree up to simultaneous reversal.
+All subsequent tests of colors are invariant under this reversal.

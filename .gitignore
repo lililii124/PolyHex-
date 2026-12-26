@@ -1,0 +1,17 @@
+# Local TeX build products
+/paper/build/
+/paper/PolyHex.pdf
+*.aux
+*.bcf
+*.blg
+*.bbl
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+# Local release archives and interpreter caches
+/*.zip
+**/__pycache__/
+*.py[cod]

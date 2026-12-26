@@ -1,0 +1,62 @@
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[line join=round, line cap=round, font=\small]
+\begin{scope}[xshift=2.85cm]
+\coordinate (a) at (0,3.96);
+\coordinate (b) at (-2.64,0);
+\coordinate (c) at (2.64,0);
+\coordinate (p) at (0,1.76);
+\coordinate (q) at (-.44,1.32);
+\coordinate (r) at (0,.88);
+\coordinate (s) at (.44,1.32);
+\fill[mist!55] (a)--(b)--(c)--cycle;
+\fill[mist] (a)--(q)--(p)--(s)--cycle;
+\fill[mist] (b)--(q)--(r)--cycle (c)--(s)--(r)--cycle;
+\draw[ink!75] (a)--(q)--(b)--(r)--(c)--(s)--(a) (a)--(p);
+\draw[ink,thick] (a)--(b)--(c)--cycle;
+\draw[sea,thick,fill=aqua] (p)--(q)--(r)--(s)--cycle;
+\foreach \i in {p,q,r,s}{\fill[sea] (\i) circle (1.35pt);}
+\fill[gold] (a) circle (2pt);
+\node[above] at (a) {\(a\)};
+\node[left] at (b) {\(b\)};
+\node[right] at (c) {\(c\)};
+\node[above right,inner sep=1pt,xshift=10pt,yshift=3pt] at (p) {\(p\)};
+\node[left,inner sep=7pt] at (q) {\(q\)};
+\node[below,inner sep=3pt] at (r) {\(r\)};
+\node[right,inner sep=7pt] at (s) {\(s\)};
+\node[sea] at (0,1.32) {\(D\)};
+\node at (0,-.50) {\textbf{(a)}\enspace Marked triangle};
+\end{scope}
+\begin{scope}[xshift=8.1cm,yshift=1.91cm]
+\coordinate (A) at (0,.50);
+\coordinate (B) at (6,-.24);
+\coordinate (C) at (3.5,2.31);
+\coordinate (E) at (1.1,-1.91);
+\draw[fill=mist!55,draw=ink,line width=.75pt] (A)--(C)--(B)--(E)--cycle;
+\draw[ink!70] (A)--(B);
+\draw[ink!45,densely dashed] (C)--(E);
+\foreach \side/\v in {I/C,O/E}{
+\coordinate (\side0) at (barycentric cs:A=8,B=5,\v=5);
+\coordinate (\side1) at (barycentric cs:A=4,B=5,\v=3);
+\coordinate (\side2) at (barycentric cs:A=4,B=7,\v=7);
+\coordinate (\side3) at (barycentric cs:A=4,B=3,\v=5);
+}
+\fill[sea!15] (I3)--(I2)--(I1)--(O1)--(O0)--(O3)--cycle;
+\foreach \i in {0,1,2,3}{\draw[sea,semithick] (I\i)--(O\i);}
+\foreach \side in {I,O}{
+ \draw[sea,fill=sea!30,thick] (\side0)--(\side1)--(\side2)--(\side3)--cycle;
+}
+\fill[gold] (A) circle (2pt);
+\node[left] at (A) {\(0\)};
+\node[right] at (B) {\(1\)};
+\node[above] at (C) {\(2\)};
+\node[left,inner sep=3pt] at (E) {\(3\)};
+\node[sea,right,xshift=7pt] at (I2) {\(D_{012}\)};
+\node[sea,below right] at (O1) {\(D_{013}\)};
+\node at (3,-2.41) {\textbf{(b)}\enspace Fixed mark at vertex \(0\)};
+\end{scope}
+\end{tikzpicture}
+\caption{The interface construction. The seven triangles in (a) leave the
+outer edges intact. In (b) parallel segments connect corresponding aperture
+corners on two faces of the same tetrahedron.}\label{fig:opening}
+\end{figure}

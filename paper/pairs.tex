@@ -1,0 +1,180 @@
+\section{A second construction for a spherical boundary}\label{sec:pairs}
+
+Suppose \(\partial K\) is one quadrangulated sphere and \(F\) is even.
+A matching of adjacent faces allows every path to keep its mark fixed.
+This removes both the spanning-tree step and the turn with \(\epsilon=1\).
+For solids with a strict kernel point it also leads to a single
+combinatorial mesh for all realizations of the same boundary type.
+
+\subsection{Matching and routing around boundary edges}
+The use of a perfect matching in the face adjacency graph is classical in
+this setting~\cite[Section 5.3]{erickson}. For completeness, this graph is
+connected and four-regular. The cut of any nonempty proper face set gives
+a nonempty mod-two cycle in the original surface graph, as it is the
+boundary of the selected faces. It has at least three edges because the
+surface graph is simple. Its size is even by four-regularity, hence at
+least four. After deletion of a nonempty vertex set \(S\), every odd-order
+component sends at least four edges to \(S\). There are at most \(4|S|\)
+such edges altogether, and thus at most \(|S|\) odd components. For empty
+\(S\) the same inequality follows from connectedness and even order.
+Tutte's theorem~\cite{tutte} gives a perfect matching. The boundary
+vertices can also be two-colored since every cycle on the sphere is a
+mod-two sum of quadrilateral boundaries.
+
+Start with the pyramids and tetrahedra of \secref{sec:routing} before
+path selection. Subdivide each triangle shared by two tetrahedra into
+three triangles from its centroid, leaving pyramid sides intact. Cone
+the resulting boundary of each tetrahedron to an interior point. Every
+new tetrahedron now contains at most one original edge. Indeed its base
+is either a pyramid side or a triangle containing a new face center.
+
+For matched bases \(f,g\) meeting along \(ab\), take \(a\) black.
+The link of \(ab\) is an interval. The two end cells are the pyramids
+and the intervening tetrahedra make a fan between them. Fans for
+different pairs cannot share a tetrahedron. The two end apices are
+distinct, so the fan has at least one tetrahedron.
+
+Using \(ab\) at both ends would impose two potentially incompatible
+ratios of projective weights. Instead, inside the terminal pyramid with
+apex \(t\) choose a point \(s\), and cone its entire base and four sides
+to \(s\). Write \(ac\) for the other base edge of \(g\) at \(a\).
+Continue the fan through two new tetrahedra with successive interfaces
+\begin{equation}\label{eq:detour}
+ abt \ \longrightarrow\ ats \ \longrightarrow\ acs .
+\end{equation}
+The new end triangles share only \(a\). The other two new tetrahedra
+are unused by the chain. The mark stays at \(a\) throughout, so every
+tetrahedron has the fixed-mark passage and both pyramids use the turn
+with \(\epsilon=0\). Set all interior coarse vertices black. Even columns
+are then black and odd columns and all \(M_i\) white. The rest follows
+from Sections~\ref{sec:geometry}--\ref{sec:assembly}.
+
+\subsection{A strict kernel point}\label{sec:star}
+Suppose a point \(O\) lies strictly in the local inward half-space of
+every boundary face. The visibility argument of \lemref{lem:tet} gives a
+conforming decomposition into the pyramids \(Of\), and radial projection
+identifies the boundary with a sphere. Every convex solid in our model has
+such a point. Match adjacent faces as above. For a pair \(f,g\) keep
+\(Of\) and subdivide only \(Og\) from \(s\). Its common face with \(Of\)
+is \(abO\), so \eqref{eq:detour} with \(t=O\) suffices. If \(g\) has
+boundary order \(a,b,d,c\), the two traversed tetrahedra are \(abOs,acOs\),
+and \(bdOs,dcOs\) remain ordinary tetrahedra. The two end triangles
+\(abO,acs\) share just \(a\). Different pairs may share \(O\) without
+sharing a selected triangle.
+
+For a fixed combinatorial boundary choose a matching, an order for
+each pair, and a fixed residual triangulation for each of the two
+reference cells used. Choose the same labels and the unconditional
+eight-piece subdivision on every \(2+2\) tetrahedron.
+The incidence data in the local constructions depend only on these
+discrete choices. Projective changes, positive weights and the choices of
+interior points preserve those incidences. The resulting connectivity can
+therefore be kept fixed across all realizations admitting a strict kernel
+point.
+
+\subsection{Two explicit bounds for convex bicuboids}\label{sec:counts}
+
+\begin{proposition}\label{prop:bicuboid}
+Every convex polyhedron whose boundary complex is that of two cubes
+glued at one facet, with the common facet deleted, admits a geometric
+mesh of at most \(329\,640\) hexahedra preserving its ten faces.
+No coplanarity of the four waist vertices is required.
+\end{proposition}
+
+\begin{proof}
+We first count a construction with wholly local choices and then reduce
+the count by coordinating some weights. This quantitative argument uses
+the two finite lists in \appref{sec:cert}. Denote the fixed-mark passage
+by \(\TT\) and the unshifted pyramid turn by \(\PP\).
+Choose the boundary coloring with \(a,d\) black and \(b,c\) white.
+Take \(O,s\) black. Ordered as \((a,O,b,s)\) and \((a,s,O,c)\), the
+two traversed tetrahedra have color strings \(0010\) and \(0001\), with
+black encoded as zero. Both have selected faces \(012,013\).
+Each pair uses ten frusta, four from each pyramid and one per passage.
+
+\begin{table}[htb]
+\centering
+\caption{Residual tetrahedra for one matched pair, before local completion.
+Types are identified up to reversal of the two colors.}\label{tab:counts}
+\begin{tabular}{lrrrr}
+\toprule
+Source & \(2+2\)& \(3+1\)& \(4+0\)& Total\\
+\midrule
+Two \(\PP\) pyramids with black apices &58&120&26&204\\
+Two \(\TT\) passages with marks fixed &40&10&0&50\\
+Two ordinary tetrahedra &0&2&0&2\\
+\midrule
+Total &98&132&26&256\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+By \tabref{tab:counts}, the unconditional construction needs
+\begin{equation}\label{eq:large}
+ 332\cdot10+86(8\cdot98+3\cdot132+9\cdot26)=124\,924
+\end{equation}
+cells per pair. Five pairs give \(624\,620\) cells with fixed connectivity.
+
+\step{The residual manifold}
+To avoid all eight-piece subdivisions, consider the union of the residual
+regions, including their boundaries. Its boundary consists of the lateral
+annuli of the chains. Topologically one removes an open disk from each
+face of the original sphere, retains a collar in that face and connects
+the new circles in pairs by annuli. Indeed, each terminal frustum supplies
+a collar starting at the original face rim. The only identifications are
+along the original rim edges and vertices and along the circles of shared
+caps. This follows from the strict interior and separation checks in
+\secref{sec:geometry}. Thus the surface is embedded, and the small-sphere
+argument of \secref{sec:residual} gives the manifold property.
+
+The residual manifold is connected. Each closed frustum meets it along a
+connected lateral annulus, and any two intersecting frusta have a residual
+point in common, even when they share a cap. Hence each frustum attaches
+to only one residual component, and intersecting frusta attach to the same
+component. Otherwise grouping each component with its attached frusta
+would partition the connected solid into disjoint nonempty compact sets.
+
+\step{Weights on links of zero edges}
+Use only the geometry and coloring of the three- and nine-piece
+subdivisions in \lemref{lem:local}. Keep each original \(2+2\)
+tetrahedron whole. Fix all zero-edge endpoint weights first, using the
+lateral prescription where applicable and one elsewhere. Prescribe
+singleton weights only on the boundary of the residual manifold.
+Every interior triangle's singleton weight is still free.
+
+Form a multigraph with a vertex for each zero edge and one graph edge for
+each terminal tetrahedron joining its two opposite zero edges. The graph
+is connected, since tetrahedra sharing a triangle share its zero edge,
+and face adjacency is connected by a generic interior polygonal path.
+It contains a cycle. In the nine-piece subdivision of a \(4+0\)
+tetrahedron the six old edges and the three edges joining \(D\) to the
+other opposite-color face centers are exactly nine zero edges. The nine
+pieces give nine graph edges on these vertices. There is at least one
+such subdivision by \tabref{tab:counts}.
+
+Take a spanning tree plus one additional edge. Orient the resulting unique
+cycle cyclically and orient the remaining tree branches away from the cycle.
+Orient unused graph edges arbitrarily. Every vertex now has an incoming edge.
+For an edge directed \(e\to g\), impose \eqref{eq:exchange} only in
+the link of \(e\). In that link the vertices correspond to triangles
+incident to \(e\) and the edges to tetrahedra incident to \(e\). The link
+is a circle or an interval. An incoming graph edge omits at least one
+link equation. The remaining equations are thus on paths, including
+possible isolated vertices. On an interval the only prescribed singleton
+weights are at its two original ends, which a missing equation separates.
+On a circle there are none. Each path therefore has at most one prescribed
+value. Propagate from that value, or from one if none is prescribed, using
+the positive ratios in \eqref{eq:exchange}. Each mixed triangle has a
+unique zero edge, so these choices do not conflict between links.
+
+Every terminal tetrahedron now supports one exchange. The count per pair is
+\begin{equation}\label{eq:small}
+ 332\cdot10+86(98+3\cdot132+9\cdot26)=65\,928 .
+\end{equation}
+Multiplication by five proves the bound.
+\end{proof}
+
+The two numbers are upper bounds. In particular they give no lower bound
+on how many elements are needed for a given warped waist. The proposition
+concerns embedded convex bicuboids. The question about self-intersecting
+meshes in \cite[Open Problem 2]{bee} has different hypotheses.

@@ -1,0 +1,116 @@
+\section{Filling a symmetric boundary}\label{sec:reflection}
+
+The two nested layers and the belt in \figref{fig:reflect} follow the generalized
+Hexhoop construction~\cite{schwartz,sz,hexhoop}. In particular the
+count \(2f+b\) is the three-dimensional specialization of
+Schwartz's count~\cite[Remark 9.8]{schwartz}. The lifted construction
+in \cite[Theorem 6.2 and Construction 5]{sz} uses a compatible lifting of
+the boundary subdivision. We give direct three-dimensional coordinates
+and check closed-cell contacts. The argument assumes no lifting and makes no claim
+of regularity of the output subdivision.
+
+\begin{lemma}[Reflection filling]\label{lem:reflect}
+Let the boundary of a convex three-polytope \(B\) be subdivided face to
+face into \(f\) strictly convex planar quadrilaterals. Suppose reflection
+in a plane meeting \(\intr B\) permutes these quadrilaterals and the trace
+of the plane on \(\partial B\) consists of \(b\) whole mesh edges.
+There is a filling by \(2f+b\) convex hexahedra inducing precisely the
+given subdivision.
+\end{lemma}
+
+\begin{proof}
+Use coordinates \(v=(x,y)\), \(x\in\R^2\), with mirror \(y=0\).
+Let \(S\) be the plane section, identified with a subset of \(\R^2\).
+Place the origin in \(\relint S\). It lies in \(\intr B\), since a supporting
+plane through it would have to coincide with the cutting plane.
+Choose interior points \(p=(0,\eta)\), \(m=(0,-\eta)\) with \(\eta>0\).
+Put \(B^+=B\cap\{y\ge0\}\) and define
+\begin{equation}\label{eq:reflect}
+ q(v)=(v+p)/2,\qquad
+ r(x,y)=\left(\frac{\eta x}{3\eta+y},0\right).
+\end{equation}
+The ray from \(m\) through \(q(v)\) meets the mirror at \(r(v)\).
+For each quadrilateral \(G\) on the upper surface take
+\[
+ A_G=\conv\big(G\cup q(G)\big),\qquad
+ B_G=\conv\big(q(G)\cup r(G)\big).
+\]
+The mirror condition puts the relative interior of each boundary
+quadrilateral strictly on one side of the plane.
+
+\step{Cell shapes}
+Write an upper supporting plane as \(n\cdot v=c\), with \(B\) satisfying
+\(n\cdot v\le c\). We have \(c>0\). Comparing a positive-height point
+of \(G\) with its reflection gives \(n_y\ge0\). Hence
+\[
+ n\cdot m=-\eta n_y<(c+\eta n_y)/2 ,
+\]
+which puts \(m\) strictly on the inward side of the plane of \(q(G)\).
+The cell \(A_G\) is the outer half of the cone from \(p\) to \(G\).
+The cell \(B_G\) is the part above the mirror of the cone from \(m\) to
+\(q(G)\). In each case the two cutting planes meet each of the four
+extreme rays at strictly ordered positive distances. A lateral supporting
+plane contains two consecutive rays, with the other rays strictly on its
+inward side. The cuts give two quadrilateral caps and four strictly convex
+side quadrilaterals, with cube incidences.
+
+\input{figures/reflection}
+
+\step{Coverage and the projected mesh}
+Cone all facets of \(B^+\) to \(p\) and cut at half distance. Together, the cells
+\(A_G\), the polytope \(Q'=q(B^+)\) and the outer half of the cone over
+\(S\) cover \(B^+\) with disjoint interiors. The last region has sections
+\[
+ T_o(y)=(1-y/\eta)S,\qquad 0\le y\le\eta/2 .
+\]
+Of the facet inequalities of \(Q'\), only the base inequality at \(q(S)\)
+is violated by \(m\). A ray from \(m\) meeting \(Q'\) enters through that
+base and has a unique last point. Conversely each point of each \(q(G)\)
+is the last point of its ray, since continuation violates the corresponding
+strict supporting inequality at \(m\). A ray grazing \(q(\partial S)\)
+may enter and leave at the same point. It follows that \(r\) is injective
+on the entire upper surface and its image is \(S/3\), obtained by projecting
+\(q(S)\) to the mirror. The cells \(B_G\) fill \(Q'\) together with the
+smaller frustum whose sections are
+\[
+ T_i(y)=(1+y/\eta)S/3,\qquad 0\le y\le\eta/2 .
+\]
+For \(y<\eta/2\) this section lies strictly inside \(T_o(y)\).
+At \(\eta/2\) both are \(S/2\).
+
+\step{The belt}
+Reflect the two layers into the lower half. For each grid edge \(vw\)
+of \(\partial S\), form a cell by writing \(x=\lambda v+\nu w\) with
+\(\lambda,\nu\ge0\) and requiring
+\begin{equation}\label{eq:belt}
+ (\lambda+\nu,y)\in\conv\{(1,0),(1/2,\eta/2),(1/3,0),(1/2,-\eta/2)\}.
+\end{equation}
+The four displayed points form a strictly convex quadrilateral whose first
+coordinate is positive. The vectors \(v,w\) are independent because the
+origin is interior to \(S\). In coordinates \((t,y,\lambda)\) with
+\(t=\lambda+\nu\) the new cell lies over this quadrilateral with
+\(0\le\lambda\le t\), so it is a convex hexahedron. Its horizontal sections
+fill exactly the sector between the two preceding sections and their
+reflections.
+
+\step{Closed-cell intersections}
+Within either layer of a half, two cells intersect in the sweep of the
+common face of their base pieces along the same rays. This follows from
+the unique exit from \(p\) or the injectivity just proved. Across layers
+in the upper half, \(A_G\cap B_H=q(G\cap H)\). Below \(\eta/2\) the two
+sections are strictly separated, and at or above that height the layers
+meet only on the upper surface of \(Q'\). Reflection gives the lower case.
+On the mirror the first layer touches only \(\partial S\), the second
+only \(S/3\). Opposite halves in different layers are disjoint. Opposite
+halves in the same layer meet in the common original rim face or the
+common projected face, respectively.
+
+For a rim edge \(vw\), the belt cell meets \(A_G\) in the sweep of
+\(vw\cap G\) to its \(q\)-image, and \(B_G\) in the sweep between the
+\(q\)- and \(r\)-images of that same set. An endpoint gives a full edge, and
+a whole rim edge gives a full quadrilateral. Two consecutive belt cells
+share the radial section at their common endpoint, even when their rim
+edges are collinear. Other belt cells are disjoint. This proves conformity.
+Each of the \(f\) surface pieces contributes two cells and each of the \(b\)
+rim edges one.
+\end{proof}

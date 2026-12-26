@@ -1,0 +1,139 @@
+\section{Computational checks and limitations}\label{sec:tests}
+
+\subsection{An explicit nonplanar waist}
+The following test instance has twelve vertices. Each column lists a
+sequence of corresponding corners from bottom to top, with each row in cyclic order.
+\begin{equation}\label{eq:example}
+\begin{array}{c|rrrr}
+ &0&1&2&3\\ \hline
+ L&(-1,-4,-2)&(5,-6,-2)&(1,4,-2)&(-5,6,-2)\\
+ W&(-13,-13,1)&(13,-13,-1)&(13,13,1)&(-13,13,-1)\\
+ U&(-8,-11,2)&(1,-10,2)&(8,11,2)&(-1,10,2)
+\end{array}
+\end{equation}
+Take the bottom and top quadrilaterals and the eight faces
+\(L_iL_{i+1}W_{i+1}W_i\), \(W_iW_{i+1}U_{i+1}U_i\), with indices
+modulo four. The two waist diagonals have midpoints at heights \(1\)
+and \(-1\) over the same point in the horizontal projection. The waist
+therefore cannot be used as a single planar separating face.
+
+The construction of \eqref{eq:small} used \(50\) frusta and \(3\,640\)
+terminal tetrahedra. We read the exported cell incidences and primitive
+homogeneous integer coordinates independently of the construction plan.
+The output has \(347\,044\) vertices, \(1\,006\,328\) edges, \(988\,925\)
+quadrilaterals and \(329\,640\) hexahedra. The checks gave \(988\,915\)
+oppositely oriented interior face pairs and exactly the ten prescribed
+exterior faces. The volume computed from the oriented boundary is \(4186/3\).
+As consistency checks,
+\[
+ 6(329\,640)=2(988\,915)+10,\qquad
+ 347\,044-1\,006\,328+988\,925-329\,640=1 .
+\]
+
+\begin{figure}[htb]
+\centering
+\includegraphics[width=.95\linewidth]{figures/section.pdf}
+\caption{Plane section at \(z=0.316\) through the exported mesh of
+\eqref{eq:example}. The outlined square is enlarged at right.
+The plane cuts \(7\,160\) hexahedra. Section polygons have three
+(ochre), four (green), five (blue) or six (violet) sides, with counts
+\(2\,990,\ 2\,676,\ 1\,390,\ 104\), respectively. These polygons are
+plane cuts through three-dimensional cells.}\label{fig:mesh}
+\end{figure}
+
+For each cell we checked six coplanarity determinants and the signs of
+the \(58\) four-vertex determinants nonzero on a reference cube. This
+gives \(19\,119\,120\) strict sign tests. The identity in
+\appref{sec:jac} converts these signs to strict positivity of all
+\(8\,900\,280\) Bernstein coefficients of the trilinear Jacobian
+determinants. The exact tests use the rational coordinates. The displayed
+mesh in \figref{fig:mesh} uses their binary64 approximations.
+
+For the displayed coordinates the smallest scaled corner Jacobian,
+the determinant of the three consistently oriented corner edges divided
+by the product of their lengths, was approximately \(2.78\cdot10^{-8}\).
+The median over cells of their worst corner values was
+\(2.79\cdot10^{-3}\). These values indicate severe distortion in many
+cells. The arithmetic checks on the export test incidence, supporting
+planes and cell orientation. They do not enumerate every pair of final
+cells for intersection. The general argument for contact is in
+\secref{sec:assembly}.
+
+\subsection{Additional tests of the construction}
+For the counts in \eqref{eq:large} and \eqref{eq:small}, we temporarily
+triangulated the frusta and checked all pairwise contacts by exact clipping
+(\tabref{tab:contacts}). \appref{sec:cert} gives the lists and the test.
+
+\begin{table}[!htb]
+\caption{Exact pairwise contacts with the temporary cones included.
+The four middle columns classify intersections by dimension.}\label{tab:contacts}
+\centering
+\begin{tabular}{lrrrrrr}
+\toprule
+Parent & Tetrahedra & Empty & Vertex & Edge & Triangle & Pairs\\
+\midrule
+\(\TT\)&45&320&377&213&80&990\\
+\(\PP\)&182&\(11\,368\)&\(3\,519\)&\(1\,227\)&357&\(16\,471\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A separate run rebuilt the four residual triangulations directly from the
+specified triangles, without the lists of \appref{sec:cert}. It produced
+\(118\) and \(93\) tetrahedra for the fixed and moving marks, and \(514\)
+and \(499\) for the two pyramid turns. After projective changes with
+nonconstant denominator, the local weight and trace tests covered \(36\)
+label assignments and \(22\,323\) terminal tetrahedra.
+
+A second domain was the closed region between a convex nine-face shell
+containing the origin and its homothetic copy at scale \(1/3\).
+The region is homeomorphic to \(S^2\times[0,1]\). Odd face counts on
+both components force an odd number of paths between them. The run gave
+three such paths, \(158\) frusta, \(4\,268\) residual tetrahedra and
+\(12\,623\) terminal tetrahedra. It ended at the reflection and weight
+checks. Only the bicuboid test was expanded into a complete hexahedral mesh.
+
+\section{Conclusion}\label{sec:conclusion}
+Under the convex planar face assumptions, the construction reduces
+geometric existence to a face count and a mod-two condition on boundary
+cycles. Its central step is the separation of two compatibility problems.
+Projective weights align the openings of consecutive parent cells.
+The weighted triangle subdivision and local completion then accommodate
+independently prescribed traces. For a strict kernel point, routing along
+matched boundary edges yields the explicit bicuboid bounds.
+
+The construction permits interior vertices and unstructured connectivity.
+It supplies neither a prescribed block layout nor a uniform lower bound
+on element quality. Reducing the number of cells while controlling
+distortion remains a separate problem.
+
+\subsection*{Data and reproducibility}
+The proof through \secref{sec:assembly} is independent of code and of the
+finite lists. The source package includes the two lists, the figure sources,
+and standard-library Python checks for the small arithmetic and the lists.
+An accompanying data package contains the bicuboid input, mesh connectivity,
+exact coordinates, read-back routines, the section plot script and reports
+for the additional cases. The reports for the unexpanded cases document
+intermediate tests. Both source checks run with Python 3.11
+from its root directory.
+\begin{verbatim}
+python -B checks/verify_arithmetic.py
+python -B checks/verify_tables.py
+\end{verbatim}
+The first checks the aperture areas, the two turns and the triangle
+template. The second reads the literal index strings from
+\texttt{paper/tables.tex} and checks the orientations, intersections
+and counts in \appref{sec:cert}. To read the exported mesh and reproduce
+\figref{fig:mesh}, run the following commands inside the data package
+with NumPy and Matplotlib available.
+\begin{verbatim}
+python -B verify_exact.py
+python -B plot_section.py --output section.pdf
+\end{verbatim}
+
+\subsection*{Preparation and review status}
+The manuscript was prepared with OpenAI's ChatGPT and Codex, including
+assistance with the mathematical construction, proof drafting, code,
+internal cross-checks and typesetting. All checks reported here are internal.
+The proposed proof awaits independent mathematical review and has not
+been certified by a proof assistant.

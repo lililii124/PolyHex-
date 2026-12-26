@@ -1,0 +1,131 @@
+% PolyHex | anonymous manuscript for internal review
+% Build twice or until references settle with pdfLaTeX.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{amsmath,amsthm}
+\usepackage{kpfonts}
+\usepackage{microtype}
+\usepackage[left=26mm,right=26mm,top=28mm,bottom=27mm,headheight=23pt,headsep=9mm,footskip=13mm]{geometry}
+\usepackage{xcolor,booktabs,graphicx,caption,fancyhdr,tikz}
+\usepackage[unicode,pdfencoding=auto,psdextra]{hyperref}
+\definecolor{ink}{HTML}{153653}
+\definecolor{sea}{HTML}{006862}
+\definecolor{slate}{HTML}{45586B}
+\definecolor{gold}{HTML}{AC5216}
+\definecolor{aqua}{HTML}{DAF2EE}
+\definecolor{mist}{HTML}{E6EDF5}
+\definecolor{sand}{HTML}{FCE6CD}
+\hypersetup{pdftitle={Geometric Hexahedral Meshing with a Prescribed Quadrilateral Boundary},
+  pdfauthor={Anonymous},pdfsubject={PolyHex | Research manuscript for internal review},
+  pdfkeywords={hexahedral meshing, convex polyhedra, quadrangulation, projective geometry, mod-two homology},
+  colorlinks=true,linkcolor=ink,citecolor=sea,urlcolor=sea,bookmarksnumbered=true,
+  pdfdisplaydoctitle=true,pdfstartview=FitH}
+\urlstyle{same}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\mbox{\nolinkurl{doi.org/#1}}}}
+\setlength{\parindent}{1.35em}
+\setlength{\parskip}{0pt plus 0.5pt}
+\linespread{1.065}
+\setlength{\emergencystretch}{1.25em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\sffamily\color{ink}Geometric hexahedral meshing}
+\rhead{\small\sffamily\color{slate}PolyHex\enspace/\enspace Review manuscript}
+\lfoot{\small\sffamily\color{slate}26 December 2026}
+\rfoot{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ink!40}\leaders\hrule height\headrulewidth\hfill}}
+\fancypagestyle{firstpage}{\fancyhf{}\renewcommand{\headrule}{}\rfoot{\small\sffamily\color{ink}\thepage}}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3.2ex plus -1ex minus -.2ex}{1.35ex plus .2ex}{\normalfont\Large\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.4ex plus -.6ex minus -.2ex}{.8ex plus .1ex}{\normalfont\large\bfseries\color{ink}}}
+\makeatother
+\captionsetup{font=small,labelfont=bf,labelsep=period,justification=justified,singlelinecheck=false}
+\captionsetup[table]{position=above}
+\renewcommand{\topfraction}{.91}
+\renewcommand{\bottomfraction}{.72}
+\renewcommand{\textfraction}{.09}
+\renewcommand{\floatpagefraction}{.74}
+\setlength{\textfloatsep}{14pt plus 3pt minus 3pt}
+\setlength{\intextsep}{14pt plus 3pt minus 3pt}
+\newtheoremstyle{result}{8pt plus 2pt}{7pt plus 2pt}{\itshape}{}{\color{ink}\bfseries}{.}{.5em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\step}[1]{\par\smallskip\noindent\textit{#1.}\enspace\ignorespaces}
+\newcommand{\R}{\mathbb R}
+\newcommand{\FF}{\mathbb F_2}
+\newcommand{\wh}[1]{\widehat{#1}}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\relint}{relint}
+\DeclareMathOperator{\intr}{int}
+\newcommand{\TT}{\mathrm{T}_0}
+\newcommand{\PP}{\mathrm{P}_0}
+\newcommand{\secref}[1]{Section~\ref{#1}}
+\newcommand{\figref}[1]{Figure~\ref{#1}}
+\newcommand{\tabref}[1]{Table~\ref{#1}}
+\newcommand{\lemref}[1]{Lemma~\ref{#1}}
+\newcommand{\thmref}[1]{Theorem~\ref{#1}}
+\newcommand{\appref}[1]{Appendix~\ref{#1}}
+\begin{document}
+\thispagestyle{firstpage}
+\pdfbookmark[1]{Title and abstract}{front}
+\noindent{\color{sea}\sffamily\small\bfseries POLYHEX}\hfill
+{\color{slate}\sffamily\small Research manuscript\enspace/\enspace 26 December 2026}\par
+\vspace{2pt}
+\noindent{\color{ink}\rule{\linewidth}{.75pt}}\par
+\vspace{10pt}
+\begin{center}
+{\fontsize{23}{26}\selectfont\bfseries\color{ink}
+Geometric Hexahedral Meshing with a\\[2pt] Prescribed Quadrilateral Boundary\par}
+\vspace{10pt}
+{\normalsize Anonymous manuscript for internal review\par}
+\end{center}
+\vspace{3pt}
+\begingroup
+\setlength{\leftskip}{1.4em}
+\setlength{\rightskip}{1.4em}
+\small
+\noindent\textbf{Abstract.}\enspace
+Let \(K\) be a compact connected polyhedral three-manifold embedded in \(\R^3\).
+Suppose its entire boundary is tiled face to face by strictly convex planar quadrilaterals.
+We present a constructive proof that \(K\) admits a face-to-face mesh of convex hexahedra
+preserving every boundary quadrilateral if and only if two conditions hold.
+The total number of quadrilaterals must be even, and every mod-two cycle of boundary
+edges that bounds in \(K\) must have even length.
+These are the known conditions for topological meshing. The geometric construction
+pairs boundary faces through a tetrahedralization and joins the paired faces by chains
+of convex hexahedra. A projective change of coordinates reconciles the two ends of
+each chain. Weighted subdivisions of triangles then allow each remaining tetrahedron
+to be filled independently by reflection. The output size is linear in the size of an
+initial tetrahedralization with prescribed triangular boundary. For rational inputs
+the construction admits rational coordinates. A second construction gives explicit
+size bounds for convex bicuboids with a possibly nonplanar waist.
+An exact example illustrates the gap between existence and element quality.\par
+\medskip
+\noindent\textbf{Keywords.}\enspace Hexahedral meshing, polyhedral manifolds, quadrangulations,
+projective geometry, mod-two homology, convex subdivisions.\par
+\endgroup
+\vspace{5pt}
+\input{statement}
+\input{routing}
+\input{geometry}
+\input{complement}
+\clearpage
+\input{reflection}
+\input{weights}
+\input{assembly}
+\input{pairs}
+\input{checks}
+\clearpage
+\appendix
+\input{certificate}
+\input{references}
+\end{document}

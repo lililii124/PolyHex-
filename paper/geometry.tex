@@ -1,0 +1,158 @@
+\section{Chains of convex hexahedra}\label{sec:geometry}
+
+For each path we now construct a chain. Its first and last caps are entire
+boundary quadrilaterals. Each intervening cap is a quadrilateral shared by
+two consecutive cells of the chain. We call each such cell a \emph{frustum}.
+Its caps need not be parallel. The four lines through corresponding
+corners are concurrent in projective space.
+
+\subsection{A quadrilateral in a marked triangle}\label{sec:aperture}
+Work first in reference coordinates. Order the triangle as \(abc\), with
+\(a\) marked. Set
+\begin{equation}\label{eq:aperture}
+\begin{aligned}
+ o&=(a+b+c)/3, & u&=(a-o)/6, & v&=(b-c)/12,\\
+ d_0&=o+u, &d_1&=o+v, & d_2&=o-u,\qquad d_3=o-v .
+\end{aligned}
+\end{equation}
+All four corners have strictly positive barycentric coordinates, as in
+\figref{fig:opening}.
+Write \(p,q,r,s\) for these corners in order and \(D\) for their parallelogram.
+Keep \(D\) whole and take the seven triangles
+\begin{equation}\label{eq:ring}
+ abq,\qquad bcr,\qquad cas,\qquad aqp,\qquad aps,\qquad brq,\qquad csr .
+\end{equation}
+Their oriented areas relative to \(abc\) are
+\(1/4,2/9,1/4,5/108,5/108,2/27,2/27\), respectively, and the ratio
+for \(D\) is \(1/27\). All orientations agree. Internal edges cancel in
+the oriented sum, leaving the boundary of \(abc\), so the planar winding
+number gives coverage with multiplicity one. Interchanging \(b,c\)
+sends \(i\) to \(-i\bmod 4\) on the corners and preserves the unordered
+set of triangles. None of the three outer edges is split.
+
+\input{figures/aperture}
+
+\subsection{The two passages through a tetrahedron}
+Use the standard tetrahedron with vertices
+\(0=(0,0,0)\), \(1=(1,0,0)\), \(2=(0,1,0)\), \(3=(0,0,1)\).
+Use ordered triangles \(012,013\) if the mark stays fixed, and \(201,301\)
+if it moves. In either case the second cap is the image of the first under
+\((x,y,0)\mapsto(x,0,y)\). Join corresponding points parallel to
+\((0,-1,1)\). In coordinates \((x,t,z)\) with \(t=y+z\), the solid has
+\((x,t)\) in the planar aperture and \(0\le z\le t\). The thickness
+\(t\) is strictly positive. This gives two caps and four strictly convex
+lateral quadrilaterals. Away from the caps the frustum is strictly inside
+the tetrahedron, by positivity of all four barycentric coordinates there.
+
+\subsection{Two turns in a pyramid}\label{sec:turn}
+Scale the reference square pyramid by \(72\) to simplify the data.
+Its apex is \((0,0,72)\) and its base corners are \(X_i=(72x_i,72y_i,0)\)
+with \((x_i,y_i)\) in the order
+\((-1,-1),(1,-1),(1,1),(-1,1)\).
+On the selected triangle order the vertices as \(X_0,X_1,\text{apex}\).
+Formula~\eqref{eq:aperture} gives
+\[
+ (d_0,d_1,d_2,d_3)=
+ \big((-12,-52,20),(6,-54,18),(12,-44,28),(-6,-42,30)\big).
+\]
+For a bit \(\epsilon\in\{0,1\}\) the desired correspondence is
+\(X_i\mapsto Y_i=d_{i+\epsilon}\), with indices modulo four.
+First send \(X_i\) to \(R_i=(6x_i,6y_i-12,12)\) by a homothety of ratio
+\(1/12\) about \((0,-144/11,144/11)\). Three more frusta take \(R\)
+through \(U,V\) to \(Y\). For a step \(B\to B'\) in \tabref{tab:turn} use
+\begin{equation}\label{eq:turn}
+ B'_i=B_i+\frac{m_i}{d}w,\qquad
+ \Delta=\det(B_1-B_0,B_3-B_0,w).
+\end{equation}
+
+\begin{table}[htb]
+\caption{Rational data for the two pyramid turns. Read each group from top
+to bottom. The last column is computed on the incoming cap.}\label{tab:turn}
+\centering
+\begin{tabular}{cccllr}
+\toprule
+\(\epsilon\)& \(d\)& Step &\(w\)&\((m_0,m_1,m_2,m_3)\)& \(\Delta\)\\
+\midrule
+0&49& \(R\to U\)& \((6,-38,46)\)& \((14,7,14,21)\)& \(6624\)\\
+0&49& \(U\to V\)& \((24,-44,16)\)& \((6,17,20,9)\)& \(45216/7\)\\
+0&49& \(V\to Y\)& \((-18,-30,-12)\)& \((29,25,15,19)\)& \(3456\)\\
+\midrule
+1&89& \(R\to U\)& \((-42,-66,12)\)& \((29,15,35,49)\)& \(1728\)\\
+1&89& \(U\to V\)& \((-27,-11,43)\)& \((18,40,34,12)\)& \(150624/89\)\\
+1&89& \(V\to Y\)& \((66,-26,-14)\)& \((42,34,20,28)\)& \(2304\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\step{Convexity and adjacent contacts}
+In every row \(m_0+m_2=m_1+m_3\). The outgoing cap is a parallelogram
+and the four step lengths extend to a strictly positive affine function
+of the two incoming square parameters. The first determinant, for example,
+is \(12\cdot12\cdot46\). Adding multiples of \(w\) to the two edge vectors
+leaves \(\Delta\) unchanged, so it has the same positive value at the
+outgoing cap. In the basis of these two incoming edge vectors and \(w\)
+the first two parameters range over a unit square. The third lies between
+zero and the positive affine function. These six inequalities define a
+convex hexahedron. Adding the three displacements in each column gives
+exactly \(Y_i\). Positivity of the crossing determinants puts consecutive
+frusta in opposite half-spaces of their common cap, and hence their
+intersection is exactly the cap. At \(R\) the first frustum is below the
+horizontal plane \(z=12\) and both possible next directions have positive
+vertical component.
+
+\step{Containment and nonadjacent contacts}
+Put \(h=z-y\). Substitution in \eqref{eq:turn} gives
+\(-33<x<18,\ -44<y<-16,\ 14<z<35\) at the corners of \(U,V\).
+Their maximum values of \(h\) in the two cases are \(3258/49\) and
+\(6168/89\), respectively. Together with the coordinates of \(R\) these
+bounds put all three internal caps strictly in
+\[
+ z>0,\qquad z+\max\{|x|,|y|\}<72 .
+\]
+Only \(X\) and \(Y\) touch the parent boundary, at the base and in the
+relative interior of the selected side. The remaining separation checks
+reduce to the following extrema over corners.
+\begin{equation}\label{eq:gaps}
+\begin{array}{c|ccc}
+ \epsilon &\min_{U\cup V\cup Y} z & \max_U h & \min_V h\\ \hline
+ 0 &18&54&3006/49\\
+ 1 &1248/89&5424/89&5904/89
+\end{array}
+\end{equation}
+The frustum \(XR\) has \(z\le12\), while \(UV,VY\) have \(z>12\).
+All three displacements after \(R\) increase \(h\) strictly, and
+\(\max_U h<\min_V h\) separates \(RU\) from \(VY\). This checks all
+three nonadjacent pairs, including their boundaries.
+
+\subsection{Transport to the actual cells}\label{sec:project}
+For an affine point \(x\) write \(\wh x=(x,1)\) and let brackets denote
+division by the last coordinate. The homogeneous reference vertices of a
+tetrahedron form a basis. Map them to \(w_i\wh x_i\) for any prescribed
+positive \(w_i\) at the target corners. For a pyramid start with the marked
+base vertex \(x_0\) and its partner \(x_1\) on the selected triangle.
+Continue cyclically. The intersection of the two diagonals gives
+\begin{equation}\label{eq:base}
+ w_0\wh x_0+w_2\wh x_2=w_1\wh x_1+w_3\wh x_3,\qquad
+ w_0+w_2=w_1+w_3=1,\quad w_i>0 .
+\end{equation}
+This realizes the unique linear dependence of the homogeneous square
+corners. Give the apex any positive weight. The five images thus define
+an invertible linear map of homogeneous coordinates.
+
+The resulting projective map has positive denominator throughout the parent.
+It maps every convex hull onto the hull of the images, since convex
+coefficients are multiplied by the positive denominators and normalized.
+Consequently it preserves the face lattice, strict inequalities on the
+appropriate sides of planes, and all intersections.
+
+The two end triangles of a path share at most one vertex. Their base edges
+are distinct and the apices are distinct interior points. Scale all five
+weights at the final pyramid by a common positive factor to agree at the
+possible common vertex. Give every vertex encountered by the tetrahedra
+of this path a fixed weight along the path, using the two prescribed
+triples at the ends and arbitrary positive values elsewhere.
+On each selected triangle both maps now act by the same weighted
+barycentric formula, up to interchange of the two unmarked vertices.
+Thus the cap and the seven triangles agree exactly. Unselected triangles
+and coarse edges are intact at this stage, so different paths may choose
+their weights independently.

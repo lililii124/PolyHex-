@@ -1,0 +1,121 @@
+\begingroup
+\small
+\section{Finite triangulations for the bicuboid bounds}\label{sec:cert}
+
+These two lists specify only the residual tetrahedra counted in
+\tabref{tab:counts}. Each group of four characters is an ordered tetrahedron.
+Digits denote \(0,\ldots,9\), uppercase letters \texttt{A} through
+\texttt{Z} denote \(10,\ldots,35\), and lowercase \texttt{a} denotes \(36\).
+The orientation convention for \(ijkl\) is
+\(\det(x_j-x_i,x_k-x_i,x_l-x_i)>0\).
+
+\step{Vertex numbering}
+For \(\TT\), indices \(0,\ldots,3\) are the standard tetrahedron vertices
+of \secref{sec:geometry}. Indices \(4,\ldots,7\) and \(8,\ldots,11\)
+are \(d_0,\ldots,d_3\) on \(012\) and \(013\), respectively.
+Indices \(12,\ldots,15\) are \(M_0,\ldots,M_3\).
+For \(\PP\), use the coordinates scaled by \(72\) in \secref{sec:turn}
+and \(\epsilon=0\). Indices \(0,\ldots,4\) are the four base corners
+and the apex. Indices \(5,\ldots,20\) are the four rings \(R,U,V,Y\)
+in that order, each ordered by column \(0,1,2,3\). Indices \(21,\ldots,36\)
+are the \(M_i\), ordered first by step and then by column.
+In these reference coordinates
+\(M_i=(X_i+12Y_i)/13\) on the homothety step, using the incoming and
+outgoing caps of that step, and \(M_i=(X_i+Y_i)/2\) on each parallel step.
+
+\medskip
+\input{tables}
+
+\step{Checks on the lists}
+The following finite procedure verifies the triangulations using rational
+arithmetic. First test each orientation and cancel oppositely oriented pairs
+of triangles. The uncanceled triangles must be precisely the residual
+boundary formed in \secref{sec:residual}. For checking only, cone the
+sixteen lateral triangles of every frustum and its two caps, each
+temporarily cut along diagonal \(02\), to the mean of the eight corners.
+This adds twenty positively oriented tetrahedra per frustum. Use the same
+temporary diagonal on shared caps. Check cancellation again against the
+full parent skin, including the temporary cuts on its exterior caps.
+Every vertex lies in the convex parent, and the volumes sum to \(1/6\)
+for \(\TT\) and \(4\cdot72^3/3\) for \(\PP\).
+
+For each pair, clip each of the six edges of either tetrahedron against
+the four barycentric half-spaces of the other, giving twelve tests.
+Explicitly, along \(x(t)=(1-t)x_i+tx_j\) intersect \([0,1]\) with the
+four intervals given by the affine inequalities
+\((1-t)\lambda_k(x_i)+t\lambda_k(x_j)\ge0\).
+The result must be the convex hull of the parameters of the endpoints
+shared by the two tetrahedra, empty if there are none. This suffices
+because every extreme point of the intersection has three independent
+active constraint planes. At least two belong to the same tetrahedron,
+so the point is on an edge of that tetrahedron. Conversely the convex hull
+of all shared vertices is in the intersection. The pair counts appear
+in \tabref{tab:contacts}. Disjoint interiors and the volume test imply
+coverage by closedness. Remove the auxiliary cones and temporary diagonals
+before using the lists.
+
+\step{Reproducing the counts}
+Use the four initial bits \(0010\) or \(0001\) for \(\TT\), and the
+five initial bits \(01010\) for \(\PP\). Append \(0101\) for each ring
+and \(1111\) for the fixed points of each step. For each listed group,
+count the white vertices, identifying counts \(k\) and \(4-k\).
+In the order \(2+2,3+1,4+0\), one \(\PP\) gives \((29,60,13)\)
+and either \(\TT\) gives \((20,5,0)\). The two ordinary tetrahedra
+add \((0,2,0)\). Doubling the pyramid and passage contributions and adding
+the ordinary ones yields \((98,132,26)\).
+
+\endgroup
+\clearpage
+\section{The Jacobian sign test}\label{sec:jac}
+
+This appendix explains the implication used in \secref{sec:tests}.
+Let \(v_i\in\R^3\), \(i\in\{0,1\}^3\), be the eight labeled vertices of
+an exported cell. Its trilinear interpolation is
+\[
+ P(u)=\sum_i v_i\prod_{j=1}^3 u_j^{i_j}(1-u_j)^{1-i_j},
+ \qquad \mathcal J(u)=\det DP(u).
+\]
+For this calculation only, put the homogeneous coordinate first.
+For a four-element set \(T\) of indices let \(d_T\) be the determinant of
+the four columns \((1,i)^{\mathsf T}\) and \(D_T\) that of the columns
+\((1,v_i)^{\mathsf T}\) in the same order. Their product is order independent.
+The export test verifies \(d_TD_T>0\) whenever \(d_T\ne0\).
+
+Put \(t_j=u_j/(1-u_j)\), \(W=\prod_j(1+t_j)\) and
+\(\Phi(t)=\sum_i(1,v_i)^{\mathsf T} t^i=W(1,P(u))^{\mathsf T}\)
+in the open parameter cube. Write \(\partial_j^*=t_j\partial/\partial t_j\).
+Subtract suitable multiples of the first column from the last three and
+use \(\partial_j^* u_j=u_j(1-u_j)\). Cauchy--Binet then gives
+\begin{align*}
+ t_1t_2t_3 W^2\mathcal J(u)
+ &=\det[\Phi,\partial_1^*\Phi,\partial_2^*\Phi,\partial_3^*\Phi]\\
+ &=\sum_{|T|=4}d_TD_T\,t^{\sum_{i\in T}i}.
+\end{align*}
+Indeed the matrix on the first line factors as the matrix of homogeneous
+target columns, the diagonal matrix with entries \(t^i\), and the matrix
+with rows \((1,i)\). For \(d_T\ne0\) each component of the exponent is
+between one and three. With \(k_T=\sum_{i\in T}i-(1,1,1)\) and
+\(B_{k,2}(u)=\binom{2}{k}u^k(1-u)^{2-k}\) we obtain
+\begin{equation}\label{eq:bernstein}
+ \mathcal J(u)=\sum_{k\in\{0,1,2\}^3}
+ b_k\prod_{j=1}^3 B_{k_j,2}(u_j),\qquad
+ b_k=\frac{\sum_{T:\,k_T=k}d_TD_T}{\prod_{j=1}^3\binom{2}{k_j}} .
+\end{equation}
+The polynomial identity extends to the closed cube.
+Every one of the \(27\) sums has a nonzero term. Permuting coordinates
+and complementing individual bits reduces this assertion to four cases,
+one for each possible number of components equal to one.
+\[
+\begin{array}{c|l}
+ k& \text{A set of indices with }d_T\ne0\\ \hline
+ (0,0,0)&000,\ 100,\ 010,\ 001\\
+ (1,0,0)&000,\ 100,\ 110,\ 001\\
+ (1,1,0)&000,\ 100,\ 010,\ 111\\
+ (1,1,1)&000,\ 110,\ 101,\ 011
+\end{array}
+\]
+All summands are nonnegative by the sign tests, so \(b_k>0\) for every
+\(k\). Since the tensor Bernstein basis is nonnegative and sums to one,
+\(\mathcal J\) is strictly positive throughout the closed parameter cube.
+This implication is a check on the exported cells and does not enter the
+existence proof.
