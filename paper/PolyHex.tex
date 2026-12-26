@@ -86,7 +86,7 @@
 {\fontsize{23}{26}\selectfont\bfseries\color{ink}
 Geometric Hexahedral Meshing with a\\[2pt] Prescribed Quadrilateral Boundary\par}
 \vspace{10pt}
-{\normalsize Anonymous manuscript for internal review\par}
+{\normalsize Anonymous review manuscript\enspace /\enspace Version 1.1.0\par}
 \end{center}
 \vspace{3pt}
 \begingroup
@@ -106,9 +106,10 @@ of convex hexahedra. A projective change of coordinates reconciles the two ends 
 each chain. Weighted subdivisions of triangles then allow each remaining tetrahedron
 to be filled independently by reflection. The output size is linear in the size of an
 initial tetrahedralization with prescribed triangular boundary. For rational inputs
-the construction admits rational coordinates. A second construction gives explicit
-size bounds for convex bicuboids with a possibly nonplanar waist.
-An exact example illustrates the gap between existence and element quality.\par
+the construction admits rational coordinates. A second construction gives
+an upper bound of \(16\,108\) cells per boundary face when a strict kernel
+point exists. We give two exact meshes of a convex bicuboid with a nonplanar
+waist, using \(329\,640\) and \(161\,080\) hexahedra.\par
 \medskip
 \noindent\textbf{Keywords.}\enspace Hexahedral meshing, polyhedral manifolds, quadrangulations,
 projective geometry, mod-two homology, convex subdivisions.\par
@@ -122,10 +123,13 @@ projective geometry, mod-two homology, convex subdivisions.\par
 \input{reflection}
 \input{weights}
 \input{assembly}
+\input{consequences}
 \input{pairs}
 \input{checks}
 \clearpage
 \appendix
 \input{certificate}
+\input{jacobian}
+\input{verification}
 \input{references}
 \end{document}

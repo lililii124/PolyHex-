@@ -36,39 +36,99 @@ adjacent column indices let \(e\) be even and \(w\) odd. For each
 \end{equation}
 There are sixteen lateral triangles per frustum. Both caps are intact.
 
-\subsection{The residual boundary is a triangulated surface}\label{sec:residual}
-In a traversed parent, the two terminal caps of the local chain are disjoint
-closed disks on its boundary. For a pyramid one disk is its entire base.
-All other end disks are strictly inside triangular faces. Removing the
-relative interiors of these two disks from the parent boundary leaves
-an annulus, triangulated using \eqref{eq:ring} and the untouched faces.
-The lateral triangles in \eqref{eq:side} form a second embedded annulus.
-Consecutive frusta meet in one whole cap, nonconsecutive ones are disjoint,
-and away from the two end caps the chain avoids the parent boundary.
-Thus the two annuli meet precisely along their common rim cycles,
-edge for edge. They form an embedded closed triangulated surface.
+\subsection{The residual boundary in one parent}\label{sec:residual}
+\begin{lemma}[Residual region of a parent]\label{lem:residual}
+Fix one traversed parent \(P\). Let \(U\) be the union of its closed
+frusta, with terminal caps \(D_0,D_1\). For each such frustum \(H\)
+let \(B_H\) be the union of its four closed lateral facets triangulated
+by \eqref{eq:side}, and put \(B=\bigcup_H B_H\). Write
+\[
+ W=(\intr P)\setminus U,\qquad R=\overline W,\qquad
+ A=\partial P\setminus(\relint D_0\cup\relint D_1).
+\]
+Then \(R\) is a compact polyhedral three-manifold with interior \(W\)
+and triangulated boundary \(\Sigma=A\cup B\). Moreover,
+\[
+ P=R\cup U,\qquad R\cap\partial P=A,\qquad
+ R\cap U=B,\qquad R\cap H=B_H .
+\]
+\end{lemma}
 
-Remove the closed frusta from the open parent. The boundary of the remaining
-open set is exactly this surface. In a face interior of the surface there
-is one remaining side. An internal cap interior is occupied on both sides,
-and an end cap interior has no remaining points on its inward side.
-These facts account for all possible boundary points away from edges and
-vertices. The surface is closed, and all of its lower-dimensional faces
-are limits of triangle interiors. At every surface point a sufficiently
-small sphere meets it in a simple closed polygonal curve, with arcs of
-great circles as edges. Its complementary regions on the sphere are two
-disks. The local sides are connected, so the face-interior test places
-exactly one side in the remaining set. Consequently the closure of the
-remaining set is a polyhedral three-manifold with the stated boundary.
+\begin{proof}
+By \secref{sec:geometry}, \(U\cap\partial P=D_0\cup D_1\).
+These are disjoint closed disks on the boundary sphere of \(P\).
+For a pyramid one disk is its entire base. Each other disk lies strictly
+inside a triangular facet. Removing their relative interiors leaves the
+annulus \(A\), triangulated by \eqref{eq:ring} and the untouched faces.
 
-Apply \lemref{lem:tet} to this residual region separately in each parent.
-Keep every untraversed tetrahedron unchanged. The trace of a residual
-tetrahedron on a supporting plane of its parent, when nonempty, is a
-boundary simplex. Within the same parent its intersection with a frustum
-is a union of its faces in the prescribed lateral triangulation. Convexity
-and the minimal-face argument of \secref{sec:routing} make that intersection
-a single simplex whenever it is nonempty. We will refine the two touching
-boundaries together.
+Each \(B_H\) is an annulus. Consecutive frusta in \(P\) meet precisely
+in their common cap, so their lateral annuli meet along its rim.
+Nonconsecutive frusta in \(P\) are disjoint. Thus \(B\) is an embedded
+annulus. If \(\Gamma_i\) denotes the polygonal rim of \(D_i\), then
+\(A\cap B=\Gamma_0\cup\Gamma_1\). Neither \eqref{eq:ring} nor
+\eqref{eq:side} subdivides any rim edge. Gluing along these two cycles
+gives an embedded closed triangulated surface \(\Sigma\).
+
+We verify \(\partial W=\Sigma\) in \(\R^3\). Outside
+\(\partial P\cup\partial U\), membership in \(W\) is locally constant.
+At a relative interior point of an internal cap, the adjacent frusta
+contain opposite closed half-balls of sufficiently small common radius.
+At a relative interior point of a terminal cap, the incident frustum
+fills the whole local half-ball of \(P\). Indeed, all other facet
+inequalities of the incident polytopes are strict at the point.
+Thus no cap interior contributes to \(\partial W\). All remaining
+candidates lie in \(\Sigma\). Conversely, near a triangle interior of
+\(A\), the inward side of \(P\) is free of \(U\). Near a triangle
+interior of \(B\), precisely one frustum occupies one side inside \(P\).
+In either case exactly one local side belongs to \(W\). Closedness of
+\(\partial W\) includes all edges and vertices as well.
+
+For \(x\in\Sigma\), take a ball about \(x\) small enough that the surface
+there is the cone on its link on the bounding sphere. In a triangle
+interior the link is a great circle. At an edge interior two semicircles
+share their endpoints, including when the triangles are coplanar.
+At a terminal rim vertex the link intervals of \(A\) and \(B\) meet
+only at their two distinct ends, in the directions of the rim edges.
+At an internal cap rim vertex the two incident lateral annuli give the
+same description. Elsewhere the surface property of a single annulus
+suffices. Thus every link is a simple closed curve. It bounds two closed
+disks on the sphere. Indeed, radial projection to the boundary of a
+small cube centered at \(x\) makes the arcs polygonal, so the polygonal
+Jordan--Sch\"onflies theorem applies.
+
+The open ball minus \(\Sigma\) therefore has two connected components,
+each incident to the whole surface patch. Since \(\partial W=\Sigma\),
+membership in \(W\) is constant on each component. Testing at a nearby
+triangle interior places exactly one of them in \(W\) throughout the
+ball. In the cube model, \(R\) near \(x\) is the cone on the closed disk
+on that side, a piecewise linear half-ball with \(x\) on its boundary.
+Thus \(\intr R=W\) and \(\partial R=\Sigma\). The facet planes of \(P\)
+and the frusta form a finite arrangement. Its open three-cells in \(W\)
+have dense union there, so \(R\) is the finite union of their compact
+polyhedral closures. The intersection identities now follow from
+\(R=W\cup\Sigma\). In particular \(H\) meets \(A\) or another lateral
+annulus only along rims already in \(B_H\).
+\end{proof}
+
+Apply \lemref{lem:tet} to \(R\) separately in each traversed parent,
+preserving \(\Sigma\) exactly. Keep each untraversed tetrahedron unchanged.
+For a residual tetrahedron \(T\) and a frustum \(H\) in the same parent,
+\(T\cap H=T\cap B_H\) is a union of faces of \(T\), since \(B_H\)
+is a boundary subcomplex. By convexity and \secref{sec:routing}, a
+nonempty intersection is one simplex of \(T\) in that triangulation.
+It need not be a face of the unrefined polytope \(H\).
+
+For example, take the fixed-mark passage \(\TT\) in reference
+coordinates. In the notation of \appref{sec:cert}, the tetrahedron
+\texttt{0D89} has vertices \(0,M_1,Y_0,Y_1\).
+By \eqref{eq:aperture} the functional \(x+5(y+z)\) takes value \(5/3\)
+on columns \(0,1\) of both caps and \(7/3\) on columns \(2,3\).
+It vanishes at the parent vertex \(0\). Hence the intersection with
+\(H\) is exactly the triangle \texttt{89D} on the plane of value \(5/3\),
+a proper part of the lateral facet \(X_0X_1Y_1Y_0\).
+\secref{sec:assembly} uses the common refinement there. The annulus
+argument above concerns one parent only and requires no assumption
+on the knot type of a path.
 
 \subsection{Propagating the labels}\label{sec:phase}
 On the corners of a selected aperture use

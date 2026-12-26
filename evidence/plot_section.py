@@ -14,8 +14,8 @@ Z = 0.316
 EDGES = np.array([(0,1),(1,2),(2,3),(3,0),(4,5),(5,6),(6,7),(7,4),
                   (0,4),(1,5),(2,6),(3,7)])
 
-def section():
-    points, cells = load_vtk(DEFAULT_VTK)
+def section(vtk=DEFAULT_VTK):
+    points, cells = load_vtk(vtk)
     assert np.min(abs(points[:,2] - Z)) > 1e-7
     z = points[cells,2]
     selected = cells[(z.min(1) < Z) & (z.max(1) > Z)]
@@ -32,8 +32,8 @@ def section():
         polygons.append(xy[np.argsort(np.arctan2(dy,dx))])
     return polygons
 
-def paper_plot(output, box):
-    polys = section()
+def paper_plot(output, box, vtk=DEFAULT_VTK):
+    polys = section(vtk)
     print('Intersected cells:', len(polys))
     print('Number of sides:', np.bincount([len(p) for p in polys]))
     x, y, w = box
@@ -64,5 +64,6 @@ if __name__ == '__main__':
     parser = ArgumentParser()
     parser.add_argument('--output',type=Path,default=Path('section.pdf'))
     parser.add_argument('--box',nargs=3,type=float,default=[-6.25,5.4,4.3])
+    parser.add_argument('--vtk',type=Path,default=DEFAULT_VTK)
     args = parser.parse_args()
-    paper_plot(args.output, args.box)
+    paper_plot(args.output, args.box, args.vtk)

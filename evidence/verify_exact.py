@@ -6,6 +6,7 @@ This module does not call any triangulator, mesh generator or local template.
 """
 from pathlib import Path
 from itertools import combinations
+from collections import Counter
 from fractions import Fraction as Q
 from math import gcd,lcm
 from check_export import check_incidence,file_hash
@@ -83,11 +84,17 @@ def read_boundary(obj):
 def check_hull(points,vertices,faces):
     # This standalone verifier specializes to the convex warped example.
     assert points[:len(vertices)]==vertices
+    assert len(vertices)==12 and len(faces)==10
+    directed=Counter((a,b) for f in faces for a,b in zip(f,f[1:]+f[:1]))
+    assert len(directed)==40
+    assert all(n==1 and directed[b,a]==1 for (a,b),n in directed.items())
     volume6=Q(0)
     for f in faces:
         a,b,c,d=[vertices[i] for i in f]
         r=wedge(a,b)
         assert determinant(a,b,c,d)==0
+        witness=next(v for i,v in enumerate(vertices) if i not in f)
+        assert all(determinant(x,y,z,witness)>0 for x,y,z in combinations([a,b,c,d],3))
         for j,p in enumerate(points):
             if j not in f:
                 assert pairing(r,wedge(c,p))>0,('support',j,f)
@@ -129,6 +136,26 @@ def test_hexes(P,H):
             result=pairing(W[i],W[j])
             assert (result>0)-(result<0)==s,('hex',idx,pairs[i],pairs[j],s,result)
 
+def count_edges_and_cuts(P,H):
+    """Count distinct edges and the polygon sizes at z = 79/250."""
+    edges = [(i, (i+1)%4) for i in range(4)]
+    edges += [(i+4, j+4) for i,j in edges]
+    edges += [(i, i+4) for i in range(4)]
+    values = [250*z - 79*w for x,y,z,w in P]
+    assert all(values), 'The section contains a vertex. This check needs a transverse cut.'
+    above = np.asarray([v > 0 for v in values])
+    crossings = np.zeros(len(H), dtype=np.uint8)
+    # An unordered edge has a unique key since both indices are below len(P).
+    assert len(P)**2 < 2**63
+    keys = np.empty((12,len(H)), dtype=np.int64)
+    for k,(i,j) in enumerate(edges):
+        a,b = H[:,i],H[:,j]
+        crossings += above[a] != above[b]
+        keys[k] = np.minimum(a,b).astype(np.int64)*len(P) + np.maximum(a,b)
+    sizes = np.bincount(crossings,minlength=7)
+    assert len(sizes)==7 and not any(sizes[1:3])
+    return len(np.unique(keys)), {k:int(sizes[k]) for k in range(3,7)}
+
 def verify_exact(vtk=DEFAULT_VTK,obj=DEFAULT_OBJ,xyzw=None):
     vtk=Path(vtk)
     xyzw=Path(xyzw) if xyzw else vtk.with_suffix('.xyzw.gz')
@@ -140,7 +167,12 @@ def verify_exact(vtk=DEFAULT_VTK,obj=DEFAULT_OBJ,xyzw=None):
     quads,internal=check_incidence(H,faces)
     assert len(quads)==internal+len(faces)
     test_hexes(P,H)
-    return dict(vtk_sha256=file_hash(vtk),xyzw_sha256=file_hash(xyzw),
+    edges,section=count_edges_and_cuts(P,H)
+    chi=len(P)-edges+len(quads)-len(H)
+    assert chi==1
+    return dict(edges=edges,quadrilaterals=len(quads),euler_characteristic=chi,
+                section_z_79_over_250_by_sides=section,section_total=sum(section.values()),
+                vtk_sha256=file_hash(vtk),xyzw_sha256=file_hash(xyzw),
                 xyzw_bytes=xyzw.stat().st_size,source_obj_sha256=file_hash(obj),
                 unique_primitive_points=len(P),max_integer_bits=max(v.bit_length()for p in P for v in p),
                 hexahedra=len(H),internal_quads_opposite=internal,exterior_obj_quads=len(faces),

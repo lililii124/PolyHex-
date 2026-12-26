@@ -1,0 +1,62 @@
+\clearpage
+\section{Verifying a completed convex example}\label{sec:verification}
+The following criterion explains why exact facet checks suffice for
+the two convex examples in \secref{sec:tests}. It gives a way to verify a completed mesh
+independently of the construction that produced it.
+
+\begin{lemma}[Verification by oriented facets]\label{lem:verify}
+Let \(K\) be a convex three-polytope. Take a finite list of full-dimensional
+convex three-polytopes in \(\R^3\), with their facets oriented outwards.
+Suppose the facet occurrences can be paired as identical polygons with
+opposite orientations, except for a face-to-face tiling of \(\partial K\)
+with its outward orientation. Then the listed polytopes and their faces
+form a polyhedral complex with underlying space \(K\).
+\end{lemma}
+
+\begin{proof}
+From a point off all facet planes, take a ray transverse to the facets
+and missing their edges. For a convex polytope, exits minus entries
+along the ray equal its interior indicator at the initial point.
+Summing over the list cancels the paired facets and leaves the indicator
+of \(K\). Hence the interiors are disjoint, and taking closures gives
+exactly \(K\).
+
+Fix \(x\in K\). Take a ball about \(x\) small enough to miss every
+closed cell and facet not containing \(x\). Within the ball, join
+interior points of any two cells containing \(x\) by a segment. These
+points can be chosen generically in open sets so the segment misses all
+edges and vertices and crosses facet planes transversely. The segment
+lies in \(\intr K\) by convexity. Each time it leaves a cell it crosses
+the relative interior of a paired facet. The partner fills a half-ball on the
+opposite side locally, so disjoint interiors force it to be the next cell.
+The crossed facet contains \(x\). The minimal face containing \(x\)
+in either incident cell is the minimal face of this very polygon
+containing \(x\). Thus all cells containing \(x\) have the same minimal
+face there.
+
+For two cells \(C,D\) with nonempty intersection take
+\(x\in\relint(C\cap D)\). Their common minimal face at \(x\) lies in
+\(C\cap D\) and contains every point of it by the segment extension
+argument of \lemref{lem:gluing}. This proves conformity.
+\end{proof}
+
+For each exported cell, the six plane tests and the signs of the
+determinants of three facet vertices and any off-facet vertex certify
+six supporting quadrilaterals in the stated cyclic orders. Indeed, the
+four triples on a plane have the same orientations relative to the
+off-plane vertex as on the cube. Each polygon is strictly convex and all
+other vertices lie strictly to its inner side. Every edge of these six
+facets already belongs to two of them. Connectedness of the facet
+adjacency graph of the convex hull precludes further facets.
+The oriented incidences in \tabref{tab:mesh} now give precisely the
+hypotheses of \lemref{lem:verify}.
+
+In the supplied files the vertices are distinct primitive homogeneous
+points with positive denominators. The verifier groups facets by their
+four indices, compares cyclic orders after reversal for each pair and
+checks the remaining oriented cycles against the prescribed boundary.
+For the twelve vertices of \eqref{eq:example}, each of the ten prescribed
+quadrilaterals has all other vertices strictly on its inner side. Their
+edges are paired, so the same facet adjacency argument verifies the
+convex outer shell. Neither a floating-point volume estimate nor an
+Euler characteristic alone would imply this certificate.

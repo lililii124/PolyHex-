@@ -122,7 +122,10 @@ reduce to the following extrema over corners.
 The frustum \(XR\) has \(z\le12\), while \(UV,VY\) have \(z>12\).
 All three displacements after \(R\) increase \(h\) strictly, and
 \(\max_U h<\min_V h\) separates \(RU\) from \(VY\). This checks all
-three nonadjacent pairs, including their boundaries.
+three nonadjacent pairs within this pyramid, including their boundaries.
+In both turns the same two planes work. The plane \(z=13\) separates
+\(XR\) from \(UV\) and \(VY\), and \(z-y=61\) separates \(RU\) from
+\(VY\). The assertion is local to a single parent.
 
 \subsection{Transport to the actual cells}\label{sec:project}
 For an affine point \(x\) write \(\wh x=(x,1)\) and let brackets denote

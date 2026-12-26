@@ -1,0 +1,102 @@
+\section{The Jacobian sign test}\label{sec:jac}
+
+Ushakova's Test~5~\cite{ushakova} uses the signs of 58 tetrahedral
+volumes. L\'opez et al.~\cite[Section~3.3, equations~(5)--(8)]{lopez}
+describe the 58 tetrahedra and group their volumes into 27 inequalities.
+Johnen, Weill and Remacle~\cite[Sections~3--5]{johnen} recover 27
+tensor-product B\'ezier coefficients of the determinant from 20 values
+of the Jacobian determinant. We derive the formula used in
+\secref{sec:tests} and show why strict positivity follows for every
+convex cell with planar facets in our model. We do not assume that the
+individual volume signs are necessary for the validity of an arbitrary
+trilinear element.
+Let \(v_i\in\R^3\), \(i\in\{0,1\}^3\), be the eight labeled vertices of
+an exported cell. Its trilinear interpolation is
+\[
+ P(u)=\sum_i v_i\prod_{j=1}^3 u_j^{i_j}(1-u_j)^{1-i_j},
+ \qquad \mathcal J(u)=\det DP(u).
+\]
+For this calculation only, put the homogeneous coordinate first.
+For a four-element set \(T\) of indices let \(d_T\) be the determinant of
+the four columns \((1,i)^{\mathsf T}\) and \(D_T\) that of the columns
+\((1,v_i)^{\mathsf T}\) in the same order. Their product is order independent.
+The export test verifies \(d_TD_T>0\) whenever \(d_T\ne0\).
+
+Put \(t_j=u_j/(1-u_j)\), \(W=\prod_j(1+t_j)\) and
+\(\Phi(t)=\sum_i(1,v_i)^{\mathsf T} t^i=W(1,P(u))^{\mathsf T}\)
+in the open parameter cube. Write \(\partial_j^*=t_j\partial/\partial t_j\).
+Subtract suitable multiples of the first column from the last three and
+use \(\partial_j^* u_j=u_j(1-u_j)\). Cauchy--Binet then gives
+\begin{align*}
+ t_1t_2t_3 W^2\mathcal J(u)
+ &=\det[\Phi,\partial_1^*\Phi,\partial_2^*\Phi,\partial_3^*\Phi]\\
+ &=\sum_{|T|=4}d_TD_T\,t^{\sum_{i\in T}i}.
+\end{align*}
+Indeed the matrix on the first line factors as the matrix of homogeneous
+target columns, the diagonal matrix with entries \(t^i\), and the matrix
+with rows \((1,i)\). For \(d_T\ne0\) each component of the exponent is
+between one and three. With \(k_T=\sum_{i\in T}i-(1,1,1)\) and
+\(B_{k,2}(u)=\binom{2}{k}u^k(1-u)^{2-k}\) we obtain
+\begin{equation}\label{eq:bernstein}
+ \mathcal J(u)=\sum_{k\in\{0,1,2\}^3}
+ b_k\prod_{j=1}^3 B_{k_j,2}(u_j),\qquad
+ b_k=\frac{\sum_{T:\,k_T=k}d_TD_T}{\prod_{j=1}^3\binom{2}{k_j}} .
+\end{equation}
+The polynomial identity extends to the closed cube.
+Every one of the \(27\) sums has a nonzero term. Permuting coordinates
+and complementing individual bits reduces this assertion to four cases,
+one for each possible number of components equal to one.
+\[
+\begin{array}{c|l}
+ k& \text{A set of indices with }d_T\ne0\\ \hline
+ (0,0,0)&000,\ 100,\ 010,\ 001\\
+ (1,0,0)&000,\ 100,\ 110,\ 001\\
+ (1,1,0)&000,\ 100,\ 010,\ 111\\
+ (1,1,1)&000,\ 110,\ 101,\ 011
+\end{array}
+\]
+All summands are nonnegative by the sign tests, so \(b_k>0\) for every
+\(k\). Since the tensor Bernstein basis is nonnegative and sums to one,
+\(\mathcal J\) is strictly positive throughout the closed parameter cube.
+\clearpage
+\subsection*{A geometric consequence for the output cells}
+
+\begin{corollary}[Trilinear Jacobian of a convex planar-faced hexahedron]
+\label{cor:jac}
+For any convex three-polytope with the face lattice of a cube, label its
+vertices by an orientation-preserving identification with the reference
+cube. All 27 tensor-product Bernstein coefficients in
+\eqref{eq:bernstein} are strictly positive. In particular the trilinear
+map has positive Jacobian determinant on the whole closed cube.
+\end{corollary}
+
+\begin{proof}
+Of the 70 reference four-sets, 12 are coplanar. Among the remaining 58,
+56 have a triple on one of the six reference facets, as can also be
+seen by classifying the two exceptions below. For any such triple the preserved cyclic order
+on the facet and the strict inward position of the fourth vertex give
+\(d_TD_T>0\).
+
+If no triple lies on one facet, each binary coordinate has two zeros
+and two ones. By simultaneous cube symmetries on the two labelings
+we may take a vertex to \(000\). Reflecting an axis reverses the two
+orientations together, preserving the relative sign. The three remaining
+binary columns form a matrix with two ones per row. Equal rows would
+give \(d_T=0\), so these columns are \(110,101,011\) in some order.
+There are just two such alternating four-sets in the original cube.
+At \(v_{000}\) use the three incident edge vectors, in the order
+\(100,010,001\), as a basis. They are independent, with orientation
+matching the reference edges. By strict convexity of the three incident
+facets the opposite corners of those facets have coordinates
+\[
+ (a,b,0),\qquad(c,0,d),\qquad(0,e,f)
+\]
+with \(a,b,c,d,e,f>0\). The determinant of these columns is
+\(-ade-bcf<0\), with the same sign as in the reference cube.
+This verifies all 58 signs used above. The two alternating sets have
+\(|d_T|=2\), already accounted for in \eqref{eq:bernstein}.
+\end{proof}
+
+The conclusion supplies no uniform positive lower bound on the scaled
+Jacobian over different geometries. The measurements in
+\secref{sec:tests} illustrate that distinction.

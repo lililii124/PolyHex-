@@ -1,0 +1,50 @@
+\subsection*{Consequences for geometric mesh size}
+
+\begin{corollary}[Minimum geometric mesh sizes]\label{cor:geometric-size}
+Suppose \(K,Q\) satisfy both conditions of \thmref{thm:main}.
+Fix one diagonal of each quadrilateral in \(Q\). Let \(T_{\min}\) be the
+least number of tetrahedra in a straight tetrahedralization of \(K\)
+inducing exactly this boundary triangulation. Let \(H_{\min}\) be the
+least number of cells in a geometric hexahedral mesh inducing \(Q\).
+For an absolute constant \(C\), independent of the diagonal choices,
+\[
+  T_{\min}/12 \ \le\ H_{\min}\ \le\ C T_{\min}.
+\]
+If \(K\) has a strict kernel point, then \(H_{\min}\le 2CF\).
+\end{corollary}
+
+\begin{proof}
+The minima exist by \lemref{lem:tet} and \thmref{thm:main}.
+Applying the construction to a minimizing tetrahedralization gives
+the upper bound. Conversely, take a minimizing hexahedral mesh. Use
+the prescribed diagonals on its boundary and choose one diagonal per
+interior facet, shared by both incident cells. In each convex cell,
+cone the twelve resulting triangles to an interior point. These cones
+are nondegenerate tetrahedra and agree across every shared facet.
+Thus \(T_{\min}\le 12H_{\min}\).
+
+A strict kernel point lies strictly in the local inward half-space of
+every boundary face. By the visibility argument of \lemref{lem:tet},
+coning the \(2F\) boundary triangles to that point gives
+\(T_{\min}\le 2F\).
+\end{proof}
+
+Erickson proved the analogous comparison for topological meshes,
+allowing either diagonal on each face~\cite[Lemma~5.2]{erickson}.
+
+\step{A quadratic lower bound}
+Chazelle's family of polyhedra with \(n\) vertices has linear boundary
+complexity and requires \(\Omega(n^2)\) pieces in every convex
+partition~\cite[Section~3.2 and Theorem~5]{chazelle}.
+Triangulate the boundary without adding vertices. The number \(t=O(n)\)
+of triangles is even since each edge belongs to two triangles.
+Join each triangle's centroid to its three edge midpoints. The three
+resulting quadrilaterals are strictly convex, as one sees by an affine
+map from an equilateral triangle. The splits agree on shared edges.
+
+Now \(F=3t\) is even. Color the old vertices and centroids black and
+the midpoints white. Each edge joins opposite colors, so every mod-two
+cycle has even length. Thus \thmref{thm:main} applies. Every geometric
+hexahedral mesh partitions the same solid into convex pieces. Since
+\(F=O(n)\), Chazelle's bound gives \(H_{\min}=\Omega(F^2)\) along
+this family.

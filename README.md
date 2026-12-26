@@ -2,36 +2,80 @@
 
 **Geometric Hexahedral Meshing with a Prescribed Quadrilateral Boundary**
 
-[Read the paper (PDF, 23 pages)](PolyHex.pdf) · [LaTeX source](paper/PolyHex.tex) · [Checks](checks/) · [Numerical example](evidence/) · [Download all files](https://github.com/lililii124/PolyHex-/archive/refs/heads/main.zip)
+[Read the 32-page manuscript](PolyHex.pdf) · [LaTeX](paper/PolyHex.tex) · [Exact meshes](evidence/README.md) · [Verification programs](checks/) · [Lean proofs](formal/README.md)
 
-Can a solid be filled with convex hexahedra while keeping every prescribed boundary quadrilateral intact? This manuscript proposes a constructive answer for compact, connected polyhedral three-manifolds embedded in three-dimensional space. Boundary faces must be strictly convex planar quadrilaterals meeting face to face. Interior vertices are allowed.
+Can a solid be filled with convex hexahedra while keeping every prescribed boundary quadrilateral intact?
 
-**Review status.** This is the anonymous review manuscript dated 26 December 2026. The proposed proof awaits independent mathematical assessment. The computational checks cover specific constructions and examples. Page 20 describes the use of AI assistance and the scope of the internal review.
+Theorem 1 proposes a constructive answer for compact, connected polyhedral three-manifolds embedded in three-dimensional space. The entire boundary must be tiled face to face by strictly convex planar quadrilaterals. The construction permits interior vertices. It preserves each boundary edge and face, including coplanar seams.
 
-## Reading guide
+The proposed necessary and sufficient conditions are the two known topological ones.
 
-| Pages | What to check |
-| --- | --- |
-| 1–2 | Hypotheses of Theorem 1, the parity and homology conditions, and the simply connected case |
-| 3–9 | Boundary-preserving tetrahedralization, face pairing and the geometry of the connecting chains |
-| 10–15 | Reflection filling, local compatibility of weights and the proof of conformity |
-| 15–18 | A second construction for spherical boundaries and two size bounds for convex bicuboids |
-| 18–20 | Numerical evidence, limitations and reproducibility |
-| 21–23 | Finite triangulations, the Jacobian sign test and references |
+1. The total number of boundary quadrilaterals is even.
+2. Every mod-two cycle of boundary edges that bounds a two-chain in the solid has even length.
 
-## A worked example
+**Review status.** This anonymous manuscript awaits independent mathematical review. The general proof is in Sections 1–9. The worked examples use the separate construction in Section 10. Lean verifies selected results. A full formalization of Theorem 1 remains open in this project. Section 12 describes the use of AI assistance.
 
-![Plane section of the hexahedral mesh through a convex bicuboid, with an enlarged detail on the right](paper/figures/section.png)
+## Version records
 
-Figure 4 shows a plane cut through 7,160 hexahedra of the [exported mesh](evidence/data/mesh.vtk). The full example has 329,640 hexahedra, 988,915 pairs of internal faces and all ten original exterior quadrilaterals. The smallest scaled corner Jacobian is approximately 2.78 × 10⁻⁸. Many cells are severely distorted. The construction gives no uniform quality bound or prescribed structured block layout.
+| Release | PDF record | Contents |
+| --- | --- | --- |
+| [v1.0.0](https://github.com/lililii124/PolyHex-/releases/tag/v1.0.0) | PH-001 · 23 pages | Original argument, first bicuboid mesh and checks |
+| [v1.1.0](https://github.com/lililii124/PolyHex-/releases/tag/v1.1.0) | PH-002 · 32 pages | Revised proofs, two exact meshes, additional size bounds and Lean modules |
 
-The [numerical supplement](evidence/README.md) includes the [original boundary](evidence/data/warped.obj), [exact rational coordinates](evidence/data/mesh.xyzw.gz), [read-back report](evidence/data/mesh.exact-report.json) and programs to verify the example and reproduce the section.
+Each release pairs the PDF with a SHA-256 record and a tagged source tree. These records identify the public versions. They do not certify authorship, priority or mathematical correctness.
 
-## Build the paper
+## What changed in the revision
 
-Use pdfLaTeX with a current MiKTeX or TeX Live installation. Required packages include English Babel, AMS math and theorem support, kpfonts, microtype, geometry, xcolor, booktabs, graphicx, caption, fancyhdr, TikZ and hyperref. No shell escape or program-generated bibliography is needed. The three diagrams are TikZ sources. The section through the mesh is supplied as a ready-to-include vector PDF.
+- **Sections 5.2 and 9** separate contacts inside one parent from contacts between parents. The residual tetrahedra are mapped to physical space before assigning shared weights. The gluing argument uses the final common subdivisions.
+- **Sections 9–10** compare the minimum mesh sizes, derive a uniform bound for subdivided cubes and give an explicit bound of 16,108 cells per boundary face for an even quadrangulation with a strict kernel point.
+- **Section 11 and Appendix A** provide seven finite lists, two full meshes and the counts behind the bounds.
+- **Appendices B and C** prove a Jacobian sign criterion and explain how oriented facets certify a completed convex example.
 
-From the directory containing this file, run the following commands. Repeat the final pass if LaTeX reports unsettled cross-references.
+## A bicuboid with a nonplanar waist
+
+![Section of the original mesh at z = 0.316 with an enlarged detail at right](paper/figures/section.png)
+
+Both meshes preserve the same [12 vertices and 10 boundary faces](evidence/data/warped.obj). Figure 4 compares the two sections. The smaller construction uses 51.13% fewer cells.
+
+| Measured quantity | [Original](evidence/data/) | [Reduced](evidence/reduced/) |
+| --- | ---: | ---: |
+| Hexahedra | 329,640 | 161,080 |
+| Vertices | 347,044 | 169,204 |
+| Interior face pairs | 988,915 | 483,235 |
+| Exterior faces | 10 | 10 |
+| Exact volume by boundary | 4186/3 | 4186/3 |
+| Cells intersected at z = 79/250 | 7,160 | 7,155 |
+| Minimum scaled corner Jacobian, approximate | 2.78 × 10⁻⁸ | 5.79 × 10⁻⁸ |
+
+Many elements are severely distorted. These are existence constructions. They give neither a uniform quality guarantee nor a prescribed structured block layout. The counts are upper bounds.
+
+## Reproduce the checks
+
+Run these commands from the repository root using Python 3.11 with assertions enabled. The first five programs use only the standard library.
+
+```sh
+python -B checks/verify_arithmetic.py
+python -B checks/verify_tables.py
+python -B checks/verify_contacts.py
+python -B checks/verify_interfaces.py
+python -B checks/verify_jacobian.py
+```
+
+The table checker tests 46,397 pairs of tetrahedra after temporary coning. The contact checker keeps the frusta whole and checks four reference configurations. The interface tests include the cube, an intermediate triangular contact, incompatible projected midpoints and two solid tori. The Jacobian test compares 1,512 integer coefficients.
+
+Use NumPy for the two full exports and Lean 4.14.0 for the six formal modules.
+
+```sh
+python -B evidence/verify_exact.py
+python -B evidence/verify_exact.py --vtk evidence/reduced/mesh.vtk
+python -B formal/check.py --verbose
+```
+
+See the [numerical supplement](evidence/README.md) for the cut plots, exact coordinates and construction plans. The [formal supplement](formal/README.md) lists the 61 selected declarations by module and explains the remaining hypotheses.
+
+## Build the manuscript
+
+Use pdfLaTeX with English Babel, AMS math and theorem support, kpfonts, microtype, geometry, xcolor, booktabs, graphicx, caption, fancyhdr, TikZ and hyperref. The figures and bibliography are included. The build needs no shell escape.
 
 ```sh
 cd paper
@@ -40,25 +84,4 @@ pdflatex -interaction=nonstopmode -halt-on-error PolyHex.tex
 pdflatex -interaction=nonstopmode -halt-on-error PolyHex.tex
 ```
 
-The resulting file is `paper/PolyHex.pdf`. The review copy at the project root was built from this source.
-
-## Recheck the arithmetic and finite tables
-
-Use Python 3.11 with its standard library, keeping assertions enabled. Run from the directory containing this file.
-
-```sh
-python -B checks/verify_arithmetic.py
-python -B checks/verify_tables.py
-```
-
-The scripts check the aperture, the two turns, the planar template and the finite T0 and P0 tables. The table check includes all 17,461 pairs of tetrahedra after temporary coning. These tests concern specific calculations in the manuscript. The proof of Theorem 1 is independent of both tables and both scripts.
-
-## Verify the exported mesh
-
-The following commands use Python with NumPy for the mesh check and Matplotlib for the section plot.
-
-```sh
-cd evidence
-python -B verify_exact.py
-python -B plot_section.py --output section.pdf
-```
+The result is `paper/PolyHex.pdf`. PDF metadata can differ between builds. For the exact distributed bytes use the PDF attached to the desired release.

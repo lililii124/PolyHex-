@@ -1,42 +1,147 @@
 \section{Assembly and size of the mesh}\label{sec:assembly}
 
+\begin{lemma}[Gluing along closed subcomplexes]\label{lem:gluing}
+Let \(\mathcal C_1,\mathcal C_2\) be finite polyhedral complexes of convex
+cells. Suppose a common geometric subcomplex \(\mathcal S\) satisfies
+\[
+ |\mathcal C_1|\cap|\mathcal C_2|=|\mathcal S|.
+\]
+Thus the intersection is covered by the same closed cells, including
+all their faces, on both sides. Then \(\mathcal C_1\cup\mathcal C_2\)
+is a polyhedral complex. The criterion applies pairwise to a finite
+family, allowing empty intersections.
+\end{lemma}
+
+\begin{proof}
+For \(C\in\mathcal C_1\), \(D\in\mathcal C_2\) with nonempty intersection,
+take \(x\in\relint(C\cap D)\). Let \(E\) be the unique cell of
+\(\mathcal S\) with \(x\in\relint E\). In the first complex \(C\cap E\)
+is a face of \(E\) containing \(x\), so it equals \(E\). Hence \(E\)
+is a face of \(C\) and likewise of \(D\). For any \(y\in C\cap D\)
+other than \(x\), the segment from \(y\) through \(x\) extends past \(x\)
+in \(C\cap D\). Since \(E\) is a face of \(C\) containing an interior
+point of that segment, it contains \(y\). Thus \(C\cap D=E\), including
+when the intersection is a single point. This pairwise test suffices
+because the union already contains every face of its cells.
+\end{proof}
+
+\step{A contact across parents}
+In the unit cube denote the coordinate faces by \(X_i,Y_i,Z_i\),
+\(i=0,1\). Split each face along a diagonal, cone to the cube center
+\(O\) and bisect the diagonals. Move the midpoint of each diagonal
+halfway to \(O\), strictly inside its face pyramid. This gives an apex
+\(s_f\), a pyramid \(P_f\) on \(f\), and tetrahedra
+\(T(f,e)=\conv(e\cup\{s_f,O\})\) for the four edges \(e\) of \(f\).
+For each triple
+\[
+ (f,g,h)\in\{(X_0,Y_0,Z_0),(X_1,Z_0,Y_1),(Y_1,Z_1,X_0)\}
+\]
+put \(e=f\cap g,\ e'=g\cap h\) and take the path
+\[
+ P_f,\quad T(f,e),\quad T(g,e),\quad T(g,e'),\quad P_g .
+\]
+The six selected base edges are distinct. The paths share no parent,
+and successive cells share a triangle containing the fixed mark
+\(f\cap g\cap h\). Extend the tetrahedral subpaths to a spanning tree
+and attach the six pyramid leaves. A tree edge separates the ends of
+a pair exactly when it lies on that pair's path. Since the paths are
+edge-disjoint, the odd-cut rule of \secref{sec:routing} recovers them.
+
+The first and last frusta of the first path contain their entire bases.
+Their parents meet exactly in \(X_0\cap Y_0\), so these nonconsecutive
+frusta share that whole original edge. Its value is one and it stays
+intact. The two selected base edges are \(X_0\cap Y_0\) and \(Y_0\cap Z_0\),
+which are distinct.
+
 \begin{proof}[Completion of the proof of \thmref{thm:main}]
-Fix the data of \lemref{lem:local} on the entire residual tetrahedralization
-before processing individual tetrahedra. On the lateral triangles use
-the weights from \secref{sec:332}. Give all other unassigned endpoint
-and singleton weights value one. Take the arithmetic mean for each still
-unspecified face center. All choices are invariant under local reversal
-of labels. Now use \lemref{lem:local} in every tetrahedron, \secref{sec:86}
-on each resulting piece and \secref{sec:332} on each frustum.
+First transport the residual tetrahedralizations and their prescribed
+triangular traces to the actual parents. All template weights below
+refer to actual coordinates.
 
-\step{A gluing criterion}
-Suppose two filled regions intersect in the underlying space of the same
-subcomplex of their boundary meshes. For any final cells \(C,D\) on
-opposite sides and \(x\in C\cap D\), let \(E\) be the unique face of the
-common subcomplex with \(x\in\relint E\). The intersection \(C\cap E\)
-is a face of \(E\) containing a relative interior point of \(E\), hence
-is all of \(E\). The same holds for \(D\), so \(E\) is a face of both
-cells. Thus \(C\cap D\) is a union of complete faces on each side.
-The convex-set observation of \secref{sec:routing} makes any such nonempty
-intersection a single common face.
+\step{Common data}
+On a selected triangle the aperture and seven surrounding triangles
+agree by \secref{sec:project}. Other shared triangles are intact,
+and no coarse edge has been split. By \eqref{eq:phase} the labels
+agree up to simultaneous reversal on each shared triangle. Thus the
+edge values and the classification of triangles are independent of
+the incident parent.
 
-\step{Checking the interfaces}
-Within a residual region, mixed triangles have identical weights on
-both sides. Monochromatic triangles have identical face fans with identical
-weights. On a shared edge alone, the two endpoint weights give the same
-split if its value is zero, and an edge of value one is unsplit.
-Within a parent, successive frusta have an entire common cap. The
-residual region and the chain meet in the matching subdivisions of all
-lateral triangles. Across parent cells a selected triangle has a common
-whole cap surrounded by the same seven subdivided triangles. Every
-unselected triangle also receives identical subdivisions on its two sides.
-Contacts along coarse edges alone depend only on their common edge value
-and, for zero edges, their common endpoint weights. The gluing criterion
-therefore applies at each stage.
+Prescribe one pair of endpoint weights per geometric zero edge and
+one singleton weight per mixed triangle, including contacts across
+parents. First use \secref{sec:332} on the lateral triangles. The only
+zero edges in \eqref{eq:side} are \(Z_wM_w\) and \(M_wM_e\).
+Each contains a point private to its frustum, where the vertex weights
+are single-valued. Use the same endpoint data on every other triangle
+incident to such an edge. On each monochromatic triangle use one centroid
+of opposite color and one set of singleton weights for the three fan
+triangles. Give all unassigned weights value one. These choices are
+unchanged by simultaneous reversal of labels.
 
-Every point of \(K\) is covered. Every prescribed quadrilateral occurs
-once as a whole exterior cap, and every original edge has value one and
-remains whole. All final cells are convex with the face lattice of a cube.
+In the cube above take \(f=X_0\) and \(e=X_0\cap Y_0\).
+Give \(s_f=(1/4,1/2,1/2)\) and \(O\) equal labels. Their edge in
+\(T(f,e)\) also belongs to the untraversed
+\(T(f,f\cap Z_0)\). The apex weight and the weight at \(O\) are free
+in \secref{sec:project}, so the first tetrahedron can have homogeneous
+factors \(1,2\) there. The reference midpoint of that edge maps to
+\((s_f+2O)/3\), with first coordinate \(5/12\). Unit endpoint weights
+in actual coordinates give \(3/8\) on both sides. We therefore avoid
+independent reference midpoint choices. To evaluate \eqref{eq:weight} in
+reference coordinates, one must divide each actual weight by \(d_A(v)\)
+at the corresponding reference vertex \(v\), up to a common factor
+on the triangle.
+
+Even agreement on all three edges does not determine the interior.
+For \(s=(0,0), i=(2,0), j=(0,2)\) and unit endpoint weights,
+changing \(h_{ij}(s)\) from \(1\) to \(2\) leaves the rim unchanged
+but moves the interior median node from \((1/2,1/2)\) to \((1/3,1/3)\)
+by \eqref{eq:weight}.
+
+\step{Individual regions}
+Apply \lemref{lem:local} in each residual tetrahedron and fill each
+resulting \(2+2\) piece by \secref{sec:86}. Each shared triangle within
+this subdivision has a single ten-quadrilateral template. An edge alone
+has the split determined by its endpoint weights if its value is zero,
+and stays whole otherwise. Vertex contacts are unchanged.
+Thus \lemref{lem:gluing} gives a mesh of the individual tetrahedron.
+
+Within a parent, distinct residual tetrahedra meet only along simplices.
+On a mixed triangle both sides use the same template by \eqref{eq:weight}.
+On a monochromatic triangle they use the same fan and identical templates
+on its three triangles. The fan adds no points on the rim. The same
+edge and vertex tests therefore apply even when the tetrahedra share
+no triangle. By \lemref{lem:gluing} we obtain a mesh of the residual region.
+
+\step{Each parent}
+Fill each frustum by \secref{sec:332}. Within the parent successive
+frusta share a whole cap and nonconsecutive frusta are disjoint.
+Thus \lemref{lem:gluing} gives a mesh of the local chain \(U\).
+By \lemref{lem:residual}, \(R,U\) cover the parent and meet exactly
+in \(B\). This annulus lies on both boundaries, since \(B\subset
+U\cap\overline W\) and \(W\) misses \(U\). Each lateral triangle,
+including \texttt{89D} in the example of \secref{sec:residual}, carries
+the same ten closed quadrilaterals on both sides. Every cap rim edge
+has unequal end labels and stays whole. Thus \(B\), including both
+boundary cycles, carries a common subcomplex. Another application of
+\lemref{lem:gluing} fills the parent. Each untraversed parent is already
+filled as an individual tetrahedron.
+
+\step{Across parents}
+By \secref{sec:routing}, two distinct parents meet, if at all, in a
+triangle, an edge or a vertex. A selected triangle carries the intact
+cap and matching subdivisions of its seven outer triangles.
+Every unselected triangle has the same subdivision on both sides.
+All parents incident to a coarse zero edge use its single prescribed
+split. A coarse edge of value one remains whole. These traces agree
+also for parents meeting only along that edge, and a shared coarse
+vertex remains a vertex in every incident mesh. The criterion therefore
+applies to every pair of parents, including nonconsecutive parents of
+one path. Only the local annuli enter this argument. We need no
+assumption that a whole path realizes an embedded tube.
+
+Applying \lemref{lem:gluing} to the parents gives a mesh of \(K\).
+Every prescribed quadrilateral occurs once as a whole exterior cap,
+and every original edge has value one and remains whole. All final cells
+are convex with the face lattice of a cube.
 
 \step{Arithmetic}
 For rational boundary data an initial triangulation with \(T\) tetrahedra

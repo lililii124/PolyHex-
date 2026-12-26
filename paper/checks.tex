@@ -17,123 +17,202 @@ modulo four. The two waist diagonals have midpoints at heights \(1\)
 and \(-1\) over the same point in the horizontal projection. The waist
 therefore cannot be used as a single planar separating face.
 
-The construction of \eqref{eq:small} used \(50\) frusta and \(3\,640\)
-terminal tetrahedra. We read the exported cell incidences and primitive
-homogeneous integer coordinates independently of the construction plan.
-The output has \(347\,044\) vertices, \(1\,006\,328\) edges, \(988\,925\)
-quadrilaterals and \(329\,640\) hexahedra. The checks gave \(988\,915\)
-oppositely oriented interior face pairs and exactly the ten prescribed
-exterior faces. The volume computed from the oriented boundary is \(4186/3\).
-As consistency checks,
-\[
- 6(329\,640)=2(988\,915)+10,\qquad
- 347\,044-1\,006\,328+988\,925-329\,640=1 .
-\]
-
-\begin{figure}[htb]
-\centering
-\includegraphics[width=.95\linewidth]{figures/section.pdf}
-\caption{Plane section at \(z=0.316\) through the exported mesh of
-\eqref{eq:example}. The outlined square is enlarged at right.
-The plane cuts \(7\,160\) hexahedra. Section polygons have three
-(ochre), four (green), five (blue) or six (violet) sides, with counts
-\(2\,990,\ 2\,676,\ 1\,390,\ 104\), respectively. These polygons are
-plane cuts through three-dimensional cells.}\label{fig:mesh}
-\end{figure}
-
-For each cell we checked six coplanarity determinants and the signs of
-the \(58\) four-vertex determinants nonzero on a reference cube. This
-gives \(19\,119\,120\) strict sign tests. The identity in
-\appref{sec:jac} converts these signs to strict positivity of all
-\(8\,900\,280\) Bernstein coefficients of the trilinear Jacobian
-determinants. The exact tests use the rational coordinates. The displayed
-mesh in \figref{fig:mesh} uses their binary64 approximations.
-
-For the displayed coordinates the smallest scaled corner Jacobian,
-the determinant of the three consistently oriented corner edges divided
-by the product of their lengths, was approximately \(2.78\cdot10^{-8}\).
-The median over cells of their worst corner values was
-\(2.79\cdot10^{-3}\). These values indicate severe distortion in many
-cells. The arithmetic checks on the export test incidence, supporting
-planes and cell orientation. They do not enumerate every pair of final
-cells for intersection. The general argument for contact is in
-\secref{sec:assembly}.
-
-\subsection{Additional tests of the construction}
-For the counts in \eqref{eq:large} and \eqref{eq:small}, we temporarily
-triangulated the frusta and checked all pairwise contacts by exact clipping
-(\tabref{tab:contacts}). \appref{sec:cert} gives the lists and the test.
+We expanded two meshes of this same solid. The first uses the original
+lists in \eqref{eq:small}. The second uses Proposition~\ref{prop:reduced}. \tabref{tab:mesh} compares them.
+Both use the same matched pairs, the same coarse vertices and the same
+50 frusta. Only the residual triangulations and the subsequent weight
+and filling choices change. The second uses \(51.13\%\) fewer cells.
+We independently read the face incidences from each exported mesh and
+the vertex coordinates from its file of primitive homogeneous integers.
 
 \begin{table}[!htb]
-\caption{Exact pairwise contacts with the temporary cones included.
-The four middle columns classify intersections by dimension.}\label{tab:contacts}
+\caption{Read-back of the two bicuboid meshes. The last two rows use the
+floating-point display coordinates. All counts use the actual export.}
+\label{tab:mesh}
 \centering
-\begin{tabular}{lrrrrrr}
+\small
+\begin{tabular}{lrr}
 \toprule
-Parent & Tetrahedra & Empty & Vertex & Edge & Triangle & Pairs\\
+Quantity & Original & Reduced\\
 \midrule
-\(\TT\)&45&320&377&213&80&990\\
-\(\PP\)&182&\(11\,368\)&\(3\,519\)&\(1\,227\)&357&\(16\,471\)\\
+Residual tetrahedra before completion & \(1\,280\) & \(1\,080\)\\
+Terminal tetrahedra & \(3\,640\) & \(1\,680\)\\
+Mesh vertices & \(347\,044\) & \(169\,204\)\\
+Mesh edges & \(1\,006\,328\) & \(491\,368\)\\
+Quadrilaterals & \(988\,925\) & \(483\,245\)\\
+Interior face pairs & \(988\,915\) & \(483\,235\)\\
+Prescribed exterior faces & 10 & 10\\
+Hexahedra & \(329\,640\) & \(161\,080\)\\
+Strict determinant sign tests & \(19\,119\,120\) & \(9\,342\,640\)\\
+Positive Bernstein coefficients & \(8\,900\,280\) & \(4\,349\,160\)\\
+\midrule
+Minimum scaled corner Jacobian & \(2.78\cdot10^{-8}\) & \(5.79\cdot10^{-8}\)\\
+Median of the per-cell minima & \(2.79\cdot10^{-3}\) & \(2.50\cdot10^{-3}\)\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-A separate run rebuilt the four residual triangulations directly from the
-specified triangles, without the lists of \appref{sec:cert}. It produced
-\(118\) and \(93\) tetrahedra for the fixed and moving marks, and \(514\)
-and \(499\) for the two pyramid turns. After projective changes with
-nonconstant denominator, the local weight and trace tests covered \(36\)
-label assignments and \(22\,323\) terminal tetrahedra.
+Both exports have the original oriented boundary, volume \(4186/3\)
+as computed from that boundary, and Euler characteristic one. For example,
+\(6(161\,080)=2(483\,235)+10\). On each cell we checked six coplanarity
+determinants and the signs of the 58 four-vertex determinants that are
+nonzero on the reference cube. The identity in \appref{sec:jac} converts
+the signs to strict positivity of all 27 Bernstein coefficients of the
+trilinear Jacobian determinant. In a separate symbolic check we expanded
+both sides of \eqref{eq:bernstein} over the integers. For each of the
+\(\binom83=56\) target three-column minors the 27 power-basis coefficients
+agree, giving \(1\,512\) exact comparisons.
 
-A second domain was the closed region between a convex nine-face shell
-containing the origin and its homothetic copy at scale \(1/3\).
-The region is homeomorphic to \(S^2\times[0,1]\). Odd face counts on
-both components force an odd number of paths between them. The run gave
-three such paths, \(158\) frusta, \(4\,268\) residual tetrahedra and
-\(12\,623\) terminal tetrahedra. It ended at the reflection and weight
-checks. Only the bicuboid test was expanded into a complete hexahedral mesh.
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=.85\linewidth]{figures/section.pdf}\\[-1pt]
+{\small\textbf{(a)}\enspace Original construction, \(329\,640\) hexahedra.}\par
+\medskip
+\includegraphics[width=.85\linewidth]{figures/reduced.pdf}\\[-1pt]
+{\small\textbf{(b)}\enspace Reduced construction, \(161\,080\) hexahedra.}\par
+\caption{Sections of both exported meshes at \(z=0.316\). The square at
+left is enlarged at right, with the same scale and position in each row.
+The colors distinguish triangular, quadrilateral, pentagonal and hexagonal
+cuts through three-dimensional cells. The plane meets \(7\,160\) cells
+in (a) and \(7\,155\) in (b).}\label{fig:mesh}
+\end{figure}
+
+We drew \figref{fig:mesh} with binary64 coordinates and checked
+the cut counts exactly. At a vertex \((X,Y,Z,W)\) in homogeneous
+coordinates with \(W>0\), the sign of \(250Z-79W\) gives the side of
+the cutting plane. No vertex lies on it. Counting edges with opposite
+endpoint signs gives \(2\,990,2\,676,1\,390,104\) sections with
+three through six sides in the first mesh, and
+\(3\,152,2\,576,1\,300,127\) in the second.
+
+The scaled corner Jacobian is the determinant of the three
+consistently oriented corner edges divided by the product of their lengths.
+The minimum increases under the reduction but the median of the per-cell
+minima decreases. Both constructions contain many highly distorted cells.
+\appref{sec:verification} shows how the exact checks certify coverage
+and face-to-face incidence for these two convex examples without testing
+every pair of final cells. This certificate applies to the homogeneous
+integer data. Rounding the points to binary64 for display can destroy
+exact planarity.
+
+\subsection{Local contacts and topology}
+For the seven lists in \appref{sec:cert} we temporarily triangulated
+the frusta and checked all \(46\,397\) pairs of tetrahedra by exact
+clipping (\tabref{tab:contacts}). The lists used to derive the two
+counts for a strict kernel point are distinguished from the moving
+mark and the shifted turn used in the general existence proof.
+
+\begin{table}[!htb]
+\caption{Pairwise contacts including the temporary cones. The four middle
+columns classify intersections by dimension.}\label{tab:contacts}
+\centering
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+Parent & Tetrahedra & Empty & Vertex & Edge & Triangle & Pairs\\
+\midrule
+\texttt{T0}&45&320&377&213&80&990\\
+\texttt{P0}&182&\(11\,368\)&\(3\,519\)&\(1\,227\)&357&\(16\,471\)\\
+\texttt{T1}&46&338&394&221&82&\(1\,035\)\\
+\texttt{P1}&161&\(8\,585\)&\(2\,976\)&\(1\,004\)&315&\(12\,880\)\\
+\texttt{PA}&162&\(8\,599\)&\(3\,099\)&\(1\,026\)&317&\(13\,041\)\\
+\texttt{TA}&45&325&373&212&80&990\\
+\texttt{TB}&45&325&373&212&80&990\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We also tested the first four parent configurations with the frusta
+kept whole. Checks on the boundary involved \(6\,394\) pairs of closed
+triangles, including 366 coplanar pairs, and 106 vertex links.
+Of \(9\,811\) pairs of closed solids, \(783\) paired a residual
+tetrahedron with a frustum. These yielded 291 empty intersections,
+178 vertices, 154 edges and 160 triangles. A further test checked the
+involution on 800 pairs of lateral template quadrilaterals. These counts
+refer to different decompositions and are separate from
+\tabref{tab:contacts}.
+
+A separate run rebuilt all four residual triangulations directly from the
+boundary without using the printed lists. It produced \(118,93,514,499\)
+tetrahedra for the fixed mark, moving mark, first turn and second turn,
+respectively. After projective changes with nonconstant denominator the
+local weight and trace tests covered 36 assignments and \(22\,323\)
+terminal tetrahedra.
+
+\step{Two boundary components}
+Consider the closed region between a convex nine-face shell containing the
+origin and its homothetic copy at scale \(1/3\). The region is homeomorphic
+to \(S^2\times[0,1]\). Odd face counts on both components force an odd
+number of paths between them. The test gave three such paths, 158 frusta,
+\(4\,268\) residual tetrahedra and \(12\,623\) terminal tetrahedra.
+This run ended at the reflection and weight checks.
+
+\step{A handle and a parity obstruction}
+Let \(u_i\) be the directions to the vertices of a regular \(n\)-gon,
+in circular order. Place a cross-section polygon with vertices \((r,z)\),
+\(r>0\), at the points \((r u_i,z)\) for each \(i\). Join corresponding
+edges in consecutive copies by quadrilaterals. Each quadrilateral has
+parallel transverse edges of positive lengths and is a strictly convex
+planar trapezoid. In each angular sector the map
+\[
+ (r,z,t)\longmapsto \big(r((1-t)u_i+tu_{i+1}),z\big),\quad 0\le t\le1,
+\]
+is injective since \(u_i,u_{i+1}\) are independent and \(r>0\).
+The sectors meet along their end polygons, giving a solid torus.
+
+For \(n=5\) and section \([1,2]\times[0,1]\), the 20-face boundary
+has an odd longitude and admits no global two-coloring. Nevertheless
+condition (ii) holds. All edges of the product cellulation are boundary
+edges, and the two-cells are exterior quadrilaterals and four-edge
+meridian disks. Every bounding cycle is their mod-two boundary sum.
+For \(n=6\) and the triangle \((1,0),(2,0),(1,1)\), the boundary has
+18 faces, but a three-edge meridian bounds a disk. This violates (ii).
+We checked both cases by the mod-two incidence matrices. These tests
+concern feasibility only.
+
+\subsection{Scope of the formal checks}
+The Lean 4.14.0 development covers finite mod-two systems, diagonal
+elimination, gluing, projective weights, the two turns and local
+completion. Lean reports no axiom dependencies for the 61 named
+declarations inspected with \texttt{\#print axioms}. In particular its gluing
+theorem uses an abstract segment relation. It assumes individual
+complexes and a common interface, then proves the required face
+intersection property. Its arithmetic checks on \texttt{PA},
+\texttt{TA} and \texttt{TB} use integer indices compared to the
+printed tables. The algebraic statements about positive weights have
+explicit hypotheses on their operations.
+
+A complete formalization would still have to connect these models to
+Euclidean polyhedra, prove the manifold and triangulation statements,
+and assemble the geometric construction and its homological interpretation
+in a proof assistant. The general existence theorem in this paper is a
+mathematical argument submitted for scrutiny.
 
 \section{Conclusion}\label{sec:conclusion}
-Under the convex planar face assumptions, the construction reduces
-geometric existence to a face count and a mod-two condition on boundary
-cycles. Its central step is the separation of two compatibility problems.
-Projective weights align the openings of consecutive parent cells.
-The weighted triangle subdivision and local completion then accommodate
-independently prescribed traces. For a strict kernel point, routing along
-matched boundary edges yields the explicit bicuboid bounds.
-
-The construction permits interior vertices and unstructured connectivity.
-It supplies neither a prescribed block layout nor a uniform lower bound
-on element quality. Reducing the number of cells while controlling
-distortion remains a separate problem.
+The construction separates the alignment of paired boundary faces from
+the local choice of compatible subdivisions in the remaining volume.
+The first task uses marked triangles and projective maps. The second
+uses weighted templates and reflection. The result gives a proposed
+geometric sufficiency proof for the topological parity conditions.
+When a strict kernel point exists, adjacent face matching and the revised
+finite lists give the explicit bound \(16\,108F\). The construction
+permits interior vertices and unstructured connectivity. A prescribed
+block layout, low cell count and controlled distortion remain separate
+objectives.
 
 \subsection*{Data and reproducibility}
-The proof through \secref{sec:assembly} is independent of code and of the
-finite lists. The source package includes the two lists, the figure sources,
-and standard-library Python checks for the small arithmetic and the lists.
-An accompanying data package contains the bicuboid input, mesh connectivity,
-exact coordinates, read-back routines, the section plot script and reports
-for the additional cases. The reports for the unexpanded cases document
-intermediate tests. Both source checks run with Python 3.11
-from its root directory.
-\begin{verbatim}
-python -B checks/verify_arithmetic.py
-python -B checks/verify_tables.py
-\end{verbatim}
-The first checks the aperture areas, the two turns and the triangle
-template. The second reads the literal index strings from
-\texttt{paper/tables.tex} and checks the orientations, intersections
-and counts in \appref{sec:cert}. To read the exported mesh and reproduce
-\figref{fig:mesh}, run the following commands inside the data package
-with NumPy and Matplotlib available.
-\begin{verbatim}
-python -B verify_exact.py
-python -B plot_section.py --output section.pdf
-\end{verbatim}
+The general proof through \secref{sec:assembly} is independent of the
+finite lists and programs. The repository snapshot accompanying this
+revision contains both sets of mesh coordinates and connectivity,
+the seven finite lists, the exact checks, the figure scripts and the
+Lean sources. The repository README gives the commands. The earlier
+23-page manuscript and its example remain separately identifiable as
+version 1.0.0. This revision is version 1.1.0.
 
 \subsection*{Preparation and review status}
-The manuscript was prepared with OpenAI's ChatGPT and Codex, including
-assistance with the mathematical construction, proof drafting, code,
-internal cross-checks and typesetting. All checks reported here are internal.
-The proposed proof awaits independent mathematical review and has not
-been certified by a proof assistant.
+The work used OpenAI's ChatGPT and Codex for mathematical exploration,
+proof drafting, programming, internal review and typesetting. Successive rounds
+of internal review contributed the alternative triangulations, interface
+tests, size estimates, export verification argument and proof revisions. The reported computations and partial formal
+checks do not constitute independent peer review or a formal proof of
+\thmref{thm:main}.

@@ -1,0 +1,19 @@
+{
+  "vtk_sha256": "4fddf9f1c7fbcacad03d08f5f6845a4502cf5db5357bea9020337f3dbba971b4",
+  "xyzw_sha256": "195e83cb0fabd87e4fa0ce5775fd5269b9f41ca509989b68495b62e37f8d572b",
+  "source_obj_sha256": "2d7c0354543ef0bbf1332efb3269fa94c9ca49952e34d0072d4921c6b3dbb772",
+  "unique_primitive_points": 169204,
+  "new_interior_points": 169192,
+  "max_integer_bits": 2454,
+  "edges": 491368,
+  "quads": 483245,
+  "hexahedra": 161080,
+  "euler_solid": 1,
+  "shell_components": 1,
+  "internal_quads_opposite": 483235,
+  "exterior_obj_quads": 10,
+  "planar_facet_incidences": 966480,
+  "strict_signed_minors": 9342640,
+  "exact_positive_bernstein_coefficients": 4349160,
+  "exact_volume_by_boundary": "4186/3"
+}

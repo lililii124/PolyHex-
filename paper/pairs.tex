@@ -72,7 +72,7 @@ interior points preserve those incidences. The resulting connectivity can
 therefore be kept fixed across all realizations admitting a strict kernel
 point.
 
-\subsection{Two explicit bounds for convex bicuboids}\label{sec:counts}
+\subsection{The original bounds for convex bicuboids}\label{sec:counts}
 
 \begin{proposition}\label{prop:bicuboid}
 Every convex polyhedron whose boundary complex is that of two cubes
@@ -84,7 +84,7 @@ No coplanarity of the four waist vertices is required.
 \begin{proof}
 We first count a construction with wholly local choices and then reduce
 the count by coordinating some weights. This quantitative argument uses
-the two finite lists in \appref{sec:cert}. Denote the fixed-mark passage
+the original two lists in \appref{sec:cert}. Denote the fixed-mark passage
 by \(\TT\) and the unshifted pyramid turn by \(\PP\).
 Choose the boundary coloring with \(a,d\) black and \(b,c\) white.
 Take \(O,s\) black. Ordered as \((a,O,b,s)\) and \((a,s,O,c)\), the
@@ -116,65 +116,174 @@ By \tabref{tab:counts}, the unconditional construction needs
 cells per pair. Five pairs give \(624\,620\) cells with fixed connectivity.
 
 \step{The residual manifold}
-To avoid all eight-piece subdivisions, consider the union of the residual
-regions, including their boundaries. Its boundary consists of the lateral
-annuli of the chains. Topologically one removes an open disk from each
-face of the original sphere, retains a collar in that face and connects
-the new circles in pairs by annuli. Indeed, each terminal frustum supplies
-a collar starting at the original face rim. The only identifications are
-along the original rim edges and vertices and along the circles of shared
-caps. This follows from the strict interior and separation checks in
-\secref{sec:geometry}. Thus the surface is embedded, and the small-sphere
-argument of \secref{sec:residual} gives the manifold property.
+The argument works for every strict kernel point in \secref{sec:star}
+and both choices of residual triangulations. Let \(R_*\) be the union
+of the closed residual regions of the parents, including the two
+ordinary tetrahedra of each pair.
+These tetrahedralizations form a simplicial complex by
+\lemref{lem:gluing}. On a shared parent triangle their traces agree on
+the seven triangles of \eqref{eq:ring} or on the whole unselected face.
+Shared coarse edges and vertices are intact.
 
-The residual manifold is connected. Each closed frustum meets it along a
-connected lateral annulus, and any two intersecting frusta have a residual
-point in common, even when they share a cap. Hence each frustum attaches
-to only one residual component, and intersecting frusta attach to the same
-component. Otherwise grouping each component with its attached frusta
-would partition the connected solid into disjoint nonempty compact sets.
+For each frustum \(H\) write \(B_H\) for its closed lateral annulus.
+Within one parent we have \(R\cap H=B_H\) by \lemref{lem:residual}.
+Across parents, the relative interior of a shared aperture cap is
+occupied on both sides, and the relative interior of an original base
+belongs to its end frustum alone. Every further residual contact with
+\(H\) is therefore on a rim, so \(R_*\cap H=B_H\).
+Two frusta in different parents can meet in a common aperture cap or
+along the common edge or vertex of their original bases. Indeed, the
+only frustum traces on parent boundaries are the terminal caps, and
+apertures lie strictly inside their selected triangles. In particular
+the two end frusta of a matched pair meet along \(ab\).
+
+Put \(S_*=\bigcup_H B_H\). To see that it is an embedded surface,
+first take a small open quadrilateral disk out of the interior of
+every face of the boundary sphere. Map each remaining face collar
+piecewise linearly onto the lateral annulus of its end frustum, fixing
+the original rim pointwise. One can use a homothetic inner quadrilateral
+and triangulate its four surrounding trapezoids as in \eqref{eq:side}.
+The collars meet exactly along the original edges and vertices, so these
+maps together embed the punctured sphere. Join its new boundary circles
+in pairs by the remaining lateral annuli in cap order. The contacts just
+proved identify only the intended rim circles in this step. Thus the
+resulting connected closed surface maps bijectively onto \(S_*\), and
+compactness gives an embedding. In particular the link at an original
+vertex is the single circle inherited from the punctured sphere. This
+argument allows the two end collars of a single path to touch and
+requires no embedded tube along that path.
+
+Every point of \(R_*\setminus S_*\) is interior to \(K\) and avoids all
+closed frusta, so it is interior to \(R_*\). Every point of \(S_*\)
+is approached by points interior to a frustum and hence outside \(R_*\).
+Thus \(\partial R_*=S_*\). Since \(R_*\) is a finite union of closed
+nondegenerate tetrahedra, it is the closure of its interior.
+Near a triangle interior of \(S_*\) exactly one side is residual
+by \lemref{lem:residual}. The link argument of \secref{sec:residual}
+now gives a polyhedral three-manifold at every boundary point.
+Finally \(S_*\) lies in one component of \(R_*\), and every frustum
+meets \(R_*\) only in that component. Since there are finitely many
+components, any others would separate \(K\) into disjoint nonempty
+compact sets. Thus \(R_*\) is connected. Paths between interior points
+can be pushed off its boundary in the local half-ball charts. A generic
+interior polygonal path avoids edges and vertices, proving connectivity
+by triangle adjacency for any conforming tetrahedralization of \(R_*\).
 
 \step{Weights on links of zero edges}
 Use only the geometry and coloring of the three- and nine-piece
-subdivisions in \lemref{lem:local}. Keep each original \(2+2\)
-tetrahedron whole. Fix all zero-edge endpoint weights first, using the
+subdivisions in \lemref{lem:local}. Every monochromatic face is interior,
+since all lateral triangles are mixed. Give it a single shared fan.
+Keep each original \(2+2\) tetrahedron whole. Fix all zero-edge endpoint weights first, using the
 lateral prescription where applicable and one elsewhere. Prescribe
-singleton weights only on the boundary of the residual manifold.
-Every interior triangle's singleton weight is still free.
+singleton weights only on the boundary of \(R_*\). Every interior
+triangle's singleton weight is still free.
 
-Form a multigraph with a vertex for each zero edge and one graph edge for
-each terminal tetrahedron joining its two opposite zero edges. The graph
-is connected, since tetrahedra sharing a triangle share its zero edge,
-and face adjacency is connected by a generic interior polygonal path.
-It contains a cycle. In the nine-piece subdivision of a \(4+0\)
-tetrahedron the six old edges and the three edges joining \(D\) to the
-other opposite-color face centers are exactly nine zero edges. The nine
-pieces give nine graph edges on these vertices. There is at least one
-such subdivision by \tabref{tab:counts}.
+Form a graph with a vertex for each zero edge and one graph edge for
+each terminal tetrahedron joining its two opposite zero edges.
+Tetrahedra sharing a triangle share its unique zero edge, so the graph
+is connected by the triangle adjacency just proved. We show that the
+presence of a cycle suffices for the weight assignment.
 
-Take a spanning tree plus one additional edge. Orient the resulting unique
-cycle cyclically and orient the remaining tree branches away from the cycle.
-Orient unused graph edges arbitrarily. Every vertex now has an incoming edge.
-For an edge directed \(e\to g\), impose \eqref{eq:exchange} only in
-the link of \(e\). In that link the vertices correspond to triangles
-incident to \(e\) and the edges to tetrahedra incident to \(e\). The link
-is a circle or an interval. An incoming graph edge omits at least one
-link equation. The remaining equations are thus on paths, including
-possible isolated vertices. On an interval the only prescribed singleton
-weights are at its two original ends, which a missing equation separates.
-On a circle there are none. Each path therefore has at most one prescribed
-value. Propagate from that value, or from one if none is prescribed, using
-the positive ratios in \eqref{eq:exchange}. Each mixed triangle has a
-unique zero edge, so these choices do not conflict between links.
+Take a spanning tree and a further edge \(uv\). Root the tree at \(u\),
+direct its edges away from the root and direct the extra edge from
+\(v\) to \(u\). Orient all other edges arbitrarily. Every vertex has
+an incoming edge. For an edge directed \(e\to g\), impose
+\eqref{eq:exchange} only in the link of \(e\). In that link the
+vertices correspond to triangles incident to \(e\) and the edges to
+tetrahedra incident to \(e\). The link is a circle or an interval.
+An incoming graph edge omits at least one link equation. The remaining
+equations are thus on paths, including possible isolated vertices.
+On an interval the only prescribed singleton weights are at its two
+original ends, which a missing equation separates. On a circle there
+are none. Each path therefore has at most one prescribed value.
+Propagate from that value, or from one if none is prescribed, using the
+positive ratios in \eqref{eq:exchange}. Each mixed triangle has a unique
+zero edge, so these choices do not conflict between links. The fillings
+now assemble by \secref{sec:assembly}.
 
-Every terminal tetrahedron now supports one exchange. The count per pair is
+For \tabref{tab:counts} a \(4+0\) tetrahedron supplies the cycle.
+Its nine-piece subdivision has nine graph edges on nine vertices,
+the six original zero edges and the three edges joining \(D\) to the
+other opposite-color face centers. Thus the graph contains a cycle.
+The count per pair is
 \begin{equation}\label{eq:small}
  332\cdot10+86(98+3\cdot132+9\cdot26)=65\,928 .
 \end{equation}
 Multiplication by five proves the bound.
 \end{proof}
 
-The two numbers are upper bounds. In particular they give no lower bound
-on how many elements are needed for a given warped waist. The proposition
-concerns embedded convex bicuboids. The question about self-intersecting
-meshes in \cite[Open Problem 2]{bee} has different hypotheses.
+\subsection{A smaller bound with the same interfaces}\label{sec:reduced}
+
+\begin{proposition}\label{prop:reduced}
+Under the boundary hypotheses of \thmref{thm:main}, suppose \(F\) is
+even and \(K\) has a strict kernel point. Then \(K\) admits a geometric
+mesh preserving \(Q\) with at most \(16\,108\,F\) hexahedra. In particular
+\(161\,080\) suffice for a convex bicuboid, even with a nonplanar waist.
+\end{proposition}
+
+\begin{proof}
+Use \secref{sec:star} and the same labels and ordered parents as in
+\secref{sec:counts}. In each pair replace both \(\PP\) lists by
+\texttt{PA}, and the two \(\TT\) lists in order by \texttt{TA} and
+\texttt{TB} from \appref{sec:cert}. These triangulate exactly the same
+residual regions with the same boundary triangles, so the proof of the
+connected manifold property and the link argument apply unchanged.
+
+In the column order of \tabref{tab:counts}, the two pyramids, first
+passage, second passage and two ordinary tetrahedra contribute
+\[
+ 2(56,26,0)+(22,3,0)+(22,3,0)+(0,2,0)=(156,60,0).
+\]
+There is no \(4+0\) tetrahedron in this count. In either copy of
+\texttt{PA} the graph of \secref{sec:counts} has a cycle through the
+following four zero edges, written with decimal vertex indices.
+\[
+ (0,4),\qquad (21,24),\qquad (4,5),\qquad (21,25).
+\]
+The first and third have black endpoints and the other two have white
+endpoints.
+Taking consecutive unions, including the last with the first, gives
+the four listed tetrahedra \texttt{04LO}, \texttt{45LO}, \texttt{54LP},
+\texttt{40LP}, respectively. All four are retained \(2+2\) tetrahedra.
+The four graph vertices stay distinct under transport and gluing since
+they are distinct edges in a single embedded parent.
+
+We can therefore choose the weights on the entire residual manifold
+and keep all \(156\) original \(2+2\) tetrahedra per pair. The \(60\)
+others split into three each. This gives \(156+3\cdot60=336\) terminal
+tetrahedra per pair and hence
+\[
+ \frac F2\bigl(10\cdot332+336\cdot86\bigr)
+ =\frac F2\cdot32\,216=16\,108\,F
+\]
+hexahedra. A convex bicuboid has a strict kernel point and \(F=10\).
+\end{proof}
+
+These counts are upper bounds. They give no lower bound on the number
+of elements needed for a warped waist. The bicuboid statements concern
+embedded convex solids. The question about self-intersecting meshes in
+\cite[Open Problem 2]{bee} has different hypotheses.
+
+\begin{corollary}[Uniform bound for subdivided cubes]\label{cor:cubes}
+Let a cube have a face-to-face boundary subdivision into an even
+number \(k\) of strictly convex planar quadrilaterals. The minimum
+number of hexahedra preserving this subdivision satisfies
+\[
+ H_{\min}\le 2Ck,\qquad H_{\min}\le 16\,108\,k,
+\]
+where \(C\) is the constant in Corollary~\ref{cor:geometric-size}.
+For \(k\le40\) these bounds are at most \(80C\) and \(644\,320\),
+respectively, independently of the vertex positions.
+\end{corollary}
+\begin{proof}
+The cube is simply connected, so the parity assumptions hold by
+Corollary~\ref{cor:simple} and its proof. Its center is a strict kernel
+point. Coning the \(2k\) boundary triangles to the center gives the first
+bound by Corollary~\ref{cor:geometric-size}. The second follows directly
+from Proposition~\ref{prop:reduced}.
+\end{proof}
+
+For this class of subdivided cubes, the uniform bound rules out the
+unboundedness conjectured immediately after Theorem~6.3 in Erickson's
+author manuscript~\cite{erickson}. It leaves open how the minimum
+varies with the geometry within these bounds.
