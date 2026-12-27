@@ -1,0 +1,26 @@
+Reusing 519 base objects. All base source hashes match v1.2.0.
+Rebuilt 7 of 7
+PolyHex.Prescribed.Pulling.exists_rule propext, Classical.choice, Quot.sound
+PolyHex.Prescribed.Pulling.pull_edge propext, Classical.choice, Quot.sound
+PolyHex.Prescribed.Pulling.Pull.inside propext, Classical.choice, Quot.sound
+PolyHex.Prescribed.Pulling.Pull.common propext, Classical.choice, Quot.sound
+PolyHex.Prescribed.Pulling.three_bases propext, Classical.choice, Quot.sound
+PolyHex.Prescribed.Pulling.quad_pull propext, Classical.choice, Quot.sound
+PolyHex.Prescribed.Pulling.of_cover propext, Classical.choice, Quot.sound
+PolyHex.Prescribed.Pulling.six propext, Classical.choice, Quot.sound
+PolyHex.Prescribed.Pulling.lattice propext, Classical.choice, Quot.sound
+PolyHex.Prescribed.Unnumbered.pulling_diagonals propext, Classical.choice, Quot.sound
+PolyHex.Prescribed.Unnumbered.six_lower propext, Classical.choice, Quot.sound
+PolyHex.Prescribed.Unnumbered.compare_minima propext, Classical.choice, Quot.sound
+PolyHex.Prescribed.Unnumbered.minimum_sizes propext, Classical.choice, Quot.sound
+PolyHex.Prescribed.Unnumbered.minimum_sandwich propext, Classical.choice, Quot.sound
+Matched CheckMinima.lean client transcript
+Replaying 7 modules
+Project modules 7
+Repeated theorem records 0
+Compiler-stage auxiliaries excluded 17
+Distinct project declarations 63
+Theorem declarations 37
+Kernel replay passed
+Transitive dependencies including roots 35936
+Axioms [Classical.choice, Quot.sound, propext]

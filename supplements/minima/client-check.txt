@@ -1,0 +1,2 @@
+'PolyHex.Prescribed.Unnumbered.displayed_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Unnumbered.rational_tet_counts' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -2,7 +2,7 @@
 
 **Geometric Hexahedral Meshing with a Prescribed Quadrilateral Boundary**
 
-[Read the 32-page manuscript](PolyHex.pdf) · [LaTeX](paper/PolyHex.tex) · [Exact meshes](evidence/README.md) · [Verification programs](checks/) · [Lean proofs](formal/README.md)
+[Read the 32-page manuscript](PolyHex.pdf) · [LaTeX](paper/PolyHex.tex) · [Minimum mesh sizes](supplements/minima/) · [Exact meshes](evidence/README.md) · [Verification programs](checks/) · [Lean proofs](formal/README.md)
 
 Can a solid be filled with convex hexahedra while keeping every prescribed boundary quadrilateral intact?
 
@@ -40,9 +40,23 @@ python -B replay_targets.py --mathlib /path/to/mathlib4 --lean lean -j 3
 
 **Review status.** The anonymous paper, including its account of the original six Lean modules, predates this formal proof. The proof and verification tools were developed with AI assistance. Independent review of the translation into Lean, mathematical context and originality remains welcome. Sections 1–9 give the general construction. Section 10 treats the worked examples separately. Section 12 describes AI assistance with the manuscript.
 
+## Minimum mesh sizes
+
+[Two-page note](supplements/minima/PolyHex-Minima.pdf) · [Lean proof](supplements/minima/MeshMinima.lean) · [Expanded statement](supplements/minima/CheckMinima.lean) · [Reproduction guide](supplements/minima/README.md#verification)
+
+Suppose the quadrangulation satisfies both conditions above and every boundary vertex has rational coordinates. Let $H_{\mathbb R}$ and $H_{\mathbb Q}$ be the minimum numbers of hexahedra with real and rational vertices, respectively. Both meshes preserve the original quadrilaterals. Let $T_{\ast}$ be the minimum number of tetrahedra when each boundary quadrilateral may be split along either diagonal, with no other boundary changes. Then
+
+$$
+\frac{T_{\ast}}{6}\ \le\ H_{\mathbb R}\ \le\ H_{\mathbb Q}\ \le\ 385\,568\,T_{\ast}.
+$$
+
+A single vertex order selects compatible diagonals across the mesh. In each cell, exactly three facets omit its least vertex. Joining that vertex to the two triangles on each of those facets gives six tetrahedra. The [manuscript's factor of twelve](paper/consequences.tex#L3-L24) covers **arbitrary preassigned diagonals**.
+
+The [combined kernel replay](supplements/minima/kernel-replay.txt) covers the 519 base modules and seven additional modules, with 8,212 theorem declarations in total. The supplement is available in this repository separately from the v1.2.0 release.
+
 ## Scope of the formal statement
 
-The additional [scope checks](CheckScope.lean) are a client of the 519-module proof library. The [recorded output](scope-checks.txt) is checked when running `replay_targets.py` in this tagged tree. The proof ZIP preserves the earlier verified snapshot of the same library.
+The additional [scope checks](CheckScope.lean) are a client of the 519-module proof library. Running `replay_targets.py` checks the [recorded output](scope-checks.txt). The v1.2.0 proof ZIP preserves the earlier verified snapshot of the same library.
 
 | Question | What the Lean declarations establish |
 | --- | --- |

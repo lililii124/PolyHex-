@@ -1,0 +1,197 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{amsmath,amsthm,kpfonts,microtype}
+\usepackage[left=25mm,right=25mm,top=27mm,bottom=26mm,headheight=23pt,headsep=8mm,footskip=13mm]{geometry}
+\usepackage{xcolor,fancyhdr,tikz}
+\usepackage[unicode,pdfencoding=auto,psdextra]{hyperref}
+\definecolor{ink}{HTML}{153653}
+\definecolor{sea}{HTML}{006862}
+\definecolor{slate}{HTML}{45586B}
+\definecolor{gold}{HTML}{AD5011}
+\definecolor{aqua}{HTML}{DDF3EF}
+\definecolor{mist}{HTML}{E6EFF7}
+\hypersetup{pdftitle={Minimum sizes of geometric meshes with a prescribed boundary},
+  pdfauthor={Anonymous},pdfsubject={PolyHex supplement on variable boundary diagonals},
+  colorlinks=true,linkcolor=ink,citecolor=sea,urlcolor=sea,pdfdisplaydoctitle=true}
+\urlstyle{same}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\sffamily\bfseries\color{ink}PolyHex}
+\rhead{\small\sffamily\color{slate}Supplement to Theorem 1\enspace / \enspace Minimum mesh sizes}
+\lfoot{\small\sffamily\color{slate}Anonymous review copy\enspace / \enspace Proof library v1.2.0}
+\rfoot{\small\sffamily\color{ink}\thepage\enspace / \enspace 2}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ink!40}\leaders\hrule height\headrulewidth\hfill}}
+\setlength{\parindent}{1.3em}
+\setlength{\emergencystretch}{1.2em}
+\linespread{1.055}
+\newcommand{\head}[1]{\par\medskip\noindent{\sffamily\large\bfseries\color{ink}#1}\par\nobreak\smallskip\noindent}
+\newcommand{\lead}[1]{\textbf{\color{sea}#1.}\enspace}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\hr}{H_{\RR}}
+\newcommand{\hq}{H_{\QQ}}
+\newcommand{\ts}{T_*}
+\newcommand{\lean}[1]{\texttt{\small #1}}
+\newcommand{\lib}[2]{\href{https://github.com/lililii124/PolyHex-/blob/v1.2.0/formal/#1.lean}{#2}}
+\begin{document}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont
+Minimum sizes of geometric meshes\\[3pt]with a prescribed boundary\par}
+\medskip
+\noindent Let \(K\subset\RR^3\) be a compact, connected, embedded polyhedral three-manifold.
+Let \(Q\) be a finite face-to-face quadrangulation of its entire boundary by strictly convex
+planar quadrilaterals. Adjacent facets may be coplanar. All meshes below are conforming,
+have support \(K\), and may use interior vertices.
+
+\head{Three minimization problems}
+For a choice \(\delta\) of one diagonal per face of \(Q\), let \(T_\delta\) be the least number
+of straight, nondegenerate tetrahedra in a tetrahedralization inducing precisely the resulting
+boundary triangles. Define
+\[
+  \ts=\min_{\delta}T_\delta .
+\]
+Let \(\hr\) and \(\hq\) be the least numbers of convex hexahedra with the face lattice of
+a cube in meshes with real and rational vertices, respectively. Both hexahedral problems
+require the original boundary complex \(Q\) exactly, including every coplanar seam.
+Only the tetrahedral comparison introduces boundary diagonals.
+
+\head{Corollary}
+Assume all vertices of \(Q\) have rational coordinates. Suppose the total number of
+quadrilaterals is even and every mod-two cycle of boundary edges that bounds a two-chain
+in \(K\) has an even number of edges. Then all three minima are attained and
+\[
+  \boxed{\displaystyle \frac{\ts}{6}\ \le\ \hr\ \le\ \hq\ \le\ 385\,568\,\ts .}
+\]
+In particular, \(\hq\le 2\,313\,408\,\hr\). The constants are uniform in the coordinates
+and the topology of \(K\). No optimality of either constant is claimed.
+
+\begin{proof}
+The fixed-boundary tetrahedralization theorem and the rational existence assertion
+of Theorem~1 give nonempty sets of attainable counts. Each set has a least element
+by well-ordering of the natural numbers.
+
+Apply the pulling lemma on the next page to a real mesh of size \(\hr\).
+It yields an admissible choice \(\delta_0\) and a conforming tetrahedralization with
+at most \(6\hr\) cells. Thus \(\ts\le T_{\delta_0}\le 6\hr\).
+Every rational mesh is a real mesh, giving \(\hr\le\hq\).
+
+Choose a minimizing real tetrahedralization of size \(\ts\).
+The \lib{RationalSlide}{same-size rationalization lemma} preserves its diagonal choices
+and tetrahedron count. The \lib{BoundaryJoint}{joint construction bound} therefore gives
+a rational hexahedral mesh with at most \(385\,568\,\ts\) cells. Taking the rational
+minimum proves the last inequality. Composing the two outer bounds gives the stated
+factor between the hexahedral minima.
+\end{proof}
+
+\noindent\lead{Rationality}The same-size rationalization step also shows that requiring
+rational tetrahedral vertices leaves every \(T_\delta\), and hence \(\ts\), unchanged.
+Whether a smallest real hexahedral mesh always has a rational counterpart of the
+same size does not follow from these bounds.
+
+\vfill
+\noindent{\small\color{slate}\textbf{Formal statement.}
+The supplemental Lean theorem \lean{Unnumbered.minimum\_sandwich} proves the displayed
+comparison using real division. The integer form is \lean{Unnumbered.minimum\_sizes}.
+Both are in \lean{MeshMinima.lean} under \lean{PolyHex.Prescribed}.\par}
+
+\newpage
+\noindent{\sffamily\bfseries\color{ink}\fontsize{18}{21}\selectfont
+A single diagonal rule for all cells\par}
+\medskip
+\noindent\lead{Pulling lemma}For the prescribed boundary \(Q\) there exists a choice
+\(\delta_0\) such that every admissible geometric hexahedral mesh with \(H\) cells admits
+a tetrahedralization inducing \(\delta_0\) with at most \(6H\) tetrahedra.
+The lemma requires neither rationality nor a visibility point for \(K\).
+
+\begin{center}
+\begin{tikzpicture}[x=0.96cm,y=0.96cm,line join=round,line cap=round,
+ edge/.style={draw=ink,line width=.85pt},diag/.style={draw=gold,line width=1.3pt},
+ ghost/.style={draw=slate,thin,dash pattern=on 2.4pt off 1.8pt}]
+ \begin{scope}[xshift=-3.65cm]
+  \coordinate (p) at (0,-.34);
+  \coordinate (a) at (1.88,-.75); \coordinate (b) at (-1.34,-.99);
+  \coordinate (c) at (0,1.78); \coordinate (ab) at (.54,-1.40);
+  \coordinate (ac) at (1.88,1.37); \coordinate (bc) at (-1.34,1.13);
+  \coordinate (q) at (.54,.72);
+  \fill[mist] (a)--(ab)--(q)--(ac)--cycle;
+  \fill[aqua] (b)--(ab)--(q)--(bc)--cycle;
+  \fill[sea!20] (c)--(bc)--(q)--(ac)--cycle;
+  \draw[edge] (c)--(ac)--(a)--(ab)--(b)--(bc)--cycle
+    (ab)--(q)--(ac) (q)--(bc);
+  \draw[ghost] (a)--(p)--(b) (p)--(c);
+  \draw[diag] (a)--(q)--(b) (c)--(q);
+  \foreach \k in {a,b,c,ab,ac,bc,q,p} \fill[ink] (\k) circle (1.5pt);
+  \node[font=\small,left=0pt,ink] at (p) {\(p\)};
+  \node[font=\small\sffamily,ink] at (.34,-1.99) {Three nonincident facets};
+ \end{scope}
+ \begin{scope}[xshift=3.52cm]
+  \coordinate (p) at (.08,1.88);
+  \coordinate (a) at (-1.86,-.84); \coordinate (b) at (.42,-1.51);
+  \coordinate (c) at (1.86,-.48); \coordinate (d) at (-.42,.19);
+  \fill[mist] (a)--(b)--(c)--cycle;
+  \fill[aqua] (a)--(c)--(d)--cycle;
+  \fill[gold!12,opacity=.8] (p)--(a)--(c)--cycle;
+  \draw[edge] (a)--(b)--(c)--(p)--(a) (p)--(b);
+  \draw[ghost] (a)--(d)--(c) (d)--(p);
+  \draw[diag] (a)--(c);
+  \foreach \k in {a,b,c,d,p} \fill[ink] (\k) circle (1.5pt);
+  \node[font=\small,above right=-2pt,ink] at (p) {\(p\)};
+  \node[font=\small\sffamily,ink] at (0,-1.99) {Two tetrahedra per facet};
+ \end{scope}
+\end{tikzpicture}
+\end{center}
+\noindent{\small\color{slate}An illustrative vertex order. The orange diagonal of each
+base separates its two triangles. Joining both to the same vertex \(p\) produces two
+tetrahedra sharing one triangular face.\par}
+
+\begin{proof}
+Fix a total order of the boundary vertices and extend it to all vertices of the mesh.
+Split each quadrilateral along the diagonal through its least vertex.
+In each hexahedron let \(p\) be the least vertex. Exactly three facets omit \(p\).
+Cone the two triangles of each such facet to \(p\). Its supporting plane excludes
+\(p\), so all six tetrahedra are nondegenerate.
+
+For an interior point \(x\), extend the ray from \(p\) through \(x\) to its last point
+in the cell. Each facet there omits \(p\), since otherwise the segment would contain
+\(x\) in the boundary. The closed cones thus cover the interior and hence the whole
+cell. A ray reaching a nonincident facet cannot continue inside the cell beyond
+that facet's supporting plane. Its base point is unique. Consequently the cones
+meet only in their common apex or over whole common faces of the base triangles.
+
+A facet through \(p\) has two edges missing \(p\). Each lies in a nonincident
+facet and remains unsplit. Coning these edges to \(p\) gives exactly the two
+triangles of that facet with diagonal through \(p\), its least vertex. Thus every
+facet inherits the same rule from either side, and lower-dimensional contacts
+are unchanged. This is the standard pulling triangulation \cite{bs, kos}.
+Restricting the order to the boundary determines \(\delta_0\) independently of the mesh.
+\end{proof}
+
+\noindent\lead{Fixed diagonals}An arbitrary preassigned \(\delta\) need not agree with
+this rule. The original argument still gives \(T_\delta\le 12\hr\) by coning all
+twelve boundary triangles of each cell to an interior point. The factor \(6\)
+above applies to \(\delta_0\) and hence to \(\ts\).
+
+\medskip
+\noindent\lead{Formal check}For vertex sets \(U,V\) of two output tetrahedra, or of a
+tetrahedron and one prescribed boundary triangle, \lean{Pull.common} proves
+\[
+   \operatorname{conv}(U)\cap\operatorname{conv}(V)=\operatorname{conv}(U\cap V).
+\]
+This identity handles contacts even at a single edge or vertex. The boundary recovery
+argument in \lean{PullSkin.lean} then verifies that the exterior triangles are precisely the
+two chosen halves of each prescribed quadrilateral.
+
+\vfill
+\begingroup\small
+\makeatletter\renewcommand\section[2]{}\makeatother
+\begin{thebibliography}{2}\setlength\itemsep{1pt}
+\bibitem{bs} M. Beck and R. Sanyal.
+\href{https://matthbeck.github.io/papers/crt.pdf\#page=198}{\emph{Combinatorial Reciprocity Theorems}}.
+2018 manuscript, \S5.7, Theorem 5.7.3.
+\bibitem{kos} F. Kohl, M. Olsen and R. Sanyal.
+\href{https://doi.org/10.1007/s00454-020-00199-8}{Unconditional reflexive polytopes}.
+\emph{Discrete Comput. Geom.} \textbf{64} (2020), 427--452.
+\end{thebibliography}
+\endgroup
+\end{document}
