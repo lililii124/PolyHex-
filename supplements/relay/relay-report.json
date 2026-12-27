@@ -1,0 +1,640 @@
+{
+  "valid": true,
+  "matched_faces": [
+    [
+      0,
+      2
+    ],
+    [
+      1,
+      8
+    ],
+    [
+      3,
+      4
+    ],
+    [
+      5,
+      9
+    ],
+    [
+      6,
+      7
+    ]
+  ],
+  "kernel": [
+    "0",
+    "0",
+    "0"
+  ],
+  "prescribed_faces": 10,
+  "oriented_boundary": true,
+  "blocks": 84,
+  "largest_block": 110,
+  "local_pair_checks": true,
+  "whole_grid_array": false,
+  "sha256_cells": "b676b014fb2dadd9e022b4f7e6cea76d78e8d26fa81404e2d374ff84106cf51d",
+  "local_pairs": 244716,
+  "local_face": 17351,
+  "local_edge": 33940,
+  "local_vertex": 18568,
+  "local_disjoint": 174857,
+  "local_queries": 252,
+  "cells": 6272,
+  "interior_faces": 18811,
+  "plane_tests": 37632,
+  "support_tests": 150528,
+  "volume": "4186/3",
+  "inter_block_pairs": 1460,
+  "vertices": 6614,
+  "block_list": [
+    {
+      "start": 0,
+      "kind": "prism",
+      "count": 54,
+      "boundary": 24,
+      "volume": "39/4"
+    },
+    {
+      "start": 54,
+      "kind": "top",
+      "count": 68,
+      "boundary": 32,
+      "volume": "65/4"
+    },
+    {
+      "start": 122,
+      "kind": "left",
+      "count": 66,
+      "boundary": 30,
+      "volume": "13/3"
+    },
+    {
+      "start": 188,
+      "kind": "right",
+      "count": 64,
+      "boundary": 30,
+      "volume": "13/3"
+    },
+    {
+      "start": 252,
+      "kind": "prism",
+      "count": 54,
+      "boundary": 24,
+      "volume": "40599/5440"
+    },
+    {
+      "start": 306,
+      "kind": "top",
+      "count": 68,
+      "boundary": 32,
+      "volume": "17199/1088"
+    },
+    {
+      "start": 374,
+      "kind": "left",
+      "count": 66,
+      "boundary": 30,
+      "volume": "91/170"
+    },
+    {
+      "start": 440,
+      "kind": "right",
+      "count": 64,
+      "boundary": 30,
+      "volume": "351/160"
+    },
+    {
+      "start": 504,
+      "kind": "pass",
+      "count": 108,
+      "boundary": 52,
+      "volume": "13/10"
+    },
+    {
+      "start": 612,
+      "kind": "turn",
+      "count": 108,
+      "boundary": 52,
+      "volume": "13/5"
+    },
+    {
+      "start": 720,
+      "kind": "transfer",
+      "count": 110,
+      "boundary": 52,
+      "volume": "13/5"
+    },
+    {
+      "start": 830,
+      "kind": "residual",
+      "count": 86,
+      "boundary": 40,
+      "volume": "13/5"
+    },
+    {
+      "start": 916,
+      "kind": "fold",
+      "count": 86,
+      "boundary": 40,
+      "volume": "13/10"
+    },
+    {
+      "start": 1002,
+      "kind": "direct",
+      "count": 64,
+      "boundary": 30,
+      "volume": "104/5"
+    },
+    {
+      "start": 1066,
+      "kind": "direct",
+      "count": 64,
+      "boundary": 30,
+      "volume": "208/5"
+    },
+    {
+      "start": 1130,
+      "kind": "direct",
+      "count": 64,
+      "boundary": 30,
+      "volume": "156/5"
+    },
+    {
+      "start": 1194,
+      "kind": "prism",
+      "count": 54,
+      "boundary": 24,
+      "volume": "273/8"
+    },
+    {
+      "start": 1248,
+      "kind": "top",
+      "count": 68,
+      "boundary": 32,
+      "volume": "455/8"
+    },
+    {
+      "start": 1316,
+      "kind": "left",
+      "count": 66,
+      "boundary": 30,
+      "volume": "91/6"
+    },
+    {
+      "start": 1382,
+      "kind": "right",
+      "count": 64,
+      "boundary": 30,
+      "volume": "91/6"
+    },
+    {
+      "start": 1446,
+      "kind": "prism",
+      "count": 54,
+      "boundary": 24,
+      "volume": "156/25"
+    },
+    {
+      "start": 1500,
+      "kind": "top",
+      "count": 68,
+      "boundary": 32,
+      "volume": "819/50"
+    },
+    {
+      "start": 1568,
+      "kind": "left",
+      "count": 66,
+      "boundary": 30,
+      "volume": "39/10"
+    },
+    {
+      "start": 1634,
+      "kind": "right",
+      "count": 64,
+      "boundary": 30,
+      "volume": "39/50"
+    },
+    {
+      "start": 1698,
+      "kind": "pass",
+      "count": 108,
+      "boundary": 52,
+      "volume": "39/20"
+    },
+    {
+      "start": 1806,
+      "kind": "turn",
+      "count": 108,
+      "boundary": 52,
+      "volume": "39/10"
+    },
+    {
+      "start": 1914,
+      "kind": "transfer",
+      "count": 110,
+      "boundary": 52,
+      "volume": "39/10"
+    },
+    {
+      "start": 2024,
+      "kind": "residual",
+      "count": 86,
+      "boundary": 40,
+      "volume": "39/10"
+    },
+    {
+      "start": 2110,
+      "kind": "fold",
+      "count": 86,
+      "boundary": 40,
+      "volume": "39/20"
+    },
+    {
+      "start": 2196,
+      "kind": "direct",
+      "count": 64,
+      "boundary": 30,
+      "volume": "351/10"
+    },
+    {
+      "start": 2260,
+      "kind": "direct",
+      "count": 64,
+      "boundary": 30,
+      "volume": "39"
+    },
+    {
+      "start": 2324,
+      "kind": "direct",
+      "count": 64,
+      "boundary": 30,
+      "volume": "39/2"
+    },
+    {
+      "start": 2388,
+      "kind": "prism",
+      "count": 54,
+      "boundary": 24,
+      "volume": "949/42"
+    },
+    {
+      "start": 2442,
+      "kind": "top",
+      "count": 68,
+      "boundary": 32,
+      "volume": "338/7"
+    },
+    {
+      "start": 2510,
+      "kind": "left",
+      "count": 66,
+      "boundary": 30,
+      "volume": "520/7"
+    },
+    {
+      "start": 2576,
+      "kind": "right",
+      "count": 64,
+      "boundary": 30,
+      "volume": "13/2"
+    },
+    {
+      "start": 2640,
+      "kind": "prism",
+      "count": 54,
+      "boundary": 24,
+      "volume": "2119/800"
+    },
+    {
+      "start": 2694,
+      "kind": "top",
+      "count": 68,
+      "boundary": 32,
+      "volume": "5187/800"
+    },
+    {
+      "start": 2762,
+      "kind": "left",
+      "count": 66,
+      "boundary": 30,
+      "volume": "819/50"
+    },
+    {
+      "start": 2828,
+      "kind": "right",
+      "count": 64,
+      "boundary": 30,
+      "volume": "39/80"
+    },
+    {
+      "start": 2892,
+      "kind": "pass",
+      "count": 108,
+      "boundary": 52,
+      "volume": "39/10"
+    },
+    {
+      "start": 3000,
+      "kind": "turn",
+      "count": 108,
+      "boundary": 52,
+      "volume": "39/5"
+    },
+    {
+      "start": 3108,
+      "kind": "transfer",
+      "count": 110,
+      "boundary": 52,
+      "volume": "39/5"
+    },
+    {
+      "start": 3218,
+      "kind": "residual",
+      "count": 86,
+      "boundary": 40,
+      "volume": "39/5"
+    },
+    {
+      "start": 3304,
+      "kind": "fold",
+      "count": 86,
+      "boundary": 40,
+      "volume": "39/10"
+    },
+    {
+      "start": 3390,
+      "kind": "direct",
+      "count": 64,
+      "boundary": 30,
+      "volume": "208/5"
+    },
+    {
+      "start": 3454,
+      "kind": "direct",
+      "count": 64,
+      "boundary": 30,
+      "volume": "104/5"
+    },
+    {
+      "start": 3518,
+      "kind": "direct",
+      "count": 64,
+      "boundary": 30,
+      "volume": "52/5"
+    },
+    {
+      "start": 3582,
+      "kind": "prism",
+      "count": 54,
+      "boundary": 24,
+      "volume": "325/12"
+    },
+    {
+      "start": 3636,
+      "kind": "top",
+      "count": 68,
+      "boundary": 32,
+      "volume": "195/4"
+    },
+    {
+      "start": 3704,
+      "kind": "left",
+      "count": 66,
+      "boundary": 30,
+      "volume": "65"
+    },
+    {
+      "start": 3770,
+      "kind": "right",
+      "count": 64,
+      "boundary": 30,
+      "volume": "65/6"
+    },
+    {
+      "start": 3834,
+      "kind": "prism",
+      "count": 54,
+      "boundary": 24,
+      "volume": "78/5"
+    },
+    {
+      "start": 3888,
+      "kind": "top",
+      "count": 68,
+      "boundary": 32,
+      "volume": "117/10"
+    },
+    {
+      "start": 3956,
+      "kind": "left",
+      "count": 66,
+      "boundary": 30,
+      "volume": "13/10"
+    },
+    {
+      "start": 4022,
+      "kind": "right",
+      "count": 64,
+      "boundary": 30,
+      "volume": "117/10"
+    },
+    {
+      "start": 4086,
+      "kind": "pass",
+      "count": 108,
+      "boundary": 52,
+      "volume": "221/40"
+    },
+    {
+      "start": 4194,
+      "kind": "turn",
+      "count": 108,
+      "boundary": 52,
+      "volume": "221/20"
+    },
+    {
+      "start": 4302,
+      "kind": "transfer",
+      "count": 110,
+      "boundary": 52,
+      "volume": "221/20"
+    },
+    {
+      "start": 4412,
+      "kind": "residual",
+      "count": 86,
+      "boundary": 40,
+      "volume": "221/20"
+    },
+    {
+      "start": 4498,
+      "kind": "fold",
+      "count": 86,
+      "boundary": 40,
+      "volume": "221/40"
+    },
+    {
+      "start": 4584,
+      "kind": "direct",
+      "count": 64,
+      "boundary": 30,
+      "volume": "221/10"
+    },
+    {
+      "start": 4648,
+      "kind": "direct",
+      "count": 64,
+      "boundary": 30,
+      "volume": "182/5"
+    },
+    {
+      "start": 4712,
+      "kind": "direct",
+      "count": 64,
+      "boundary": 30,
+      "volume": "117/2"
+    },
+    {
+      "start": 4776,
+      "kind": "prism",
+      "count": 54,
+      "boundary": 24,
+      "volume": "282/5"
+    },
+    {
+      "start": 4830,
+      "kind": "top",
+      "count": 68,
+      "boundary": 32,
+      "volume": "144/5"
+    },
+    {
+      "start": 4898,
+      "kind": "left",
+      "count": 66,
+      "boundary": 30,
+      "volume": "9/2"
+    },
+    {
+      "start": 4964,
+      "kind": "right",
+      "count": 64,
+      "boundary": 30,
+      "volume": "234/5"
+    },
+    {
+      "start": 5028,
+      "kind": "prism",
+      "count": 54,
+      "boundary": 24,
+      "volume": "8411/629"
+    },
+    {
+      "start": 5082,
+      "kind": "top",
+      "count": 68,
+      "boundary": 32,
+      "volume": "7917/629"
+    },
+    {
+      "start": 5150,
+      "kind": "left",
+      "count": 66,
+      "boundary": 30,
+      "volume": "1911/370"
+    },
+    {
+      "start": 5216,
+      "kind": "right",
+      "count": 64,
+      "boundary": 30,
+      "volume": "156/17"
+    },
+    {
+      "start": 5280,
+      "kind": "pass",
+      "count": 108,
+      "boundary": 52,
+      "volume": "117/16"
+    },
+    {
+      "start": 5388,
+      "kind": "turn",
+      "count": 108,
+      "boundary": 52,
+      "volume": "117/8"
+    },
+    {
+      "start": 5496,
+      "kind": "transfer",
+      "count": 110,
+      "boundary": 52,
+      "volume": "117/8"
+    },
+    {
+      "start": 5606,
+      "kind": "residual",
+      "count": 86,
+      "boundary": 40,
+      "volume": "117/8"
+    },
+    {
+      "start": 5692,
+      "kind": "fold",
+      "count": 86,
+      "boundary": 40,
+      "volume": "117/16"
+    },
+    {
+      "start": 5778,
+      "kind": "direct",
+      "count": 64,
+      "boundary": 30,
+      "volume": "182/5"
+    },
+    {
+      "start": 5842,
+      "kind": "pass",
+      "count": 64,
+      "boundary": 30,
+      "volume": "221/80"
+    },
+    {
+      "start": 5906,
+      "kind": "turn",
+      "count": 64,
+      "boundary": 30,
+      "volume": "221/40"
+    },
+    {
+      "start": 5970,
+      "kind": "transfer",
+      "count": 66,
+      "boundary": 30,
+      "volume": "221/40"
+    },
+    {
+      "start": 6036,
+      "kind": "residual",
+      "count": 86,
+      "boundary": 40,
+      "volume": "221/40"
+    },
+    {
+      "start": 6122,
+      "kind": "fold",
+      "count": 86,
+      "boundary": 40,
+      "volume": "221/80"
+    },
+    {
+      "start": 6208,
+      "kind": "direct",
+      "count": 64,
+      "boundary": 30,
+      "volume": "221/5"
+    }
+  ]
+}

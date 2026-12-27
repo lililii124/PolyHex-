@@ -1,0 +1,332 @@
+{
+  "valid": true,
+  "matched_faces": [
+    [
+      0,
+      4
+    ],
+    [
+      1,
+      6
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      5,
+      7
+    ],
+    [
+      8,
+      9
+    ]
+  ],
+  "kernel": [
+    "1/2",
+    "71/144",
+    "2/3"
+  ],
+  "prescribed_faces": 10,
+  "oriented_boundary": true,
+  "blocks": 40,
+  "largest_block": 68,
+  "local_pair_checks": true,
+  "whole_grid_array": false,
+  "sha256_cells": "7bdf93a68a4b3344ca8a11d2e594f124efb57ba5c67902fdaecd7bea697cfc37",
+  "local_pairs": 78700,
+  "local_face": 6980,
+  "local_edge": 12720,
+  "local_vertex": 5940,
+  "local_disjoint": 53060,
+  "local_queries": 120,
+  "cells": 2520,
+  "interior_faces": 7555,
+  "plane_tests": 15120,
+  "support_tests": 60480,
+  "volume": "1",
+  "inter_block_pairs": 575,
+  "vertices": 2684,
+  "block_list": [
+    {
+      "start": 0,
+      "kind": "prism",
+      "count": 54,
+      "boundary": 24,
+      "volume": "1/16"
+    },
+    {
+      "start": 54,
+      "kind": "top",
+      "count": 68,
+      "boundary": 32,
+      "volume": "5/48"
+    },
+    {
+      "start": 122,
+      "kind": "left",
+      "count": 66,
+      "boundary": 30,
+      "volume": "1/36"
+    },
+    {
+      "start": 188,
+      "kind": "right",
+      "count": 64,
+      "boundary": 30,
+      "volume": "1/36"
+    },
+    {
+      "start": 252,
+      "kind": "prism",
+      "count": 54,
+      "boundary": 24,
+      "volume": "3/64"
+    },
+    {
+      "start": 306,
+      "kind": "top",
+      "count": 68,
+      "boundary": 32,
+      "volume": "5/64"
+    },
+    {
+      "start": 374,
+      "kind": "left",
+      "count": 66,
+      "boundary": 30,
+      "volume": "1/48"
+    },
+    {
+      "start": 440,
+      "kind": "right",
+      "count": 64,
+      "boundary": 30,
+      "volume": "1/48"
+    },
+    {
+      "start": 504,
+      "kind": "prism",
+      "count": 54,
+      "boundary": 24,
+      "volume": "71/1536"
+    },
+    {
+      "start": 558,
+      "kind": "top",
+      "count": 68,
+      "boundary": 32,
+      "volume": "355/4608"
+    },
+    {
+      "start": 626,
+      "kind": "left",
+      "count": 66,
+      "boundary": 30,
+      "volume": "71/3456"
+    },
+    {
+      "start": 692,
+      "kind": "right",
+      "count": 64,
+      "boundary": 30,
+      "volume": "71/3456"
+    },
+    {
+      "start": 756,
+      "kind": "prism",
+      "count": 54,
+      "boundary": 24,
+      "volume": "7/1152"
+    },
+    {
+      "start": 810,
+      "kind": "top",
+      "count": 68,
+      "boundary": 32,
+      "volume": "1/128"
+    },
+    {
+      "start": 878,
+      "kind": "left",
+      "count": 66,
+      "boundary": 30,
+      "volume": "1/288"
+    },
+    {
+      "start": 944,
+      "kind": "right",
+      "count": 64,
+      "boundary": 30,
+      "volume": "1/288"
+    },
+    {
+      "start": 1008,
+      "kind": "prism",
+      "count": 54,
+      "boundary": 24,
+      "volume": "3/64"
+    },
+    {
+      "start": 1062,
+      "kind": "top",
+      "count": 68,
+      "boundary": 32,
+      "volume": "5/64"
+    },
+    {
+      "start": 1130,
+      "kind": "left",
+      "count": 66,
+      "boundary": 30,
+      "volume": "1/48"
+    },
+    {
+      "start": 1196,
+      "kind": "right",
+      "count": 64,
+      "boundary": 30,
+      "volume": "1/48"
+    },
+    {
+      "start": 1260,
+      "kind": "prism",
+      "count": 54,
+      "boundary": 24,
+      "volume": "73/1536"
+    },
+    {
+      "start": 1314,
+      "kind": "top",
+      "count": 68,
+      "boundary": 32,
+      "volume": "365/4608"
+    },
+    {
+      "start": 1382,
+      "kind": "left",
+      "count": 66,
+      "boundary": 30,
+      "volume": "73/3456"
+    },
+    {
+      "start": 1448,
+      "kind": "right",
+      "count": 64,
+      "boundary": 30,
+      "volume": "73/3456"
+    },
+    {
+      "start": 1512,
+      "kind": "prism",
+      "count": 54,
+      "boundary": 24,
+      "volume": "25/3456"
+    },
+    {
+      "start": 1566,
+      "kind": "top",
+      "count": 68,
+      "boundary": 32,
+      "volume": "13/1152"
+    },
+    {
+      "start": 1634,
+      "kind": "left",
+      "count": 66,
+      "boundary": 30,
+      "volume": "1/288"
+    },
+    {
+      "start": 1700,
+      "kind": "right",
+      "count": 64,
+      "boundary": 30,
+      "volume": "1/288"
+    },
+    {
+      "start": 1764,
+      "kind": "prism",
+      "count": 54,
+      "boundary": 24,
+      "volume": "13/2304"
+    },
+    {
+      "start": 1818,
+      "kind": "top",
+      "count": 68,
+      "boundary": 32,
+      "volume": "3/256"
+    },
+    {
+      "start": 1886,
+      "kind": "left",
+      "count": 66,
+      "boundary": 30,
+      "volume": "1/576"
+    },
+    {
+      "start": 1952,
+      "kind": "right",
+      "count": 64,
+      "boundary": 30,
+      "volume": "1/576"
+    },
+    {
+      "start": 2016,
+      "kind": "prism",
+      "count": 54,
+      "boundary": 24,
+      "volume": "1265/264384"
+    },
+    {
+      "start": 2070,
+      "kind": "top",
+      "count": 68,
+      "boundary": 32,
+      "volume": "215/22032"
+    },
+    {
+      "start": 2138,
+      "kind": "left",
+      "count": 66,
+      "boundary": 30,
+      "volume": "2/243"
+    },
+    {
+      "start": 2204,
+      "kind": "right",
+      "count": 64,
+      "boundary": 30,
+      "volume": "5/3264"
+    },
+    {
+      "start": 2268,
+      "kind": "prism",
+      "count": 54,
+      "boundary": 24,
+      "volume": "335/88128"
+    },
+    {
+      "start": 2322,
+      "kind": "top",
+      "count": 68,
+      "boundary": 32,
+      "volume": "65/7344"
+    },
+    {
+      "start": 2390,
+      "kind": "left",
+      "count": 66,
+      "boundary": 30,
+      "volume": "1/162"
+    },
+    {
+      "start": 2456,
+      "kind": "right",
+      "count": 64,
+      "boundary": 30,
+      "volume": "25/29376"
+    }
+  ]
+}

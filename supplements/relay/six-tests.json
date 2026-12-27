@@ -1,0 +1,118 @@
+{
+  "skew-inset": {
+    "product": "1",
+    "g": [
+      "11/12",
+      "11/8",
+      "11/8",
+      "11/12"
+    ],
+    "h": [
+      "1",
+      "11/9",
+      "11/9",
+      "1"
+    ],
+    "rho": [
+      "1/2",
+      "9/16",
+      "1/2",
+      "13/24"
+    ],
+    "b0": [
+      "0",
+      "11/24",
+      "11/24",
+      "0"
+    ],
+    "alpha0": [
+      "1/6",
+      "0",
+      "0",
+      "1/6"
+    ],
+    "beta0": [
+      "1/6",
+      "3/16",
+      "1/6",
+      "1/6"
+    ],
+    "eps": "9/22",
+    "alpha": [
+      "13/24",
+      "9/16",
+      "9/16",
+      "13/24"
+    ],
+    "beta": [
+      "1519/2904",
+      "9/16",
+      "1519/2904",
+      "13/24"
+    ],
+    "geometry": {
+      "valid": true,
+      "cells": 6,
+      "vertices": 16,
+      "faces": 23,
+      "interior_faces": 13,
+      "boundary_faces": 10,
+      "volume": "1",
+      "plane_tests": 36,
+      "support_tests": 144
+    },
+    "pairs": 15,
+    "status": "six"
+  },
+  "product": {
+    "product": "3/4",
+    "status": "excluded",
+    "reason": "inconsistent product of panel distances"
+  },
+  "affinity": {
+    "product": "1",
+    "status": "excluded",
+    "reason": "reciprocals are not affine on the inset"
+  },
+  "reversal": {
+    "product": "1",
+    "g": [
+      "9/5",
+      "9/10",
+      "3/5",
+      "9/20"
+    ],
+    "h": [
+      "1",
+      "36/49",
+      "12/17",
+      "9/16"
+    ],
+    "rho": [
+      "13/20",
+      "1/10",
+      "13/20",
+      "7/15"
+    ],
+    "b0": [
+      "70227/32000",
+      "15147/32000",
+      "13311/32000",
+      "0"
+    ],
+    "alpha0": [
+      "0",
+      "13/40",
+      "1/4",
+      "7/20"
+    ],
+    "beta0": [
+      "663/1600",
+      "-47/160",
+      "7/20",
+      "7/20"
+    ],
+    "status": "excluded",
+    "reason": "some intermediate edge must reverse or collapse"
+  }
+}

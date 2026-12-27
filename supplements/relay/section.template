@@ -1,0 +1,128 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PolyHex · 实际六面体截面</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.55 "Segoe UI","Microsoft YaHei",sans-serif;color:#12334a;background:#f1f5f6}
+main{max-width:1390px;margin:auto;padding:19px 30px}header,nav,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+header{padding-bottom:13px;border-bottom:1px solid #bdcfd4}header b{letter-spacing:1.6px;color:#06655e}
+h1{font-weight:650;letter-spacing:.5px;font-size:29px;margin:16px 0 3px}h2{font-size:16px;margin:0 0 9px}
+a{color:#08635f;text-decoration:none}p{color:#536b79;margin:0}small,footer{color:#506d7c;font-size:13px}
+.layout{display:grid;grid-template-columns:1fr 289px;gap:17px;margin:16px 0}
+article,aside{background:white;border:1px solid #c9d8de;border-radius:10px;overflow:hidden;min-width:0}
+article{display:flex;flex-direction:column}nav{padding:10px 14px;border-bottom:1px solid #d6e2e6}
+button,input{font:inherit;cursor:pointer;accent-color:#00716b}button{border:1px solid #bdcfd3;border-radius:5px;background:white;padding:5px 12px;color:#183c52}
+button:hover{background:#e1f5f0}button:focus-visible{outline:2px solid #db7347}
+canvas{touch-action:none;cursor:crosshair;display:block;width:100%;height:100%;position:absolute;inset:0}
+.stage{position:relative;min-height:475px;flex:1;background:#fafcfc}
+.bar{padding:10px 15px;border-top:1px solid #d6e2e6;background:#fff;font-size:13px}
+aside{padding:17px 18px}strong{font-size:28px;font-weight:600;color:#046d63;font-variant-numeric:tabular-nums}
+aside section+section{border-top:1px solid #dae5e6;margin-top:16px;padding-top:15px}
+.legend{display:flex;gap:8px;align-items:center;margin:5px 0;font-size:14px}
+i{display:inline-block;background:#41aaa2;border-radius:3px;width:14px;height:14px}code{display:block;background:#edf4f5;font-size:12px;overflow-wrap:anywhere;padding:9px;border-radius:5px;margin:9px 0}
+#pick{font-size:24px;font-weight:600;color:#153b51}
+#mini{display:block;margin-top:6px;width:100%;height:108px}footer{border-top:1px solid #cddde1;padding:11px 0}
+@media(max-width:880px){main{padding:10px 14px}.layout{grid-template-columns:1fr}.stage{min-height:420px}#mini{display:none}h1{font-size:23px}}
+</style>
+<main>
+<header><b>POLYHEX　 /　 RELAY</b><div><a href="Demo.html">三维加密演示</a>　 ·　<a href="best-report.json">逐块核验</a>　 ·　<a href="best.json">精确构造参数</a></div></header>
+<h1>5,982 个六面体如何填满扭腰双立方体</h1>
+<p>固定十张原始面，沿 z = 37/101 逐块求交。每个彩色多边形都来自一个实际六面体。</p>
+<div class="layout">
+<article>
+<nav><div><button id="fit">全图</button> <button id="minus" aria-label="缩小">−</button> <button id="plus" aria-label="放大">＋</button> <button id="detail">局部细节</button></div>
+<label><input id="lines" type="checkbox" checked> 单元边</label><small id="zoom"></small></nav>
+<div class="stage"><canvas id="canvas" aria-label="逐块重建的六面体网格实际截面"></canvas></div>
+<div class="bar row"><span>滚轮缩放　·　拖动平移　·　单击选中　·　双击放大</span><span id="xy"></span></div>
+</article>
+<aside>
+<section><h2>截面数据</h2><strong id="howmany"></strong> 个相交单元
+<p id="summary"></p><svg id="mini" viewBox="0 0 248 107"></svg>
+<small>主体线框与切面位置示意</small>
+</section>
+<section><h2>按局部构造着色</h2><div id="legend"></div></section>
+<section><h2>选中的 HEX8</h2><div id="pick">点击截面上的单元</div><small id="kind">选取后可查 8 个精确顶点</small>
+<code id="cmd">编号从 0 开始</code><button id="copy">复制坐标查询命令</button>
+</section>
+</aside></div>
+<footer><span>仅载入二维截面。极薄单元在当前缩放下可能小于一个像素，显示坐标为浮点近似。</span><span>原边界 10 面　·　精确体积 4186/3</span></footer>
+</main>
+<script>
+const D=/*DATA*/;
+const by=id=>document.getElementById(id),C=by('canvas'),ctx=C.getContext('2d'),P=D.points;
+const legend={端部:['#77b5d4','棱柱与顶部填充'],侧部:['#98d6c3','两侧四面体'],转向:['#238f8e','面间反射与转向'],折叠:['#efba79','折叠与余部'],补全:['#d78b72','三同色顶点块']};
+by('legend').innerHTML=Object.entries(legend).map(([key,[color,text]])=>'<div class="legend"><i style="background:'+color+'"></i><b>'+key+'</b> '+text+'</div>').join('');
+by('howmany').textContent=D.cells.length.toLocaleString('en-US');
+by('summary').textContent='全网 '+D.report.volume_cells.toLocaleString('en-US')+' 个六面体';
+let loX=Infinity,hiX=-Infinity,loY=Infinity,hiY=-Infinity;
+for(let [x,y] of P){loX=Math.min(loX,x);loY=Math.min(loY,y);hiX=Math.max(hiX,x);hiY=Math.max(hiY,y)}
+let par=0;
+const cells=D.cells.map(([id,...q])=>{
+ while(par+1<D.parents.length&&D.parents[par+1][0]<=id)par++;
+ let poly=new Path2D(),l=Infinity,r=-Infinity,t=-Infinity,b=Infinity;
+ for(let n=0;n<q.length;n++){
+   let [x,y]=P[q[n]];l=Math.min(l,x);r=Math.max(r,x);b=Math.min(b,y);t=Math.max(t,y);
+   if(!n)poly.moveTo(x,y);else poly.lineTo(x,y)
+ }
+ poly.closePath();
+ return {poly,q,l,r,t,b,id,par,kind:D.parents[par][1]};
+});
+let cx,cy,zoom=1,w,h,step,dpi,queued=false,chosen=null;
+function reset(){cx=(loX+hiX)/2;cy=(loY+hiY)/2;zoom=1;paint()}
+function draw(){
+ w=C.clientWidth;h=C.clientHeight;dpi=Math.min(2,devicePixelRatio||1);
+ if(C.width!==Math.round(w*dpi)||C.height!==Math.round(h*dpi)){C.width=Math.round(w*dpi);C.height=Math.round(h*dpi)}
+ step=Math.min((w-42)/(hiX-loX),(h-42)/(hiY-loY))*zoom;
+ ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,C.width,C.height);
+ ctx.setTransform(dpi*step,0,0,-dpi*step,dpi*(w*.5-cx*step),dpi*(h*.5+cy*step));
+ const hx=w*.5/step,hy=h*.5/step,lines=by('lines').checked;
+ ctx.lineJoin='round';ctx.lineWidth=(lines?Math.min(.85,.35+zoom*.03):.65)/step;
+ for(let c of cells){
+   if(c.r<cx-hx||c.l>cx+hx||c.b>cy+hy||c.t<cy-hy)continue;
+   ctx.fillStyle=legend[c.kind][0];ctx.strokeStyle=lines?'rgba(20,54,69,.67)':ctx.fillStyle;
+   ctx.fill(c.poly);ctx.stroke(c.poly)
+ }
+ ctx.strokeStyle='#14354b';ctx.lineWidth=1.5/step;
+ ctx.beginPath();for(let [a,b] of D.outer){ctx.moveTo(...P[a]);ctx.lineTo(...P[b])}ctx.stroke();
+ if(chosen){ctx.fillStyle='#fff475';ctx.fill(chosen.poly);ctx.lineWidth=2.3/step;ctx.strokeStyle='#b33138';ctx.stroke(chosen.poly)}
+ by('zoom').textContent='放大 '+zoom.toFixed(1)+' ×'
+}
+function paint(){if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;draw()})}}
+function position(e){let box=C.getBoundingClientRect();return [cx+(e.clientX-box.left-w/2)/step,cy-(e.clientY-box.top-h/2)/step]}
+function scale(k,p=[cx,cy]){let z=Math.max(1,Math.min(1024,zoom*k));cx=p[0]+(cx-p[0])*zoom/z;cy=p[1]+(cy-p[1])*zoom/z;zoom=z;paint()}
+function select(c){
+ if(!c)return;chosen=c;
+ by('pick').textContent='#'+c.id;
+ by('kind').textContent=c.kind+'　/　块 '+c.par+'　/　截面 '+c.q.length+' 边';
+ by('cmd').textContent='python -B prism.py best.json --cell '+c.id;
+ paint()
+}
+function hit(p){
+ for(let c of cells){
+  if(c.l>p[0]||c.r<p[0]||c.t<p[1]||c.b>p[1])continue;
+  let s=0,inside=true;
+  for(let i=0;i<c.q.length;i++){
+    let a=P[c.q[i]],b=P[c.q[(i+1)%c.q.length]],t=Math.sign((b[0]-a[0])*(p[1]-a[1])-(b[1]-a[1])*(p[0]-a[0]));
+    if(t&&s&&t!==s){inside=false;break}
+    if(t)s=t
+  }
+  if(inside)return c
+ }
+}
+by('copy').onclick=async()=>{if(chosen){try{await navigator.clipboard.writeText(by('cmd').textContent);by('copy').textContent='已复制';setTimeout(()=>by('copy').textContent='复制坐标查询命令',1200)}catch(e){const range=document.createRange();range.selectNodeContents(by('cmd'));window.getSelection().removeAllRanges();window.getSelection().addRange(range)}}};
+let drag;
+C.onpointerdown=e=>{drag=[e.clientX,e.clientY,cx,cy];C.setPointerCapture(e.pointerId)};
+C.onpointermove=e=>{if(drag){cx=drag[2]-(e.clientX-drag[0])/step;cy=drag[3]+(e.clientY-drag[1])/step;paint()}by('xy').textContent=position(e).map(x=>x.toFixed(4)).join(' , ')};
+C.onpointerup=e=>{if(drag&&Math.hypot(e.clientX-drag[0],e.clientY-drag[1])<4)select(hit(position(e)));drag=null};
+C.onlostpointercapture=()=>drag=null;
+C.onwheel=e=>{e.preventDefault();scale(Math.exp(-.0017*e.deltaY),position(e))};
+C.ondblclick=e=>scale(2,position(e));
+by('fit').onclick=reset;by('lines').onchange=paint;by('plus').onclick=()=>scale(2);by('minus').onclick=()=>scale(.5);
+by('detail').onclick=()=>{if(!chosen)return;cx=(chosen.l+chosen.r)/2;cy=(chosen.t+chosen.b)/2;zoom=Math.min(1024,Math.max(4,3*(hiX-loX)/(chosen.r-chosen.l)/20));paint()};
+const xy=([x,y,z])=>[124+5.15*(x+.48*y),54-5.15*(1.9*z+.34*y-.17*x)];
+let lines='';
+for(let q of D.shell)lines+='<polygon points="'+q.map(p=>xy(p).join(',')).join(' ')+'" fill="none" stroke="#7494a3" stroke-width=".9"/>';
+let center=Array.from(new Set(D.outer.flat()),i=>P[i]).sort((a,b)=>Math.atan2(a[1],a[0])-Math.atan2(b[1],b[0]));
+lines+='<polygon points="'+center.map(([x,y])=>xy([x,y,37/101]).join(',')).join(' ')+'" stroke="#047771" fill="#32ad9a" fill-opacity=".45"/>';
+by('mini').innerHTML=lines;
+reset();window.onresize=paint;
+select(hit([.55,-.41])||cells[Math.floor(cells.length/2)]);
+</script></html>

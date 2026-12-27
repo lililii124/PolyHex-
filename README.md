@@ -54,6 +54,10 @@ A single vertex order selects compatible diagonals across the mesh. In each cell
 
 The [combined kernel replay](supplements/minima/kernel-replay.txt) covers the 519 base modules and seven additional modules, with 8,212 theorem declarations in total. The supplement is available in this repository separately from the v1.2.0 release.
 
+## Supplementary constructions
+
+The [Relay supplement](supplements/relay/) gives a 5,982-cell mesh of the warped bicuboid, a [streaming verification record](supplements/relay/best-report.json), and [a proposed general bound](supplements/relay/Relay.md). The 5,982-cell minimum is restricted to a specified family of templates. The new Lean file checks counting inequalities under explicit hypotheses. The new geometric arguments remain open for review. The formal results and releases above are unchanged.
+
 ## Scope of the formal statement
 
 The additional [scope checks](CheckScope.lean) are a client of the 519-module proof library. Running `replay_targets.py` checks the [recorded output](scope-checks.txt). The v1.2.0 proof ZIP preserves the earlier verified snapshot of the same library.

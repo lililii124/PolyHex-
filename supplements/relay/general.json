@@ -1,0 +1,817 @@
+{
+  "valid": true,
+  "matched_faces": [
+    [
+      0,
+      2
+    ],
+    [
+      1,
+      6
+    ],
+    [
+      3,
+      4
+    ],
+    [
+      5,
+      9
+    ],
+    [
+      7,
+      8
+    ]
+  ],
+  "kernel": [
+    "0",
+    "0",
+    "0"
+  ],
+  "prescribed_faces": 10,
+  "oriented_boundary": true,
+  "blocks": 110,
+  "largest_block": 210,
+  "local_pair_checks": false,
+  "whole_grid_array": false,
+  "sha256_cells": "8f3c5229d8eab314e6dd247ad1e3c724679b0de39c89dd8f593a87960a7b78ca",
+  "local_queries": 330,
+  "cells": 10590,
+  "interior_faces": 31765,
+  "plane_tests": 63540,
+  "support_tests": 254160,
+  "volume": "4186/3",
+  "inter_block_pairs": 2490,
+  "vertices": 11084,
+  "block_list": [
+    {
+      "start": 0,
+      "kind": "prism",
+      "count": 54,
+      "boundary": 24,
+      "volume": "39/4"
+    },
+    {
+      "start": 54,
+      "kind": "top",
+      "count": 88,
+      "boundary": 42,
+      "volume": "65/4"
+    },
+    {
+      "start": 142,
+      "kind": "left",
+      "count": 86,
+      "boundary": 40,
+      "volume": "13/3"
+    },
+    {
+      "start": 228,
+      "kind": "right",
+      "count": 84,
+      "boundary": 40,
+      "volume": "13/3"
+    },
+    {
+      "start": 312,
+      "kind": "prism",
+      "count": 54,
+      "boundary": 24,
+      "volume": "40599/5440"
+    },
+    {
+      "start": 366,
+      "kind": "top",
+      "count": 88,
+      "boundary": 42,
+      "volume": "17199/1088"
+    },
+    {
+      "start": 454,
+      "kind": "left",
+      "count": 86,
+      "boundary": 40,
+      "volume": "91/170"
+    },
+    {
+      "start": 540,
+      "kind": "right",
+      "count": 84,
+      "boundary": 40,
+      "volume": "351/160"
+    },
+    {
+      "start": 624,
+      "kind": "pass",
+      "count": 168,
+      "boundary": 82,
+      "volume": "13/10"
+    },
+    {
+      "start": 792,
+      "kind": "turn",
+      "count": 210,
+      "boundary": 102,
+      "volume": "13/5"
+    },
+    {
+      "start": 1002,
+      "kind": "transfer",
+      "count": 170,
+      "boundary": 82,
+      "volume": "13/5"
+    },
+    {
+      "start": 1172,
+      "kind": "residual",
+      "count": 86,
+      "boundary": 40,
+      "volume": "13/5"
+    },
+    {
+      "start": 1258,
+      "kind": "fold",
+      "count": 86,
+      "boundary": 40,
+      "volume": "13/10"
+    },
+    {
+      "start": 1344,
+      "kind": "fan0",
+      "count": 86,
+      "boundary": 40,
+      "volume": "104/15"
+    },
+    {
+      "start": 1430,
+      "kind": "fan1",
+      "count": 86,
+      "boundary": 40,
+      "volume": "104/15"
+    },
+    {
+      "start": 1516,
+      "kind": "fan2",
+      "count": 86,
+      "boundary": 40,
+      "volume": "104/15"
+    },
+    {
+      "start": 1602,
+      "kind": "fan0",
+      "count": 86,
+      "boundary": 40,
+      "volume": "208/15"
+    },
+    {
+      "start": 1688,
+      "kind": "fan1",
+      "count": 86,
+      "boundary": 40,
+      "volume": "208/15"
+    },
+    {
+      "start": 1774,
+      "kind": "fan2",
+      "count": 86,
+      "boundary": 40,
+      "volume": "208/15"
+    },
+    {
+      "start": 1860,
+      "kind": "fan0",
+      "count": 86,
+      "boundary": 40,
+      "volume": "52/5"
+    },
+    {
+      "start": 1946,
+      "kind": "fan1",
+      "count": 86,
+      "boundary": 40,
+      "volume": "52/5"
+    },
+    {
+      "start": 2032,
+      "kind": "fan2",
+      "count": 86,
+      "boundary": 40,
+      "volume": "52/5"
+    },
+    {
+      "start": 2118,
+      "kind": "prism",
+      "count": 54,
+      "boundary": 24,
+      "volume": "273/8"
+    },
+    {
+      "start": 2172,
+      "kind": "top",
+      "count": 88,
+      "boundary": 42,
+      "volume": "455/8"
+    },
+    {
+      "start": 2260,
+      "kind": "left",
+      "count": 86,
+      "boundary": 40,
+      "volume": "91/6"
+    },
+    {
+      "start": 2346,
+      "kind": "right",
+      "count": 84,
+      "boundary": 40,
+      "volume": "91/6"
+    },
+    {
+      "start": 2430,
+      "kind": "prism",
+      "count": 54,
+      "boundary": 24,
+      "volume": "156/25"
+    },
+    {
+      "start": 2484,
+      "kind": "top",
+      "count": 88,
+      "boundary": 42,
+      "volume": "819/50"
+    },
+    {
+      "start": 2572,
+      "kind": "left",
+      "count": 86,
+      "boundary": 40,
+      "volume": "39/10"
+    },
+    {
+      "start": 2658,
+      "kind": "right",
+      "count": 84,
+      "boundary": 40,
+      "volume": "39/50"
+    },
+    {
+      "start": 2742,
+      "kind": "pass",
+      "count": 168,
+      "boundary": 82,
+      "volume": "39/20"
+    },
+    {
+      "start": 2910,
+      "kind": "turn",
+      "count": 210,
+      "boundary": 102,
+      "volume": "39/10"
+    },
+    {
+      "start": 3120,
+      "kind": "transfer",
+      "count": 170,
+      "boundary": 82,
+      "volume": "39/10"
+    },
+    {
+      "start": 3290,
+      "kind": "residual",
+      "count": 86,
+      "boundary": 40,
+      "volume": "39/10"
+    },
+    {
+      "start": 3376,
+      "kind": "fold",
+      "count": 86,
+      "boundary": 40,
+      "volume": "39/20"
+    },
+    {
+      "start": 3462,
+      "kind": "fan0",
+      "count": 86,
+      "boundary": 40,
+      "volume": "117/10"
+    },
+    {
+      "start": 3548,
+      "kind": "fan1",
+      "count": 86,
+      "boundary": 40,
+      "volume": "117/10"
+    },
+    {
+      "start": 3634,
+      "kind": "fan2",
+      "count": 86,
+      "boundary": 40,
+      "volume": "117/10"
+    },
+    {
+      "start": 3720,
+      "kind": "fan0",
+      "count": 86,
+      "boundary": 40,
+      "volume": "13"
+    },
+    {
+      "start": 3806,
+      "kind": "fan1",
+      "count": 86,
+      "boundary": 40,
+      "volume": "13"
+    },
+    {
+      "start": 3892,
+      "kind": "fan2",
+      "count": 86,
+      "boundary": 40,
+      "volume": "13"
+    },
+    {
+      "start": 3978,
+      "kind": "fan0",
+      "count": 86,
+      "boundary": 40,
+      "volume": "13/2"
+    },
+    {
+      "start": 4064,
+      "kind": "fan1",
+      "count": 86,
+      "boundary": 40,
+      "volume": "13/2"
+    },
+    {
+      "start": 4150,
+      "kind": "fan2",
+      "count": 86,
+      "boundary": 40,
+      "volume": "13/2"
+    },
+    {
+      "start": 4236,
+      "kind": "prism",
+      "count": 54,
+      "boundary": 24,
+      "volume": "949/42"
+    },
+    {
+      "start": 4290,
+      "kind": "top",
+      "count": 88,
+      "boundary": 42,
+      "volume": "338/7"
+    },
+    {
+      "start": 4378,
+      "kind": "left",
+      "count": 86,
+      "boundary": 40,
+      "volume": "520/7"
+    },
+    {
+      "start": 4464,
+      "kind": "right",
+      "count": 84,
+      "boundary": 40,
+      "volume": "13/2"
+    },
+    {
+      "start": 4548,
+      "kind": "prism",
+      "count": 54,
+      "boundary": 24,
+      "volume": "2119/800"
+    },
+    {
+      "start": 4602,
+      "kind": "top",
+      "count": 88,
+      "boundary": 42,
+      "volume": "5187/800"
+    },
+    {
+      "start": 4690,
+      "kind": "left",
+      "count": 86,
+      "boundary": 40,
+      "volume": "819/50"
+    },
+    {
+      "start": 4776,
+      "kind": "right",
+      "count": 84,
+      "boundary": 40,
+      "volume": "39/80"
+    },
+    {
+      "start": 4860,
+      "kind": "pass",
+      "count": 168,
+      "boundary": 82,
+      "volume": "39/10"
+    },
+    {
+      "start": 5028,
+      "kind": "turn",
+      "count": 210,
+      "boundary": 102,
+      "volume": "39/5"
+    },
+    {
+      "start": 5238,
+      "kind": "transfer",
+      "count": 170,
+      "boundary": 82,
+      "volume": "39/5"
+    },
+    {
+      "start": 5408,
+      "kind": "residual",
+      "count": 86,
+      "boundary": 40,
+      "volume": "39/5"
+    },
+    {
+      "start": 5494,
+      "kind": "fold",
+      "count": 86,
+      "boundary": 40,
+      "volume": "39/10"
+    },
+    {
+      "start": 5580,
+      "kind": "fan0",
+      "count": 86,
+      "boundary": 40,
+      "volume": "208/15"
+    },
+    {
+      "start": 5666,
+      "kind": "fan1",
+      "count": 86,
+      "boundary": 40,
+      "volume": "208/15"
+    },
+    {
+      "start": 5752,
+      "kind": "fan2",
+      "count": 86,
+      "boundary": 40,
+      "volume": "208/15"
+    },
+    {
+      "start": 5838,
+      "kind": "fan0",
+      "count": 86,
+      "boundary": 40,
+      "volume": "104/15"
+    },
+    {
+      "start": 5924,
+      "kind": "fan1",
+      "count": 86,
+      "boundary": 40,
+      "volume": "104/15"
+    },
+    {
+      "start": 6010,
+      "kind": "fan2",
+      "count": 86,
+      "boundary": 40,
+      "volume": "104/15"
+    },
+    {
+      "start": 6096,
+      "kind": "fan0",
+      "count": 86,
+      "boundary": 40,
+      "volume": "52/15"
+    },
+    {
+      "start": 6182,
+      "kind": "fan1",
+      "count": 86,
+      "boundary": 40,
+      "volume": "52/15"
+    },
+    {
+      "start": 6268,
+      "kind": "fan2",
+      "count": 86,
+      "boundary": 40,
+      "volume": "52/15"
+    },
+    {
+      "start": 6354,
+      "kind": "prism",
+      "count": 54,
+      "boundary": 24,
+      "volume": "325/12"
+    },
+    {
+      "start": 6408,
+      "kind": "top",
+      "count": 88,
+      "boundary": 42,
+      "volume": "195/4"
+    },
+    {
+      "start": 6496,
+      "kind": "left",
+      "count": 86,
+      "boundary": 40,
+      "volume": "65"
+    },
+    {
+      "start": 6582,
+      "kind": "right",
+      "count": 84,
+      "boundary": 40,
+      "volume": "65/6"
+    },
+    {
+      "start": 6666,
+      "kind": "prism",
+      "count": 54,
+      "boundary": 24,
+      "volume": "78/5"
+    },
+    {
+      "start": 6720,
+      "kind": "top",
+      "count": 88,
+      "boundary": 42,
+      "volume": "117/10"
+    },
+    {
+      "start": 6808,
+      "kind": "left",
+      "count": 86,
+      "boundary": 40,
+      "volume": "13/10"
+    },
+    {
+      "start": 6894,
+      "kind": "right",
+      "count": 84,
+      "boundary": 40,
+      "volume": "117/10"
+    },
+    {
+      "start": 6978,
+      "kind": "pass",
+      "count": 168,
+      "boundary": 82,
+      "volume": "221/40"
+    },
+    {
+      "start": 7146,
+      "kind": "turn",
+      "count": 210,
+      "boundary": 102,
+      "volume": "221/20"
+    },
+    {
+      "start": 7356,
+      "kind": "transfer",
+      "count": 170,
+      "boundary": 82,
+      "volume": "221/20"
+    },
+    {
+      "start": 7526,
+      "kind": "residual",
+      "count": 86,
+      "boundary": 40,
+      "volume": "221/20"
+    },
+    {
+      "start": 7612,
+      "kind": "fold",
+      "count": 86,
+      "boundary": 40,
+      "volume": "221/40"
+    },
+    {
+      "start": 7698,
+      "kind": "fan0",
+      "count": 86,
+      "boundary": 40,
+      "volume": "221/30"
+    },
+    {
+      "start": 7784,
+      "kind": "fan1",
+      "count": 86,
+      "boundary": 40,
+      "volume": "221/30"
+    },
+    {
+      "start": 7870,
+      "kind": "fan2",
+      "count": 86,
+      "boundary": 40,
+      "volume": "221/30"
+    },
+    {
+      "start": 7956,
+      "kind": "fan0",
+      "count": 86,
+      "boundary": 40,
+      "volume": "182/15"
+    },
+    {
+      "start": 8042,
+      "kind": "fan1",
+      "count": 86,
+      "boundary": 40,
+      "volume": "182/15"
+    },
+    {
+      "start": 8128,
+      "kind": "fan2",
+      "count": 86,
+      "boundary": 40,
+      "volume": "182/15"
+    },
+    {
+      "start": 8214,
+      "kind": "fan0",
+      "count": 86,
+      "boundary": 40,
+      "volume": "39/2"
+    },
+    {
+      "start": 8300,
+      "kind": "fan1",
+      "count": 86,
+      "boundary": 40,
+      "volume": "39/2"
+    },
+    {
+      "start": 8386,
+      "kind": "fan2",
+      "count": 86,
+      "boundary": 40,
+      "volume": "39/2"
+    },
+    {
+      "start": 8472,
+      "kind": "prism",
+      "count": 54,
+      "boundary": 24,
+      "volume": "89089/1740"
+    },
+    {
+      "start": 8526,
+      "kind": "top",
+      "count": 88,
+      "boundary": 42,
+      "volume": "17654/145"
+    },
+    {
+      "start": 8614,
+      "kind": "left",
+      "count": 86,
+      "boundary": 40,
+      "volume": "520/29"
+    },
+    {
+      "start": 8700,
+      "kind": "right",
+      "count": 84,
+      "boundary": 40,
+      "volume": "637/60"
+    },
+    {
+      "start": 8784,
+      "kind": "prism",
+      "count": 54,
+      "boundary": 24,
+      "volume": "559/100"
+    },
+    {
+      "start": 8838,
+      "kind": "top",
+      "count": 88,
+      "boundary": 42,
+      "volume": "741/50"
+    },
+    {
+      "start": 8926,
+      "kind": "left",
+      "count": 86,
+      "boundary": 40,
+      "volume": "156/25"
+    },
+    {
+      "start": 9012,
+      "kind": "right",
+      "count": 84,
+      "boundary": 40,
+      "volume": "13/20"
+    },
+    {
+      "start": 9096,
+      "kind": "pass",
+      "count": 168,
+      "boundary": 82,
+      "volume": "39/16"
+    },
+    {
+      "start": 9264,
+      "kind": "turn",
+      "count": 210,
+      "boundary": 102,
+      "volume": "39/8"
+    },
+    {
+      "start": 9474,
+      "kind": "transfer",
+      "count": 170,
+      "boundary": 82,
+      "volume": "39/8"
+    },
+    {
+      "start": 9644,
+      "kind": "residual",
+      "count": 86,
+      "boundary": 40,
+      "volume": "39/8"
+    },
+    {
+      "start": 9730,
+      "kind": "fold",
+      "count": 86,
+      "boundary": 40,
+      "volume": "39/16"
+    },
+    {
+      "start": 9816,
+      "kind": "fan0",
+      "count": 86,
+      "boundary": 40,
+      "volume": "13"
+    },
+    {
+      "start": 9902,
+      "kind": "fan1",
+      "count": 86,
+      "boundary": 40,
+      "volume": "13"
+    },
+    {
+      "start": 9988,
+      "kind": "fan2",
+      "count": 86,
+      "boundary": 40,
+      "volume": "13"
+    },
+    {
+      "start": 10074,
+      "kind": "fan0",
+      "count": 86,
+      "boundary": 40,
+      "volume": "117/10"
+    },
+    {
+      "start": 10160,
+      "kind": "fan1",
+      "count": 86,
+      "boundary": 40,
+      "volume": "117/10"
+    },
+    {
+      "start": 10246,
+      "kind": "fan2",
+      "count": 86,
+      "boundary": 40,
+      "volume": "117/10"
+    },
+    {
+      "start": 10332,
+      "kind": "fan0",
+      "count": 86,
+      "boundary": 40,
+      "volume": "26/5"
+    },
+    {
+      "start": 10418,
+      "kind": "fan1",
+      "count": 86,
+      "boundary": 40,
+      "volume": "26/5"
+    },
+    {
+      "start": 10504,
+      "kind": "fan2",
+      "count": 86,
+      "boundary": 40,
+      "volume": "26/5"
+    }
+  ]
+}

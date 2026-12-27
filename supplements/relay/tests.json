@@ -1,0 +1,498 @@
+{
+  "schedule": {
+    "matchings": 20,
+    "feasible_colored_matchings": 40,
+    "swap_colors": false,
+    "cells": 5982,
+    "pairs": [
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        8
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        5,
+        9
+      ],
+      [
+        6,
+        7
+      ]
+    ]
+  },
+  "controls": {
+    "seeds/annulus": {
+      "general": {
+        "method": "general",
+        "cells": 720990,
+        "seed_tetrahedra": 88,
+        "parents": 88,
+        "absorbed_pyramids": 12,
+        "by_bases": {
+          "0": 76,
+          "1": 12
+        },
+        "temporary_tetrahedra": 125,
+        "step": "1/128",
+        "interfaces": 213,
+        "mixed": 126,
+        "even_templates": 19,
+        "local_quads": 1844,
+        "largest_parent": 32,
+        "implicit_cells": 720990,
+        "volume": "90",
+        "prescribed_quads": 12,
+        "expanded_cells": 1,
+        "preparation": {
+          "input_vertices": 12,
+          "input_triangles": 24,
+          "method": "adaptive BSP",
+          "support_planes": 8,
+          "splitting_steps": 8,
+          "leaves": 9,
+          "solid_cells": 3,
+          "overlay_patches": 42,
+          "split_overlay_edges": 6,
+          "interior_cone_centers": 2,
+          "initial_tetrahedra": 63,
+          "initial_boundary": 48,
+          "extra_boundary_points": 12,
+          "removed_on_original_edges": 12,
+          "removed_inside_faces": 0,
+          "degrees": {
+            "4": 11,
+            "5": 1
+          },
+          "vertices": 26,
+          "tetrahedra": 88,
+          "volume": "90",
+          "smallest_tet_volume": "43/768",
+          "max_lift_bits": 8
+        },
+        "index": 5,
+        "parent": 0,
+        "sample_sha256": "46eae9ce20a76fb59ba587a4b0648e869da35f2e355b0ea7c6e4078081c7f11c"
+      },
+      "seed": {
+        "method": "seed",
+        "cells": 278250,
+        "seed_tetrahedra": 18,
+        "parents": 18,
+        "absorbed_pyramids": 12,
+        "by_bases": {
+          "0": 9,
+          "1": 6,
+          "2": 3
+        },
+        "temporary_tetrahedra": 52,
+        "step": "1/8",
+        "interfaces": 67,
+        "mixed": 52,
+        "even_templates": 7,
+        "local_quads": 648,
+        "largest_parent": 42,
+        "implicit_cells": 278250,
+        "volume": "90",
+        "prescribed_quads": 12,
+        "expanded_cells": 1,
+        "index": 5,
+        "parent": 0,
+        "sample_sha256": "9c77f02b7c77456722878994b1d1c98fbf95c21f6a62bad796dc693c518b2179"
+      }
+    },
+    "seeds/odd": {
+      "general": {
+        "method": "general",
+        "cells": 1876896,
+        "seed_tetrahedra": 266,
+        "parents": 266,
+        "absorbed_pyramids": 18,
+        "by_bases": {
+          "0": 248,
+          "1": 18
+        },
+        "temporary_tetrahedra": 315,
+        "step": "1/32768",
+        "interfaces": 581,
+        "mixed": 306,
+        "even_templates": 46,
+        "local_quads": 4860,
+        "largest_parent": 32,
+        "implicit_cells": 1876896,
+        "volume": "147/64",
+        "prescribed_quads": 18,
+        "expanded_cells": 1,
+        "preparation": {
+          "input_vertices": 22,
+          "input_triangles": 36,
+          "method": "adaptive BSP",
+          "support_planes": 18,
+          "splitting_steps": 18,
+          "leaves": 19,
+          "solid_cells": 9,
+          "overlay_patches": 90,
+          "split_overlay_edges": 24,
+          "interior_cone_centers": 5,
+          "initial_tetrahedra": 199,
+          "initial_boundary": 104,
+          "extra_boundary_points": 34,
+          "removed_on_original_edges": 22,
+          "removed_inside_faces": 12,
+          "degrees": {
+            "3": 1,
+            "4": 33
+          },
+          "vertices": 61,
+          "tetrahedra": 266,
+          "volume": "147/64",
+          "smallest_tet_volume": "1/65536",
+          "max_lift_bits": 14
+        },
+        "index": 5,
+        "parent": 0,
+        "sample_sha256": "2b33ad04059e539574ff8fa00ec6e3b1677ff4b60e69ce6a5cd76d6290907e30"
+      },
+      "seed": {
+        "method": "seed",
+        "cells": 630264,
+        "seed_tetrahedra": 54,
+        "parents": 54,
+        "absorbed_pyramids": 18,
+        "by_bases": {
+          "0": 36,
+          "1": 18
+        },
+        "temporary_tetrahedra": 108,
+        "step": "1/32",
+        "interfaces": 162,
+        "mixed": 126,
+        "even_templates": 21,
+        "local_quads": 1544,
+        "largest_parent": 32,
+        "implicit_cells": 630264,
+        "volume": "147/64",
+        "prescribed_quads": 18,
+        "expanded_cells": 1,
+        "index": 5,
+        "parent": 0,
+        "sample_sha256": "bd92fb6173d5c447ac1c346bcbf2f457264c25c7564b6ef59021f13da428530a"
+      }
+    },
+    "seeds/cavity": {
+      "general": {
+        "method": "general",
+        "cells": 2125676,
+        "seed_tetrahedra": 188,
+        "parents": 188,
+        "absorbed_pyramids": 60,
+        "by_bases": {
+          "0": 128,
+          "1": 60
+        },
+        "temporary_tetrahedra": 310,
+        "step": "1/16",
+        "interfaces": 498,
+        "mixed": 414,
+        "even_templates": 97,
+        "local_quads": 4950,
+        "largest_parent": 34,
+        "implicit_cells": 2125676,
+        "volume": "26",
+        "prescribed_quads": 60,
+        "expanded_cells": 1,
+        "preparation": {
+          "input_vertices": 64,
+          "input_triangles": 120,
+          "method": "adaptive BSP",
+          "support_planes": 12,
+          "splitting_steps": 24,
+          "leaves": 25,
+          "solid_cells": 6,
+          "overlay_patches": 132,
+          "split_overlay_edges": 8,
+          "interior_cone_centers": 4,
+          "initial_tetrahedra": 188,
+          "initial_boundary": 120,
+          "extra_boundary_points": 0,
+          "removed_on_original_edges": 0,
+          "removed_inside_faces": 0,
+          "degrees": {},
+          "vertices": 68,
+          "tetrahedra": 188,
+          "volume": "26",
+          "smallest_tet_volume": "1/12",
+          "max_lift_bits": 3
+        },
+        "index": 5,
+        "parent": 0,
+        "sample_sha256": "8a70f34f777040b48f8573a20d663f99d4e7f18d8e76caf43267e1b5d3e56d6b"
+      },
+      "seed": {
+        "method": "seed",
+        "cells": 1977404,
+        "seed_tetrahedra": 156,
+        "parents": 156,
+        "absorbed_pyramids": 60,
+        "by_bases": {
+          "0": 107,
+          "1": 39,
+          "2": 9,
+          "3": 1
+        },
+        "temporary_tetrahedra": 300,
+        "step": "1/8",
+        "interfaces": 440,
+        "mixed": 412,
+        "even_templates": 70,
+        "local_quads": 4500,
+        "largest_parent": 46,
+        "implicit_cells": 1977404,
+        "volume": "26",
+        "prescribed_quads": 60,
+        "expanded_cells": 1,
+        "index": 5,
+        "parent": 0,
+        "sample_sha256": "9dae6d11bd7d699cf56b065fe9d8f670139dd86c7a25e2a53d381dadf5a2cc90"
+      }
+    }
+  },
+  "small_meshes": {
+    "elbow": {
+      "method": "direct",
+      "rings": 0,
+      "cells": 5,
+      "vertices": 24,
+      "volume": "5",
+      "prescribed_quads": 22,
+      "checked_pairs": 10
+    },
+    "seeds/annulus": {
+      "method": "direct",
+      "rings": 0,
+      "cells": 3,
+      "vertices": 12,
+      "volume": "90",
+      "prescribed_quads": 12,
+      "checked_pairs": 3
+    },
+    "seeds/odd": {
+      "method": "direct",
+      "rings": 0,
+      "cells": 9,
+      "vertices": 22,
+      "volume": "147/64",
+      "prescribed_quads": 18,
+      "checked_pairs": 36
+    },
+    "seeds/cavity": {
+      "method": "direct",
+      "rings": 0,
+      "cells": 26,
+      "vertices": 64,
+      "volume": "26",
+      "prescribed_quads": 60,
+      "checked_pairs": 325
+    },
+    "box": {
+      "method": "direct",
+      "rings": 0,
+      "cells": 18,
+      "vertices": 48,
+      "volume": "18",
+      "prescribed_quads": 42,
+      "checked_pairs": 153
+    },
+    "tilted": {
+      "method": "direct",
+      "rings": 0,
+      "cells": 18,
+      "vertices": 48,
+      "volume": "263800/49203",
+      "prescribed_quads": 42,
+      "checked_pairs": 153
+    },
+    "ring-annulus": {
+      "method": "rings",
+      "rings": 1,
+      "cells": 8,
+      "vertices": 20,
+      "volume": "90",
+      "prescribed_quads": 16,
+      "checked_pairs": 28
+    },
+    "ring-odd": {
+      "method": "rings",
+      "rings": 2,
+      "cells": 19,
+      "vertices": 38,
+      "volume": "147/64",
+      "prescribed_quads": 26,
+      "checked_pairs": 171
+    },
+    "ring-cavity": {
+      "method": "rings",
+      "rings": 3,
+      "cells": 41,
+      "vertices": 88,
+      "volume": "26",
+      "prescribed_quads": 72,
+      "checked_pairs": 820
+    },
+    "ring-tilted": {
+      "method": "rings",
+      "rings": 3,
+      "cells": 33,
+      "vertices": 72,
+      "volume": "263800/49203",
+      "prescribed_quads": 54,
+      "checked_pairs": 528
+    },
+    "ring-single": {
+      "method": "rings",
+      "rings": 1,
+      "cells": 6,
+      "vertices": 16,
+      "volume": "256/495",
+      "prescribed_quads": 10,
+      "checked_pairs": 15
+    },
+    "ring-offset": {
+      "method": "rings",
+      "rings": 1,
+      "cells": 6,
+      "vertices": 16,
+      "volume": "256/495",
+      "prescribed_quads": 10,
+      "checked_pairs": 15
+    },
+    "ring-skew": {
+      "method": "rings",
+      "rings": 1,
+      "cells": 6,
+      "vertices": 16,
+      "volume": "1",
+      "prescribed_quads": 10,
+      "checked_pairs": 15
+    }
+  },
+  "rejections": [
+    "mod-two obstruction",
+    "strict interior kernel",
+    "locks",
+    "even nonempty",
+    "empty"
+  ],
+  "lower_bound": 14,
+  "arithmetic": {
+    "waist": 2704,
+    "face_relation_rank": 8,
+    "strict_support_checks": 320,
+    "column_exclusions": 36,
+    "cap_determinants": [
+      [
+        616,
+        -376,
+        -616,
+        376
+      ],
+      [
+        560,
+        -96,
+        -560,
+        96
+      ],
+      [
+        -616,
+        376,
+        616,
+        -376
+      ],
+      [
+        -560,
+        96,
+        560,
+        -96
+      ]
+    ],
+    "r": {
+      "steps": [
+        [
+          "5/36",
+          "-7/9"
+        ],
+        [
+          "9/2",
+          "2"
+        ],
+        [
+          "5/36",
+          "-7/9"
+        ],
+        [
+          "9/2",
+          "2"
+        ]
+      ],
+      "composition": [
+        "25/64",
+        "-39/16"
+      ],
+      "values": [
+        "-4",
+        "-4/3",
+        "-4",
+        "-4/3"
+      ]
+    },
+    "s": {
+      "steps": [
+        [
+          "9/2",
+          "2"
+        ],
+        [
+          "7/27",
+          "-8/27"
+        ],
+        [
+          "9/2",
+          "2"
+        ],
+        [
+          "7/27",
+          "-8/27"
+        ]
+      ],
+      "composition": [
+        "49/36",
+        "13/27"
+      ],
+      "values": [
+        "-4/3",
+        "-4",
+        "-4/3",
+        "-4"
+      ]
+    }
+  },
+  "finite_search": {
+    "signatures": 349,
+    "by_k": [
+      1,
+      4,
+      0,
+      36
+    ],
+    "interior_shortage": 1,
+    "recurrence": 28,
+    "matching_exclusions": 12,
+    "matching_nodes": 504
+  }
+}

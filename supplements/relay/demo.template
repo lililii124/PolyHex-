@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PolyHex · 六面体局部加密</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#172f42;background:#edf2f4;font:14px/1.55 "Segoe UI","Microsoft YaHei",sans-serif;--teal:#086e70;--line:#dce5ea;--dim:#576e7e}
+button,input,select{font:inherit;accent-color:var(--teal)}button,select{background:white;border:1px solid var(--line);border-radius:8px;padding:7px 12px;cursor:pointer;color:inherit;white-space:nowrap}
+button:hover,select:hover{background:#eff6f7;border-color:#abc9cf}button:focus-visible,canvas:focus-visible,select:focus-visible{outline:3px solid #36a8b9;outline-offset:2px}
+button.on,button.primary{background:#153a50;color:white;border-color:#153a50}button.primary:hover{background:#22516a}
+header,.flex,.row,.split,.tabs{display:flex;align-items:center;gap:10px}.split,header{justify-content:space-between}
+header{padding:14px 0 19px}.brand{font-size:22px;font-weight:700;letter-spacing:-.8px}.brand svg{width:31px;height:34px}
+.title{padding-left:16px;margin-left:6px;border-left:1px solid #cbd7de;letter-spacing:.5px;color:#425e70;font-weight:500;font-size:15px}
+main{max-width:1530px;margin:auto;padding:6px 2.7vw 12px}article{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px}
+.card{border:1px solid #d8e2e8;border-radius:17px;background:#fff;box-shadow:0 5px 18px #12394c06;overflow:hidden}
+#main{display:flex;flex-direction:column}.view{flex:1;min-height:390px;position:relative;background:radial-gradient(#c5d5df99 .7px,transparent .9px) 0 0/18px 18px,linear-gradient(145deg,#f8fbfc,#edf4f6)}
+canvas{display:block;position:absolute;width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+.toolbar{padding:13px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}.tabs{gap:3px;background:#edf2f4;border-radius:10px;padding:3px}.tabs button{border:none;background:transparent;color:#526c7c;padding:6px 11px}
+.tabs button.on{background:white;color:#132f43;box-shadow:0 1px 5px #183b5020;font-weight:600}
+.ghost{font-size:13px;display:flex;gap:4px;align-items:center}.ghost input{width:15px;height:15px}
+.caption{position:absolute;pointer-events:none;left:18px;top:13px;color:#345469;font:600 13px/1.6 "Segoe UI","Microsoft YaHei",sans-serif}
+#tools{position:absolute;bottom:14px;right:14px;display:grid;gap:5px}#tools button{padding:0;width:34px;height:34px;font-size:20px}
+.foot{background:white;padding:14px 18px;border-top:1px solid var(--line)}#plane{gap:14px}#pos{flex:1;min-width:60px;cursor:pointer}#amount{font:600 14px Consolas,monospace;min-width:86px;text-align:right}
+.note,small,footer{font-size:12px;color:var(--dim)}.note{margin:10px 0 0}footer{margin:13px 3px}.side{display:flex;flex-direction:column}
+.panel{padding:17px 19px;border-bottom:1px solid var(--line)}.panel:last-child{border:none}
+h1,h2,p{margin:0}h1{font-size:18px}h2{font-size:14px;font-weight:650}.tag{font-size:11px;font-weight:700;letter-spacing:1.2px;color:var(--teal);background:#e0f3ef;border-radius:5px;padding:3px 7px}
+.total{font:600 39px/1.2 "Segoe UI",sans-serif;letter-spacing:-1px;margin:5px 0 8px}.total span{letter-spacing:0;font-size:13px;font-weight:500;margin-left:8px;color:#587486}
+.counts{display:grid;grid-template-columns:1fr 1fr;gap:8px}strong{font-size:18px;display:block;font-variant-numeric:tabular-nums}.counts small{display:block}
+#bar{display:flex;gap:2px;border-radius:4px;overflow:hidden;height:7px;margin:11px 0 12px}.row{gap:3px;margin:5px 0}
+.layer{border:1px solid transparent;display:flex;gap:9px;align-items:center;width:100%;border-radius:7px;text-align:left;padding:6px;background:#f4f8fa}
+.layer.off{background:white;border-color:#e1e8ea;color:#7b8b94}.layer.off .dot{background:transparent!important;box-shadow:0 0 0 1px #aabec8 inset}
+.dot{width:12px;height:12px;flex-shrink:0;border-radius:4px}.layer b{font-weight:600;font-size:13px}.layer em{font-style:normal;font-size:12px;color:var(--dim)}.layer span{margin-left:auto;font-weight:600}
+.solo{border-color:transparent;font-size:12px;color:#466477;padding:7px 5px}.link{color:#007276;border:0;padding:1px;background:white;font-size:12px}
+.controls{margin-top:13px;display:flex;gap:5px}.controls button{flex:1;font-size:13px;padding:6px 5px}
+#info{margin-top:9px;font-size:13px;color:#33566a}#cmd{display:block;width:100%;margin-top:8px;border-radius:5px;border:none;background:#f2f6f8;padding:8px;color:#214a60;font:11px Consolas,monospace}
+#cmd[hidden],[hidden]{display:none!important}#status{color:var(--teal);font-size:12px}#status:before{content:"✓ ";font-weight:bold}
+@media(min-height:820px) and (min-width:840px){.view{min-height:calc(100vh - 301px)}}
+@media(max-width:970px){main{padding:5px 12px}article{grid-template-columns:minmax(0,1fr) 274px;gap:10px}.panel{padding:15px}.title{display:none}}
+@media(max-width:800px){article{grid-template-columns:1fr}.side{display:grid;grid-template-columns:1fr 1fr}.panel:last-child{grid-column:1/-1}.view{min-height:54vh}.toolbar{padding:10px}.foot{padding:12px}.tabs button{padding:6px 9px}}
+@media(max-width:555px){body{font-size:13px}header{padding:8px 0 12px}.brand{font-size:18px}.brand svg{width:24px}.brand+.flex small,.ghost span{display:none}select{padding:7px 6px;max-width:50vw}.toolbar{gap:6px}.tabs button{padding:5px 7px}#plane{gap:6px}#amount{min-width:74px;font-size:12px}.side{display:block}.view{min-height:47vh}.caption{font-size:12px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="flex brand"><svg viewBox="0 0 32 36" aria-hidden="true"><path d="M16 1 31 9 16 17 1 9Z" fill="#4eb8ac"/><path d="M1 11 15 19V35L1 27Z" fill="#1d4c64"/><path d="M17 19 31 11V27L17 35Z" fill="#128683"/><path d="M8 15V31M24 15V31M1 19 16 27 31 19" fill="none" stroke="#edf2f4" stroke-width="1.5"/></svg>PolyHex<span class="title">六面体局部加密</span></div>
+<label class="flex"><small>选择算例</small><select id="model" aria-label="选择算例"></select></label>
+</header>
+<article>
+<section class="card" id="main">
+<div class="toolbar split">
+<div class="tabs" id="modes"><button>三维剖切</button><button>平面截面</button><button>完整模型</button></div>
+<div class="flex"><label class="ghost" id="spreadLabel"><input type="checkbox" id="spread">分离<span>单元</span></label><button class="ghost" id="home">复位</button></div>
+</div>
+<div class="view">
+<canvas id="canvas" tabindex="0" aria-label="三维网格，拖动旋转，方向键微调，加减键缩放，单击选中单元"></canvas>
+<div class="caption" id="caption"></div>
+<div id="tools"><button id="plus" aria-label="放大">+</button><button id="minus" aria-label="缩小">−</button></div>
+</div>
+<div class="foot">
+<div class="flex" id="plane"><div class="tabs" id="axes"><button>X</button><button>Y</button><button>Z</button></div><input type="range" id="pos" min="1" max="999" value="568" aria-label="切面位置"><output id="amount"></output></div>
+<p class="note" id="hint"></p>
+</div>
+</section>
+<aside class="card side">
+<div class="panel">
+<div class="split"><h1 id="name"></h1><span class="tag">HEX8</span></div>
+<div class="total" id="total"></div>
+<div class="counts" id="counts"></div>
+</div>
+<div class="panel">
+<div class="split"><h2 id="layersTitle">逐圈恢复边界</h2><button id="all" class="link">全部显示</button></div>
+<div id="bar"></div><div id="layers"></div>
+<div class="controls" id="steps"><button id="prev">上一步</button><button id="play" class="primary">播放步骤</button><button id="next">下一步</button></div>
+<p class="note" id="explain"></p>
+</div>
+<div class="panel">
+<div class="split"><h2>单元检查</h2><span id="status">有理数核验通过</span></div>
+<div id="info" aria-live="polite"></div><input readonly id="cmd" hidden aria-label="复制精确坐标查询命令">
+</div>
+</aside>
+</article>
+<footer><a href="Section.html" style="color:#086e70">扭腰双立方体截面 ↗</a>　· 每步均为完整网格。按单元棱求交，截面可能包含非四边形。平面重合时取坐标较小一侧。视图使用浮点数，分离显示仅用于观察。</footer>
+</main>
+<script>
+"use strict";
+const {faces,models}=__DATA__;
+const $=id=>document.getElementById(id), cv=$("canvas"), ctx=cv.getContext("2d");
+const rgb=[[83,132,189],[18,161,160],[133,194,151],[246,179,71]], colors=rgb.map(c=>"rgb("+c+")");
+const names="XYZ", unit=[[1,0,0],[0,1,0],[0,0,1]];
+const sub=(a,b)=>a.map((x,i)=>x-b[i]),dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const mix=(a,b,t)=>a.map((x,i)=>x+t*(b[i]-x)), avg=pts=>unit.map((_,j)=>pts.reduce((a,p)=>a+p[j],0)/pts.length);
+const norm=v=>v.map(x=>x/Math.hypot(...v)), normal=p=>norm(cross(sub(p[1],p[0]),sub(p[2],p[0])));
+let sample,step=0,model,mesh,lo,hi,scale,groups,visible,axis=2,mode=0,az=.64,el=.71,zoom=1,dx=0,dy=0,cut,polys,selected=-1,hover=-1,timer=0,drawn=[],raf=0;
+function tab(id,value){[...$(id).children].forEach((b,i)=>{b.classList.toggle("on",i===value);b.setAttribute("aria-pressed",i===value)})}
+function load(){
+  stop();sample=models[+$("model").value];step=sample.frames.length-1;
+  axis=2;mode=0;$("pos").value=605;$("spread").checked=false;home();update()
+}
+function update(){
+  selected=hover=-1;model=sample.frames[step];
+
+  const pts=model.pts, pairs=new Map();
+  lo=unit.map((_,j)=>Math.min(...pts.map(p=>p[j])));hi=unit.map((_,j)=>Math.max(...pts.map(p=>p[j])));
+  scale=Math.max(...sub(hi,lo));
+  const labels=model.labels;
+  groups=[{id:0,name:step?"保留单元":"初始网格",desc:""},{id:3,name:"缩小的原格",desc:""},{id:1,name:"新增外层",desc:""}].map(g=>({...g,n:labels.filter(t=>t===g.id).length})).filter(g=>g.n);
+  mesh=model.cells.map((c,i)=>{
+    const ps=c.map(j=>pts[j]),sides=faces.map(f=>{
+      const vs=f.map(j=>c[j]),q=vs.map(j=>pts[j]),key=vs.sort((a,b)=>a-b).join(",");
+      const face={q,n:normal(q),other:-1};
+      if(pairs.has(key)){const [j,h]=pairs.get(key);face.other=j;h.other=i}
+      else pairs.set(key,[i,face]);
+      return face;
+    });
+    return {ps,sides,i,g:labels[i],center:avg(ps)};
+  });
+  $("name").textContent=sample.title;
+  $("total").innerHTML=mesh.length+"<span>个六面体</span>";
+  const metrics=[["当前顶点",pts.length],["精确体积",sample.volume]];
+  metrics.push(["当前边界面",model.boundary],["成对内面",model.pairs]);
+  $("counts").innerHTML=metrics.map(([s,v])=>"<div><small>"+s+"</small><strong>"+v+"</strong></div>").join("");
+  $("layersTitle").textContent="恢复进度　"+step+" / "+(sample.frames.length-1);
+  $("prev").disabled=!step;$("next").disabled=step+1===sample.frames.length;
+  $("explain").textContent=step?"替换 #"+model.changed+"。中心保留一格，其余五张面各生成一格。此次增加 5 格和 4 张边界面。":"程序将中心四边形和周围四张面合为一面，先填满简化实体。点击下一步恢复一圈。";
+  $("layers").replaceChildren();$("bar").replaceChildren();
+  for(const g of groups){
+    const bar=document.createElement("div");bar.style.cssText="background:"+colors[g.id]+";flex:"+g.n;$("bar").append(bar);
+    const row=document.createElement("div");row.className="row";
+    row.innerHTML='<button class="layer"><i class="dot" style="background:'+colors[g.id]+'"></i><b>'+g.name+'</b><em>'+g.desc+'</em><span>'+g.n+'</span></button>';
+    row.firstChild.onclick=()=>{stop();if(visible.has(g.id)){if(visible.size>1)visible.delete(g.id)}else visible.add(g.id);refresh()};
+    if(groups.length>1){const b=document.createElement("button");b.className="solo";b.textContent="单看";b.setAttribute("aria-label","只看"+g.name);b.onclick=()=>{stop();visible=new Set([g.id]);refresh()};row.append(b)}
+    $("layers").append(row);
+  }
+  visible=new Set(groups.map(g=>g.id));refresh()
+}
+function stop(){clearInterval(timer);timer=0;$("play").textContent="播放步骤"}
+function reset(){load()}
+function home(){zoom=1;dx=dy=0;az=[1.05,2.60,.64][axis];el=axis===2?(sample.name==="ring-annulus"?1.22:.71):.46}
+$("all").onclick=()=>{stop();visible=new Set(groups.map(g=>g.id));refresh()};
+$("prev").onclick=()=>{stop();step=Math.max(0,step-1);update()};
+$("next").onclick=()=>{stop();step=Math.min(sample.frames.length-1,step+1);update()};
+$("play").onclick=()=>{if(timer){stop();return}step=0;update();$("play").textContent="暂停";timer=setInterval(()=>{step++;update();if(step===sample.frames.length-1)stop()},1400)};
+$("home").onclick=reset;
+[...$("modes").children].forEach((b,i)=>b.onclick=()=>{mode=i;home();refresh()});
+[...$("axes").children].forEach((b,i)=>b.onclick=()=>{axis=i;home();refresh()});
+$("spread").onchange=refresh;$("pos").oninput=refresh;
+function refresh(){
+  hover=-1;tab("modes",mode);tab("axes",axis);
+  $("plane").hidden=mode===2;$("spreadLabel").hidden=mode===1;
+  $("hint").textContent=(mode===1?"拖动平移":"拖动旋转 · 按住 Shift 拖动平移")+" · 滚轮缩放 · 点击选取单元";
+  document.querySelectorAll(".layer").forEach((b,i)=>{
+    const on=visible.has(groups[i].id);b.classList.toggle("off",!on);b.setAttribute("aria-pressed",on);$("bar").children[i].style.opacity=on?1:.14;
+  });
+  const gap=$("spread").checked&&mode!==1;
+  cut=lo[axis]+(hi[axis]-lo[axis])*(+$("pos").value/1000);
+  $("amount").textContent=names[axis]+" = "+Number(cut.toFixed(4));
+  let section=0;
+  const eps=scale*1e-10,side=p=>Math.abs(p[axis]-cut)<eps?0:p[axis]-cut;
+  polys=mesh.map(cell=>{
+    if(!visible.has(cell.g)||mode!==2&&!cell.ps.some(p=>side(p)<0)) return [];
+    const out=[],rim=[];
+    function add(p){if(!rim.some(q=>Math.hypot(...sub(p,q))<eps))rim.push(p)}
+    for(const f of cell.sides){
+      const q=f.q,part=[];
+      if(mode!==2){
+        for(let i=0;i<4;i++){
+          const a=q[i],b=q[(i+1)%4],x=side(a),y=side(b);
+          if(x<=0)part.push(a);
+          if(x===0)add(a);
+          if(x*y<0){const p=mix(a,b,x/(x-y));part.push(p);add(p)}
+        }
+        if(part.length<3||part.every(p=>side(p)===0))continue;
+      }
+      if(mode!==1&&(gap||f.other<0||!visible.has(mesh[f.other].g)))out.push({q:mode===2?q:part,n:f.n});
+    }
+    if(rim.length>=3){
+      const a=(axis+1)%3,b=(axis+2)%3,o=avg(rim),angle=p=>Math.atan2(p[b]-o[b],p[a]-o[a]);
+      rim.sort((p,q)=>angle(p)-angle(q));
+      out.push({q:rim,n:unit[axis],cap:true});section++;
+    }
+    if(gap&&out.length){const o=avg(out.flatMap(f=>f.q));for(const f of out)f.q=f.q.map(p=>mix(o,p,.89))}
+    return out;
+  });
+  $("caption").textContent=mode===2?"已启用 "+groups.reduce((n,g)=>n+(visible.has(g.id)?g.n:0),0)+" 个单元":"截面穿过 "+section+" 个单元";
+  if(selected>=0&&!polys[selected].length)selected=-1;
+  info();request();
+}
+function info(){
+  const c=mesh[selected],cmd=$("cmd");
+  $("info").textContent=c?"HEX8 #"+c.i+"　"+groups.find(g=>g.id===c.g).name+(step===sample.frames.length-1?"　点击下方命令即可全选。":""):"点击模型查看单元编号和所属区域。";
+  cmd.hidden=!(c&&step===sample.frames.length-1);if(!cmd.hidden)cmd.value="python -B auto.py "+sample.name+".json --cell "+c.i;
+}
+$("cmd").onclick=()=>$("cmd").select();
+// Order cells back to front across their actual shared faces.
+function order(eye){
+  if(mode===1)return mesh;
+  const d=mesh.map(c=>dot(c.center,eye)),inc=mesh.map(()=>0),adj=mesh.map(()=>[]);
+  for(const c of mesh)for(const f of c.sides)if(f.other>c.i){
+    const v=dot(f.n,eye);if(Math.abs(v)<1e-10)continue;
+    const [a,b]=v>0?[c.i,f.other]:[f.other,c.i];inc[b]++;adj[a].push(b);
+  }
+  const q=mesh.filter(c=>!inc[c.i]).map(c=>c.i),result=[];
+  while(result.length<mesh.length){
+    if(!q.length)q.push(mesh.reduce((j,c)=>inc[c.i]>0&&(j<0||d[c.i]<d[j])?c.i:j,-1));
+    q.sort((a,b)=>d[b]-d[a]);
+    const i=q.pop();inc[i]=-1;result.push(mesh[i]);
+    for(const j of adj[i])if(--inc[j]===0)q.push(j);
+  }
+  return result;
+}
+function request(){if(!raf)raf=requestAnimationFrame(draw)}
+function draw(){
+  raf=0;const w=cv.clientWidth,h=cv.clientHeight,r=Math.min(devicePixelRatio||1,2);
+  if(!w||!h)return;
+  if(cv.width!==Math.round(w*r)||cv.height!==Math.round(h*r)){cv.width=Math.round(w*r);cv.height=Math.round(h*r)}
+  ctx.setTransform(r,0,0,r,0,0);ctx.clearRect(0,0,w,h);
+  const sa=Math.sin(az),ca=Math.cos(az),se=Math.sin(el),ce=Math.cos(el);
+  const right=mode===1?unit[(axis+1)%3]:[ca,sa,0],up=mode===1?unit[(axis+2)%3]:[-sa*se,ca*se,ce],eye=cross(right,up);
+  const raw=p=>[dot(p,right),-dot(p,up)];
+  const ext=mode===2?model.pts:polys.flat().flatMap(f=>f.q);
+  const xy=(ext.length?ext:model.pts).map(raw),xs=xy.map(p=>p[0]),ys=xy.map(p=>p[1]);
+  const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+  const k=zoom*Math.min(.83*w/Math.max(x1-x0,scale*.33),.81*h/Math.max(y1-y0,scale*.33));
+  const project=p=>[w/2+dx+k*(dot(p,right)-(x0+x1)/2),h/2+9+dy+k*(-dot(p,up)-(y0+y1)/2)];
+  ctx.lineJoin="round";drawn=[];
+  for(const c of order(eye))for(const f of polys[c.i]){
+    if(dot(f.n,eye)<1e-9)continue;
+    const path=new Path2D();f.q.forEach((p,j)=>path[j?"lineTo":"moveTo"](...project(p)));path.closePath();
+    const light=f.cap?1:.81+.17*dot(f.n,up)+.11*dot(f.n,eye)-.09*dot(f.n,right);
+    const color=rgb[c.g].map(t=>Math.round(t*light));
+    ctx.fillStyle=c.i===selected?"#f4684a":c.i===hover?"#ffe09d":"rgb("+color+")";
+    ctx.fill(path);ctx.strokeStyle=c.i===selected?"#8b3d24":"#17384ad9";
+    ctx.lineWidth=c.i===selected?1.8:mode===1?1.1:.95;ctx.stroke(path);
+    drawn.push({path,i:c.i});
+  }
+  ctx.save();ctx.translate(53,h-51);ctx.font="bold 12px sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";
+  unit.forEach((a,i)=>{
+    const [x,y]=raw(a);if(Math.hypot(x,y)<.12)return;
+    ctx.strokeStyle=ctx.fillStyle=["#bd543a","#117457","#2b6299"][i];ctx.lineWidth=2.3;
+    ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(27*x,27*y);ctx.stroke();ctx.fillText(names[i],39*x,39*y);
+  });ctx.restore();
+  if(!drawn.length){ctx.textAlign="center";ctx.fillStyle="#576e7e";ctx.font="14px sans-serif";ctx.fillText("当前位置未切到所选层，请移动切面。",w/2,h/2);ctx.textAlign="start"}
+}
+function pick(e){
+  const a=cv.getBoundingClientRect(),x=(e.clientX-a.left)*cv.width/a.width,y=(e.clientY-a.top)*cv.height/a.height;
+  for(let j=drawn.length-1;j>=0;j--)if(ctx.isPointInPath(drawn[j].path,x,y))return drawn[j].i;
+  return -1;
+}
+let drag=null;
+function rotate(x,y){az-=x*.009;el=Math.max(-1.55,Math.min(1.55,el+y*.009));request()}
+function magnify(f){zoom=Math.max(.4,Math.min(10,zoom*f));request()}
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,0,e.shiftKey||mode===1||e.button===2];hover=-1};
+cv.onpointermove=e=>{
+  if(!drag){const i=pick(e);if(i!==hover){hover=i;request()}return}
+  const x=e.clientX-drag[0],y=e.clientY-drag[1];drag[0]+=x;drag[1]+=y;drag[2]+=Math.abs(x)+Math.abs(y);
+  if(drag[3]){dx+=x;dy+=y;request()}else rotate(x,y);
+};
+cv.onpointerup=e=>{if(drag&&drag[2]<4){selected=pick(e);info();request()}drag=null};
+cv.onpointercancel=()=>{drag=null};cv.onpointerleave=()=>{hover=-1;request()};cv.oncontextmenu=e=>e.preventDefault();
+cv.addEventListener("wheel",e=>{e.preventDefault();magnify(Math.exp(-e.deltaY*.0012))},{passive:false});
+cv.onkeydown=e=>{const d={ArrowLeft:[-8,0],ArrowRight:[8,0],ArrowUp:[0,-8],ArrowDown:[0,8]}[e.key];
+  if(d){e.preventDefault();if(mode===1){dx+=d[0];dy+=d[1];request()}else rotate(...d)}
+  if(e.key==="+"||e.key==="=")magnify(1.15);if(e.key==="-")magnify(.87);if(e.key==="0")reset()};
+$("plus").onclick=()=>magnify(1.2);$("minus").onclick=()=>magnify(1/1.2);
+models.forEach((m,i)=>$("model").add(new Option(m.title+" · "+m.frames.at(-1).cells.length+" 格",i)));$("model").onchange=load;
+$("model").value=String(models.findIndex(m=>m.name==="ring-skew"));
+new ResizeObserver(request).observe(cv);load();
+</script>
+</body>
+</html>

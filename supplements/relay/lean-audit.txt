@@ -1,0 +1,11 @@
+'PolyHex.PrismCounts.bothColours' depends on axioms: [propext, Quot.sound]
+'PolyHex.PrismCounts.twoColourBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.PrismCounts.templateCounts' does not depend on any axioms
+'PolyHex.PrismCounts.half' depends on axioms: [propext, Quot.sound]
+'PolyHex.PrismCounts.relayPairs' depends on axioms: [propext, Quot.sound]
+'PolyHex.PrismCounts.relayBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.PrismCounts.contents' does not depend on any axioms
+'PolyHex.PrismCounts.perStar' depends on axioms: [propext, Quot.sound]
+'PolyHex.PrismCounts.rings' depends on axioms: [propext, Quot.sound]
+'PolyHex.PrismCounts.maxFaces' depends on axioms: [propext, Quot.sound]
+'PolyHex.PrismCounts.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
