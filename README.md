@@ -40,6 +40,19 @@ python -B replay_targets.py --mathlib /path/to/mathlib4 --lean lean -j 3
 
 **Review status.** The anonymous paper, including its account of the original six Lean modules, predates this formal proof. The proof and verification tools were developed with AI assistance. Independent review of the translation into Lean, mathematical context and originality remains welcome. Sections 1–9 give the general construction. Section 10 treats the worked examples separately. Section 12 describes AI assistance with the manuscript.
 
+## Scope of the formal statement
+
+The additional [scope checks](CheckScope.lean) are a client of the 519-module proof library. The [recorded output](scope-checks.txt) is checked when running `replay_targets.py` in this tagged tree. The proof ZIP preserves the earlier verified snapshot of the same library.
+
+| Question | What the Lean declarations establish |
+| --- | --- |
+| Is a special tetrahedralization supplied? | [Every diagonal assignment](CheckScope.lean#L16) admits a conforming triangulation from the domain and surface alone. [The construction](formal/BoundaryStart.lean#L62) starts from a refinement and removes extra boundary vertices. The parameter T occurs in the size comparison. |
+| Which solids are covered? | [Domain](formal/Prescribed.lean#L54) and [Surface](formal/BoundaryPolyhedral.lean#L26) allow nonconvex solids, handles, cavities and several boundary components. K itself is connected. Each boundary edge has two incident faces, as required of a closed surface quadrangulation. |
+| Can there be gaps or overlapping cells? | [The explicit criterion](CheckScope.lean#L45) states equality of K and the union of the closed cells. For distinct cells A and D, the interior of A is disjoint from all of D. A nonempty intersection must be one whole face of both cells. |
+| Are coplanar seams preserved? | [Boundary vertices, edges and facets](formal/BoundaryFiniteSkin.lean#L57) are preserved as geometric sets. A prescribed edge cannot acquire a vertex in its relative interior, even if the incident facets are coplanar. |
+
+The [cycle test](formal/BoundaryCycleClass.lean) ranges over the entire boundary, so a single cycle may use edges on different components. The [homology formulation](formal/HomologyTheorem.lean) uses the kernel of the first singular boundary map modulo the image of the second over the two-element field.
+
 ## Version records
 
 | Release | Record | Contents |

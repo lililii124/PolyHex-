@@ -35,7 +35,8 @@ def verify_manifest():
         require(f.is_relative_to(BASE) and path not in files, path)
         require(sha256(f.read_bytes()).hexdigest() == digest, path)
         files.add(path)
-    for path in ("KernelReplay.lean", "CheckTargets.lean", "formal/audit.py",
+    for path in ("KernelReplay.lean", "CheckTargets.lean", "CheckScope.lean",
+                 "scope-checks.txt", "formal/audit.py",
                  "formal/audit-report.json", "kernel-replay.txt", "lean-targets.txt"):
         require(path in files, path)
     print("Verified", len(files), "manifest entries", flush=True)
@@ -123,6 +124,7 @@ def main():
             print("Matched", transcript, flush=True)
 
         run("CheckTargets.lean", ["CheckTargets.lean"], "lean-targets.txt", env)
+        run("CheckScope.lean", ["CheckScope.lean"], "scope-checks.txt", env)
         ordered = TopologicalSorter({n: sorted(graph[n]) for n in sorted(graph)}).static_order()
         (src / "modules.txt").write_text("".join(n + "\n" for n in ordered),
                                          encoding="utf-8")
