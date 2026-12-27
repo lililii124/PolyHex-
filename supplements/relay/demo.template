@@ -81,7 +81,7 @@ h1,h2,p{margin:0}h1{font-size:18px}h2{font-size:14px;font-weight:650}.tag{font-s
 </div>
 </aside>
 </article>
-<footer><a href="Section.html" style="color:#086e70">扭腰双立方体截面 ↗</a>　· 每步均为完整网格。按单元棱求交，截面可能包含非四边形。平面重合时取坐标较小一侧。视图使用浮点数，分离显示仅用于观察。</footer>
+<footer><a href="Axis.html" style="color:#086e70">扭腰双立方体截面 ↗</a>　· 每步均为完整网格。按单元棱求交，截面可能包含非四边形。平面重合时取坐标较小一侧。视图使用浮点数，分离显示仅用于观察。</footer>
 </main>
 <script>
 "use strict";

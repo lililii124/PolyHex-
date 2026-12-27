@@ -1,6 +1,6 @@
 # From a relative triangulation to one star-shaped region per tetrahedron
 
-[Relay.md](Relay.md) retains this construction through the local boundary count and replaces the final star filling. The current code implements the improved factor. The estimates below record the original proof for comparison.
+[Relay.md](Relay.md) retains this construction through the local boundary count and replaces the final star filling. The current code builds on Relay with [axial fillings](Axis.md) and the [unit-weight comparison](Pure.md). The estimates below record the original proof for comparison.
 
 **Status.** A mathematical argument for review. [PrismCounts.lean](PrismCounts.lean) checks the arithmetic from the local profiles and the two schedule totals. The geometry and the interface construction below are outside that file.
 

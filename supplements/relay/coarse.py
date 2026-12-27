@@ -9,7 +9,7 @@ from itertools import combinations
 from pathlib import Path
 import argparse, json
 
-import tiles, relay
+import tiles, axis
 from prism import avg, base_weights, need, orient, cross, sub
 
 
@@ -274,6 +274,10 @@ def assemble(data, inspect=None):
     pending = {}
     total = 0
     implicit_total = 0
+    frequencies = Counter()
+    pure_count = 0
+    discount = 0
+    marked = set(diags)
     max_faces = 0
     volume = Q(0)
     for i, center in enumerate(kernels):
@@ -295,7 +299,15 @@ def assemble(data, inspect=None):
             else:
                 pending[key] = seq
             boundary.append([nodes.setdefault(v, len(nodes)) for v in seq])
-        item = relay.local(dict(points=list(nodes), boundary=boundary, kernel=center))
+        item = axis.local(dict(points=list(nodes), boundary=boundary, kernel=center))
+        frequencies[item["axis"]] += 1
+        if all(p[tuple(sorted(e))] == 0 for e in combinations(tets[i], 2)):
+            pure_count += 1
+            d = sum(tuple(sorted(e)) in marked for e in combinations(tets[i], 2))
+            t = sum(f in flips for f in shells[i])
+            need(t <= 4 and len(loops) == 12 + 6 * d + 3 * t, "monochromatic signature")
+            need(item["_cells"] <= 164 * len(loops) + 3156 * t, "unit schedule bound")
+            discount += max(0, 6 * d - 27)
         implicit_total += item["_cells"]
         if inspect:
             inspect(i, item)
@@ -305,7 +317,9 @@ def assemble(data, inspect=None):
     )
     need(volume == 6 * vol, "volume mismatch")
     need(total == cost(flips) and total <= 54 * T - 5 * F, "budget")
-    need(2 * implicit_total + 7595 * F <= 81854 * T, "two-colour budget")
+    need(total <= 45 * T + discount + F, "discounted incidence budget")
+    need(implicit_total + 516 * T <= 607 * (total - discount), "forest budget")
+    need(implicit_total <= 26799 * T + 607 * F, "uniform budget")
     return dict(
         seed_tetrahedra=T,
         parents=T,
@@ -319,6 +333,8 @@ def assemble(data, inspect=None):
         local_quads=total,
         largest_parent=max_faces,
         implicit_cells=implicit_total,
+        weighting=dict(sorted(frequencies.items())),
+        monochromatic=pure_count,
         volume=str(vol),
         prescribed_quads=F,
         expanded_cells=0,

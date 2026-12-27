@@ -187,6 +187,75 @@ theorem twoColourBudget (ps : List Profile) (F A B m H : Nat)
   have old := (budget ps F A B count schedules).1
   omega
 
+/- The compact construction. Geometry and the combinatorial interpretation
+   of these inequalities are in Axis.md, Weld.md, Rank.md and Pure.md. -/
+
+theorem compactTemplates :
+    10 + (68 + 66 - (4*10+4)) + 64 = 164 ∧
+    10 + (68 + 64 - (4*10+2)) + 138 = 164 + 74 ∧
+    reflect (16+10+3*5) 6 + 102 + 80 + 110 = 462 ∧
+    486 + 3*64 - (4*10+4) = 634 ∧
+    328 + 634 + 2*172 + 74 = 1380 ∧
+    5 * (328+462) + 74 = 4024 := by decide
+
+theorem higherRank (m a b i L r s : Nat)
+    (vertices : a+b+i = 2*m+2) (slots : 2*i+L ≤ 2*m) (trivalent : 8 ≤ 3*L)
+    (forestA : a ≤ 2*r) (forestB : b ≤ 2*s) :
+    m+4 ≤ 4*max r s := by omega
+
+/-- r forest edges and u other edges. At most j first-row repairs. -/
+theorem compactForest (m r u j H : Nat) (rank : m+4 ≤ 4*r)
+    (edges : r+u = m) (stationary : 2*j ≤ m)
+    (costs : H ≤ (328+462)*r + (328+634+2*172)*u + 74*j) :
+    H + 516 ≤ 1214*m := by omega
+
+def credit : Profile → Nat
+  | .pure d _ => 6*d-27
+  | _ => 0
+
+/-- At most three exceptional matched pairs per switched triangle. -/
+theorem pureSaving (d t m bad H : Nat) (hd : d ≤ 6) (ht : t ≤ 4)
+    (size : 2*m = 3*(4+2*d)+3*t) (exceptions : bad ≤ 3*t)
+    (v : H ≤ 328*m + 1052*bad) (w : H + 516 ≤ 1214*m) :
+    H + 516 + 607*credit (.pure d hd) ≤ 607*(2*m) := by
+  simp only [credit]
+  omega
+
+theorem profileCredit (p : Profile) :
+    2 * initial p + increment p ≤ 90 + 2 * credit p := by
+  cases p <;> simp [initial, increment, credit] <;> omega
+
+theorem sumCredit (ps : List Profile) :
+    2 * total initial ps + total increment ps ≤
+      90 * ps.length + 2 * total credit ps := by
+  induction ps with
+  | nil => simp [total]
+  | cons p ps ih =>
+    simp only [total, List.length_cons]
+    have h := profileCredit p
+    omega
+
+theorem axisBudget (ps : List Profile) (F A B H : Nat)
+    (schedules : A+B = 2*(F+total initial ps) + total increment ps)
+    (stars : H + 516*ps.length + 607*total credit ps ≤ 607*min A B) :
+    H ≤ 26799*ps.length + 607*F := by
+  have h := sumCredit ps
+  omega
+
+theorem axisUniform (ps : List Profile) (F A B H : Nat)
+    (schedules : A+B = 2*(F+total initial ps) + total increment ps)
+    (stars : H + 516*ps.length + 607*total credit ps ≤ 607*min A B)
+    (surface : 2*F ≤ 3*ps.length) :
+    2*H ≤ 55419*ps.length := by
+  have h := axisBudget ps F A B H schedules stars
+  omega
+
+#print axioms compactTemplates
+#print axioms higherRank
+#print axioms compactForest
+#print axioms pureSaving
+#print axioms axisBudget
+#print axioms axisUniform
 #print axioms bothColours
 #print axioms twoColourBudget
 #print axioms templateCounts

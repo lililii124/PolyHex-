@@ -3,6 +3,9 @@
   "base": 5910,
   "minimum_extra": 72,
   "family_lower_bound": 5982,
+  "axis_base": 3950,
+  "axis_minimum_extra": 74,
+  "axis_family_lower_bound": 4024,
   "trials": [
     {
       "pairs": [

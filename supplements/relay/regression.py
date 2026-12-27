@@ -1,6 +1,6 @@
 """Reproduce the small meshes, lower bounds and general-plan controls.
 
-Use --full for four streaming certificates. The large stress
+Use --full for nine streaming certificates. The large stress
 cases inspect one actual HEX8 per run and never expand a HEX8 array.
 """
 import argparse, json
@@ -8,7 +8,7 @@ from fractions import Fraction as Q
 from hashlib import sha256
 from pathlib import Path
 import auto, check, coarse, front, lower, prism, solve, thirteen, tiles, six_cases, rings, relay
-import family
+import family, axis, pure_checks
 from contact import audit
 from prism import ROOT, need
 from verify_hex import verify
@@ -49,15 +49,23 @@ def validate_mixed():
 
 def test(full=False):
     tiles.audit()
+    pure_checks.run()
     validate_mixed()
     data = read("warped")
     hit, stats = solve.optimize(data)
-    need(hit == read("best") and stats["cells"] == 5982, "schedule drift")
+    need(hit == read("axis") and stats["cells"] == 4024, "axis schedule drift")
+    original, old_stats = solve.optimize(data, legacy=True)
+    need(original == read("best") and old_stats["cells"] == 5982, "schedule drift")
     evidence = family.certificate()
     need(json.loads(json.dumps(evidence, default=str)) == read("family"), "cycle witnesses")
-    need(evidence["family_lower_bound"] == stats["cells"], "template optimum")
+    need(evidence["family_lower_bound"] == old_stats["cells"], "template optimum")
+    need(evidence["axis_family_lower_bound"] == stats["cells"], "compact template optimum")
     need(json.loads(json.dumps(six_cases.run(), default=str)) == read("six-tests"), "inset signs")
-    need(solve.optimize(read("ring-product"))[0] == read("product-plan"), "fallback drift")
+    need(solve.optimize(read("ring-product"))[0] == read("axis-product"), "fallback drift")
+    need(
+        solve.optimize(read("ring-product"), legacy=True)[0] == read("product-plan"),
+        "legacy fallback",
+    )
     checks = [
         ("warped", "general"),
         ("fast", "report"),
@@ -68,10 +76,19 @@ def test(full=False):
         ("defect", "defect-report"),
         ("product-plan", "product-report"),
         ("straight", "straight-report"),
+        ("axis", "axis-report"),
+        ("axis-defect", "axis-defect-report"),
+        ("axis-product", "axis-product-report"),
+        ("axis-straight", "axis-straight-report"),
+        ("axis-unit", "axis-unit-report"),
     ]
     for name, report in checks:
         recipe = read(name)
-        src = read("ring-product") if name in ("product-plan", "straight") else data
+        src = (
+            read("ring-product")
+            if name in ("product-plan", "straight", "axis-product", "axis-straight")
+            else data
+        )
         for k in ("points", "boundary"):
             need(recipe[k] == src[k], "changed benchmark")
         certified = read(report)
@@ -80,7 +97,11 @@ def test(full=False):
             x, faces, colors, _, _ = prism.coordinates(recipe)
             schedule = relay.weights(prism.inputs(x, faces, colors, recipe["pairs"]))
             need(relay.count(schedule) == certified["cells"], "accounting")
-        if full and name in ("best", "defect", "product-plan", "straight"):
+        if "axis" in recipe:
+            x, faces, colors, _, _ = prism.coordinates(recipe)
+            seq = axis.schedule(prism.inputs(x, faces, colors, recipe["pairs"]), recipe["axis"])
+            need(axis.count(seq) == certified["cells"], "axis accounting")
+        if full and ("axis" in recipe or name in ("best", "defect", "product-plan", "straight")):
             result = check.run(recipe)
             need(result == certified, "streaming certificate drift")
             print(name, result["cells"], result["local_pairs"], flush=True)
@@ -126,7 +147,7 @@ def test(full=False):
     _, base, cap, inset, _ = next(six_cases.examples())
     denied(lambda: rings.model(cap, inset), "nonconcurrent")
     denied(lambda: rings.parallel(base + cap, cap, inset), "unaligned")
-    need(auto.run(read("ring-product"))["cells"] == 2520, "failed to recover after exclusion")
+    need(auto.run(read("ring-product"))["cells"] == 1640, "failed to recover after exclusion")
     for name in ("seeds/annulus", "seeds/odd", "seeds/cavity"):
         src = read(name)
         controls[name] = {}
@@ -135,7 +156,7 @@ def test(full=False):
             d = auto.boundary(src) if mode == "general" else src
             r = auto.run(d, mode, index=5)
             need(r["volume"] == direct[name]["volume"], "volume drift")
-            need(0 < 2 * r["cells"] <= 81854 * r["parents"] - 7595 * r["prescribed_quads"], "bound")
+            need(0 < r["cells"] <= 26799 * r["parents"] + 607 * r["prescribed_quads"], "bound")
             need(r["expanded_cells"] == 1, "nonlocal query")
             v = r.pop("points")
             r["sample_sha256"] = sha256(" ".join(str(t) for p in v for t in p).encode()).hexdigest()

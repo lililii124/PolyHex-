@@ -3,7 +3,8 @@
     "matchings": 20,
     "feasible_colored_matchings": 40,
     "swap_colors": false,
-    "cells": 5982,
+    "cells": 4024,
+    "weighting": "cycles",
     "pairs": [
       [
         0,
@@ -31,7 +32,7 @@
     "seeds/annulus": {
       "general": {
         "method": "general",
-        "cells": 720990,
+        "cells": 479184,
         "seed_tetrahedra": 88,
         "parents": 88,
         "absorbed_pyramids": 12,
@@ -46,7 +47,11 @@
         "even_templates": 19,
         "local_quads": 1844,
         "largest_parent": 32,
-        "implicit_cells": 720990,
+        "implicit_cells": 479184,
+        "weighting": {
+          "cycles": 88
+        },
+        "monochromatic": 24,
         "volume": "90",
         "prescribed_quads": 12,
         "expanded_cells": 1,
@@ -78,11 +83,11 @@
         },
         "index": 5,
         "parent": 0,
-        "sample_sha256": "46eae9ce20a76fb59ba587a4b0648e869da35f2e355b0ea7c6e4078081c7f11c"
+        "sample_sha256": "f4aa22ee02a7cc6e19da99be23e4a0c92dd111b380d507d919aa5443053d57a9"
       },
       "seed": {
         "method": "seed",
-        "cells": 278250,
+        "cells": 185202,
         "seed_tetrahedra": 18,
         "parents": 18,
         "absorbed_pyramids": 12,
@@ -98,19 +103,23 @@
         "even_templates": 7,
         "local_quads": 648,
         "largest_parent": 42,
-        "implicit_cells": 278250,
+        "implicit_cells": 185202,
+        "weighting": {
+          "cycles": 18
+        },
+        "monochromatic": 0,
         "volume": "90",
         "prescribed_quads": 12,
         "expanded_cells": 1,
         "index": 5,
         "parent": 0,
-        "sample_sha256": "9c77f02b7c77456722878994b1d1c98fbf95c21f6a62bad796dc693c518b2179"
+        "sample_sha256": "33340e0e0100af0472e865ddb92bcd8bf365b6ec5e063e1f64e8778b14060937"
       }
     },
     "seeds/odd": {
       "general": {
         "method": "general",
-        "cells": 1876896,
+        "cells": 1247528,
         "seed_tetrahedra": 266,
         "parents": 266,
         "absorbed_pyramids": 18,
@@ -125,7 +134,11 @@
         "even_templates": 46,
         "local_quads": 4860,
         "largest_parent": 32,
-        "implicit_cells": 1876896,
+        "implicit_cells": 1247528,
+        "weighting": {
+          "cycles": 266
+        },
+        "monochromatic": 96,
         "volume": "147/64",
         "prescribed_quads": 18,
         "expanded_cells": 1,
@@ -157,11 +170,11 @@
         },
         "index": 5,
         "parent": 0,
-        "sample_sha256": "2b33ad04059e539574ff8fa00ec6e3b1677ff4b60e69ce6a5cd76d6290907e30"
+        "sample_sha256": "865f8316e9b94764c6681acf10e82a8239d0aff34b18b1a8b440e3ba4d90c077"
       },
       "seed": {
         "method": "seed",
-        "cells": 630264,
+        "cells": 418430,
         "seed_tetrahedra": 54,
         "parents": 54,
         "absorbed_pyramids": 18,
@@ -176,19 +189,23 @@
         "even_templates": 21,
         "local_quads": 1544,
         "largest_parent": 32,
-        "implicit_cells": 630264,
+        "implicit_cells": 418430,
+        "weighting": {
+          "cycles": 54
+        },
+        "monochromatic": 0,
         "volume": "147/64",
         "prescribed_quads": 18,
         "expanded_cells": 1,
         "index": 5,
         "parent": 0,
-        "sample_sha256": "bd92fb6173d5c447ac1c346bcbf2f457264c25c7564b6ef59021f13da428530a"
+        "sample_sha256": "f512ddb485977aa5bd239923c980424c23df68eebefafccca6f3fcf74a225845"
       }
     },
     "seeds/cavity": {
       "general": {
         "method": "general",
-        "cells": 2125676,
+        "cells": 1416686,
         "seed_tetrahedra": 188,
         "parents": 188,
         "absorbed_pyramids": 60,
@@ -203,7 +220,11 @@
         "even_templates": 97,
         "local_quads": 4950,
         "largest_parent": 34,
-        "implicit_cells": 2125676,
+        "implicit_cells": 1416686,
+        "weighting": {
+          "cycles": 188
+        },
+        "monochromatic": 4,
         "volume": "26",
         "prescribed_quads": 60,
         "expanded_cells": 1,
@@ -232,11 +253,11 @@
         },
         "index": 5,
         "parent": 0,
-        "sample_sha256": "8a70f34f777040b48f8573a20d663f99d4e7f18d8e76caf43267e1b5d3e56d6b"
+        "sample_sha256": "1e350970f6c25f05aea2708354e742a05123bdfaae61d64bc12fa469c670e315"
       },
       "seed": {
         "method": "seed",
-        "cells": 1977404,
+        "cells": 1318028,
         "seed_tetrahedra": 156,
         "parents": 156,
         "absorbed_pyramids": 60,
@@ -253,13 +274,17 @@
         "even_templates": 70,
         "local_quads": 4500,
         "largest_parent": 46,
-        "implicit_cells": 1977404,
+        "implicit_cells": 1318028,
+        "weighting": {
+          "cycles": 156
+        },
+        "monochromatic": 0,
         "volume": "26",
         "prescribed_quads": 60,
         "expanded_cells": 1,
         "index": 5,
         "parent": 0,
-        "sample_sha256": "9dae6d11bd7d699cf56b065fe9d8f670139dd86c7a25e2a53d381dadf5a2cc90"
+        "sample_sha256": "31456705add35dd3af14892f48fb86878e20a0890efaf486f6ec0367be119d90"
       }
     }
   },

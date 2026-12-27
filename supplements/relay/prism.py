@@ -484,6 +484,15 @@ def design(data):
 def build(data):
     x, faces, colors, o, _ = coordinates(data)
     pairs, steps = design(data)
+    if "axis" in data:
+        import axis
+
+        need(
+            not data.get("relay") and "modes" not in data and "simple" not in data,
+            "incompatible recipe",
+        )
+        yield from axis.build(x, faces, colors, o, pairs, data["axis"])
+        return
     if data.get("relay"):
         import relay
 

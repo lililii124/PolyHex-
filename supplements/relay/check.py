@@ -110,7 +110,7 @@ def run(data, pair_checks=True, index_checks=True):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("file", nargs="?", type=Path, default=ROOT / "best.json")
+    p.add_argument("file", nargs="?", type=Path, default=ROOT / "axis.json")
     p.add_argument("--incidence-only", action="store_true")
     p.add_argument("-o", type=Path)
     a = p.parse_args()

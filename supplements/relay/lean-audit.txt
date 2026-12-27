@@ -1,3 +1,9 @@
+'PolyHex.PrismCounts.compactTemplates' does not depend on any axioms
+'PolyHex.PrismCounts.higherRank' depends on axioms: [propext, Quot.sound]
+'PolyHex.PrismCounts.compactForest' depends on axioms: [propext, Quot.sound]
+'PolyHex.PrismCounts.pureSaving' depends on axioms: [propext, Quot.sound]
+'PolyHex.PrismCounts.axisBudget' depends on axioms: [propext, Quot.sound]
+'PolyHex.PrismCounts.axisUniform' depends on axioms: [propext, Quot.sound]
 'PolyHex.PrismCounts.bothColours' depends on axioms: [propext, Quot.sound]
 'PolyHex.PrismCounts.twoColourBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PolyHex.PrismCounts.templateCounts' does not depend on any axioms

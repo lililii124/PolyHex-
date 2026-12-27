@@ -57,20 +57,33 @@ def cut_cycles(edges, drops):
     return remove
 
 
-def weights(rows, simple=False):
+def weights(rows, simple=False, *, policy="cycles", reserve=()):
     blacks, edges, _ = plan.equations(rows)
     degree = Counter(e for a, b, _, _ in edges for e in (a, b))
     P.need(
         all(d == 2 for d in degree.values()) and all(a != b for a, b, _, _ in edges),
         "invalid edge cycles",
     )
-    kv = forest(blacks)
+    P.need(policy in ("cycles", "tree", "unit"), "unknown weighting")
+    kv = forest(blacks, reserve if policy == "tree" else ())
     drops = {3 * n + i for n, (a, b, k) in enumerate(blacks) if kv[a] * k != kv[b] for i in (1, 2)}
+    if policy == "tree":
+        required = {3 * n + i for n in reserve for i in (1, 2)}
+        P.need(drops <= required, "forest edge mismatch")
+        drops = required
     omit = drops if simple else cut_cycles(edges, drops)
     if not simple:
         charge = sum(72 if i % 3 == 0 else 172 for i in omit - drops)
         P.need(2 * charge + 172 * len(drops) <= 416 * len(rows), "cycle charge")
     hv = forest([(v, u, h) for u, v, h, _ in edges], omit)
+    if policy == "unit":
+        kv = dict.fromkeys(kv, one)
+        hv = dict.fromkeys(hv, one)
+    if policy == "tree":
+        P.need(
+            all(i % 3 == 0 for i in omit - drops) and 2 * len(omit - drops) <= len(rows),
+            "forest projection",
+        )
     out = []
     for i, (a, b, c, d, e, f, r, h, k) in enumerate(rows):
         group = edges[i * 3 : i * 3 + 3]
@@ -146,7 +159,7 @@ def close(o, s, x, y, ko, ks, ho, hs):
             yield from D.saddle(a, x, m, y, one, k, F(2), one, one, h, one, one)
 
 
-def paired(left, right, o, settings, simple=False):
+def paired(left, right, o, settings, simple=False, compact=False):
     a, b, c, d = left
     _, _, e, f = right
     opts, targets, rho = settings
@@ -156,8 +169,15 @@ def paired(left, right, o, settings, simple=False):
     _, _, b0, c0, d0, _, _ = initial
     x2, _, b1, _, d1, wx1, _ = P.window(right, s)
     P.need(b1 == b0 * rho, "inconsistent projective ratio")
-    yield from P.end_pyramid(left, o, initial, opts)
-    for block in P.end_pyramid(right, s, initial, opts):
+    if compact:
+        import axis, ends
+
+        yield from ends.short_end(left, o, initial, opts)
+        right_blocks = ends.short_end(right, s, initial, opts, adjust)
+    else:
+        yield from P.end_pyramid(left, o, initial, opts)
+        right_blocks = P.end_pyramid(right, s, initial, opts)
+    for block in right_blocks:
         if block.kind == "left" and adjust:
             ka, _, h, _ = targets[0]
             yield from D.saddle(
@@ -185,6 +205,10 @@ def paired(left, right, o, settings, simple=False):
 
     def gate(A, B, W):
         return P.route_faces(A, B, W, b0, c0, d0, b0, opts)
+
+    if compact:
+        yield from axis.center(a, b, e, f, o, s, rho, gate, opts, targets)
+        return
 
     if rho == 1 and not simple:
         A, B = map(P.stationary, (a, b))

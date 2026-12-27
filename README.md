@@ -56,7 +56,9 @@ The [combined kernel replay](supplements/minima/kernel-replay.txt) covers the 51
 
 ## Supplementary constructions
 
-The [Relay supplement](supplements/relay/) gives a 5,982-cell mesh of the warped bicuboid, a [streaming verification record](supplements/relay/best-report.json), and [a proposed general bound](supplements/relay/Relay.md). The 5,982-cell minimum is restricted to a specified family of templates. The new Lean file checks counting inequalities under explicit hypotheses. The new geometric arguments remain open for review. The formal results and releases above are unchanged.
+The [Relay and Axis supplement](supplements/relay/) gives two smaller meshes of the warped bicuboid. Both retain the ten prescribed quadrilaterals. The [latest construction](supplements/relay/Axis.md) uses **4,024 convex hexahedra** and has an [exact streaming verification record](supplements/relay/axis-report.json). The [5,982-cell construction](supplements/relay/Relay.md) is also reproducible. Each minimum is restricted to its stated template family.
+
+For general inputs the [proposed estimate](supplements/relay/Pure.md) is $H\le26\,799T+607F$, with $F$ prescribed quadrilaterals. The [new Lean file](supplements/relay/PrismCounts.lean) checks counting inequalities under explicit hypotheses. The new geometric arguments remain open for review. The formal results and releases above are unchanged.
 
 ## Scope of the formal statement
 

@@ -10,6 +10,7 @@ from collections import Counter
 
 import prism
 import relay
+import axis
 
 
 def matchings(faces, remaining):
@@ -37,11 +38,11 @@ def shell_check(data):
     return total
 
 
-def optimize(source):
+def optimize(source, legacy=False):
     src = {
         k: v
         for k, v in source.items()
-        if k not in ("pairs", "modes", "swap_colors", "simple", "relay", "_cells")
+        if k not in ("pairs", "modes", "swap_colors", "simple", "relay", "_cells", "axis")
     }
     x, faces, colors, _, first = prism.coordinates(src)
     count = len(faces)
@@ -50,19 +51,29 @@ def optimize(source):
     best = None
     for pairs in plans:
         checked += 1
-        for n, swap in relay.options(x, faces, colors, pairs):
+        choices = (
+            [(n, swap, None) for n, swap in relay.options(x, faces, colors, pairs)]
+            if legacy
+            else axis.options(x, faces, colors, pairs)
+        )
+        for n, swap, policy in choices:
             feasible += 1
-            candidate = (n, pairs, swap)
+            candidate = (n, pairs, swap, policy)
             if best is None or candidate < best:
                 best = candidate
-    cells, pairs, swap = best
-    data = dict(src, relay=True, pairs=pairs, swap_colors=swap)
+    cells, pairs, swap, policy = best
+    data = (
+        dict(src, relay=True, pairs=pairs, swap_colors=swap)
+        if legacy
+        else dict(src, axis=policy, pairs=pairs, swap_colors=swap)
+    )
     prism.need(shell_check(data) == cells, "prediction does not match selected blocks")
     return data, dict(
         matchings=checked,
         feasible_colored_matchings=feasible,
         swap_colors=swap,
         cells=cells,
+        weighting=policy or "legacy",
         pairs=pairs,
     )
 
@@ -71,8 +82,9 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("source", type=Path, nargs="?", default=prism.ROOT / "warped.json")
     p.add_argument("-o", type=Path)
+    p.add_argument("--legacy", action="store_true", help="reproduce the original Relay family")
     args = p.parse_args()
-    data, stats = optimize(json.loads(args.source.read_bytes()))
+    data, stats = optimize(json.loads(args.source.read_bytes()), args.legacy)
     if args.o:
         prism.need(args.o.resolve() != args.source.resolve(), "choose a separate output path")
         args.o.write_bytes((json.dumps(data, indent=2) + "\n").encode())

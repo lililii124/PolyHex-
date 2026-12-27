@@ -23,6 +23,10 @@ GROUPS = dict(
     saddle1="补全",
     adjust0="侧部",
     adjust1="侧部",
+    axis="合并",
+    weldL="侧部",
+    weldR="侧部",
+    weldOS="合并",
 )
 GROUPS["pass"] = GROUPS.pop("pass_")
 
@@ -109,10 +113,27 @@ def sliced(source, z=Q(37, 101)):
     )
 
 
-if __name__ == "__main__":
-    data = sliced(json.loads((ROOT / "best.json").read_bytes()))
+def render(recipe, destination, other):
+    data = sliced(json.loads((ROOT / (recipe + ".json")).read_bytes()))
     page = (ROOT / "section.template").read_text(encoding="utf8")
-    (ROOT / "Section.html").write_bytes(
+    page = (
+        page.replace("__COUNT__", format(data["report"]["volume_cells"], ","))
+        .replace("__RECIPE__", recipe)
+        .replace("__OTHER__", other)
+    )
+    if recipe == "axis":
+        page = (
+            page.replace("RELAY</b>", "AXIS</b>")
+            .replace("棱柱与顶部填充", "棱柱挤出")
+            .replace("两侧四面体", "共极点与侧部填充")
+            .replace("补全:['#d78b72','三同色顶点块']", "合并:['#d78b72','共轴扇区']")
+        )
+    (ROOT / destination).write_bytes(
         page.replace("/*DATA*/", json.dumps(data, separators=(",", ":"))).encode()
     )
     print(json.dumps(data["report"]))
+
+
+if __name__ == "__main__":
+    render("best", "Section.html", '<a href="Axis.html">查看 4,024 格</a>')
+    render("axis", "Axis.html", '<a href="Section.html">查看 5,982 格</a>')

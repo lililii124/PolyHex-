@@ -1,0 +1,262 @@
+{
+  "valid": true,
+  "matched_faces": [
+    [
+      0,
+      4
+    ],
+    [
+      1,
+      6
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      5,
+      7
+    ],
+    [
+      8,
+      9
+    ]
+  ],
+  "kernel": [
+    "1/2",
+    "71/144",
+    "2/3"
+  ],
+  "prescribed_faces": 10,
+  "oriented_boundary": true,
+  "blocks": 30,
+  "largest_block": 90,
+  "local_pair_checks": true,
+  "whole_grid_array": false,
+  "sha256_cells": "b192e5b48b261a70118a468c44fd1a99ca18216fe068bcaa3fd6bf4b5a56960d",
+  "local_pairs": 60660,
+  "local_face": 4440,
+  "local_edge": 8360,
+  "local_vertex": 4460,
+  "local_disjoint": 43400,
+  "local_queries": 90,
+  "cells": 1640,
+  "interior_faces": 4915,
+  "plane_tests": 9840,
+  "support_tests": 39360,
+  "volume": "1",
+  "inter_block_pairs": 475,
+  "vertices": 1724,
+  "block_list": [
+    {
+      "start": 0,
+      "kind": "prism",
+      "count": 10,
+      "boundary": 24,
+      "volume": "1/16"
+    },
+    {
+      "start": 10,
+      "kind": "weldL",
+      "count": 90,
+      "boundary": 42,
+      "volume": "19/144"
+    },
+    {
+      "start": 100,
+      "kind": "right",
+      "count": 64,
+      "boundary": 30,
+      "volume": "1/36"
+    },
+    {
+      "start": 164,
+      "kind": "prism",
+      "count": 10,
+      "boundary": 24,
+      "volume": "3/64"
+    },
+    {
+      "start": 174,
+      "kind": "weldL",
+      "count": 90,
+      "boundary": 42,
+      "volume": "19/192"
+    },
+    {
+      "start": 264,
+      "kind": "right",
+      "count": 64,
+      "boundary": 30,
+      "volume": "1/48"
+    },
+    {
+      "start": 328,
+      "kind": "prism",
+      "count": 10,
+      "boundary": 24,
+      "volume": "71/1536"
+    },
+    {
+      "start": 338,
+      "kind": "weldL",
+      "count": 90,
+      "boundary": 42,
+      "volume": "1349/13824"
+    },
+    {
+      "start": 428,
+      "kind": "right",
+      "count": 64,
+      "boundary": 30,
+      "volume": "71/3456"
+    },
+    {
+      "start": 492,
+      "kind": "prism",
+      "count": 10,
+      "boundary": 24,
+      "volume": "7/1152"
+    },
+    {
+      "start": 502,
+      "kind": "weldL",
+      "count": 90,
+      "boundary": 42,
+      "volume": "13/1152"
+    },
+    {
+      "start": 592,
+      "kind": "right",
+      "count": 64,
+      "boundary": 30,
+      "volume": "1/288"
+    },
+    {
+      "start": 656,
+      "kind": "prism",
+      "count": 10,
+      "boundary": 24,
+      "volume": "3/64"
+    },
+    {
+      "start": 666,
+      "kind": "weldL",
+      "count": 90,
+      "boundary": 42,
+      "volume": "19/192"
+    },
+    {
+      "start": 756,
+      "kind": "right",
+      "count": 64,
+      "boundary": 30,
+      "volume": "1/48"
+    },
+    {
+      "start": 820,
+      "kind": "prism",
+      "count": 10,
+      "boundary": 24,
+      "volume": "73/1536"
+    },
+    {
+      "start": 830,
+      "kind": "weldL",
+      "count": 90,
+      "boundary": 42,
+      "volume": "1387/13824"
+    },
+    {
+      "start": 920,
+      "kind": "right",
+      "count": 64,
+      "boundary": 30,
+      "volume": "73/3456"
+    },
+    {
+      "start": 984,
+      "kind": "prism",
+      "count": 10,
+      "boundary": 24,
+      "volume": "25/3456"
+    },
+    {
+      "start": 994,
+      "kind": "weldL",
+      "count": 90,
+      "boundary": 42,
+      "volume": "17/1152"
+    },
+    {
+      "start": 1084,
+      "kind": "right",
+      "count": 64,
+      "boundary": 30,
+      "volume": "1/288"
+    },
+    {
+      "start": 1148,
+      "kind": "prism",
+      "count": 10,
+      "boundary": 24,
+      "volume": "13/2304"
+    },
+    {
+      "start": 1158,
+      "kind": "weldL",
+      "count": 90,
+      "boundary": 42,
+      "volume": "31/2304"
+    },
+    {
+      "start": 1248,
+      "kind": "right",
+      "count": 64,
+      "boundary": 30,
+      "volume": "1/576"
+    },
+    {
+      "start": 1312,
+      "kind": "prism",
+      "count": 10,
+      "boundary": 24,
+      "volume": "1265/264384"
+    },
+    {
+      "start": 1322,
+      "kind": "weldL",
+      "count": 90,
+      "boundary": 42,
+      "volume": "1189/66096"
+    },
+    {
+      "start": 1412,
+      "kind": "right",
+      "count": 64,
+      "boundary": 30,
+      "volume": "5/3264"
+    },
+    {
+      "start": 1476,
+      "kind": "prism",
+      "count": 10,
+      "boundary": 24,
+      "volume": "335/88128"
+    },
+    {
+      "start": 1486,
+      "kind": "weldL",
+      "count": 90,
+      "boundary": 42,
+      "volume": "331/22032"
+    },
+    {
+      "start": 1576,
+      "kind": "right",
+      "count": 64,
+      "boundary": 30,
+      "volume": "25/29376"
+    }
+  ]
+}

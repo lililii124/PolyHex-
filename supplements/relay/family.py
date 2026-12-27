@@ -116,11 +116,16 @@ def certificate():
     require(len(trials) == 40)
     base = 5 * (2 * (54 + 68 + 66 + 64) + 102 + 80 + 108 + 110 + 86 + 3 * 64)
     penalty = min(138 - 66, 2 * 118 - 64)
+    compact_base = 5 * (2 * 164 + 102 + 80 + 110 + 170)
+    compact_extra = min(238 - 164, 634 + 172 - 462)
     return dict(
         colored_matchings=len(trials),
         base=base,
         minimum_extra=penalty,
         family_lower_bound=base + penalty,
+        axis_base=compact_base,
+        axis_minimum_extra=compact_extra,
+        axis_family_lower_bound=compact_base + compact_extra,
         trials=trials,
     )
 
