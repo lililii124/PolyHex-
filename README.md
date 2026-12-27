@@ -6,25 +6,51 @@
 
 Can a solid be filled with convex hexahedra while keeping every prescribed boundary quadrilateral intact?
 
-Theorem 1 proposes a constructive answer for compact, connected polyhedral three-manifolds embedded in three-dimensional space. The entire boundary must be tiled face to face by strictly convex planar quadrilaterals. The construction permits interior vertices. It preserves each boundary edge and face, including coplanar seams.
+Theorem 1 gives a constructive answer for compact, connected polyhedral three-manifolds embedded in three-dimensional space. The entire boundary must be tiled face to face by strictly convex planar quadrilaterals. The construction permits interior vertices. It preserves each boundary edge and face, including coplanar seams.
 
-The proposed necessary and sufficient conditions are the two known topological ones.
+A mesh exists if and only if both conditions hold.
 
 1. The total number of boundary quadrilaterals is even.
 2. Every mod-two cycle of boundary edges that bounds a two-chain in the solid has even length.
 
-**Review status.** This anonymous manuscript awaits independent mathematical review. The general proof is in Sections 1–9. The worked examples use the separate construction in Section 10. Lean verifies selected results. A full formalization of Theorem 1 remains open in this project. Section 12 describes the use of AI assistance.
+## Lean proof of Theorem 1
+
+[Download the proof package](https://github.com/lililii124/PolyHex-/releases/download/v1.2.0/PolyHex-Lean-v1.2.0.zip) · [Proof guide](formal/STATUS.md) · [Formal statement](formal/TheoremOne.lean) · [Proof](formal/PrescribedBoundary.lean) · [Kernel replay](kernel-replay.txt)
+
+Lean 4.14.0 checks the following closed proof. The theorem covers exact boundary preservation, rational output for rational input and a uniform linear bound.
+
+```lean
+import PrescribedBoundary
+
+example : PolyHex.Prescribed.TheoremOne :=
+  PolyHex.Prescribed.prescribed_boundary
+
+#print axioms PolyHex.Prescribed.prescribed_boundary
+```
+
+[The joint bound](formal/BoundaryJoint.lean) gives a single mesh with **H ≤ 385568 T** for every compatible comparison triangulation with T tetrahedra. The mesh can be chosen rational when the boundary vertices are rational. The comparison triangulation itself can have irrational interior vertices. This bound concerns existence and carries no mesh quality guarantee.
+
+The [audit](formal/audit-report.json) covers 519 modules and 3,780 explicit declaration checks. A separate [kernel replay](KernelReplay.lean) checks 13,778 distinct logical declarations, including 8,175 theorem declarations. The transitive axiom dependencies are `propext`, `Classical.choice` and `Quot.sound`.
+
+To rebuild the proof and compare the results with the published records, install Python 3.11, Lean 4.14.0 and the matching Mathlib v4.14.0 exports. Follow the [setup guide](formal/README.md) and run this command from the project root.
+
+```sh
+python -B replay_targets.py --mathlib /path/to/mathlib4 --lean lean -j 3
+```
+
+**Review status.** The anonymous paper, including its account of the original six Lean modules, predates this formal proof. The proof and verification tools were developed with AI assistance. Independent review of the translation into Lean, mathematical context and originality remains welcome. Sections 1–9 give the general construction. Section 10 treats the worked examples separately. Section 12 describes AI assistance with the manuscript.
 
 ## Version records
 
-| Release | PDF record | Contents |
+| Release | Record | Contents |
 | --- | --- | --- |
+| [v1.2.0](https://github.com/lililii124/PolyHex-/releases/tag/v1.2.0) | PH-003 · Lean proof | Theorem 1, equivalent geometric and homology formulations, rational size bound and kernel replay |
+| [v1.1.0](https://github.com/lililii124/PolyHex-/releases/tag/v1.1.0) | PH-002 · 32 pages | Revised proofs, two exact meshes, additional size bounds and six Lean modules |
 | [v1.0.0](https://github.com/lililii124/PolyHex-/releases/tag/v1.0.0) | PH-001 · 23 pages | Original argument, first bicuboid mesh and checks |
-| [v1.1.0](https://github.com/lililii124/PolyHex-/releases/tag/v1.1.0) | PH-002 · 32 pages | Revised proofs, two exact meshes, additional size bounds and Lean modules |
 
-Each release pairs the PDF with a SHA-256 record and a tagged source tree. These records identify the public versions. They do not certify authorship, priority or mathematical correctness.
+PH-003 records the formal proof of PH-002. The PDF is byte-for-byte identical to the v1.1.0 manuscript. The SHA-256 records identify specific versions. They do not establish authorship or academic priority.
 
-## What changed in the revision
+## What changed in the v1.1.0 manuscript
 
 - **Sections 5.2 and 9** separate contacts inside one parent from contacts between parents. The residual tetrahedra are mapped to physical space before assigning shared weights. The gluing argument uses the final common subdivisions.
 - **Sections 9–10** compare the minimum mesh sizes, derive a uniform bound for subdivided cubes and give an explicit bound of 16,108 cells per boundary face for an even quadrangulation with a strict kernel point.
@@ -63,15 +89,16 @@ python -B checks/verify_jacobian.py
 
 The table checker tests 46,397 pairs of tetrahedra after temporary coning. The contact checker keeps the frusta whole and checks four reference configurations. The interface tests include the cube, an intermediate triangular contact, incompatible projected midpoints and two solid tori. The Jacobian test compares 1,512 integer coefficients.
 
-Use NumPy for the two full exports and Lean 4.14.0 for the six formal modules.
+Use NumPy for the two full exports. The original six modules require Lean 4.14.0. The complete proof also needs Mathlib v4.14.0.
 
 ```sh
 python -B evidence/verify_exact.py
 python -B evidence/verify_exact.py --vtk evidence/reduced/mesh.vtk
 python -B formal/check.py --verbose
+python -B formal/audit.py --mathlib /path/to/mathlib4 -j 3 --compare formal/audit-report.json
 ```
 
-See the [numerical supplement](evidence/README.md) for the cut plots, exact coordinates and construction plans. The [formal supplement](formal/README.md) lists the 61 selected declarations by module and explains the remaining hypotheses.
+See the [numerical supplement](evidence/README.md) for the cut plots, exact coordinates and construction plans. The [formal supplement](formal/README.md) gives the build instructions and scope of the kernel checks.
 
 ## Build the manuscript
 

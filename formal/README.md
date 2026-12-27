@@ -1,7 +1,102 @@
-# Lean checks for PolyHex
+# PolyHex in Lean
 
-## Running the checks
+Lean 4.14.0 accepts the closed proof
+[`PolyHex.Prescribed.prescribed_boundary`](PrescribedBoundary.lean) of
+[`PolyHex.Prescribed.TheoremOne`](TheoremOne.lean). There are no additional
+premises on this declaration. For an admissible solid and prescribed
+quadrangulation, the two conditions are even face count and even length
+of every boundary edge cycle that bounds a mod-two chain in the solid.
 
+```lean
+import PrescribedBoundary
+
+example : PolyHex.Prescribed.TheoremOne :=
+  PolyHex.Prescribed.prescribed_boundary
+
+#print axioms PolyHex.Prescribed.prescribed_boundary
+```
+
+The result includes exact boundary preservation, convex cells with planar
+facets, rational output for rational input, and a linear size guarantee.
+[`construct_joint`](SimultaneousBoundary.lean) gives one mesh satisfying
+both the rationality clause and **H ≤ 385568 T** for any supplied
+compatible T-tetrahedron triangulation. [BoundaryJoint](BoundaryJoint.lean)
+gives the simultaneous version for all comparison triangulations.
+
+## Reviewing the formal statement
+
+Read [the proof guide](STATUS.md) alongside [the manuscript](../paper/statement.tex).
+The [equivalent finite-set formulation](BoundaryUnnumbered.lean) uses
+unindexed quadrilaterals and cell bodies. [BoundaryFiniteSkin](BoundaryFiniteSkin.lean)
+has the planar-facet and intact-boundary results.
+[HomologyTheorem](HomologyTheorem.lean) spells out the cycle test in the
+first singular homology group over the field of two elements. The
+[unit cube](CubePrescribed.lean) exercises the hypotheses using a direct
+calculation on its edges.
+
+This is a classical existence proof. Independent assessment of the
+translation, the paper and novelty remains appropriate. The original
+paper and its six-module supplement predate the full Lean proof.
+
+## Reference certificates
+
+From the project root, run
+
+```sh
+python -B checks/generate_tiles.py --check
+```
+
+The generator reconstructs 46 Lean files from the T0, T1, P0 and P1
+tables and the reference coordinates. It compares each generated file
+with the archived one, normalizing line endings. With `--out DIRECTORY`
+it can instead emit the witnesses elsewhere. The independent Lean build
+checks the integer calculations, their real geometric consequences,
+the exact boundary traces and the gluing of all retained tetrahedra.
+The generator is outside the proof's trust base.
+
+## Reproduce the full audit
+
+Use Python 3.11 and Lean 4.14.0. Keep the Mathlib checkout **outside** this folder.
+The following example assumes Git and elan are installed, and starts in the
+directory containing the PolyHex checkout.
+
+```sh
+git clone --branch v4.14.0 --depth 1 https://github.com/leanprover-community/mathlib4.git mathlib4
+cd mathlib4
+lake exe cache get
+cd ../PolyHex/formal
+python -B audit.py --mathlib ../../mathlib4 -j 4 --compare audit-report.json --json run.json
+```
+
+If using an existing Mathlib v4.14.0 installation, point `--mathlib` at its root
+and add `--lean /path/to/lean` as needed. Decrease `-j` to reduce peak memory.
+For changes to the proofs omit `--compare` to create a fresh report.
+Run `python -B audit.py --stdlib-only` to check the modules that do not
+transitively import Mathlib. This smaller check omits the geometric theorem.
+
+The script rebuilds the local modules in a temporary directory, follows imports
+and treats warnings as errors. It compares 132 entries of PA, TA and TB against
+[`paper/newtables.tex`](../paper/newtables.tex). Each requested `#print axioms`
+must resolve at its source location. A check may have an empty dependency list
+or use a subset of `propext`, `Classical.choice` and `Quot.sound`. The source
+scan rejects proof placeholders, local postulates and native decision shortcuts.
+The compiler and the imported library exports are trusted inputs.
+
+The [saved report](audit-report.json) contains one SHA-256 digest per Lean source
+and the names, line positions and dependency lists of the selected declarations.
+The counts include definitions. They measure reproducibility of the checks.
+For the scope of a result, read its type, including all hypotheses.
+
+The local revision 6 archive also includes a second runner at its root.
+It rebuilds the proof, checks the declaration types against explicit
+examples and runs Lean's kernel replay on the project declarations.
+Run it from the directory containing `replay_targets.py`.
+
+```sh
+python -B replay_targets.py --mathlib /path/to/mathlib4 --lean lean -j 3
+```
+
+## The original six modules in v1.1.0
 Use Lean 4.14.0 from the [official release](https://github.com/leanprover/lean4/releases/tag/v4.14.0).
 The tested compiler build is `410fab728470`. These six modules need only Lean's standard distribution.
 From the repository root, use Python 3.11 to run
@@ -23,10 +118,10 @@ order with a temporary Lean search path and checks the `#print axioms` reports.
 | [Projective](Projective.md) | 12 | Transport of weighted points under the given maps and denominators |
 | [Weights](Weights.md) | 9 | Exchange equations and agreement for the local completion rules |
 
-Lean reported no axiom dependencies for **61 selected declarations**. The models
-have explicit hypotheses. The Euclidean realization, manifold arguments,
-triangulation results, homological interpretation and assembly of Theorem 1
-remain outside the formal development. Appendix C is also a mathematical argument.
+Lean reported no axiom dependencies for **61 selected declarations** in this
+six-module subset. The archived runner still checks precisely those six files.
+The current work on Euclidean geometry and singular chains uses the full audit above.
+Appendix C remains a mathematical argument.
 
 ## Parity.lean
 

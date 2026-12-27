@@ -1,0 +1,65 @@
+def PolyHex.Prescribed.TheoremOne : Prop :=
+(∀ {K : Set X} {F q : ℕ}, Domain K → ∀ (Q : Grid K F q), HasMesh Q ↔ Conditions Q) ∧ RationalClaim ∧ LinearClaim
+def PolyHex.Prescribed.RationalClaim : Prop :=
+∀ {K : Set X} {F q : ℕ}, Domain K → ∀ (Q : Grid K F q), Conditions Q → Q.Rational → ∃ M, M.Rational
+def PolyHex.Prescribed.LinearClaim : Prop :=
+∃ c,
+  ∀ {K : Set X} {F q T : ℕ},
+    Domain K →
+      ∀ (Q : Grid K F q), Conditions Q → ∀ (diag : Fin F → Bool), Nonempty (Compatible Q diag T) → ∃ M, M.H ≤ c * T
+PolyHex.Prescribed.prescribed_boundary : TheoremOne
+PolyHex.Prescribed.construct {K : Set X} {F q T : ℕ} {Q : Grid K F q} {diag : Fin F → Bool} (d : Domain K)
+  (h : Conditions Q) (t : Compatible Q diag T) : ∃ M, M.H ≤ 385568 * T ∧ (t.Rational → M.Rational)
+PolyHex.Prescribed.construct_joint {K : Set X} {F q T : ℕ} {Q : Grid K F q} {diag : Fin F → Bool} (d : Domain K)
+  (h : Conditions Q) (t : Compatible Q diag T) : ∃ M, M.H ≤ 385568 * T ∧ (Q.Rational → M.Rational)
+PolyHex.Prescribed.Compatible.rational_same_size {K : Set X} {F q T : ℕ} {Q : Grid K F q} {diag : Fin F → Bool}
+  (t : Compatible Q diag T) (d : Domain K) (hq : Q.Rational) : ∃ w, w.Rational
+PolyHex.Prescribed.homology_boundary : HomologyTheorem
+PolyHex.Prescribed.cycle_lattice_boundary : CycleLatticeTheorem
+PolyHex.Prescribed.Unnumbered.statement_iff : Unnumbered.Statement ↔ TheoremOne
+PolyHex.Prescribed.Unnumbered.simultaneous {K : Set X} {B : Finset Unnumbered.Tuple} (k : Unnumbered.Polyhedral K)
+  (s : Unnumbered.Surface K B) :
+  (∃ C,
+      Unnumbered.Mesh K B C ∧
+        (Unnumbered.RationalSurface B → Unnumbered.RationalMesh C) ∧
+          ∀ (d : Unnumbered.Tuple → Bool) (T : Finset Unnumbered.Tuple),
+            Unnumbered.Triangulation K B d T → C.card ≤ 385568 * T.card) ↔
+    Unnumbered.Cycles K B
+PolyHex.Prescribed.Unnumbered.Mesh.planar_facets {K : Set X} {B : Finset Unnumbered.Tuple} {C : Finset (Set X)}
+  (m : Unnumbered.Mesh K B C) {A S : Set X} (a : A ∈ C) (face : Facet A S) :
+  ∃ v, StrictPlanar v ∧ S = BoundaryQuads.body v
+PolyHex.Prescribed.Unnumbered.Mesh.exact_vertices {K : Set X} {B : Finset Unnumbered.Tuple} {C : Finset (Set X)}
+  (m : Unnumbered.Mesh K B C) (s : Unnumbered.Surface K B) (x : X) :
+  (x ∈ frontier K ∧ ∃ A ∈ C, x ∈ extremePoints ℝ A) ↔ ∃ v ∈ B, x ∈ range v
+PolyHex.Prescribed.Unnumbered.Mesh.exact_edges {K : Set X} {B : Finset Unnumbered.Tuple} {C : Finset (Set X)}
+  (m : Unnumbered.Mesh K B C) (s : Unnumbered.Surface K B) (x y : X) :
+  (x ≠ y ∧ ∃ A ∈ C, IsExtreme ℝ A (segment ℝ x y)) ∧ segment ℝ x y ⊆ frontier K ↔ Unnumbered.Edge B {x, y}
+PolyHex.Prescribed.Unnumbered.Mesh.intact {K : Set X} {B : Finset Unnumbered.Tuple} {C : Finset (Set X)}
+  (m : Unnumbered.Mesh K B C) (s : Unnumbered.Surface K B) {x y z : X} (edge : Unnumbered.Edge B {x, y})
+  (hit : z ∈ openSegment ℝ x y) {A : Set X} (a : A ∈ C) : z ∉ extremePoints ℝ A
+PolyHex.Prescribed.Unnumbered.Lists.cycle_class {K : Set X} {B : Finset Unnumbered.Tuple} {F q : ℕ} {Q : Grid K F q}
+  (h : Unnumbered.Lists Q B) (hc : IsClosed K) {E : Finset (Set X)} (edges : ∀ e ∈ E, Unnumbered.Edge B e)
+  (cycle : Unordered.EvenDegrees E) :
+  ∃ v,
+    ∃ (hv : Q.IsCycle (selectedEdges v)),
+      Finset.map Q.edgePair (selectedEdges v) = E ∧ (Unordered.Bounds K E ↔ Q.cycleClass hc v hv = 0)
+PolyHex.CubeExample.prescribed_instance :
+  Domain CubeExample.cube ∧
+    Conditions CubeExample.grid ∧ CubeExample.grid.Rational ∧ HasMesh CubeExample.grid ∧ ∃ M, M.Rational
+PolyHex.CubeExample.prescribed_counted (diag : Fin 6 → Bool) :
+  ∃ T, Nonempty (Compatible CubeExample.grid diag T) ∧ ∃ M, M.H ≤ 385568 * T ∧ M.Rational
+'PolyHex.Prescribed.prescribed_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.construct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.construct_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Compatible.rational_same_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.homology_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.cycle_lattice_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Unnumbered.statement_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Unnumbered.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Unnumbered.Mesh.planar_facets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Unnumbered.Mesh.exact_vertices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Unnumbered.Mesh.exact_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Unnumbered.Mesh.intact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Unnumbered.Lists.cycle_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.CubeExample.prescribed_instance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.CubeExample.prescribed_counted' depends on axioms: [propext, Classical.choice, Quot.sound]

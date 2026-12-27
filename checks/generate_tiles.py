@@ -1,0 +1,484 @@
+"""Generate Lean separation and face witnesses for the four reference fillings.
+
+Usage from the project root
+    python -B checks/generate_tiles.py --check
+    python -B checks/generate_tiles.py --out DIRECTORY
+
+The emitted files are ordinary Lean source. Reconstruction requires
+verify_tables.py and the two printed tables. Lean needs only the emitted
+source. The generator performs no trusted steps of the proof.
+"""
+import argparse
+from collections import defaultdict
+from itertools import combinations
+from math import gcd
+from pathlib import Path
+import sys
+
+from tempfile import TemporaryDirectory
+
+src = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(src / "checks"))
+import verify_tables as vt
+
+
+def sub(a, b):
+    return tuple(x - y for x, y in zip(a, b))
+
+
+def dot(a, b):
+    return sum(x * y for x, y in zip(a, b))
+
+
+def neg(a):
+    return tuple(-x for x in a)
+
+
+def cross(u, v):
+    a, b, c = u
+    d, e, f = v
+    return b * f - c * e, c * d - a * f, a * e - b * d
+
+
+def primitive(z):
+    g = gcd(*z) or 1
+    return tuple(x // g for x in z)
+
+
+def axes(a, b):
+    for u in (a, b):
+        for x, y, z in combinations(u, 3):
+            yield cross(sub(y, x), sub(z, x))
+    for x, y in combinations(a, 2):
+        for u, v in combinations(b, 2):
+            yield cross(sub(y, x), sub(v, u))
+
+
+def plane(a, b):
+    """Orient a strict separator away from the shared vertices.
+    For nonempty common faces, add weak separators through the face
+    until the remaining zero set contains only its vertices.
+    """
+    common = [x for x in a if x in b]
+    if not common:
+        for n in axes(a, b):
+            u, v = [dot(n, x) for x in a], [dot(n, y) for y in b]
+            if max(u) < min(v):
+                return primitive(tuple(2 * z for z in n) + (max(u) + min(v),))
+            if max(v) < min(u):
+                return primitive(tuple(-2 * z for z in n) + (-max(v) - min(u),))
+    else:
+        p = common[0]
+        vs = [sub(p, x) for x in a if x not in common] + [
+            sub(x, p) for x in b if x not in common
+        ]
+        eq = [sub(x, p) for x in common[1:]]
+        acc = (0, 0, 0)
+        rem = set(vs)
+        for u, v in combinations(eq + vs, 2):
+            n = cross(u, v)
+            if not any(n) or any(dot(n, t) for t in eq):
+                continue
+            vals = [dot(n, t) for t in vs]
+            if min(vals) < 0:
+                if max(vals) > 0:
+                    continue
+                n = neg(n)
+            left = {t for t in rem if dot(n, t) == 0}
+            if len(left) < len(rem):
+                acc = tuple(x + y for x, y in zip(acc, primitive(n)))
+                rem = left
+                if not rem:
+                    return primitive(acc + (dot(acc, p),))
+    raise ValueError(("separation", a, b))
+
+
+def weights(pts, x):
+    """Find nonnegative integer weights by testing four-point supports."""
+    for ids in combinations(range(len(pts)), 4):
+        vs = [pts[i] for i in ids]
+        if vt.det(*vs) == 0:
+            continue
+        w = [vt.det(*vs[:i], x, *vs[i + 1 :]) for i in range(4)]
+        if min(w) >= 0 or max(w) <= 0:
+            full = [0] * len(pts)
+            for i, r in zip(ids, w):
+                full[i] = abs(r)
+            return primitive(full)
+    raise ValueError(("containment", pts, x))
+
+
+def outer(pts, tri):
+    a, b, c = tri
+    n = primitive(cross(sub(b, a), sub(c, a)))
+    vals = [dot(n, sub(x, a)) for x in pts]
+    if min(vals) == 0 and max(vals) > 0:
+        return n + (dot(n, a),)
+    if max(vals) == 0 and min(vals) < 0:
+        return neg(n) + (-dot(n, a),)
+    raise ValueError(("boundary", pts, tri))
+
+
+def csv(t):
+    return ",".join(map(str, t))
+
+
+def ls(t):
+    return "[" + csv(t) + "]"
+
+
+def pt(z):
+    return "⟨" + csv(z) + "⟩"
+
+
+def fmt(z):
+    return pt([pt(z[:3]), z[3]])
+
+
+def header(name):
+    return f"""namespace PolyHex.TileCert.{name}
+open Set Cubical Prescribed
+open Turns (Point)
+
+set_option maxHeartbeats 3000000
+set_option maxRecDepth 8192
+"""
+
+
+def end(name):
+    return f"end PolyHex.TileCert.{name}"
+
+
+def build(out, name, source):
+    rest = vt.read_table(source, name)
+    points, size, rim, sides, skin, cones, target = vt.geometry(name)
+    isT = name.startswith("T")
+    k = points[1][0] if isT else points[4][2] // 72
+
+    def get(t):
+        return tuple(points[i] for i in t)
+
+    temp = [
+        (o, a, b, c) if vt.det(*get((o, a, b, c))) > 0 else (o, a, c, b)
+        for o, a, b, c in cones
+    ]
+    cells = rest + temp
+    assert all(vt.det(*get(t)) > 0 for t in cells)
+    rings = [4, 8] if isT else [0, 5, 9, 13, 17]
+    bands = [
+        [x + j for x in (a, b) for j in range(4)] for a, b in zip(rings, rings[1:])
+    ]
+
+    def save(kind, lines):
+        path = out / ("Tile" + name + kind + ".lean")
+        path.write_bytes(("\n".join(lines + [end(name)]) + "\n").encode("utf8"))
+
+    lines = [
+        "import TilePairs",
+        f"\n/-! Integer data for {name}, generated by checks/generate_tiles.py. -/",
+        header(name),
+    ]
+    lines += [f"def k : ℤ := {k}"] + [
+        f"def p{i} : Point := {pt(q)}" for i, q in enumerate(points)
+    ]
+    lines += [
+        f"def t{i} : Block := " + pt("p" + str(j) for j in t)
+        for i, t in enumerate(cells)
+    ]
+    lines += [
+        "def parent : List Point := " + ls("p" + str(j) for j in range(4 if isT else 5))
+    ]
+    lines += [
+        f"def band{i} : List Point := " + ls("p" + str(j) for j in band)
+        for i, band in enumerate(bands)
+    ]
+    lines += ["def rest : List Block := " + ls("t" + str(i) for i in range(len(rest)))]
+    for b in range(len(bands)):
+        lines += [
+            f"def cone{b} : List Block := "
+            + ls("t" + str(len(rest) + 20 * b + i) for i in range(20))
+        ]
+    app = " ++ ".join("cone" + str(i) for i in range(len(bands)))
+    lines += [
+        f"def temp : List Block := {app}",
+        "def full : List Block := rest ++ temp",
+    ]
+    save("Data", lines)
+    lines = [
+        "import Tile" + name + "Data",
+        f"\n/-! All {len(cells)*(len(cells)-1)//2} pairs in {name}, including the temporary cones. -/",
+        header(name),
+    ]
+    tail, pr = "[]", "pairs_nil"
+    batch = load = 0
+    for i in reversed(range(len(cells))):
+        lines += [f"private def s{i} : List Block := t{i} :: {tail}"]
+        planes = [plane(get(cells[i]), get(t)) for t in cells[i + 1 :]]
+        if batch == 0:
+            lines += [
+                f"private theorem pr{i} : Pairs s{i} :=",
+                f"  pairs_cons (a := t{i}) (bs := {tail})",
+                "    ["
+                + ",\n     ".join(
+                    csv(map(fmt, planes[j : j + 5])) for j in range(0, len(planes), 5)
+                )
+                + "]",
+                f"    (by rfl) {pr}",
+            ]
+        else:
+            lines.append(f"private theorem pr{i} : Pairs s{i} :=")
+            lines.append(f"  cons_apart (a := t{i}) (bs := {tail}) (")
+            for j in range(0, len(planes), 16):
+                ps = planes[j : j + 16]
+                bs = ls(f"t{z}" for z in range(i + 1 + j, i + 1 + j + len(ps)))
+                lines.append(f"    prepend (a := t{i}) {bs}")
+                lines.append(
+                    "      ["
+                    + ",\n       ".join(
+                        csv(map(fmt, ps[u : u + 4])) for u in range(0, len(ps), 4)
+                    )
+                    + "] (by rfl) <|"
+                )
+            lines.append(f"    start) {pr}")
+        tail, pr = f"s{i}", f"pr{i}"
+        load += len(planes)
+        if i > 0 and load >= 1200 and i * len(cells) > 200:
+            batch += 1
+            key = f"Rows{batch:02}"
+            lines = [
+                l.replace(f"private def s{i} ", f"def s{i} ").replace(
+                    f"private theorem pr{i} ", f"theorem pr{i} "
+                )
+                for l in lines
+            ]
+            save(key, lines + ["", f"#print axioms {pr}"])
+            lines = [
+                f"import Tile{name}{key}",
+                "import TileChunks",
+                f"\n/-! Continuation of the {name} separating planes. -/",
+                header(name),
+            ]
+            load = 0
+    lines += ["", "theorem pairs : Pairs full := pr0", "", "#print axioms pairs"]
+    save("Pairs", lines)
+    lines = [
+        "import Tile" + name + "Data",
+        "import TileWitness",
+        f"\n/-! Full parent and individual frustum covers for {name}. -/",
+        header(name),
+    ]
+    checks = []
+
+    def certify(tag, ps, idx, lo, hi):
+        pts = get(idx)
+        faces = defaultdict(list)
+
+        def omit(t, j):
+            return tuple(sorted(t[:j] + t[j + 1 :]))
+
+        for i in range(lo, hi):
+            for j in range(4):
+                faces[omit(cells[i], j)].append(i)
+        ws = {j: ls(weights(pts, points[j])) for i in range(lo, hi) for j in cells[i]}
+        tail, pr = "[]", "certNil"
+        for i in reversed(range(lo, hi)):
+            t = cells[i]
+            cuts, nb = [], []
+            for j in range(4):
+                tri = omit(t, j)
+                adj = [a for a in faces[tri] if a != i]
+                if not adj:
+                    cuts.append("some " + fmt(outer(pts, get(tri))))
+                    nb.append(0)
+                else:
+                    assert len(adj) == 1
+                    cuts.append("none")
+                    nb.append(adj[0] - lo)
+            entry = pt(["!" + ls(ws[x] for x in t), "!" + ls(cuts), "!" + ls(nb)])
+            suffix = f"{tag}S{i}"
+            thm = f"{tag}C{i}"
+            lines.extend(
+                [
+                    f"private def {suffix} : List Block := t{i} :: {tail}",
+                    f"private theorem {thm} : Certified {ps} {tag} {suffix} :=",
+                    f"  certCons (a := t{i}) (xs := {tail})",
+                    f"    {entry} (by rfl) {pr}",
+                ]
+            )
+            tail, pr = suffix, thm
+        lines.extend([f"\ntheorem {tag}_cert : Certified {ps} {tag} {tag} := {pr}", ""])
+        checks.append("#print axioms " + tag + "_cert")
+
+    certify("full", "parent", range(4 if isT else 5), 0, len(cells))
+    for b, band in enumerate(bands):
+        lo = len(rest) + 20 * b
+        certify(f"cone{b}", f"band{b}", band, lo, lo + 20)
+    save("Faces", lines + checks)
+
+    def patches(parts):
+        return "[" + ",\n   ".join(ls(f"p{i}" for i in tri) for tri in parts) + "]"
+
+    lines = [
+        "import Tile" + name + "Data",
+        f"\n/-! Exterior and lateral triangles of {name} in the order of the template. -/",
+        header(name),
+        "def rim : List (List Point) :=\n  " + patches(rim),
+        "",
+        "def sides : List (List Point) :=\n  " + patches(sides),
+        "",
+        "def skin : List (List Point) := rim ++ sides",
+        "",
+    ]
+    save("Skin", lines)
+    exposed = rim + sides
+
+    def facet(t, j):
+        return tuple(sorted(t[:j] + t[j + 1 :]))
+
+    lookup = {tuple(sorted(f)): j for j, f in enumerate(exposed)}
+    assert len(lookup) == len(exposed)
+    incid = defaultdict(list)
+    for i, t in enumerate(cells):
+        for j in range(4):
+            incid[facet(t, j)].append((i, j))
+    lines = [
+        "import Tile" + name + "Skin",
+        "import TileBoundary",
+        f"\n/-! Every boundary triangle of {name} has a facet witness, in both directions. -/",
+        header(name),
+    ]
+    tail, pr = "[]", "exposedNil"
+    for j in reversed(range(len(exposed))):
+        tri = exposed[j]
+        ts = ls(f"p{h}" for h in tri)
+        hits = incid[tuple(sorted(tri))]
+        ((a, i),) = (x for x in hits if x[0] < len(rest))
+        lines.extend(
+            [
+                f"private def patch{j} : List (List Point) := {ts} :: {tail}",
+                f"private theorem edge{j} : Exposed parent rest temp patch{j} :=",
+            ]
+        )
+        if j < len(rim):
+            assert len(hits) == 1
+            L = fmt(outer(get(range(4 if isT else 5)), get(tri)))
+            lines.extend(
+                [
+                    f"  exposedOuter (tri := {ts}) (D := {tail}) t{a} {a} {i}",
+                    f"    {L} (by rfl) (by rfl) (by rfl) {pr}",
+                ]
+            )
+        else:
+            (l,) = (x[0] for x in hits if x[0] >= len(rest))
+            lines.extend(
+                [
+                    f"  exposedInner (tri := {ts}) (D := {tail}) t{a} {a} {i}",
+                    f"    t{l} {l-len(rest)} (by rfl) (by rfl) (by rfl) (by rfl) {pr}",
+                ]
+            )
+        tail, pr = f"patch{j}", f"edge{j}"
+    lines.extend(["", "theorem exposed : Exposed parent rest temp skin := edge0", ""])
+    tail, pr = "[]", "linkNil"
+    for i in reversed(range(len(rest))):
+        locs = []
+        for j in range(4):
+            face = facet(rest[i], j)
+            near = [h for h, k2 in incid[face] if h != i and h < len(rest)]
+            if near:
+                assert len(near) == 1 and face not in lookup
+                locs.append(f"(false,{near[0]})")
+            else:
+                locs.append(f"(true,{lookup[face]})")
+        lines.extend(
+            [
+                f"private def keep{i} : List Block := t{i} :: {tail}",
+                f"private theorem check{i} : Linked rest skin keep{i} :=",
+                f"  linkCons (a := t{i}) (xs := {tail}) !{ls(locs)} (by rfl) {pr}",
+            ]
+        )
+        tail, pr = f"keep{i}", f"check{i}"
+    lines.extend(
+        [
+            "",
+            "theorem linked : Linked rest skin rest := check0",
+            "",
+            "#print axioms exposed",
+            "#print axioms linked",
+        ]
+    )
+    save("Border", lines)
+
+    def miss_plane(x, block):
+        for a, b, c in combinations(block, 3):
+            n = primitive(cross(sub(b, a), sub(c, a)))
+            val = dot(n, sub(x, a))
+            if not val:
+                continue
+            if val < 0:
+                n = neg(n)
+            if max(dot(n, sub(y, a)) for y in block) == 0:
+                return n + (dot(n, a),)
+        raise ValueError(("point in rest", x, block))
+
+    lines = [
+        "import Tile" + name + "Data",
+        "import TileCorners",
+        f"\n/-! Two sample points outside the retained union for {name}. -/",
+        header(name),
+    ]
+    test = (
+        [(k // 3, k // 3, 0), (k // 3, 0, k // 3)]
+        if isT
+        else [(0, -48 * k, 24 * k), (0, 0, 0)]
+    )
+    for idx, x in enumerate(test, 1):
+        tail, pr = "[]", "awayNil"
+        for i in reversed(range(len(rest))):
+            z = fmt(miss_plane(x, get(rest[i])))
+            lines.extend(
+                [
+                    f"private def miss{idx}s{i} : List Block := t{i} :: {tail}",
+                    f"private theorem miss{idx}p{i} : Away g{idx} miss{idx}s{i} :=",
+                    f"  awayCons (a := t{i}) (ts := {tail}) {z} (by rfl) {pr}",
+                ]
+            )
+            tail, pr = f"miss{idx}s{i}", f"miss{idx}p{i}"
+        lines.extend(
+            [
+                "",
+                f"theorem away{idx} : Away g{idx} rest := {pr}",
+                f"#print axioms away{idx}",
+                "",
+            ]
+        )
+    save("Gaps", lines)
+    print(name, k, len(rest), len(cells), flush=True)
+
+
+def main():
+    p = argparse.ArgumentParser()
+    mode = p.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--out", type=Path)
+    mode.add_argument("--check", action="store_true")
+    args = p.parse_args()
+    source = "".join(
+        (src / "paper" / f).read_text("utf8") for f in ("tables.tex", "newtables.tex")
+    )
+    with TemporaryDirectory(prefix="polyhex-tiles-") as tmp:
+        out = Path(tmp) if args.check else args.out
+        out.mkdir(exist_ok=True, parents=True)
+        for name in ["T0", "T1", "P0", "P1"]:
+            build(out, name, source)
+        if args.check:
+            files = sorted(out.glob("*.lean"))
+            for path in files:
+                other = src / "formal" / path.name
+                vt.require(
+                    path.read_bytes() == other.read_bytes().replace(b"\r\n", b"\n"),
+                    "check failed for " + str(other),
+                )
+            print("Reproduced", len(files), "Lean files from the printed tables.")
+
+
+if __name__ == "__main__":
+    main()
