@@ -1,0 +1,121 @@
+'PolyHex.Dyadic.mid_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Dyadic.dist_mid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Dyadic.lift_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Dyadic.lift_telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Dyadic.lift_telescope_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Dyadic.lift_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Dyadic.lift_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Dyadic.lift_stable_after' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Dyadic.lift_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Visibility.avoid_planes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Visibility.dense_of_exceptions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Visibility.visible_of_exceptions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Visibility.point_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Visibility.sector_inward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Visibility.segment_in_solid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Visibility.regular_segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Visibility.sees_of_dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Visibility.sees_of_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Visibility.center_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Visibility.visible_of_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Visibility.visible_of_dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Visibility.visible_of_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Visibility.visible_of_sectors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Visibility.coning' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Topp.patchPotential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Topp.flux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Topp.solveBoundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.RealWeights.ratio_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.RealWeights.exchange_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.RealWeights.complete31' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.RealWeights.complete40' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.RealWeights.complete22' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.RealWeights.lift_project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.RealWeights.vertex_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.RealWeights.lift_of_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.RealWeights.project_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.RealWeights.raw_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.RealWeights.raw_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.RealWeights.transport_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.RealWeights.synchronized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.RealWeights.weighted_permutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.RealWeights.synchronized_permutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+PolyHexPrelude004.lean:1039:20: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+PolyHexPrelude004.lean:1039:49: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+PolyHexPrelude004.lean:1040:21: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+PolyHexPrelude004.lean:1040:71: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+PolyHexPrelude004.lean:1051:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+'PolyHex.Necessity.trace_append' does not depend on any axioms
+'PolyHex.Necessity.count_by_cells' does not depend on any axioms
+'PolyHex.Necessity.count_by_facets' does not depend on any axioms
+'PolyHex.Necessity.facet_double_count' does not depend on any axioms
+'PolyHex.Necessity.even_faces' depends on axioms: [propext]
+'PolyHex.Necessity.quad_balance' does not depend on any axioms
+'PolyHex.Necessity.all_ones_solution' does not depend on any axioms
+'PolyHex.Necessity.output_chain_balance' does not depend on any axioms
+'PolyHex.Necessity.output_boundary_even' does not depend on any axioms
+'PolyHex.Necessity.no_odd_output_boundary' does not depend on any axioms
+'PolyHex.Necessity.finite_necessity' depends on axioms: [propext]
+'PolyHex.Necessity.no_odd_input_boundary' does not depend on any axioms
+'PolyHex.Necessity.finite_input_necessity' depends on axioms: [propext]
+'PolyHex.CubeExample.corner_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.CubeExample.cube_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.CubeExample.center_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.CubeExample.cube_hull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.CubeExample.corner_extreme' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.CubeExample.edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.CubeExample.face_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.CubeExample.cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.CubeExample.mesh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.CubeExample.one_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Turns.Quad.vertex' depends on axioms: [propext]
+'PolyHex.Turns.Point.real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Turns.Quad.real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Turns.turn' does not depend on any axioms
+'PolyHex.Turns.den_pos' does not depend on any axioms
+'PolyHex.Turns.caps' depends on axioms: [propext]
+'PolyHex.Turns.layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Singular.cost_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Singular.cost_rev' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Singular.rev_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Singular.rev_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Singular.cost_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Singular.cost_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Singular.cost_const_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Singular.cost_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+PolyHexPrelude004.lean:1729:11: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+PolyHexPrelude004.lean:1742:14: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+PolyHexPrelude004.lean:1742:31: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+'PolyHex.Cubical.Mesh.common_corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Cubical.Mesh.star_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Cubical.Mesh.stars_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Cubical.Mesh.uniform_stars' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Cubical.Mesh.diff_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Cubical.Mesh.diff_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Cubical.Mesh.short_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Cubical.Mesh.lift_on_corners' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Cubical.Mesh.global_cocycle' depends on axioms: [propext, Classical.choice, Quot.sound]

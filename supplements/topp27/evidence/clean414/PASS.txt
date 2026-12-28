@@ -1,0 +1,9 @@
+Lean 4.14.0
+Original modules rebuilt and verified against the audit report: 519
+Original kernel replay matched.
+New proof modules: 22
+Scope module identical to baseline: 1
+External signature and axiom checks passed.
+Replayed downstream modules: 23
+Replayed all modules together: 542
+Transitive axiom allowlist: propext Classical.choice Quot.sound

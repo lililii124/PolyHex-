@@ -1,0 +1,142 @@
+PolyHexPrelude001.lean:92:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+PolyHexPrelude001.lean:108:18: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+PolyHexPrelude001.lean:108:47: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+PolyHexPrelude001.lean:111:18: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+PolyHexPrelude001.lean:136:13: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+PolyHexPrelude001.lean:140:13: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+'PolyHex.Forest.Track.forward_injective' does not depend on any axioms
+'PolyHex.Forest.Track.reflect' does not depend on any axioms
+'PolyHex.Forest.Track.increasing' depends on axioms: [propext]
+'PolyHex.Forest.Track.no_reversal' depends on axioms: [propext, Quot.sound]
+'PolyHex.Forest.Track.le_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Forest.Track.decrease' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Forest.Track.walk_induction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Forest.Track.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Forest.Track.stop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Forest.Track.next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Forest.Track.tip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Forest.Track.append' depends on axioms: [propext, Quot.sound]
+'PolyHex.Forest.Track.slopes' depends on axioms: [propext, Quot.sound]
+'PolyHex.Forest.Track.no_loop' depends on axioms: [propext, Quot.sound]
+'PolyHex.Forest.Track.simple' depends on axioms: [propext, Quot.sound]
+'PolyHex.Forest.Track.route' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Forest.Track.no_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Forest.Track.reverse_step' does not depend on any axioms
+'PolyHex.Forest.Track.reverse_route' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Forest.Track.mate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Forest.Track.opposite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Forest.Track.return_tip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Forest.Track.along_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Forest.Track.distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Forest.Track.through' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Marks.endpoint_injective' does not depend on any axioms
+'PolyHex.Marks.pick_allowed' does not depend on any axioms
+'PolyHex.Marks.reversal' does not depend on any axioms
+'PolyHex.Marks.cap_matches' does not depend on any axioms
+'PolyHex.Marks.change_chart' does not depend on any axioms
+'PolyHex.Marks.edge_unchanged' does not depend on any axioms
+'PolyHex.Marks.fixed_label' does not depend on any axioms
+'PolyHex.Marks.column_step' does not depend on any axioms
+'PolyHex.Marks.finish_mark' does not depend on any axioms
+'PolyHex.Marks.moves_coherent' does not depend on any axioms
+'PolyHex.Marks.moves_length' does not depend on any axioms
+'PolyHex.Marks.marked_path' does not depend on any axioms
+PolyHexPrelude001.lean:640:76: warning: The syntax is now `structure S : Type extends P` rather than `structure S extends P : Type`
+
+Note: The purpose of this change is to accommodate `structure S extends toP : P` syntax for naming parent projections.
+'PolyHex.Gluing.convex_union_of_faces' does not depend on any axioms
+'PolyHex.Gluing.cross_face' does not depend on any axioms
+'PolyHex.Gluing.glue' does not depend on any axioms
+'PolyHex.Gluing.glue_complex' does not depend on any axioms
+'PolyHex.Gluing.radial_inclusion' does not depend on any axioms
+'PolyHex.Gluing.identify_common_cell' does not depend on any axioms
+'PolyHex.Gluing.Counts.table_profiles' does not depend on any axioms
+'PolyHex.Gluing.Counts.table_zero_edges' does not depend on any axioms
+'PolyHex.Gluing.Counts.table_cycle' does not depend on any axioms
+'PolyHex.Gluing.Counts.pair_profile' does not depend on any axioms
+'PolyHex.Gluing.Counts.local_counts' does not depend on any axioms
+'PolyHex.Gluing.Counts.hexes_per_face' does not depend on any axioms
+'PolyHex.Gluing.Counts.five_pairs' does not depend on any axioms
+'PolyHex.Gluing.Counts.zero_count_formula' does not depend on any axioms
+'PolyHex.Gluing.Counts.five_pair_zero_count' does not depend on any axioms
+'PolyHex.Gluing.Counts.five_pair_vertex_formula' does not depend on any axioms
+'PolyHex.Gluing.Counts.five_pair_counts' does not depend on any axioms
+'PolyHex.Parity.certificate_sound' does not depend on any axioms
+'PolyHex.Parity.solution_or_certificate' does not depend on any axioms
+'PolyHex.Parity.solvable_iff_no_odd_certificate' does not depend on any axioms
+'PolyHex.Parity.boundary_even' depends on axioms: [propext]
+'PolyHex.Parity.labels_on_simplex' does not depend on any axioms
+'PolyHex.Parity.labels_agree_up_to_flip' does not depend on any axioms
+'PolyHex.Parity.phase_transport' does not depend on any axioms
+PolyHexPrelude001.lean:1267:27: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+PolyHexPrelude001.lean:1268:28: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+PolyHexPrelude001.lean:1269:41: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+PolyHexPrelude001.lean:1327:12: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+PolyHexPrelude001.lean:1327:23: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+'PolyHex.CellCount.connected_bound' does not depend on any axioms
+'PolyHex.CellCount.Source.incidence_count' does not depend on any axioms
+'PolyHex.CellCount.Source.boundary_bound' does not depend on any axioms
+PolyHexPrelude001.lean:1452:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+PolyHexPrelude001.lean:1455:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+'PolyHex.CellCount.Cut.depth_limit' does not depend on any axioms
+'PolyHex.CellCount.Cut.width' depends on axioms: [propext]
+'PolyHex.CellCount.Cut.depth_bound' does not depend on any axioms
+'PolyHex.CellCount.Cut.leaf_bound' depends on axioms: [propext]
+'PolyHex.CellCount.local_counts' does not depend on any axioms
+'PolyHex.CellCount.Residual.cost_bound' does not depend on any axioms
+'PolyHex.CellCount.Table.cost_bound' does not depend on any axioms
+'PolyHex.CellCount.Parent.cost_bound' does not depend on any axioms
+'PolyHex.CellCount.Pyramid.cost_bound' does not depend on any axioms
+'PolyHex.CellCount.Resolution.parent_bound' does not depend on any axioms
+'PolyHex.CellCount.Run.survivor_bound' depends on axioms: [propext]
+'PolyHex.CellCount.Run.degree_four_count' does not depend on any axioms
+'PolyHex.CellCount.Run.refinement_bound' does not depend on any axioms
+'PolyHex.CellCount.Run.parent_bound' depends on axioms: [propext]
+'PolyHex.CellCount.Run.local_budget' does not depend on any axioms
+'PolyHex.CellCount.Run.explicit_bound' depends on axioms: [propext]
+'PolyHex.CellCount.Run.linear_bound' depends on axioms: [propext]
+'PolyHex.CellCount.Run.Output.cost' does not depend on any axioms
+'PolyHex.CellCount.Run.Output.bounds' depends on axioms: [propext]

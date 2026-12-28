@@ -1,0 +1,84 @@
+'PolyHex.TileCert.P1.pr90' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.PolyHexPart016.0.PolyHex.Prescribed.leg_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.frontier_separator' depends on axioms: [propext, Classical.choice, Quot.sound]
+PolyHexPart016.lean:654:6: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+PolyHexPart016.lean:654:23: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+PolyHexPart016.lean:659:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+PolyHexPart016.lean:707:8: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+'PolyHex.Topp.primal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.mesh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.Mesh.restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.Mesh.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+PolyHexPart016.lean:858:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'PolyHex.Prescribed.BoundaryFaces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Grid.boundaryFaces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.BoundaryFaces.number' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.boundaryFaces_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Compatible.cone_frontier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Compatible.cone_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Compatible.cone_misses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Compatible.cone_vertices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Compatible.cone_apex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Compatible.cone_interior_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Compatible.triangles_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Compatible.quad_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Compatible.diagonal_corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Compatible.diagonal_subset_of_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Compatible.diagonal_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Compatible.diagonal_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Compatible.diagonal_vertices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Compatible.diagonal_misses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Compatible.diagonal_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Compatible.diagonal_fresh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Compatible.diagonal_on_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Compatible.diagonal_cone_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.finite_children' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.child_spans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.child_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.child_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.child_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.child_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+PolyHexPart016.lean:1268:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'PolyHex.Prescribed.Refined.finite_offspring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Refined.offspring_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Refined.enumerate_children' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Refined.insert_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Compatible.insert_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Grid.quads_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Refined.near_fold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Refined.local_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Refined.extra_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Refined.displace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Refined.drop_of_surface' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.prescribed_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.via_surface' depends on axioms: [propext, Classical.choice, Quot.sound]

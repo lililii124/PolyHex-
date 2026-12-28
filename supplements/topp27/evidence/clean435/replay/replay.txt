@@ -1,0 +1,18 @@
+Lean 4.35.0 eb6cafb7290e8bd5f2937522d8d804f58f02bafc
+Project modules 58
+Modules with private parts 58
+Repeated theorem records 0
+Compiler-stage auxiliaries excluded 39
+Distinct project declarations 14468
+Theorem declarations 8493
+Replayed theorem PolyHex.Prescribed.Unnumbered.alternates_of_simply_connected
+Replayed theorem PolyHex.Prescribed.Unnumbered.all_boundary_cycles_even
+Replayed theorem PolyHex.Prescribed.Unnumbered.boundary_parity_of_simply_connected
+Replayed theorem PolyHex.Prescribed.Unnumbered.cycles_iff_even_of_simply_connected
+Replayed theorem PolyHex.Prescribed.Unnumbered.topp27
+Replayed theorem PolyHex.Prescribed.Unnumbered.topp27_sufficiency
+Replayed theorem PolyHex.Prescribed.Unnumbered.topp27_simultaneous
+Replayed theorem PolyHex.Prescribed.Unnumbered.topp27_explicit_geometry
+Transitive dependencies including roots 45864
+Axioms [Classical.choice, Quot.sound, propext]
+Kernel replay passed

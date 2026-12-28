@@ -1,0 +1,36 @@
+PolyHexPart019.lean:92:27: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+PolyHexPart019.lean:92:31: warning: Unused tactic linter: `ring` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+PolyHexPart019.lean:92:31: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+'PolyHex.Reflection.beltSide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Reflection.beltSide_extreme' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Reflection.beltSide_outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Reflection.beltSide_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Reflection.layerA_liftRim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Reflection.layerB_liftRim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Reflection.liftRim_extreme' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Reflection.belt_mirror_extreme' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Reflection.belt_layerA_extreme' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Reflection.belt_layerB_extreme' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Reflection.belt_mirror_layerA_extreme' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Reflection.belt_mirror_layerB_extreme' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Reflection.layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Reflection.sideLayer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Reflection.layer_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Reflection.layer_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Reflection.upper_inter_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Reflection.mirror_inter_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Reflection.layer_inter_extreme' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Reflection.sideLayer_inter_extreme' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Reflection.layer_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Reflection.sideLayer_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Reflection.layerA_surface' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Reflection.layerB_surface' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Reflection.layer_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Reflection.sideLayer_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.P0.pr82' depends on axioms: [propext, Classical.choice, Quot.sound]

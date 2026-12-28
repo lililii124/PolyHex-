@@ -1,3 +1,5 @@
 /baseline/
 /work/
 !/evidence/raw414/raw.log
+!/evidence/clean414/raw/raw.log
+!/evidence/clean435/replay/raw/raw.log

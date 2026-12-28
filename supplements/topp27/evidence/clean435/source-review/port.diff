@@ -1,0 +1,3358 @@
+--- original/AllPeaks.lean
++++ lean435/AllPeaks.lean
+@@ -34,7 +34,7 @@
+ theorem advance (prev : Peaks t A z) (hf : f ∉ A) :
+     Peaks r (insert f A) (Function.update z f v) := by
+   have eq (g : Fin F) (hg : g ∈ A) : Function.update z f v g = z g :=
+-    Function.update_noteq (show g ≠ f from fun e => hf (e ▸ hg)) v z
++    Function.update_of_ne (show g ≠ f from fun e => hf (e ▸ hg)) v z
+   have new (g : Fin F) (hg : g ∈ A) : v ≠ z g := by
+     intro same
+     apply (p.preserves prev hf g hg false).2
+@@ -42,25 +42,25 @@
+     exact subset_convexHull ℝ _ (mem_insert _ _)
+   constructor
+   · rintro g (e|hg)
+-    · rw [e,Function.update_same]
++    · rw [e,Function.update_self]
+       exact p.inside
+     · rw [eq g hg]
+       exact prev.inside g hg
+   · rintro g (e|hg)
+-    · rw [e,Function.update_same]
++    · rw [e,Function.update_self]
+       exact p.rational
+     · rw [eq g hg]
+       exact prev.rational g hg
+   · rintro a (ha|ha) b (hb|hb) same
+     · exact ha.trans hb.symm
+-    · rw [ha,Function.update_same,eq b hb] at same
++    · rw [ha,Function.update_self,eq b hb] at same
+       exact (new b hb same).elim
+-    · rw [hb,Function.update_same,eq a ha] at same
++    · rw [hb,Function.update_self,eq a ha] at same
+       exact (new a ha same.symm).elim
+     · rw [eq a ha,eq b hb] at same
+       exact prev.distinct ha hb same
+   · rintro g (e|hg) b
+-    · rw [e,Function.update_same]
++    · rw [e,Function.update_self]
+       exact p.base b
+     · rw [eq g hg]
+       exact (p.preserves prev hf g hg b).1
+@@ -81,7 +81,7 @@
+   | @insert f S fresh ih =>
+     obtain ⟨U,r,z,prev,rat,le⟩ := ih
+     obtain ⟨V,v,u,p⟩ := step d r f
+-    rw [Finset.coe_insert,Finset.card_insert_of_not_mem fresh]
++    rw [Finset.coe_insert,Finset.card_insert_of_notMem fresh]
+     refine ⟨V,u,_,p.advance prev fresh,fun q h => p.inherits q (rat q h),?_⟩
+     rw [Nat.mul_succ,← Nat.add_assoc]
+     exact (bound p).trans (Nat.add_le_add_right le inc)
+--- original/ApertureFaces.lean
++++ lean435/ApertureFaces.lean
+@@ -123,16 +123,12 @@
+     rintro x hx y hy z hz ⟨u,v,pu,pv,mass,rfl⟩
+     have up : c ≤ L (u • x + v • y) := hz.2
+     rw [map_add,map_smul,map_smul,smul_eq_mul,smul_eq_mul] at up
+-    have lowx : L x ≤ c := left hx
+     have lowy : L y ≤ c := left hy
+     have one : u*c + v*c = c := by rw [← add_mul,mass,one_mul]
+-    refine ⟨⟨hx,show c ≤ L x from le_of_not_gt ?_⟩,hy,show c ≤ L y from le_of_not_gt ?_⟩
+-    · intro bad
+-      exact (not_lt_of_ge up) ((add_lt_add_of_lt_of_le
+-        (mul_lt_mul_of_pos_left bad pu) (mul_le_mul_of_nonneg_left lowy pv.le)).trans_eq one)
+-    · intro bad
+-      exact (not_lt_of_ge up) ((add_lt_add_of_le_of_lt
+-        (mul_le_mul_of_nonneg_left lowx pu.le) (mul_lt_mul_of_pos_left bad pv)).trans_eq one)
++    refine ⟨hx,show c ≤ L x from le_of_not_gt ?_⟩
++    intro bad
++    exact (not_lt_of_ge up) ((add_lt_add_of_lt_of_le
++      (mul_lt_mul_of_pos_left bad pu) (mul_le_mul_of_nonneg_left lowy pv.le)).trans_eq one)
+   have eq : patch i ∩ patch j = E := by
+     refine Subset.antisymm (fun x hx => ⟨hx.1,right hx.2⟩) (subset_inter ex.1 ?_)
+     have cv : Convex ℝ E := (convex_convexHull ℝ _).inter (convex_halfSpace_ge L.isLinear _)
+@@ -148,7 +144,7 @@
+   have bad : (l.2.2 : ℝ) ≤ linear l (weights (node i a)) :=
+     right (sub (subset_convexHull ℝ _ (mem_range_self a)))
+   rw [real_score,Int.cast_le] at bad
+-  exact strict.not_le bad
++  exact not_le_of_gt strict bad
+ 
+ theorem proper_contact {t : Fin 3 → X} (ind : AffineIndependent ℝ t)
+     {i j : Tile} (ne : i ≠ j) :
+--- original/Assembly.lean
++++ lean435/Assembly.lean
+@@ -1,8 +1,9 @@
+ import Gluing
+ import Mathlib.Analysis.Convex.Extreme
+-import Mathlib.Data.Real.Basic
++import Mathlib.Basic.Real.Basic
+ import Mathlib.Analysis.Normed.Module.Basic
+ import Mathlib.Data.Fintype.BigOperators
++import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Basic
+ 
+ /-!
+ # Assembly of local meshes in real three-space
+@@ -37,9 +38,10 @@
+     Gluing.Face seg A F ↔ Convex ℝ F ∧ IsExtreme ℝ A F := by
+   constructor
+   · intro h
+-    exact ⟨convex_iff.mp h.convex, h.subset, fun _ hx _ hy _ hz hs => h.endpoints hx hy hs hz⟩
+-  · rintro ⟨cv, sub, ends⟩
+-    exact ⟨sub, convex_iff.mpr cv, fun _ _ _ hx hy hs hz => ends hx hy hz hs⟩
++    exact ⟨convex_iff.mp h.convex, h.subset, fun _ hx _ hy _ hz hs => (h.endpoints hx hy hs hz).1⟩
++  · rintro ⟨cv, ext⟩
++    exact ⟨ext.subset, convex_iff.mpr cv, fun _ _ _ hx hy hs hz =>
++      ⟨ext.left_mem_of_mem_openSegment hx hy hz hs, ext.right_mem_of_mem_openSegment hx hy hz hs⟩⟩
+ 
+ theorem Face.abstractFace (h : Face A F) : Gluing.Face seg A F :=
+   face_iff.mpr ⟨h.convex, h.extreme⟩
+@@ -58,10 +60,11 @@
+   extreme := by
+     refine ⟨Set.inter_subset_left, ?_⟩
+     intro x hx y hy z hz hs
+-    obtain ⟨xb, yb⟩ := meet.2 (a.extreme.1 hx) (a.extreme.1 hy)
++    have xb := meet.left_mem_of_mem_openSegment (a.extreme.1 hx) (a.extreme.1 hy)
+       ⟨a.extreme.1 hz.1, b.extreme.1 hz.2⟩ hs
+-    obtain ⟨xf, yf⟩ := b.extreme.2 xb.2 yb.2 hz.2 hs
+-    exact ⟨⟨hx,xf⟩, ⟨hy,yf⟩⟩
++    have yb := meet.right_mem_of_mem_openSegment (a.extreme.1 hx) (a.extreme.1 hy)
++      ⟨a.extreme.1 hz.1, b.extreme.1 hz.2⟩ hs
++    exact ⟨hx, b.extreme.left_mem_of_mem_openSegment xb.2 yb.2 hz.2 hs⟩
+ 
+ variable {I : Type u} {J : I → Type v}
+   {K : Set Point} {P : I → Set Point} {C : ∀ i, J i → Set Point}
+--- original/BeltContact.lean
++++ lean435/BeltContact.lean
+@@ -47,8 +47,8 @@
+   rintro _ ⟨x,hx,rfl⟩ _ ⟨y,hy,rfl⟩ _ ⟨z,hz,rfl⟩ ⟨a,b,ha,hb,one,eq⟩
+   have line : z ∈ openSegment ℝ x y :=
+     ⟨a,b,ha,hb,one,f.injective (by rw [map_add,map_smul,map_smul,eq])⟩
+-  obtain ⟨a',b'⟩ := h.2 hx hy hz line
+-  exact ⟨mem_image_of_mem _ a',mem_image_of_mem _ b'⟩
++  have a' := h.2 hx hy hz line
++  exact mem_image_of_mem _ a'
+ 
+ theorem flat_extreme {A B : Set Point} (h : IsExtreme ℝ A B) :
+     IsExtreme ℝ (flat '' A) (flat '' B) := transport_extreme flat h
+@@ -105,10 +105,10 @@
+     rw [← ev,← ew,smul_smul,smul_smul]
+   obtain ⟨scale,dir⟩ := rim_scale_unique P pos (beltDomain_pos P (cut.1 hk))
+     (hE line) (hE (ex.1 hu)) eq
+-  obtain ⟨vt,wt⟩ := ex.2 hv hw hu ⟨_,_,div_pos av pos,div_pos bw pos,sum,dir⟩
++  have vt := ex.2 hv hw hu ⟨_,_,div_pos av pos,div_pos bw pos,sum,dir⟩
+   have atD : (c,(a • x + b • y).2) ∈ D := by rw [scale]; exact hk
+-  obtain ⟨xd,yd⟩ := cut.2 ht hs atD ⟨a,b,ha,hb,one,rfl⟩
+-  exact ⟨⟨v,vt,t,xd,ev⟩,w,wt,s,yd,ew⟩
++  have xd := cut.2 ht hs atD ⟨a,b,ha,hb,one,rfl⟩
++  exact ⟨v,vt,t,xd,ev⟩
+ 
+ theorem belt_extreme (hE : E ⊆ rim P) (cv : Convex ℝ E) (ex : IsExtreme ℝ E T) :
+     IsExtreme ℝ (beltBody P E) (beltBody P T) := by
+--- original/BeltFaces.lean
++++ lean435/BeltFaces.lean
+@@ -24,8 +24,7 @@
+     rw [← add_mul,one,one_mul]
+   have ax := mul_le_mul_of_nonneg_left (hx f) ha.le
+   have by' := mul_le_mul_of_nonneg_left (hy f) hb.le
+-  exact ⟨⟨hx,mul_left_cancel₀ ha.ne' (le_antisymm (by linarith only [hz,eq,by']) ax)⟩,
+-    ⟨hy,mul_left_cancel₀ hb.ne' (le_antisymm (by linarith only [hz,eq,ax]) by')⟩⟩
++  exact ⟨hx,mul_left_cancel₀ ha.ne' (le_antisymm (by linarith only [hz,eq,by']) ax)⟩
+ 
+ private theorem belt_rows (t y : ℝ) :
+     (t,y) ∈ beltDomain P ↔ -P.η ≤ y-P.η*t ∧ P.η ≤ 3*(P.η*t)-y ∧
+@@ -46,8 +45,8 @@
+   rw [belt_rows]
+   constructor
+   · rintro ⟨⟨a,b,_,_⟩,eq⟩
+-    exact ⟨⟨(mul_le_mul_left P.pos).mp (by linarith only [b,eq]),
+-      (mul_le_mul_left P.pos).mp (by linarith only [a,eq])⟩,by linarith only [eq]⟩
++    exact ⟨⟨(mul_le_mul_iff_right₀ P.pos).mp (by linarith only [b,eq]),
++      (mul_le_mul_iff_right₀ P.pos).mp (by linarith only [a,eq])⟩,by linarith only [eq]⟩
+   · rintro ⟨⟨lo,hi⟩,eq⟩
+     have a := mul_le_mul_of_nonneg_left lo P.pos.le
+     have b := mul_le_mul_of_nonneg_left hi P.pos.le
+@@ -59,8 +58,8 @@
+   rw [belt_rows]
+   constructor
+   · rintro ⟨⟨_,_,c,d⟩,eq⟩
+-    exact ⟨⟨(mul_le_mul_left P.pos).mp (by linarith only [d,eq]),
+-      (mul_le_mul_left P.pos).mp (by linarith only [c,eq])⟩,by linarith only [eq]⟩
++    exact ⟨⟨(mul_le_mul_iff_right₀ P.pos).mp (by linarith only [d,eq]),
++      (mul_le_mul_iff_right₀ P.pos).mp (by linarith only [c,eq])⟩,by linarith only [eq]⟩
+   · rintro ⟨⟨lo,hi⟩,eq⟩
+     have a := mul_le_mul_of_nonneg_left lo P.pos.le
+     have b := mul_le_mul_of_nonneg_left hi P.pos.le
+@@ -82,8 +81,8 @@
+     layerB P (liftRim E) = beltSweep E (beltSide P 1) := by
+   have first (v : Plane) : k₀ P (v,0) = 1/3 := by
+     change P.η / (3*P.η+0) = 1/3
+-    field_simp [P.pos.ne']
+-    exact mul_comm _ _
++    rw [add_zero]
++    field_simp [P.pos.ne'] <;> ring
+   ext z
+   constructor
+   · rintro ⟨⟨v,y⟩,⟨hv,hy⟩,t,ht,eq⟩
+--- original/BeltHex.lean
++++ lean435/BeltHex.lean
+@@ -10,7 +10,7 @@
+ themselves cut out the two end faces.
+ -/
+ namespace PolyHex.Reflection
+-open Set HexSupport Prescribed
++open Set HexSupport Prescribed Module
+ open Cubical (X Corner)
+ noncomputable section
+ variable {ι : Type*} (P : Supports ι)
+--- original/BeltRational.lean
++++ lean435/BeltRational.lean
+@@ -49,7 +49,7 @@
+   have half : Scalar (P.η / 2) := rat (true, false, false) 2
+   rw [one_smul] at a b
+   refine ⟨?_, ((flat_rational_iff _).mp a).1, ((flat_rational_iff _).mp b).1⟩
+-  simpa only [div_add_div_same, add_self_div_two] using half.add half
++  simpa only [show P.η / 2 + P.η / 2 = P.η by ring] using half.add half
+ 
+ theorem beltHex_vertex_rational (eta : Scalar P.η) (hv : Coords v) (hw : Coords w)
+     (f : Fin 6) (j : Fin 4) : RationalPoint (((beltHex P h).face f).v j) := by
+--- original/BoundaryApex.lean
++++ lean435/BoundaryApex.lean
+@@ -24,7 +24,7 @@
+   let I := {i : Fin F // v ∉ (Q.quad i).body}
+   let U := (⋃ i : I, (Q.quad i.val).body)ᶜ
+   have op : IsOpen U := (isClosed_iUnion_of_finite (fun i : I =>
+-    (finite_range (Q.quad i.val).v).isClosed_convexHull)).isOpen_compl
++    ((finite_range (Q.quad i.val).v).isClosed_convexHull ℝ))).isOpen_compl
+   refine ⟨U,op,?_,?_⟩
+   · intro h
+     obtain ⟨i,hi⟩ := mem_iUnion.mp h
+--- original/BoundaryPolyhedral.lean
++++ lean435/BoundaryPolyhedral.lean
+@@ -38,7 +38,7 @@
+     ext x
+     rw [cover,mem_iUnion]
+     exact ⟨fun ⟨w,h,hx⟩ => ⟨⟨w,h⟩,hx⟩,fun ⟨w,hx⟩ => ⟨w.val,w.property,hx⟩⟩
+-  have compact (t : C) : IsCompact (Tet t.val) := (finite_range _).isCompact_convexHull
++  have compact (t : C) : IsCompact (Tet t.val) := ((finite_range _).isCompact_convexHull ℝ)
+   refine ⟨eq.symm ▸ isCompact_iUnion compact,conn,?_,man⟩
+   rw [eq]
+   exact Residue.regular_union _ (fun t => (compact t).isClosed)
+--- original/BoundaryQuadContact.lean
++++ lean435/BoundaryQuadContact.lean
+@@ -43,7 +43,7 @@
+     obtain ⟨k,ek⟩ := h m (cv.openSegment_subset hx hy between)
+     have extreme := g.corners k
+     rw [ek] at extreme
+-    obtain ⟨a,b⟩ := extreme.2 (ex.1 hx) (ex.1 hy) between
++    obtain ⟨a,b⟩ := (mem_extremePoints.mp extreme).2 x (ex.1 hx) y (ex.1 hy) between
+     exact b.trans (a.symm.trans eq.symm)
+ 
+ theorem segment_joins {a b c d : X} (ne : a ≠ b) (same : segment ℝ a b = segment ℝ c d) :
+--- original/BoundaryTriangles.lean
++++ lean435/BoundaryTriangles.lean
+@@ -239,11 +239,10 @@
+   have zero := u.on_diagonal hz
+   rw [u.map _ _ _ _ sum] at zero
+   obtain ⟨px,ex⟩ := u.on_half hx
+-  obtain ⟨py,ey⟩ := u.on_half hy
+-  obtain ⟨zx,zy⟩ := (add_eq_zero_iff_of_nonneg (mul_nonneg hs.le px)
++  have py := (u.on_half hy).1
++  obtain ⟨zx,_⟩ := (add_eq_zero_iff_of_nonneg (mul_nonneg hs.le px)
+     (mul_nonneg ht.le py)).mp zero
+-  exact ⟨ex ((mul_eq_zero.mp zx).resolve_left hs.ne'),
+-    ey ((mul_eq_zero.mp zy).resolve_left ht.ne')⟩
++  exact ex ((mul_eq_zero.mp zx).resolve_left hs.ne')
+ 
+ private theorem Score.cross {g : Quad} {d b : Bool} (u : Score g d b)
+     {x y : X} (neg : u.val x < 0) (pos : 0 < u.val y) :
+@@ -292,7 +291,7 @@
+   have ha := ((Q.quad g).corners (start d)).1
+   have hc := ((Q.quad g).corners (stop d)).1
+   have hz := (Q.quad g).convex.openSegment_subset ha hc h
+-  obtain ⟨a,c⟩ := (Q.meet g f).2 ha hc ⟨hz,hf⟩ h
++  obtain ⟨a,c⟩ := (Q.meet g f).bothEnds ha hc ⟨hz,hf⟩ h
+   exact (ne.symm (Q.diagonal_owner (d := d) ((Q.quad f).convex.segment_subset a.2 c.2))).elim
+ 
+ /-- A common parent face cannot straddle the diagonal. Otherwise the
+@@ -314,7 +313,7 @@
+   obtain ⟨p,hp,eq⟩ := u.cross neg pos
+   have pm := ((Q.quad f).convex.inter (Q.quad g).convex).openSegment_subset hx hy hp
+   have extreme := Q.diagonal_corner ne pm.1 ((u.classify pm.2).2 eq)
+-  have same := (extreme.2 hx.2 hy.2 hp).1
++  have same := extreme.2 hx.2 hy.2 hp
+   exact neg.ne ((congrArg u.val same).trans eq)
+ 
+ /-- Either diagonal can be prescribed independently for each parent face. -/
+@@ -333,9 +332,8 @@
+   intro x hx y hy z hz hs
+   have sub₁ := halfQuad_subset (Q.quad f) (diag f) a
+   have sub₂ := halfQuad_subset (Q.quad g) (diag g) b
+-  obtain ⟨xm,ym⟩ := (Q.meet f g).2 (sub₁ hx) (sub₁ hy) ⟨sub₁ hz.1, sub₂ hz.2⟩ hs
+-  exact ⟨⟨hx,Q.stays_in_half eq u xm ym hz.2 hs⟩,
+-    ⟨hy,Q.stays_in_half eq u ym xm hz.2 (by rw [openSegment_symm]; exact hs)⟩⟩
++  obtain ⟨xm,ym⟩ := (Q.meet f g).bothEnds (sub₁ hx) (sub₁ hy) ⟨sub₁ hz.1, sub₂ hz.2⟩ hs
++  exact ⟨hx,Q.stays_in_half eq u xm ym hz.2 hs⟩
+ 
+ theorem triangle_injective (diag : Fin F → Bool) : Function.Injective (Q.triangle diag) := by
+   rintro ⟨f,a⟩ ⟨g,b⟩ eq
+--- original/CapInterior.lean
++++ lean435/CapInterior.lean
+@@ -57,7 +57,7 @@
+   obtain ⟨z,hz,he⟩ := hit
+   intro y hy
+   obtain ⟨w,hw,line⟩ := C.cap_extend hz hy
+-  exact (ex.2 hy hw he line).1
++  exact ex.2 hy hw he line
+ 
+ theorem cap_forces_parent (fac : Facet P S) (ex : IsExtreme ℝ P E)
+     (hit : (C.cap ∩ E).Nonempty) : S ⊆ E := by
+@@ -65,7 +65,7 @@
+   intro y hy
+   obtain ⟨w,hw,line⟩ := C.cap_extend hz hy
+   have sub := fac.1.2.2.2.1
+-  exact (ex.2 (sub hy) (sub hw) he line).1
++  exact ex.2 (sub hy) (sub hw) he line
+ 
+ theorem cap_facet_eq (fac : Facet P S) (other : Facet P E)
+     (hit : (C.cap ∩ E).Nonempty) : S = E :=
+--- original/CellCount.lean
++++ lean435/CellCount.lean
+@@ -84,7 +84,7 @@
+         exact ⟨vs, tail, fun x hx => ⟨.tail v hx, fun h => ne x hx h.symm⟩, Nat.le_refl _⟩
+       | isFalse distinct =>
+         obtain ⟨ws, nd, keep, size⟩ := ih tail
+-        refine ⟨v::ws, .cons (fun x hx => ne x (keep x hx).1) nd, ?_, Nat.succ_le_succ size⟩
++        refine ⟨v::ws, List.Pairwise.cons (fun x hx => ne x (keep x hx).1) nd, ?_, Nat.succ_le_succ size⟩
+         intro x hx
+         cases hx with
+         | head => exact ⟨.head _, distinct⟩
+--- original/Center.lean
++++ lean435/Center.lean
+@@ -83,7 +83,8 @@
+   refine ⟨w, ⟨fun i => div_nonneg (sub_nonneg.mpr (ht.2 i).le) rest.le, ?_⟩,
+     ⟨t,1-t,tpos,rest,add_sub_cancel _ _,?_⟩⟩
+   · unfold w
+-    rw [← Finset.sum_div, Finset.sum_sub_distrib, ← Finset.mul_sum, hp.2,
++    simp only [div_eq_mul_inv, ← Finset.sum_mul]
++    rw [← div_eq_mul_inv, Finset.sum_sub_distrib, ← Finset.mul_sum, hp.2,
+       sum, mul_one, div_self rest.ne']
+   · funext i
+     simp only [w, Pi.add_apply, Pi.smul_apply, smul_eq_mul,
+@@ -126,7 +127,7 @@
+   refine Set.Subset.antisymm ex.1 ?_
+   intro y hy
+   obtain ⟨w,hw,seg⟩ := extend fin ne hy
+-  exact (ex.2 hy hw hit seg).1
++  exact ex.2 hy hw hit seg
+ 
+ theorem inside (fin : V.Finite) (ne : V.Nonempty)
+     (h : (interior (convexHull ℝ V)).Nonempty) : mean V ∈ interior (convexHull ℝ V) := by
+@@ -161,7 +162,7 @@
+   obtain ⟨W,sub,fin,ne,hs⟩ := finite_span span
+   have incl := convexHull_min sub cv
+   obtain ⟨w,hw,seg⟩ := extend_span fin ne hs
+-  exact (ex.2 hx (ex.1 (incl hw)) (incl (mem fin ne)) seg).1
++  exact ex.2 hx (ex.1 (incl hw)) (incl (mem fin ne)) seg
+ 
+ theorem not_span (fin : V.Finite) (ne : V.Nonempty)
+     (h : ProperFace (convexHull ℝ V) E) : mean V ∉ affineSpan ℝ E :=
+--- original/CenterRegions.lean
++++ lean435/CenterRegions.lean
+@@ -152,7 +152,7 @@
+   · rw [h]
+     exact p.compact _
+   rw [eq]
+-  exact (finite_range _).isCompact_convexHull
++  exact ((finite_range _).isCompact_convexHull ℝ)
+ 
+ theorem piece_interior (d : p.Part split) : (interior (p.piece split d)).Nonempty := by
+   rcases p.piece_cases split d with h | ⟨j,_,_,eq⟩
+--- original/CenterSplit.lean
++++ lean435/CenterSplit.lean
+@@ -80,7 +80,7 @@
+ theorem trace (a : Fin 4) :
+     Tet (insertTet w v a) ∩ frontier (Tet w) = opposite w a := by
+   rw [insertTet_hull,← Cone.cone_hull v (opposite_facet hw a).1.2.2.1]
+-  exact Cone.cone_trace (finite_range w).isCompact_convexHull.isClosed
++  exact Cone.cone_trace ((finite_range w).isCompact_convexHull ℝ).isClosed
+     (interior_subset hv) (visible hv) (frontier_face hw a)
+ 
+ theorem inter (a b : Fin 4) :
+@@ -90,7 +90,7 @@
+   have cb := (opposite_facet hw b).1.2.2.1
+   rw [insertTet_hull,insertTet_hull,← Cone.cone_hull v ca,← Cone.cone_hull v cb,
+     ← Cone.cone_hull v (ca.inter cb)]
+-  exact Cone.cone_inter (finite_range w).isCompact_convexHull.isClosed
++  exact Cone.cone_inter ((finite_range w).isCompact_convexHull ℝ).isClosed
+     (visible hv) (frontier_face hw a) (frontier_face hw b)
+ 
+ /-- Exact slot of each inner interface on the first child. -/
+--- original/ChannelFilling.lean
++++ lean435/ChannelFilling.lean
+@@ -28,7 +28,7 @@
+       Assembly.Face (N.solid i).cell.body ((N.solid i).face k).body ∧
+       (L i).HasFacet ((N.solid i).face k).body := by
+   have closed (k) : Assembly.Face (N.solid i).cell.body ((N.solid i).face k).body :=
+-    ⟨(finite_range _).isCompact_convexHull.isClosed,((N.solid i).face k).convex,
++    ⟨((finite_range _).isCompact_convexHull ℝ).isClosed,((N.solid i).face k).convex,
+       ((N.solid i).facet k).1.2.2.2⟩
+   rcases hx with h|h
+   · exact ⟨4,h,closed 4,(caps i).1⟩
+--- original/ChannelLinks.lean
++++ lean435/ChannelLinks.lean
+@@ -45,10 +45,11 @@
+       · exact one
+       · exact two
+       · exact two.tail (link 2 3 rfl)
+-    have sym : Symmetric L := by
++    have sym : Std.Symm L := by
++      constructor
+       rintro i j ⟨S,a,d,ne⟩
+       exact ⟨S,d,a,ne.symm⟩
+-    exact fun i j => (ReflTransGen.symmetric sym (reach i)).trans (reach j)
++    exact fun i j => (Std.Symm.symm (r := ReflTransGen L) _ _ (reach i)).trans (reach j)
+   | tetra _ _ _ B num _ =>
+     intro i j
+     have eq : i = j := Fin.ext (by omega)
+@@ -104,6 +105,7 @@
+     ReflTransGen N.Link i j ↔ ReflTransGen R.Step i.1 j.1 := by
+   refine ⟨fun h => h.lift' Sigma.fst ?_,fun h => N.walk_lift h i j rfl rfl⟩
+   intro k l link
++  change ReflTransGen R.Step k.1 l.1
+   rcases N.link_step link with eq|step
+   · rw [eq]
+   · exact .single step
+--- original/CleanGrid.lean
++++ lean435/CleanGrid.lean
+@@ -85,7 +85,7 @@
+     rw [Set.mem_iUnion]
+     exact t.cover x
+   rw [union]
+-  exact isClosed_iUnion_of_finite (fun i => (Set.finite_range (t.vertices i)).isClosed_convexHull)
++  exact isClosed_iUnion_of_finite (fun i => ((Set.finite_range (t.vertices i)).isClosed_convexHull ℝ))
+ 
+ theorem corner_in_tet (f : Fin F) (k : Fin 4) (i : Fin T)
+     (h : (Q.quad f).v k ∈ Tet (t.vertices i)) :
+@@ -116,10 +116,9 @@
+   have point := ex.1 hz.2
+   rw [← halfQuad_union _ (diag f)] at point
+   have both (b : Bool) (hb : z ∈ Q.triangle diag (f,b)) : x ∈ Q.edge j ∧ y ∈ Q.edge j := by
+-    obtain ⟨cx,cy⟩ := (t.trace i (f,b)).2 hx hy ⟨hz.1,hb⟩ seg
+-    exact ex.2 (halfQuad_subset _ _ _ cx.2) (halfQuad_subset _ _ _ cy.2) hz.2 seg
+-  obtain ⟨a,b⟩ := point.elim (both false) (both true)
+-  exact ⟨⟨hx,a⟩,⟨hy,b⟩⟩
++    obtain ⟨cx,cy⟩ := (t.trace i (f,b)).bothEnds hx hy ⟨hz.1,hb⟩ seg
++    exact ex.bothEnds (halfQuad_subset _ _ _ cx.2) (halfQuad_subset _ _ _ cy.2) hz.2 seg
++  exact ⟨hx,(point.elim (both false) (both true)).1⟩
+ 
+ theorem edge_no_cross (i : Fin T) (j : Fin q) {x y z : X}
+     (hx : x ∈ Tet (t.vertices i)) (hy : y ∈ Tet (t.vertices i))
+@@ -127,7 +126,7 @@
+     x ∈ Q.edge j ∧ y ∈ Q.edge j := by
+   have hz : z ∈ Tet (t.vertices i) :=
+     (convex_convexHull ℝ _).openSegment_subset hx hy seg
+-  obtain ⟨xj,yj⟩ := (t.edge_trace i j).2 hx hy ⟨hz,hit⟩ seg
++  obtain ⟨xj,yj⟩ := (t.edge_trace i j).bothEnds hx hy ⟨hz,hit⟩ seg
+   exact ⟨xj.2,yj.2⟩
+ 
+ theorem diagonal_trace (i : Fin T) (f : Fin F) :
+@@ -181,13 +180,13 @@
+   obtain ⟨_,ne,_⟩ := Q.side j
+   have left : z ≠ (Q.edges j).1 := by
+     rintro rfl
+-    exact ne.symm ((segment_endpoint _ _).2
+-      (left_mem_segment ℝ _ _) (right_mem_segment ℝ _ _) openHit).2
++    exact ne.symm ((mem_extremePoints.mp (segment_endpoint _ _)).2
++      _ (left_mem_segment ℝ _ _) _ (right_mem_segment ℝ _ _) openHit).2
+   have right : z ≠ (Q.edges j).2 := by
+     rintro rfl
+     rw [openSegment_symm] at openHit
+-    exact ne ((segment_endpoint _ _).2
+-      (left_mem_segment ℝ _ _) (right_mem_segment ℝ _ _) openHit).2
++    exact ne ((mem_extremePoints.mp (segment_endpoint _ _)).2
++      _ (left_mem_segment ℝ _ _) _ (right_mem_segment ℝ _ _) openHit).2
+   exact ⟨(end_forced sub inside right).1,(end_forced rev inside left).1⟩
+ 
+ theorem edge_realized (j : Fin q) (free : Disjoint t.Extra (Q.edge j)) :
+--- original/CoarseRegions.lean
++++ lean435/CoarseRegions.lean
+@@ -70,8 +70,8 @@
+   | inl f =>
+     change IsCompact (convexHull ℝ (insert (z f) (convexHull ℝ (range (Q.quad f).v))))
+     rw [PyramidFaces.insert_hull]
+-    exact ((finite_range _).insert _).isCompact_convexHull
+-  | inr j => exact (finite_range _).isCompact_convexHull
++    exact (((finite_range _).insert _).isCompact_convexHull ℝ)
++  | inr j => exact ((finite_range _).isCompact_convexHull ℝ)
+ 
+ theorem interior_nonempty (i) : (interior (p.region i)).Nonempty := by
+   cases i with
+--- original/ColumnColor.lean
++++ lean435/ColumnColor.lean
+@@ -62,8 +62,8 @@
+   have u := H.face_sub 4 low
+   have v := H.face_sub 5 high
+   refine Or.inr (Or.inr ⟨H.cell.convex.openSegment_subset u v hx,?_,?_,rfl⟩)
+-  · exact fun h => disjoint_left.mp dis (((H.facet 4).1.2.2.2.2 u v h hx).2) high
+-  · exact fun h => disjoint_left.mp dis low (((H.facet 5).1.2.2.2.2 u v h hx).1)
++  · exact fun h => disjoint_left.mp dis ((H.facet 4).1.2.2.2.right_mem_of_mem_openSegment u v h hx) high
++  · exact fun h => disjoint_left.mp dis low ((H.facet 5).1.2.2.2.2 u v h hx)
+ 
+ #print axioms Stamp
+ #print axioms Stamp.mem
+--- original/CompatibleTransport.lean
++++ lean435/CompatibleTransport.lean
+@@ -22,8 +22,8 @@
+   have mem : z ∈ openSegment ℝ x y := by
+     rw [openSegment_eq_image_lineMap]
+     exact ⟨c,hc,inj ((a.apply_lineMap x y c).trans eq)⟩
+-  obtain ⟨left,right⟩ := ex.2 hx hy hz mem
+-  exact ⟨mem_image_of_mem _ left,mem_image_of_mem _ right⟩
++  have left := ex.2 hx hy hz mem
++  exact mem_image_of_mem _ left
+ 
+ private theorem move_extreme (f : X ≃ₜ X) {S V : Set X} (ex : IsExtreme ℝ S V)
+     (aff : ∃ a : X ≃ᵃ[ℝ] X, EqOn f a S) :
+--- original/ConeGrid.lean
++++ lean435/ConeGrid.lean
+@@ -32,7 +32,7 @@
+   let w := fun i => (Fin.cons z (v i) : Fin 4 → X)
+   have sub (i) : A i ⊆ frontier K := fun x hx => (skin x).mpr ⟨i,hx⟩
+   have cv (i) : Convex ℝ (A i) := convex_convexHull ℝ _
+-  have cl (i) : IsClosed (A i) := (finite_range (v i)).isCompact_convexHull.isClosed
++  have cl (i) : IsClosed (A i) := ((finite_range (v i)).isCompact_convexHull ℝ).isClosed
+   have faces : (⋃ i, A i) = frontier K := by
+     ext x
+     exact mem_iUnion.trans (skin x).symm
+--- original/ConeSimplex.lean
++++ lean435/ConeSimplex.lean
+@@ -65,7 +65,7 @@
+ theorem independent_cons_of_not_mem {n : ℕ} {t : Fin n → X}
+     (ht : AffineIndependent ℝ t) (h : z ∉ affineSpan ℝ (range t)) :
+     AffineIndependent ℝ (Fin.cons (α := fun _ : Fin (n+1) => X) z t) := by
+-  apply AffineIndependent.affineIndependent_of_not_mem_span (i := 0)
++  apply AffineIndependent.affineIndependent_of_notMem_span (i := 0)
+   · apply (affineIndependent_equiv (finSuccAboveEquiv 0)).mp
+     simpa only [Function.comp_def, finSuccAboveEquiv_apply, Fin.succAbove_zero, Fin.cons_succ] using ht
+   · rw [Fin.cons_zero]
+--- original/CubeDomain.lean
++++ lean435/CubeDomain.lean
+@@ -1,3 +1,4 @@
++import Mathlib.Analysis.Convex.PathConnected
+ import CubeSides
+ 
+ /-!
+--- original/CubeExample.lean
++++ lean435/CubeExample.lean
+@@ -41,7 +41,10 @@
+ private theorem bounds {x : X} (hx : x ∈ cube) (i : Fin 3) : x i ∈ Icc (0 : ℝ) 1 :=
+   ⟨hx.1 i, hx.2 i⟩
+ 
+-theorem cube_convex : Convex ℝ cube := convex_Icc _ _
++theorem cube_convex : Convex ℝ cube := by
++  intro x hx y hy a b ha hb hab
++  have h (i : Fin 3) := (convex_Icc (𝕜 := ℝ) (0 : ℝ) 1) (bounds hx i) (bounds hy i) ha hb hab
++  exact ⟨fun i => (h i).1, fun i => (h i).2⟩
+ theorem cube_closed : IsClosed cube := isClosed_Icc
+ 
+ /-- In particular the cell is full-dimensional in the ambient sup metric. -/
+@@ -102,8 +105,7 @@
+ theorem corner_extreme (u : Corner) : corner u ∈ cube.extremePoints ℝ := by
+   refine ⟨corner_mem u, ?_⟩
+   intro x hx y hy hs
+-  exact ⟨funext (fun i => (lock hx hy hs i (coords u i) rfl).1),
+-         funext (fun i => (lock hx hy hs i (coords u i) rfl).2)⟩
++  exact funext (fun i => (lock hx hy hs i (coords u i) rfl).1)
+ 
+ /-- Interpolate successively parallel to the three coordinate axes. -/
+ theorem cube_hull : cube = convexHull ℝ (range corner) := by
+@@ -141,8 +143,7 @@
+   intro x hx y hy z hz hs
+   have h (j : Fin 3) (hj : j ≠ i) : x j = corner u j ∧ y j = corner u j :=
+     lock hx hy hs j (coords u j) (fixed_segment hz j (he j hj))
+-  exact ⟨axis_mem i h0 h1 he (bounds hx i) (fun j hj => (h j hj).1),
+-    axis_mem i h0 h1 he (bounds hy i) (fun j hj => (h j hj).2)⟩
++  exact axis_mem i h0 h1 he (bounds hx i) (fun j hj => (h j hj).1)
+ 
+ private theorem orient : ∀ b c : Bool, b ≠ c → (b = false ∧ c = true) ∨
+     (b = true ∧ c = false) := by decide
+@@ -166,7 +167,7 @@
+   have hsum : (2 : ℝ)⁻¹ + 2⁻¹ = 1 := by ring
+   have hm := hC hu hv hpos.le hpos.le hsum
+   rw [← smul_add, he, smul_add] at hm
+-  exact (hS.2 (corner_mem a) (corner_mem b) hm ⟨_,_,hpos,hpos,hsum,rfl⟩).1
++  exact hS.left_mem_of_mem_openSegment (corner_mem a) (corner_mem b) hm ⟨_,_,hpos,hpos,hsum,rfl⟩
+ 
+ theorem face_walk (S : Set X) (hC : Convex ℝ S) (hS : IsExtreme ℝ cube S)
+     (u v : Corner) (hu : corner u ∈ S) (hv : corner v ∈ S) :
+--- original/CubeFaces.lean
++++ lean435/CubeFaces.lean
+@@ -71,8 +71,7 @@
+       (congrFun eq (axis f)).trans hz.2
+     have px := coord_mem hx (axis f)
+     have py := coord_mem hy (axis f)
+-    exact ⟨⟨hx,endpoint_lock _ px py ha hb hab he⟩,
+-      ⟨hy,endpoint_lock _ py px hb ha ((add_comm _ _).trans hab) ((add_comm _ _).trans he)⟩⟩
++    exact ⟨hx,endpoint_lock _ px py ha hb hab he⟩
+ 
+ /-- A proper face cannot contain any interior point: every segment
+     ending there can be extended slightly farther inside the cube. -/
+@@ -91,7 +90,7 @@
+   intro x hx
+   rcases radial.extend x hx with eq | ⟨y,hy,hs⟩
+   · exact eq.symm ▸ hz
+-  · exact (ex.2 hx hy hz hs).1
++  · exact ex.2 hx hy hz hs
+ 
+ private theorem strict_interior {x : X} (strict : ∀ i, x i ∈ Ioo (0 : ℝ) 1) :
+     x ∈ interior cube := by
+--- original/CubePosetConverse.lean
++++ lean435/CubePosetConverse.lean
+@@ -145,7 +145,7 @@
+       IsCompact B ∧ Convex ℝ B ∧ Nonempty (FacePoset B ≃o FacePoset CubeExample.cube) := by
+   constructor
+   · rintro ⟨c,rfl⟩
+-    exact ⟨c.hull.symm ▸ (finite_range c.corner).isCompact_convexHull,
++    exact ⟨c.hull.symm ▸ ((finite_range c.corner).isCompact_convexHull ℝ),
+       c.convex,⟨c.unitCubeIso⟩⟩
+   · rintro ⟨hc,cv,⟨iso⟩⟩
+     exact from_products hc cv (CubeExample.cell.faceOrderIso.trans iso.symm)
+--- original/CubePosetWalk.lean
++++ lean435/CubePosetWalk.lean
+@@ -1,6 +1,6 @@
+ import HexBasis
+ import ConeSimplex
+-import Mathlib.Analysis.NormedSpace.HahnBanach.Separation
++import Mathlib.Analysis.LocallyConvex.Separation
+ 
+ /-!
+ # Coordinate products and descent along cube edges
+@@ -94,11 +94,11 @@
+       exact hx
+     obtain ⟨y,hy,r,hr,hit⟩ := ConeSimplex.span_witness span
+     rw [Subtype.range_coe,cv.convexHull_eq] at hy hit
+-    exact (off hv).2 ((ex.2 (off hv).1 (ex.1 hy) hit
+-      ⟨1-r,r,sub_pos.mpr hr.2,hr.1,sub_add_cancel _ _,rfl⟩).1)
++    exact (off hv).2 (ex.2 (off hv).1 (ex.1 hy) hit
++      ⟨1-r,r,sub_pos.mpr hr.2,hr.1,sub_add_cancel _ _,rfl⟩)
+   have finite : V.Finite := (finite_range c.corner).subset diff_subset
+   obtain ⟨L,a,b,lo,gap,hi⟩ := geometric_hahn_banach_closed_compact A.convex
+-    A.closed_of_finiteDimensional (convex_convexHull ℝ _) finite.isCompact_convexHull dis
++    A.closed_of_finiteDimensional (convex_convexHull ℝ _) (finite.isCompact_convexHull ℝ) dis
+   have ua : c.corner u ∈ A := subset_affineSpan ℝ _ hu
+   refine ⟨L.toLinearMap,?_,?_⟩
+   · intro v hv
+@@ -136,8 +136,7 @@
+     have mass : a*d + b*d = d := by rw [← add_mul,tot,one_mul]
+     have l := mul_le_mul_of_nonneg_left (show d ≤ L x from weak hx) ha.le
+     have r := mul_le_mul_of_nonneg_left (show d ≤ L y from weak hy) hb.le
+-    exact ⟨⟨hx,mul_left_cancel₀ ha.ne' (le_antisymm (by linarith only [r,hz,mass]) l)⟩,
+-      ⟨hy,mul_left_cancel₀ hb.ne' (le_antisymm (by linarith only [l,hz,mass]) r)⟩⟩
++    exact ⟨hx,mul_left_cancel₀ ha.ne' (le_antisymm (by linarith only [r,hz,mass]) l)⟩
+   · intro v
+     rw [map_sub,sub_eq_zero]
+     exact ⟨fun h => h.2,fun h => ⟨c.inside _,h⟩⟩
+--- original/CubicalAssembly.lean
++++ lean435/CubicalAssembly.lean
+@@ -1,3 +1,4 @@
++import StellarMap
+ import Assembly
+ import Cubical
+ 
+@@ -35,6 +36,7 @@
+ 
+ /-- An endpoint of a real segment is extreme in that segment. -/
+ theorem segment_endpoint (x y : X) : x ∈ (segment ℝ x y).extremePoints ℝ := by
++  apply mem_extremePoints.mpr
+   refine ⟨left_mem_segment ℝ x y, ?_⟩
+   intro p hp q hq hs
+   rw [segment_eq_image_lineMap] at hp hq
+@@ -86,7 +88,7 @@
+     (h : Occurs (m.cell i) x y) (hz : z ∈ openSegment ℝ x y)
+     (hit : z ∈ (m.cell j).body) : Occurs (m.cell j) x y := by
+   obtain ⟨ne, ex⟩ := (edge_iff _ _ _).mp h
+-  obtain ⟨hx, hy⟩ := (m.meet i j).2 (ex.1 (left_mem_segment ℝ x y))
++  obtain ⟨hx, hy⟩ := (m.meet i j).bothEnds (ex.1 (left_mem_segment ℝ x y))
+     (ex.1 (right_mem_segment ℝ x y)) ⟨ex.1 (openSegment_subset_segment ℝ x y hz), hit⟩ hz
+   exact (edge_iff _ _ _).mpr ⟨ne, m.transfer ex ((m.cell j).convex.segment_subset hx.2 hy.2)⟩
+ 
+@@ -96,8 +98,8 @@
+   rintro ⟨u, rfl⟩
+   have atJ := m.edge_transfer h hz ((m.cell j).inside u)
+   obtain ⟨ne, ex⟩ := (edge_iff _ _ _).mp atJ
+-  obtain ⟨a,b⟩ := ((m.cell j).extreme u).2
+-    (ex.1 (left_mem_segment ℝ x y)) (ex.1 (right_mem_segment ℝ x y)) hz
++  obtain ⟨a,b⟩ := (mem_extremePoints.mp ((m.cell j).extreme u)).2
++    x (ex.1 (left_mem_segment ℝ x y)) y (ex.1 (right_mem_segment ℝ x y)) hz
+   exact ne (a.trans b.symm)
+ 
+ #print axioms assemble_cubical
+--- original/CutGrid.lean
++++ lean435/CutGrid.lean
+@@ -75,7 +75,7 @@
+     have w := hz i
+     simp only [normal,level,h,Bool.false_eq_true,if_false,LinearMap.neg_apply,
+       neg_le_neg_iff] at w
+-    have a := (cell_extreme P.form P.offset s i).2 hx hy ⟨hz,le_antisymm w hit⟩ seg
++    have a := (cell_extreme P.form P.offset s i).bothEnds hx hy ⟨hz,le_antisymm w hit⟩ seg
+     exact ⟨le_of_eq (Eq.symm a.1.2),le_of_eq (Eq.symm a.2.2)⟩
+ 
+ theorem trace (s : Index F → Bool) (j : Fin F × Bool) :
+@@ -85,8 +85,7 @@
+   obtain ⟨inside,plane⟩ := (P.triangle j z).mp hz.2
+   have p := (cell_extreme _ _ s (j,0)).2 hx hy ⟨hz.1,plane⟩ line
+   have w (i) := P.contact_test s (j,i) hx hy hz.1 (inside i) line
+-  exact ⟨⟨hx,(P.triangle j x).mpr ⟨fun i => (w i).1,p.1.2⟩⟩,
+-    hy,(P.triangle j y).mpr ⟨fun i => (w i).2,p.2.2⟩⟩
++  exact ⟨hx,(P.triangle j x).mpr ⟨fun i => (w i).1,p.2⟩⟩
+ 
+ theorem boundary_cover (d : Domain K) (j : Fin F × Bool) :
+     Q.triangle diag j = ⋃ s : {s // Active K P.form P.offset s},
+--- original/DiagonalCenter.lean
++++ lean435/DiagonalCenter.lean
+@@ -45,7 +45,7 @@
+     (ex : IsExtreme ℝ (Q.quad f).body A) (cv : Convex ℝ A)
+     (hit : Q.diagPoint diag f ∈ A) : (Q.quad f).body ⊆ A := by
+   have openHit := Q.diag_open diag f
+-  obtain ⟨a,b⟩ := ex.2 ((Q.quad f).corners _).1 ((Q.quad f).corners _).1 hit openHit
++  obtain ⟨a,b⟩ := ex.bothEnds ((Q.quad f).corners _).1 ((Q.quad f).corners _).1 hit openHit
+   obtain ⟨z,u,w⟩ := (Q.quad f).diagonals
+   apply (Q.quad f).center_forces ex cv _ u w
+   apply cv.openSegment_subset a b
+@@ -75,7 +75,7 @@
+   intro e
+   have ex := Q.corner_transfer g k (g:=f) (e.symm ▸ Q.diag_body diag f)
+   rw [e] at ex
+-  obtain ⟨a,b⟩ := ex.2 ((Q.quad f).corners _).1 ((Q.quad f).corners _).1 (Q.diag_open diag f)
++  obtain ⟨a,b⟩ := (mem_extremePoints.mp ex).2 _ ((Q.quad f).corners _).1 _ ((Q.quad f).corners _).1 (Q.diag_open diag f)
+   exact (by decide : ∀ i : Fin 4, i ≠ i + 2) _ ((Q.quad f).inj (a.trans b.symm))
+ 
+ theorem diag_rational (f : Fin F) (h : Q.Rational) : RationalPoint (Q.diagPoint diag f) := by
+--- original/DiagonalEdge.lean
++++ lean435/DiagonalEdge.lean
+@@ -24,7 +24,7 @@
+       ((Q.quad f).v (Grid.diagStart (diag f)+2))) (hi : z ∈ Tet (t.vertices i)) :
+     baseDiagonal (Q.quad f) (diag f) ⊆ Tet (t.vertices i) := by
+   have sub := (Q.diag_extreme diag f (f,false) rfl).1
+-  have hit := (t.trace_other i (f,false)).2 (sub (left_mem_segment ℝ _ _))
++  have hit := (t.trace_other i (f,false)).bothEnds (sub (left_mem_segment ℝ _ _))
+     (sub (right_mem_segment ℝ _ _)) ⟨sub (openSegment_subset_segment ℝ _ _ hz),hi⟩ hz
+   exact (convex_convexHull ℝ _).segment_subset hit.1.2 hit.2.2
+ 
+--- original/EdgeLink.lean
++++ lean435/EdgeLink.lean
+@@ -26,7 +26,7 @@
+     exact (miss (base.2.2.1.openSegment_subset ((opposite_vertex ind p a).mpr h)
+       ((opposite_vertex ind q a).mpr k) hz)).elim
+   · intro ha hit
+-    obtain ⟨left,right⟩ := base.2.2.2.2
++    obtain ⟨left,right⟩ := base.2.2.2.bothEnds
+       (subset_convexHull ℝ _ (mem_range_self p)) (subset_convexHull ℝ _ (mem_range_self q)) hit hz
+     rcases ha with e|e
+     · exact (opposite_vertex ind _ _).mp left (ind.injective e.symm)
+--- original/ExactSkin.lean
++++ lean435/ExactSkin.lean
+@@ -30,8 +30,8 @@
+     (c : Convex ℝ S) {z} (hz : z ∈ S)
+     (u : z ∈ openSegment ℝ (g.v 0) (g.v 2)) (v : z ∈ openSegment ℝ (g.v 1) (g.v 3)) :
+     g.body ⊆ S := by
+-  have p := e.2 (g.corners 0).1 (g.corners 2).1 hz u
+-  have r := e.2 (g.corners 1).1 (g.corners 3).1 hz v
++  have p := e.bothEnds (g.corners 0).1 (g.corners 2).1 hz u
++  have r := e.bothEnds (g.corners 1).1 (g.corners 3).1 hz v
+   refine convexHull_min ?_ c
+   rintro _ ⟨i,rfl⟩
+   rcases (by decide : ∀ i : Fin 4, i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3) i with h|h|h|h
+@@ -78,9 +78,9 @@
+   have meet : IsExtreme ℝ g.body (g.body ∩ (Q.quad f).body) := by
+     refine ⟨inter_subset_left,?_⟩
+     intro x hx y hy z hz hxy
+-    obtain ⟨p,r⟩ := (M.mesh.meet i j).2 (a.1 hx) (a.1 hy) ⟨a.1 hz.1,b.1 hz.2⟩ hxy
++    obtain ⟨p,r⟩ := (M.mesh.meet i j).bothEnds (a.1 hx) (a.1 hy) ⟨a.1 hz.1,b.1 hz.2⟩ hxy
+     have s := b.2 p.2 r.2 hz.2 hxy
+-    exact ⟨⟨hx,s.1⟩,hy,s.2⟩
++    exact ⟨hx,s⟩
+   have pz := g.convex.openSegment_subset (g.corners 0).1 (g.corners 2).1 u
+   have sub : g.body ⊆ (Q.quad f).body :=
+     fun _ hx => (g.center_forces meet (g.convex.inter (Q.quad f).convex) ⟨pz,hf⟩ u v hx).2
+@@ -111,7 +111,7 @@
+   obtain ⟨i,ei⟩ := (show ∃ i, Occurs (M.mesh.cell i) x y from e)
+   have ej := M.mesh.edge_transfer (i:=i) (j:=j) ei hz' (hj.1.2.2.2.1 hf)
+   obtain ⟨ne,ex⟩ := (edge_iff _ _ _).mp ej
+-  obtain ⟨hx,hy⟩ := hj.1.2.2.2.2 (ex.1 (left_mem_segment ℝ x y))
++  obtain ⟨hx,hy⟩ := hj.1.2.2.2.bothEnds (ex.1 (left_mem_segment ℝ x y))
+     (ex.1 (right_mem_segment ℝ x y)) hf hz'
+   obtain ⟨u,v,_,hu,hv⟩ := ej
+   obtain ⟨a,rfl⟩ := M.corner_on_quad (i:=j) hj hx ⟨u,hu⟩
+--- original/ExtractFan.lean
++++ lean435/ExtractFan.lean
+@@ -62,8 +62,8 @@
+     (C:=Tet (t.vertices p.val.1) ∩ Q.triangle diag j) inter_subset_left
+   refine ⟨inter_subset_left,?_⟩
+   intro x hx y hy z hz line
+-  obtain ⟨a,b⟩ := h.2 hx hy ⟨hz.1,hz.2.1⟩ line
+-  exact ⟨⟨hx,a.2,hx.2⟩,hy,b.2,hy.2⟩
++  have a := h.2 hx hy ⟨hz.1,hz.2.1⟩ line
++  exact ⟨hx,a.2,hx.2⟩
+ 
+ theorem piece_last (j) (p : t.Link v) (x) (hx : x ∈ t.piece j p)
+     (y) (hy : y ∈ t.star v ∩ Q.triangle diag j) : x ∉ openSegment ℝ v y := by
+--- original/FaceDuality.lean
++++ lean435/FaceDuality.lean
+@@ -1,3 +1,4 @@
++import Mathlib.Algebra.Field.ZMod
+ import Mathlib.Data.ZMod.Basic
+ import Mathlib.LinearAlgebra.Basis.VectorSpace
+ 
+@@ -19,13 +20,8 @@
+ theorem separate {V : Type} [AddCommGroup V] [Module F2 V]
+     (p : Submodule F2 V) (v : V) (out : v ∉ p) :
+     ∃ f : V →ₗ[F2] F2, f v = 1 ∧ ∀ w ∈ p, f w = 0 := by
+-  obtain ⟨f, hf⟩ := (LinearPMap.supSpanSingleton ⟨p, 0⟩ v (1 : F2) out).toFun.exists_extend
+-  refine ⟨f, ?_, ?_⟩
+-  · have e := LinearPMap.supSpanSingleton_apply_mk ⟨p, 0⟩ v (1 : F2) out 0 p.zero_mem 1
+-    simpa using (LinearMap.congr_fun hf _).trans e
+-  · intro w hw
+-    have e := LinearPMap.supSpanSingleton_apply_mk ⟨p, 0⟩ v (1 : F2) out w hw 0
+-    simpa using (LinearMap.congr_fun hf _).trans e
++  obtain ⟨f,hf,eq⟩ := LinearMap.exists_extend_of_notMem (K := F2) (V := V) (V' := F2) (p := p) (v := v) 0 out 1
++  exact ⟨f,eq,fun w hw => LinearMap.congr_fun hf ⟨w,hw⟩⟩
+ 
+ theorem solve_system {ι V : Type} [Fintype ι] [AddCommGroup V] [Module F2 V]
+     (A : V →ₗ[F2] (ι → F2)) (b : ι → F2)
+@@ -39,7 +35,7 @@
+   have dual (y : ι → F2) : ∑ i, z i * y i = f y := by
+     have yy : ∑ i, y i • (Pi.single i 1 : ι → F2) = y := by
+       ext j
+-      simp [sum_apply, Pi.single_apply, ite_mul, mul_ite]
++      simp [Finset.sum_apply, Pi.single_apply, mul_ite]
+     conv => rhs; rw [← yy, map_sum]
+     apply sum_congr rfl
+     intro i _
+--- original/FaceTraces.lean
++++ lean435/FaceTraces.lean
+@@ -85,7 +85,6 @@
+   have rows : replaced t a k = ![![center s x y,x,y],![s,center s x y,y],![s,x,center s x y]] k := by
+     funext i
+     fin_cases k <;> fin_cases i <;> simp [replaced,ev,t]
+-    rfl
+   rw [rows] at hk
+   fin_cases k
+   · exact Or.inl hk
+--- original/FacetGeometry.lean
++++ lean435/FacetGeometry.lean
+@@ -42,7 +42,7 @@
+   obtain ⟨t,u,v⟩ := exists_between hb
+   have pos := zero_lt_one.trans u
+   have inside : l t ∈ C := interior_subset (sub ⟨ha.trans u,v⟩)
+-  refine (e.2 hx inside s ?_).1
++  refine e.2 hx inside s ?_
+   rw [openSegment_eq_image_lineMap]
+   refine ⟨t⁻¹,⟨inv_pos.mpr pos,inv_lt_one_of_one_lt₀ u⟩,?_⟩
+   rw [AffineMap.lineMap_apply_module',show l t = _ from AffineMap.lineMap_apply_module' x z t,
+@@ -58,8 +58,8 @@
+     rw [c.hull] at ex
+     exact ⟨range c.corner ∩ T,inter_subset_left,
+       (PyramidFaces.generated_by_vertices hT.1.2.2.1 ex).symm⟩
+-  obtain ⟨F,hF,hi⟩ := finite.exists_maximal_wrt id A ⟨S,h,Subset.rfl⟩
+-  exact ⟨F,⟨hF.1,fun T hT sub => hi T ⟨hT,hF.2.trans sub⟩ sub⟩,hF.2⟩
++  obtain ⟨F,hF,hi⟩ := Set.Finite.exists_maximal (s := A) finite ⟨S,h,Subset.rfl⟩
++  exact ⟨F,⟨hF.1,fun T hT sub => Subset.antisymm sub (hi ⟨hT,hF.2.trans sub⟩ sub)⟩,hF.2⟩
+ 
+ structure Regular {ι : Type} {K : Set X} (m : Mesh K ι) : Prop where
+   full : ∀ i, (interior (m.cell i).body).Nonempty
+@@ -95,8 +95,8 @@
+     refine ⟨inter_subset_left,?_⟩
+     intro x hx y hy w hw seg
+     have a := h.1.2.2.2.1
+-    obtain ⟨p,q⟩ := (m.meet i j).2 (a hx) (a hy) ⟨a hw.1,hw.2⟩ seg
+-    exact ⟨⟨hx,p.2⟩,hy,q.2⟩
++    have p := (m.meet i j).2 (a hx) (a hy) ⟨a hw.1,hw.2⟩ seg
++    exact ⟨hx,p.2⟩
+   exact (g.center_forces ex (g.convex.inter (m.cell j).convex) ⟨gz,hj⟩ d₀ d₁).trans
+     inter_subset_right
+ 
+--- original/FacetTransport.lean
++++ lean435/FacetTransport.lean
+@@ -47,7 +47,7 @@
+ theorem facet_mark_count (hi : AffineIndependent ℝ v) (s : Facet (Tet v) S) :
+     (S.extremePoints ℝ).ncard = 3 := by
+   obtain ⟨i,rfl,_⟩ := (tet_facet_iff hi S).mp s
+-  rw [opposite_marks hi,ncard_diff_singleton_of_mem (mem_range_self i) (finite_range v),
++  rw [opposite_marks hi,ncard_sdiff_singleton_of_mem (mem_range_self i),
+     ← image_univ,ncard_image_of_injective _ hi.injective,ncard_univ,
+     Nat.card_eq_fintype_card,Fintype.card_fin]
+ 
+--- original/FanContacts.lean
++++ lean435/FanContacts.lean
+@@ -14,8 +14,8 @@
+     IsExtreme ℝ C (C ∩ B) := by
+   refine ⟨inter_subset_left,?_⟩
+   intro x hx y hy z hz line
+-  obtain ⟨a,b⟩ := e.2 (s hx) (s hy) ⟨s hz.1,hz.2⟩ line
+-  exact ⟨⟨hx,a.2⟩,hy,b.2⟩
++  have a := e.2 (s hx) (s hy) ⟨s hz.1,hz.2⟩ line
++  exact ⟨hx,a.2⟩
+ 
+ /-- A subset of an affinely independent set generates a face. The
+     homogeneous lift proves finiteness even for a set given by a predicate. -/
+@@ -51,9 +51,9 @@
+     exact seam_face ind (fun _ h => ⟨rr h.1,h.2.2,rb h.2.1⟩)
+   refine ⟨inter_subset_left,?_⟩
+   intro x hx y hy z hz line
+-  obtain ⟨a,b⟩ := ex.2 hx hy ⟨hz.1,rb hz.2⟩ line
+-  obtain ⟨c,d⟩ := other.2 (incl a) (incl b) ⟨hz.2,sa hz.1⟩ line
+-  exact ⟨⟨hx,c.1⟩,hy,d.1⟩
++  obtain ⟨a,b⟩ := ex.bothEnds hx hy ⟨hz.1,rb hz.2⟩ line
++  have c := other.2 (incl a) (incl b) ⟨hz.2,sa hz.1⟩ line
++  exact ⟨hx,c.1⟩
+ 
+ /-- A triangle with three distinct corners cannot lie in both parents
+     if the prescribed set has at most two vertices on their intersection. -/
+--- original/FanInterpolation.lean
++++ lean435/FanInterpolation.lean
+@@ -21,7 +21,7 @@
+     have k := Submodule.finrank_lt_finrank_of_lt strict
+     rw [Tri, affineSpan_convexHull, direction_affineSpan, direction_affineSpan,
+       it.finrank_vectorSpan (n:=2) (Fintype.card_fin 3)] at k
+-    exact k.not_le (finrank_vectorSpan_range_le ℝ s (n:=2) (Fintype.card_fin 3))
++    exact not_le_of_gt k (finrank_vectorSpan_range_le ℝ s (n:=2) (Fintype.card_fin 3))
+   rw [same]
+   exact subset_affineSpan ℝ _
+ 
+--- original/FillingMap.lean
++++ lean435/FillingMap.lean
+@@ -14,7 +14,7 @@
+ 
+ theorem body_compact (i) : IsCompact (L.body i) := by
+   rw [body,Cubical.HexCell.hull]
+-  exact (finite_range _).isCompact_convexHull
++  exact ((finite_range _).isCompact_convexHull ℝ)
+ 
+ include L in
+ theorem compact [Finite I] : IsCompact K := by
+--- original/FlagContact.lean
++++ lean435/FlagContact.lean
+@@ -83,16 +83,16 @@
+     IsExtreme ℝ E (E ∩ F) := by
+   refine ⟨inter_subset_left, ?_⟩
+   intro x hx y hy z hz hseg
+-  obtain ⟨h1,h2⟩ := st.2 (e.1 hx) (e.1 hy) ⟨e.1 hz.1,f.1 hz.2⟩ hseg
+-  obtain ⟨h3,h4⟩ := f.2 h1.2 h2.2 hz.2 hseg
+-  exact ⟨⟨hx,h3⟩,⟨hy,h4⟩⟩
++  obtain ⟨h1,h2⟩ := st.bothEnds (e.1 hx) (e.1 hy) ⟨e.1 hz.1,f.1 hz.2⟩ hseg
++  have h3 := f.2 h1.2 h2.2 hz.2 hseg
++  exact ⟨hx,h3⟩
+ 
+ theorem center_forces {z : X} (rad : Gluing.Radial Assembly.seg E z)
+     (ex : IsExtreme ℝ E (E ∩ F)) (hit : z ∈ F) : E ⊆ F := by
+   intro x hx
+   rcases rad.extend x hx with rfl|⟨y,hy,seg⟩
+   · exact hit
+-  · exact (ex.2 hx hy ⟨rad.member,hit⟩ seg).1.2
++  · exact (ex.2 hx hy ⟨rad.member,hit⟩ seg).2
+ 
+ private theorem ray_between {z d : X} {s t : ℝ} (hs : 0 < s) (hlt : s < t) :
+     Cone.ray z d s ∈ openSegment ℝ z (Cone.ray z d t) := by
+@@ -119,7 +119,7 @@
+   · have seg : x ∈ openSegment ℝ z (Cone.ray z (x-z) t) := by
+       have q := ray_between (z := z) (d := x-z) zero_lt_one lt
+       simpa only [Cone.ray,one_smul,add_sub_cancel] using q
+-    exact (hz (ex.2 (h.radial 0).member (tail_hull_sub h base) ⟨h0,hf⟩ seg).1.2).elim
++    exact (hz (ex.2 (h.radial 0).member (tail_hull_sub h base) ⟨h0,hf⟩ seg).2).elim
+ 
+ /-- A ray through the tail simplex cannot continue inside the head face.
+     This uses the first proper subface, so no ambient interior is required. -/
+@@ -138,12 +138,12 @@
+     have hit : Cone.ray (c (A 0)) d s ∈ A i := hull_sub h.drop base
+     apply le_of_not_gt
+     intro lt
+-    have hc := (ex.2 (h.radial 0).member ht hit (ray_between hs lt)).1
++    have hc := ex.2 (h.radial 0).member ht hit (ray_between hs lt)
+     apply hi.2
+     intro x hx
+     rcases (h.radial 0).extend x hx with eq|⟨y,hy,seg⟩
+     · exact eq.symm ▸ hc
+-    · exact (ex.2 hx hy hc seg).1
++    · exact ex.2 hx hy hc seg
+ 
+ /-- Cones with a common head intersect exactly over the overlap of their
+     bases. The apex is included even if a base is empty. -/
+--- original/FlagCover.lean
++++ lean435/FlagCover.lean
+@@ -58,7 +58,7 @@
+       ⟨more.symm ▸ step, by change f (g (f _)) = _; rw [retract]⟩
+     have bound : g (f (g y + t * g y)) ≤ g y := max beyond
+     rw [retract] at bound
+-    exact (lt_add_of_pos_right (g y) (mul_pos ht pos)).not_le bound
++    exact not_le_of_gt (lt_add_of_pos_right (g y) (mul_pos ht pos)) bound
+ 
+ /-- An endpoint cannot share every one of its tight constraints with c. -/
+ theorem next_plane [Fintype I] (hc : IsCompact E) (ex : IsExtreme ℝ (cell L d s) E)
+@@ -68,7 +68,7 @@
+   have newPlane : ¬ tight L d y ⊆ tight L d c := by
+     intro sub
+     obtain ⟨t,pos,step⟩ := extend_at L d (ex.1 hy) sub
+-    exact stop t pos (ex.2 (ex.1 hcE) step hy (extend_segment y c pos)).2
++    exact stop t pos (ex.right_mem_of_mem_openSegment (ex.1 hcE) step hy (extend_segment y c pos))
+   obtain ⟨i, onY, offC⟩ := Set.not_subset.mp newPlane
+   exact ⟨i,offC,y,hy,onY,seg⟩
+ 
+--- original/FlagPurity.lean
++++ lean435/FlagPurity.lean
+@@ -37,7 +37,7 @@
+     (cl : ∀ i, IsClosed (V i)) (ht : ∀ i, interior (V i) = ∅) :
+     Dense (⋃ i ∈ s, V i)ᶜ := by
+   classical
+-  refine fin.induction_on (C := fun t => Dense (⋃ i ∈ t, V i)ᶜ) ?_ ?_
++  refine Set.Finite.induction_on (motive := fun t _ => Dense (⋃ i ∈ t, V i)ᶜ) s fin ?_ ?_
+   · simp
+   · intro a s _ _ ih
+     have d : Dense (V a)ᶜ := by
+@@ -50,13 +50,13 @@
+ theorem level_closed (hc : IsCompact S) (cv : Convex ℝ S)
+     (hf : (S.extremePoints ℝ).Finite) (n : ℕ) : IsClosed (level S n) :=
+   (finite_flags hc cv hf n).isClosed_biUnion fun A _ =>
+-    (finite_range (center ∘ A)).isCompact_convexHull.isClosed
++    ((finite_range (center ∘ A)).isCompact_convexHull ℝ).isClosed
+ 
+ theorem dense_other (hc : IsCompact S) (cv : Convex ℝ S)
+     (hf : (S.extremePoints ℝ).Finite) (n : ℕ) (small : n < 3) :
+     Dense (level S (n+1))ᶜ :=
+   avoid (finite_flags hc cv hf (n+1)) hull (fun A =>
+-    (finite_range (center ∘ A)).isCompact_convexHull.isClosed) (thin n small)
++    ((finite_range (center ∘ A)).isCompact_convexHull ℝ).isClosed) (thin n small)
+ 
+ theorem keep_full (hc : IsCompact S) (cv : Convex ℝ S)
+     (hf : (S.extremePoints ℝ).Finite) (solid : S ⊆ closure (interior S))
+--- original/ForestWalk.lean
++++ lean435/ForestWalk.lean
+@@ -1,5 +1,6 @@
+ import Mathlib.Data.Finset.Lattice.Fold
+ import Mathlib.Data.Fintype.Card
++import Mathlib.Data.Fintype.EquivFin
+ import Mathlib.Logic.Function.Iterate
+ 
+ /-!
+--- original/Frame.lean
++++ lean435/Frame.lean
+@@ -1,7 +1,7 @@
+ import Projection
+ import Mathlib.Tactic.Linarith
+ import Mathlib.LinearAlgebra.AffineSpace.Independent
+-import Mathlib.LinearAlgebra.FiniteDimensional
++import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+ import Mathlib.LinearAlgebra.Basis.Basic
+ 
+ /-!
+@@ -13,7 +13,7 @@
+ 
+ namespace PolyHex.Frame
+ noncomputable section
+-open Set
++open Set Module
+ open Projection (X H Hom F D PositiveOn)
+ open RealWeights (lift project lift_coord lift_last)
+ 
+@@ -249,7 +249,6 @@
+   have hy := h 1
+   have hz := h 2
+   simp [referenceTetra] at hx hy hz
+-  simp only [hz, zero_mul, add_zero] at hx
+   fin_cases i
+   · change w 0 = 0
+     linarith only [hs,hx,hy,hz]
+--- original/GenericHeight.lean
++++ lean435/GenericHeight.lean
+@@ -77,9 +77,9 @@
+     (test : J → (X → ℝ) → Prop)
+     (good : ∀ i ∈ A, ∃ U : Set (X → ℝ), IsOpen U ∧ Dense U ∧ ∀ h ∈ U, test i h) :
+     Dense {h | ∀ i ∈ A, test i h} := by
+-  refine fin.induction_on (C:=fun A =>
++  refine Set.Finite.induction_on (motive := fun A _ =>
+     (∀ i ∈ A, ∃ U : Set (X → ℝ), IsOpen U ∧ Dense U ∧ ∀ h ∈ U, test i h) →
+-    Dense {h | ∀ i ∈ A, test i h}) ?_ ?_ good
++    Dense {h | ∀ i ∈ A, test i h}) A fin ?_ ?_ good
+   · simp
+   · intro i A _ _ ih good
+     obtain ⟨U,op,dense,sub⟩ := good i (mem_insert _ _)
+--- original/GlobalAlong.lean
++++ lean435/GlobalAlong.lean
+@@ -23,9 +23,9 @@
+   obtain ⟨j,eq⟩ := cells a
+   have meet := C.meet i j
+   rw [eq] at meet
+-  obtain ⟨xa,ya⟩ := meet.2 hx hy ⟨hz.1,ha⟩ line
+-  obtain ⟨xb,yb⟩ := (h a).2 xa.2 ya.2 ⟨ha,hz.2⟩ line
+-  exact ⟨⟨hx,xb.2⟩,⟨hy,yb.2⟩⟩
++  obtain ⟨xa,ya⟩ := meet.bothEnds hx hy ⟨hz.1,ha⟩ line
++  have xb := (h a).2 xa.2 ya.2 ⟨ha,hz.2⟩ line
++  exact ⟨hx,xb.2⟩
+ 
+ #print axioms TetCover.Along.of_subcover
+ 
+--- original/GlobalSeparator.lean
++++ lean435/GlobalSeparator.lean
+@@ -19,7 +19,7 @@
+   · rw [bz,add_zero] at h
+     simpa only [bz,h,one_smul,zero_smul,add_zero] using hy
+   let f : X → X := fun v => b⁻¹ • (v - a • y)
+-  have cf : Continuous f := (continuous_id.sub continuous_const).const_smul _
++  have cf : Continuous f := (continuous_id.fun_sub continuous_const).fun_const_smul _
+   have sub : f ⁻¹' W ⊆ K := by
+     intro v hv
+     exact see _ hv ⟨a,b,ha,hb,h,by
+--- original/HalfTemplate.lean
++++ lean435/HalfTemplate.lean
+@@ -44,8 +44,8 @@
+   rintro _ ⟨x, hx, rfl⟩ _ ⟨y, hy, rfl⟩ _ ⟨z, hz, rfl⟩ ⟨a, b, ha, hb, sum, eq⟩
+   have line : z ∈ openSegment ℝ x y :=
+     ⟨a, b, ha, hb, sum, embed_injective (by rw [map_add, map_smul, map_smul, eq])⟩
+-  obtain ⟨u, w⟩ := h.2 hx hy hz line
+-  exact ⟨mem_image_of_mem _ u, mem_image_of_mem _ w⟩
++  have u := h.2 hx hy hz line
++  exact mem_image_of_mem _ u
+ 
+ theorem meet (k l : Fin 5) :
+     IsExtreme ℝ (quad k).body ((quad k).body ∩ (quad l).body) := by
+--- original/HalfTemplateTrace.lean
++++ lean435/HalfTemplateTrace.lean
+@@ -52,8 +52,8 @@
+     IsExtreme ℝ (quad k).body ((quad k).body ∩ segment ℝ (base a) (base b)) := by
+   refine ⟨inter_subset_left, ?_⟩
+   intro x hx y hy z hz line
+-  obtain ⟨u,v⟩ := (side_extreme a b).2 (subset k hx) (subset k hy) hz.2 line
+-  exact ⟨⟨hx,u⟩,⟨hy,v⟩⟩
++  have u := (side_extreme a b).2 (subset k hx) (subset k hy) hz.2 line
++  exact ⟨hx,u⟩
+ 
+ private theorem trace_nodes (k : Fin 5) (a b : Fin 3) :
+     (quad k).body ∩ segment ℝ (base a) (base b) = convexHull ℝ
+--- original/HatLines.lean
++++ lean435/HatLines.lean
+@@ -40,7 +40,7 @@
+   rw [cover]
+   refine (isOpen_interior.isClosed_compl.inter (hs.preimage continuous_const)).union
+     (isClosed_iUnion_of_finite fun i => ?_)
+-  exact (finite_range _).isClosed_convexHull.inter
++  exact ((finite_range _).isClosed_convexHull ℝ).inter
+     (hs.preimage (L i).continuous_of_finiteDimensional)
+ 
+ theorem max_abs (d : Domain K) : ∃ M : ℝ, 0 ≤ M ∧ ∀ x, |P.f x| ≤ M := by
+@@ -67,7 +67,7 @@
+   refine increasing_of_right (continuous_id.add (P.continuous.comp cg)) ?_
+   intro a
+   have inc : ∀ᶠ b in 𝓝[>] a, ∀ i, g b ∈ Tet (t.vertices i) → g a ∈ Tet (t.vertices i) :=
+-    eventually_all.mpr fun i => incident g cg a (finite_range _).isClosed_convexHull
++    eventually_all.mpr fun i => incident g cg a ((finite_range _).isClosed_convexHull ℝ)
+   have ext := incident g cg a (isOpen_interior (s:=K)).isClosed_compl
+   have gt : ∀ᶠ b in 𝓝[>] a, a < b := self_mem_nhdsWithin
+   filter_upwards [inc,ext,gt] with b same outer ab
+--- original/HexExpose.lean
++++ lean435/HexExpose.lean
+@@ -43,7 +43,7 @@
+ 
+ include P in
+ theorem extreme_vertex (u : Corner) : p u ∈ (body p).extremePoints ℝ := by
+-  refine ⟨mem_body p u,?_⟩
++  refine mem_extremePoints.mpr ⟨mem_body p u,?_⟩
+   intro x hx y hy line
+   have h (i : Fin 3) := P.lock _ hx hy (P.eq _ _ (wall_on u i)) line
+   exact ⟨P.local_injective u (funext (fun i => (h i).1.trans (P.at_self u i).symm)),
+@@ -54,7 +54,7 @@
+   refine ⟨inter_subset_left,?_⟩
+   intro x hx y hy z hz h
+   have e := P.lock f hx hy hz.2 h
+-  exact ⟨⟨hx,e.1⟩,⟨hy,e.2⟩⟩
++  exact ⟨hx,e.1⟩
+ 
+ theorem side_eq (f : Fin 6) :
+     sideBody p f = body p ∩ {x | P.cut f x = P.rhs f} := by
+--- original/HexFilling.lean
++++ lean435/HexFilling.lean
+@@ -30,7 +30,7 @@
+ theorem face_of_facet {S} (h : L.HasFacet S) : L.HasFace S := by
+   obtain ⟨i,f⟩ := h
+   obtain ⟨r,rfl⟩ := ((L.block i).listed _).mp f
+-  exact ⟨i,(finite_range _).isCompact_convexHull.isClosed,f.1.2.2.1,f.1.2.2.2⟩
++  exact ⟨i,((finite_range _).isCompact_convexHull ℝ).isClosed,f.1.2.2.1,f.1.2.2.2⟩
+ 
+ theorem face_of_face {S T} (h : L.HasFace S) (h' : Assembly.Face S T) : L.HasFace T := by
+   obtain ⟨i,hi⟩ := h
+--- original/HexFrontier.lean
++++ lean435/HexFrontier.lean
+@@ -2,7 +2,7 @@
+ import FacetGeometry
+ import ConeSimplex
+ import Mathlib.Analysis.Convex.Exposed
+-import Mathlib.Analysis.NormedSpace.HahnBanach.Separation
++import Mathlib.Analysis.LocallyConvex.Separation
+ 
+ /-!
+ # The six closed facets cover the boundary of a solid hexahedron
+@@ -38,7 +38,7 @@
+     intro eq
+     obtain ⟨y,hy⟩ := c.full
+     have ym := eq.symm.subset (interior_subset hy)
+-    exact (hL y hy).not_le (ym.2 x xc)
++    exact not_le_of_gt (hL y hy) (ym.2 x xc)
+   obtain ⟨S,fac,sub⟩ := FacetGeometry.larger_facet c.cell
+     ⟨⟨x,hit⟩,ne,ex.convex c.cell.convex,ex.isExtreme⟩
+   obtain ⟨f,rfl⟩ := (c.listed S).mp fac
+@@ -55,8 +55,8 @@
+     rwa [Subtype.range_coe]
+   obtain ⟨y,hy,r,hr,hit⟩ := ConeSimplex.span_witness sp
+   rw [Subtype.range_coe,(c.facet f).1.2.2.1.convexHull_eq] at hy hit
+-  exact ((c.facet f).1.2.2.2.2 hx (c.face_sub f hy) hit
+-    ⟨1-r,r,sub_pos.mpr hr.2,hr.1,sub_add_cancel _ _,rfl⟩).1
++  exact (c.facet f).1.2.2.2.2 hx (c.face_sub f hy) hit
++    ⟨1-r,r,sub_pos.mpr hr.2,hr.1,sub_add_cancel _ _,rfl⟩
+ 
+ private theorem leaves_plane {S : Set X} {y z w : X}
+     (hy : y ∈ affineSpan ℝ S) (hz : z ∉ affineSpan ℝ S)
+@@ -77,7 +77,7 @@
+     x ∈ Assembly.relativeInterior (c.face f).body := by
+   let D := ⋃ g : {g : Fin 6 // g ≠ f}, (c.face g.val).body
+   have closed : IsClosed D := isClosed_iUnion_of_finite
+-    (fun g => (finite_range (c.face g.val).v).isClosed_convexHull)
++    (fun g => ((finite_range (c.face g.val).v).isClosed_convexHull ℝ))
+   have off : x ∈ Dᶜ := by
+     intro hit
+     obtain ⟨g,hg⟩ := mem_iUnion.mp hit
+@@ -132,7 +132,7 @@
+     intro y hy
+     rcases (Assembly.relative_radial hi).extend y hy with eq|⟨z,hz,seg⟩
+     · exact eq ▸ hg
+-    exact ((c.facet g).1.2.2.2.2 (c.face_sub f hy) (c.face_sub f hz) hg seg).1
++    exact (c.facet g).1.2.2.2.2 (c.face_sub f hy) (c.face_sub f hz) hg seg
+   exact (c.distinct ((c.facet f).2 _ (c.facet g).1 sub)).symm
+ 
+ /-- With disjoint terminal faces in slots 4 and 5, a boundary point
+--- original/HexLattice.lean
++++ lean435/HexLattice.lean
+@@ -93,7 +93,7 @@
+   injective := P.inj
+   body := body p
+   hull := rfl
+-  closed := (finite_range p).isCompact_convexHull.isClosed
++  closed := ((finite_range p).isCompact_convexHull ℝ).isClosed
+   extreme := P.extreme_vertex
+   edges := P.edge_iff
+   face_walk := fun _ cv ex _ _ hu hv => P.walk cv ex hu hv
+--- original/HexTangent.lean
++++ lean435/HexTangent.lean
+@@ -65,7 +65,7 @@
+     rwa [one_div] at h'
+   have hy (j : Fin 3) : y j ∈ body p := subset_convexHull ℝ _ (mem_range_self _)
+   have rest := average_mem (convex_convexHull ℝ _) (ex.1 hu) y hy w nn s
+-  refine (ex.2 rest (hy i) inside ⟨a/c,w i/c,div_pos ha hc,div_pos pos hc,?_,?_⟩).2
++  refine ex.right_mem_of_mem_openSegment rest (hy i) inside ⟨a/c,w i/c,div_pos ha hc,div_pos pos hc,?_,?_⟩
+   · rw [← add_div,mass,div_self hc.ne']
+   · rw [mix _ _ ha,add_assoc]
+     exact congrArg (fun z => c⁻¹ • (p u + z))
+--- original/HullVertices.lean
++++ lean435/HullVertices.lean
+@@ -16,7 +16,7 @@
+ /-- For a finite extreme set the convex hull is already closed. -/
+ theorem eq_hull (hc : IsCompact S) (cv : Convex ℝ S)
+     (hf : (S.extremePoints ℝ).Finite) : S = convexHull ℝ (S.extremePoints ℝ) :=
+-  (closure_convexHull_extremePoints hc cv).symm.trans hf.isClosed_convexHull.closure_eq
++  (closure_convexHull_extremePoints hc cv).symm.trans (hf.isClosed_convexHull ℝ).closure_eq
+ 
+ /-- Every convex face is generated by exactly the original vertices it
+     contains. This holds also for the empty face. No closedness hypothesis
+@@ -29,7 +29,7 @@
+ theorem face_compact (hc : IsCompact S) (cv : Convex ℝ S)
+     (hf : (S.extremePoints ℝ).Finite) (ce : Convex ℝ E) (ex : IsExtreme ℝ S E) :
+     IsCompact E :=
+-  (face_hull hc cv hf ce ex).symm ▸ (hf.inter_of_left E).isCompact_convexHull
++  (face_hull hc cv hf ce ex).symm ▸ (hf.inter_of_left E).isCompact_convexHull ℝ
+ 
+ theorem face_has_vertex (hc : IsCompact S) (cv : Convex ℝ S)
+     (hf : (S.extremePoints ℝ).Finite) (ce : Convex ℝ E) (ex : IsExtreme ℝ S E)
+@@ -86,9 +86,9 @@
+ theorem slice_extreme (J : Set I) : IsExtreme ℝ (cell L d s) (slice L d s J) := by
+   refine ⟨fun _ hx => hx.1, ?_⟩
+   intro x hx y hy z hz seg
+-  have both (i : I) (hi : i ∈ J) :=
++  have touch (i : I) (hi : i ∈ J) :=
+     (cell_extreme L d s i).2 hx hy ⟨hz.1,hz.2 hi⟩ seg
+-  exact ⟨⟨hx,fun i hi => (both i hi).1.2⟩, ⟨hy,fun i hi => (both i hi).2.2⟩⟩
++  exact ⟨hx,fun i hi => (touch i hi).2⟩
+ 
+ theorem slice_hull [Fintype I] (hc : IsCompact (cell L d s)) (J : Set I) :
+     slice L d s J =
+@@ -138,7 +138,7 @@
+         have hm := cv.openSegment_subset hx hy mid
+         refine ⟨_,hm,?_⟩
+         intro j hj hit
+-        have both := (cell_extreme L d s j).2 (sub hx) (sub hy) ⟨sub hm,hit⟩ mid
++        have both := (cell_extreme L d s j).bothEnds (sub hx) (sub hy) ⟨sub hm,hit⟩ mid
+         rcases Finset.mem_insert.mp hj with rfl|mem
+         · exact (off both.2.2).elim
+         · exact h _ mem both.1.2
+@@ -157,7 +157,7 @@
+   intro y hy
+   have agree : tight L d x ⊆ tight L d y := by rw [eq]; exact hy.2
+   obtain ⟨t,pos,step⟩ := extend_at L d (ex.1 hx) agree
+-  exact (ex.2 hy.1 step hx (extend_segment x y pos)).1
++  exact ex.2 hy.1 step hx (extend_segment x y pos)
+ 
+ theorem slice_singleton (i : I) :
+     slice L d s {i} = cell L d s ∩ {x | L i x = d i} := by
+--- original/IncidentCells.lean
++++ lean435/IncidentCells.lean
+@@ -32,7 +32,7 @@
+   let J := {k : Fin n // x ∈ Tet (C.v k)}
+   let S := ⋃ k : J, Tet (C.v k.val)
+   let D := (⋃ k : {k : Fin n // x ∉ Tet (C.v k)}, Tet (C.v k.val))ᶜ
+-  have cl (k : Fin n) : IsClosed (Tet (C.v k)) := (finite_range _).isCompact_convexHull.isClosed
++  have cl (k : Fin n) : IsClosed (Tet (C.v k)) := ((finite_range _).isCompact_convexHull ℝ).isClosed
+   have sub : S ⊆ K := by
+     intro u hu
+     obtain ⟨k,hk⟩ := mem_iUnion.mp hu
+--- original/IncidentQuad.lean
++++ lean435/IncidentQuad.lean
+@@ -171,7 +171,7 @@
+   · exact (nov _ h.symm).elim
+   · exact (nov _ h.symm).elim
+   have hf : z ∈ (Q.quad f).body := halfQuad_subset _ _ _ hh
+-  obtain ⟨a,b⟩ := (Q.meet f g).2 ((Q.quad f).corners i).1
++  obtain ⟨a,b⟩ := (Q.meet f g).bothEnds ((Q.quad f).corners i).1
+     ((Q.quad f).corners (i+2)).1 ⟨hf,hg⟩ op
+   obtain ⟨x,u,v⟩ := (Q.quad f).diagonals
+   have ox : x ∈ openSegment ℝ ((Q.quad f).v i) ((Q.quad f).v (i+2)) := by
+--- original/InitialGrid.lean
++++ lean435/InitialGrid.lean
+@@ -90,7 +90,7 @@
+   refine ⟨inter_subset_left,?_⟩
+   intro x hx y hy z hz line
+   have a := (P.trace p.1.val j).2 (sub hx) (sub hy) ⟨sub hz.1,hz.2⟩ line
+-  exact ⟨⟨hx,a.1.2⟩,hy,a.2.2⟩
++  exact ⟨hx,a.2⟩
+ 
+ theorem rational_points (D : Domain K) (r : Q.Rational) (p : P.Keys) (k) :
+     RationalPoint (P.points p k) :=
+--- original/InsertMeet.lean
++++ lean435/InsertMeet.lean
+@@ -61,8 +61,8 @@
+     rw [openSegment_eq_image']
+     exact ⟨s/t,⟨div_pos pos pt,(div_lt_one pt).mpr lt⟩,
+       by simp only [ray,add_sub_cancel_left,smul_smul,div_mul_cancel₀ _ pt.ne']⟩
+-  have at' := (ba.2 b bt ⟨cv.openSegment_subset b bt seg,ef.1 fs⟩ seg).2.2
+-  exact out (ef.2 a at' fs seg).1
++  have at' := (ba.right_mem_of_mem_openSegment b bt ⟨cv.openSegment_subset b bt seg,ef.1 fs⟩ seg).2
++  exact out (ef.2 a at' fs seg)
+ 
+ theorem shared (ca : Convex ℝ A) (cb : Convex ℝ B)
+     (ab : IsExtreme ℝ A (A ∩ B)) (ba : IsExtreme ℝ B (B ∩ A))
+@@ -93,7 +93,7 @@
+   · exact (ne e).elim
+   · exact ⟨xa,e.symm ▸ yg⟩
+   · have hit := cb.openSegment_subset b (eg.1 yg) line
+-    exact (miss (ba.2 b (eg.1 yg) ⟨hit,xa⟩ line).1.2).elim
++    exact (miss (ba.2 b (eg.1 yg) ⟨hit,xa⟩ line).2).elim
+ 
+ theorem cones (hw : AffineIndependent ℝ w) (hr : AffineIndependent ℝ r)
+     (wr : IsExtreme ℝ (Tet w) (Tet w ∩ Tet r))
+--- original/LateralRest.lean
++++ lean435/LateralRest.lean
+@@ -27,7 +27,7 @@
+   have b := c.facet g
+   apply disjoint_left.mpr
+   intro x h hx
+-  have zg := (b.1.2.2.2.2 (c.face_sub f hz) (c.face_sub f hy) hx h).1
++  have zg := b.1.2.2.2.2 (c.face_sub f hz) (c.face_sub f hy) hx h
+   have ex : IsExtreme ℝ (c.face f).body ((c.face f).body ∩ (c.face g).body) :=
+     (a.1.2.2.2.inter b.1.2.2.2).mono (c.face_sub f) inter_subset_left
+   have sub := (c.face f).center_forces ex ((c.face f).convex.inter (c.face g).convex)
+--- original/LayerExtreme.lean
++++ lean435/LayerExtreme.lean
+@@ -24,8 +24,8 @@
+   have combined := mix_ray d e k l v w tot sum.ne'
+   have same := (ray_unique P hd (surf base) (surf (face.1 hu))
+     sum (pos u (face.1 hu) j hj) (combined.trans eq.symm)).2
+-  obtain ⟨memv,memw⟩ := face.2 hv hw hu ⟨_,_,pa,pb,weights,same⟩
+-  exact ⟨⟨v,memv,k,hk,rfl⟩,⟨w,memw,l,hl,rfl⟩⟩
++  have memv := face.2 hv hw hu ⟨_,_,pa,pb,weights,same⟩
++  exact ⟨v,memv,k,hk,rfl⟩
+ 
+ theorem layerA_extreme (surf : G ⊆ surface P) (cv : Convex ℝ G)
+     (face : IsExtreme ℝ G H) : IsExtreme ℝ (layerA P G) (layerA P H) :=
+--- original/LiftFaces.lean
++++ lean435/LiftFaces.lean
+@@ -63,12 +63,9 @@
+     IsExtreme ℝ S (S ∩ {x | f x ≤ g x}) := by
+   refine ⟨inter_subset_left,?_⟩
+   intro x hx y hy z hz seg
+-  refine ⟨⟨hx,show f x ≤ g x from le_of_not_gt ?_⟩,hy,show f y ≤ g y from le_of_not_gt ?_⟩
+-  · intro a
+-    exact not_le_of_gt (strict_mix a (p.dominates q y hy) seg) hz.2
+-  · intro a
+-    rw [openSegment_symm] at seg
+-    exact not_le_of_gt (strict_mix a (p.dominates q x hx) seg) hz.2
++  refine ⟨hx,show f x ≤ g x from le_of_not_gt ?_⟩
++  intro a
++  exact not_le_of_gt (strict_mix a (p.dominates q y hy) seg) hz.2
+ 
+ theorem common (p : Support V h S f) (q : Support V h T g) :
+     S ∩ T = S ∩ {x | f x ≤ g x} := by
+--- original/LocalRest.lean
++++ lean435/LocalRest.lean
+@@ -41,7 +41,7 @@
+       (Residue.rest (p.piece R.split (R.owner (R.port i a))) P.region)) := by
+   obtain ⟨C⟩ := h.1 P.moving
+   rw [← P.body_image]
+-  exact ⟨C.mapRest P.e P.realizes.positive (finite_range _).isCompact_convexHull
++  exact ⟨C.mapRest P.e P.realizes.positive ((finite_range _).isCompact_convexHull ℝ)
+     (TetPassage.subset P.moving)⟩
+ 
+ theorem TurnChart.rest_tets (T : M.TurnChart A f) (d : Bool) (h : ReferenceTets) :
+@@ -64,7 +64,7 @@
+   have unused (d : R.Dart) : R.owner d ≠ u :=
+     fun eq => Nat.ne_of_gt (B.active.mpr ⟨d,eq⟩) num
+   have empty : B.support = ∅ := by
+-    apply eq_empty_of_forall_not_mem
++    apply eq_empty_of_forall_notMem
+     intro x hx
+     obtain ⟨j,_⟩ := (B.support_iff x).mp hx
+     exact Nat.not_lt_zero _ (lt_of_lt_of_eq j.isLt num)
+--- original/LocalSplit.lean
++++ lean435/LocalSplit.lean
+@@ -354,7 +354,7 @@
+   obtain ⟨s, ne⟩ := (by decide : ∀ r, ∃ s, four.drop r ≠ three.drop s) r
+   have gap := hx.2 (three.drop s)
+   simp only [Stellar.vertex, if_neg ne, if_true, one_mul, zero_mul] at gap
+-  exact (pos ha s).not_le gap
++  exact not_le_of_gt (pos ha s) gap
+ 
+ theorem inner40 (hv : AffineIndependent ℝ v) (ha : FaceCenter a)
+     (r : Fin 3) {b : Coeff} (hb : FaceCenter b) :
+@@ -504,8 +504,8 @@
+   have fresh := inner22 hv ha hb
+   refine ⟨count, trace, ⟨ind 0, full_span (ind 0), c 0, ex _ ?_⟩,
+     ⟨ind 1, full_span (ind 1), c 1, ex _ ?_⟩, ?_, ?_⟩
+-  · exact List.mem_cons_self _ _
+-  · exact List.mem_cons_of_mem _ (List.mem_cons_self _ _)
++  · exact List.mem_cons_self
++  · exact List.mem_cons_of_mem _ (List.mem_cons_self)
+   · exact reuse31 (ind 2) hb _ (c 2) fresh
+   · rw [common22 v a hb] at fresh
+     exact reuse31 (ind 3) hb _ (c 3) fresh
+--- original/LowerDual.lean
++++ lean435/LowerDual.lean
+@@ -1,5 +1,5 @@
+ import FanHeight
+-import Mathlib.Analysis.NormedSpace.HahnBanach.Separation
++import Mathlib.Analysis.LocallyConvex.Separation
+ 
+ /-!
+ # Supporting an arbitrary height function on a finite point set
+@@ -117,7 +117,7 @@
+   refine ⟨f,hf,?_⟩
+   by_contra miss
+   obtain ⟨L,c,low,high⟩ := geometric_hahn_banach_closed_point
+-    (convex_convexHull ℝ _) (fin.subset tight_sub).isClosed_convexHull miss
++    (convex_convexHull ℝ _) ((fin.subset tight_sub).isClosed_convexHull ℝ) miss
+   let d : Form := L.toLinearMap.toAffineMap - AffineMap.const ℝ X c
+   have push : 0 < d x := sub_pos.mpr high
+   have stay : ∀ a ∈ Tight V h f, d a ≤ 0 :=
+--- original/LowerHull.lean
++++ lean435/LowerHull.lean
+@@ -46,7 +46,7 @@
+     rintro _ ⟨_,_,_,rfl⟩
+     exact tight_sub
+   obtain ⟨g,hg,xg⟩ := support fin h hx
+-  obtain ⟨A,⟨f,hf,xa,rfl⟩,maximal⟩ := Set.Finite.exists_maximal_wrt id F
++  obtain ⟨A,⟨f,hf,xa,rfl⟩,maximal⟩ := Set.Finite.exists_maximal (s := F)
+     (fin.powerset.subset sub) ⟨Tight V h g,g,hg,xg,rfl⟩
+   refine ⟨f,hf,xa,le_antisymm (affineSpan_mono ℝ tight_sub) (affineSpan_le.mpr ?_)⟩
+   intro y hy
+@@ -56,7 +56,7 @@
+     (fun b hb => (vanish b hb).le)
+   have inc : Tight V h f ⊆ Tight V h p := fun b hb => keep b hb (vanish _ hb)
+   have hit : Tight V h p ∈ F := ⟨p,hp,convexHull_mono inc xa,rfl⟩
+-  have eq : Tight V h f = Tight V h p := maximal _ hit inc
++  have eq : Tight V h f = Tight V h p := Subset.antisymm inc (maximal hit inc)
+   exact old (eq.symm.subset new)
+ 
+ theorem full_noncollinear (fin : V.Finite) (full : ¬ Collinear ℝ V) (h : X → ℝ)
+--- original/MirrorBandIncidence.lean
++++ lean435/MirrorBandIncidence.lean
+@@ -27,6 +27,8 @@
+ abbrev Cert (r s : Cell) (p q : Site) : Prop :=
+   (Whole r p q ∧ Whole s p q) ∨
+   (p = (true,p.2) ∧ q = (false,p.2) ∧ vertical r = some p.2 ∧ vertical s = some p.2)
++
++set_option synthInstance.maxSize 512
+ 
+ def certified (r s : Cell) : Bool :=
+   match common r s with
+--- original/MirrorBandRim.lean
++++ lean435/MirrorBandRim.lean
+@@ -44,8 +44,8 @@
+     IsExtreme ℝ (D.patch r) (D.patch r ∩ (D.halfBand.face 4).body) := by
+   refine ⟨inter_subset_left,?_⟩
+   intro x hx y hy z hz seg
+-  obtain ⟨a,b⟩ := (D.halfBand.facet 4).1.2.2.2.2 (D.patch_sub _ hx) (D.patch_sub _ hy) hz.2 seg
+-  exact ⟨⟨hx,a⟩,hy,b⟩
++  have a := (D.halfBand.facet 4).1.2.2.2.2 (D.patch_sub _ hx) (D.patch_sub _ hy) hz.2 seg
++  exact ⟨hx,a⟩
+ 
+ private theorem bottom_vertex (p : Site) (h : D.point p ∈ (D.halfBand.face 4).body) :
+     p.1 = false := by
+@@ -102,7 +102,7 @@
+ theorem edge_private {i j : Fin 4} {z : Plane}
+     (inside : z ∈ openSegment ℝ (base (odd i)) (base (even i))) (hit : z ∈ edge j) :
+     i = j := by
+-  obtain ⟨h,k⟩ := (D.middle_extreme j).2 (D.point_extreme (false,odd i)).1
++  obtain ⟨h,k⟩ := (D.middle_extreme j).bothEnds (D.point_extreme (false,odd i)).1
+     (D.point_extreme (false,even i)).1 (flat_in_segment.mpr hit) (flat_in_open inside)
+   exact (by decide : ∀ i j, (odd i = odd j ∨ odd i = even j) →
+     (even i = odd j ∨ even i = even j) → i = j) i j
+--- original/MirrorBandSites.lean
++++ lean435/MirrorBandSites.lean
+@@ -155,8 +155,8 @@
+     have f := (D.halfBand.facet 5).1.2.2.2
+     refine ⟨inter_subset_left,?_⟩
+     intro x hx y hy z hz seg
+-    obtain ⟨a,b⟩ := f.2 (D.patch_sub _ hx) (D.patch_sub _ hy) hz.2 seg
+-    exact ⟨⟨hx,a⟩,hy,b⟩
++    have a := f.2 (D.patch_sub _ hx) (D.patch_sub _ hy) hz.2 seg
++    exact ⟨hx,a⟩
+   | some l => exact D.triangle_contact k l
+ 
+ private theorem hull_clip (k : Tile) (r : Cell) :
+--- original/MirrorBandTraces.lean
++++ lean435/MirrorBandTraces.lean
+@@ -98,7 +98,7 @@
+     rw [cell,P.hex_body]
+     rfl
+   obtain ⟨L,tr,pres,contact,sides,rl⟩ := B.map_sides (fun _ => P.frustum) skin keep
+-    P.e P.realizes.positive rat P.rational_map (finite_range _).isCompact_convexHull
++    P.e P.realizes.positive rat P.rational_map ((finite_range _).isCompact_convexHull ℝ)
+     (TetPassage.subset P.moving) (convex_convexHull ℝ _) P.body_image support
+     (fun tr' k => image_mono (tetra_rings P.moving) (rings tr' k))
+     (fun j => ⟨_,TetPassage.subset P.moving,along,cells j⟩)
+--- original/MirrorBandTransfer.lean
++++ lean435/MirrorBandTransfer.lean
+@@ -60,7 +60,9 @@
+     rcases p with ⟨_|_,i⟩
+     · exact mid_rat i
+     · exact r.1.hi i
+-  simpa only [one_div] using Scalar.one.div (PolyHex.Rational.projective r.2 h).1
++  have t := Scalar.one.div (PolyHex.Rational.projective r.2 h).1
++  rw [one_div] at t
++  exact t
+ 
+ theorem side_loc (b k j) : B.side b k.1 k.2 j = B.loc b (slotSite k j) := by
+   rcases k with ⟨i,t⟩
+--- original/MirrorTetCuts.lean
++++ lean435/MirrorTetCuts.lean
+@@ -29,7 +29,7 @@
+   have base := ((edge_char k _).mp (cut_mem cut inside k)).1
+   constructor
+   · intro hit
+-    have p := (tri_meet k l).2 (tip_mem k false) (tip_mem k true) ⟨base,hit⟩ (inside k)
++    have p := (tri_meet k l).bothEnds (tip_mem k false) (tip_mem k true) ⟨base,hit⟩ (inside k)
+     have a := (tip_in k l false).mp p.1.2
+     have b := (tip_in k l true).mp p.2.2
+     exact (by decide : ∀ k l, tipSlot k false ≠ omitted l →
+--- original/MirrorTetFill.lean
++++ lean435/MirrorTetFill.lean
+@@ -30,7 +30,7 @@
+     x ∈ frontier (Tet p) ↔ ∃ b k a, x ∈ imagePanel D p hp w hw b k a := by
+   have co : IsCompact (flat '' solid P) := by
+     rw [solid_eq]
+-    exact (finite_range _).isCompact_convexHull
++    exact ((finite_range _).isCompact_convexHull ℝ)
+   have eq := Projection.image_frontier (chart p hp w hw) (chart_positive p hp w hw) co
+   rw [chart_image] at eq
+   rw [← eq]
+--- original/MixedRegions.lean
++++ lean435/MixedRegions.lean
+@@ -60,7 +60,7 @@
+ 
+ theorem mixed_compact (i : N.Mixed n) : IsCompact (N.mixed C i) := by
+   rcases i with ⟨u,i⟩|i
+-  · exact (finite_range ((C u).v i)).isCompact_convexHull
++  · exact ((finite_range ((C u).v i)).isCompact_convexHull ℝ)
+   · exact Projection.cell_compact (N.solid i).cell
+ 
+ theorem mixed_convex (i : N.Mixed n) : Convex ℝ (N.mixed C i) := by
+--- original/MovingLines.lean
++++ lean435/MovingLines.lean
+@@ -66,7 +66,7 @@
+   have eq : x = b := by
+     by_contra h
+     obtain ⟨y,xy,yb,lt⟩ := later x (lt_of_le_of_ne hx.2 h)
+-    exact lt.not_le (mx (show y ∈ Icc a b from ⟨hx.1.trans xy.le,yb.le⟩))
++    exact not_le_of_gt lt (mx (show y ∈ Icc a b from ⟨hx.1.trans xy.le,yb.le⟩))
+   subst x
+   obtain ⟨y,ay,yb,lt⟩ := later a ab
+   exact lt.trans_le (mx (show y ∈ Icc a b from ⟨ay.le,yb.le⟩))
+--- original/OpeningRemainder.lean
++++ lean435/OpeningRemainder.lean
+@@ -19,7 +19,7 @@
+   have pos : Projection.PositiveOn C.e.toLinearMap (range (Aperture.ringPoints C.ref k)) :=
+     fun _ hz => C.positive_on (Aperture.ring_sub C.ref k (subset_convexHull ℝ _ hz))
+   rw [ring,Aperture.ring,Projection.image_convexHull pos,← range_comp]
+-  exact (finite_range _).isClosed_convexHull
++  exact ((finite_range _).isClosed_convexHull ℝ)
+ 
+ theorem ring_eq_remainder : (⋃ k, C.ring k) = S \ Assembly.relativeInterior C.cap := by
+   apply Subset.antisymm
+@@ -31,7 +31,7 @@
+     intro y hy
+     rcases radial.extend y hy with eq|⟨w,hw,seg⟩
+     · exact eq ▸ hz
+-    exact (ex.2 hy hw ⟨radial.member,hz⟩ seg).1.2
++    exact (ex.2 hy hw ⟨radial.member,hz⟩ seg).2
+   · rintro z ⟨hs,miss⟩
+     by_contra away
+     have cover : S = C.cap ∪ ⋃ k, C.ring k := C.image_tri.symm.trans (Aperture.image_cover _ _)
+--- original/Oriented.lean
++++ lean435/Oriented.lean
+@@ -307,7 +307,7 @@
+   induction xs with
+   | nil => rfl
+   | cons p xs ih =>
+-    rw [total, zero p (List.mem_cons_self _ _),
++    rw [total, zero p (List.mem_cons_self),
+       ih (fun a ha => zero a (List.mem_cons_of_mem _ ha))]
+     rfl
+ 
+@@ -322,7 +322,7 @@
+     intro p hp
+     cases h : w p
+     · rfl
+-    · exact False.elim (List.not_mem_nil p (cover p hp h))
++    · exact False.elim (List.not_mem_nil (cover p hp h))
+   | cons a support ih =>
+     let rest := fun p => w p ⊕₂ (w a && pathIndicator a p)
+     have rest_test : DirectedTest rest := by
+--- original/PanelCycle.lean
++++ lean435/PanelCycle.lean
+@@ -1,5 +1,6 @@
+ import FaceSums
+ import ToppPoint
++import Mathlib.Topology.Connected.TotallyDisconnected
+ 
+ /-!
+ At any point outside the vertices, a balanced family supported on the
+@@ -106,14 +107,15 @@
+     by_contra no
+     have sm : e.val ⊆ Punctures r := fun y h => by_contra fun hy => no ⟨y,h,hy⟩
+     have fin := (punctures_finite r d).subset sm
+-    refine e.at_left.1.2.2.1.isPreconnected.infinite_of_nontrivial ?_ fin
++    have sub := e.at_left.1.2.2.1.isPreconnected.isDiscrete_iff_subsingleton.mp fin.isDiscrete
++    refine (Set.not_subsingleton_iff.mpr ?_) sub
+     obtain ⟨v,hv,eq⟩ := r.facet_triangle e.at_left
+     rw [← eq]
+     exact ⟨v 0,subset_convexHull ℝ _ (mem_range_self 0),
+       v 1,subset_convexHull ℝ _ (mem_range_self 1),
+       fun h => (by decide : (0 : Fin 3) ≠ 1) (hv.injective h)⟩
+   obtain ⟨l,hl⟩ := dual (cell r) (Panel.Adj (r := r)) (Panel.jump z) (Punctures r)
+-    d sc (fun _ => (finite_range _).isCompact_convexHull.isClosed)
++    d sc (fun _ => ((finite_range _).isCompact_convexHull ℝ).isClosed)
+     (fun _ => convex_convexHull ℝ _) (fun i => ⟨_,CenterSplit.center_mem (r.independent i)⟩)
+     r.cover (punctures_finite r d) away local_step
+   exact ⟨l,fun f => (hl _ _ ⟨f,rfl,rfl⟩).trans (Panel.jump_eq z f)⟩
+--- original/PanelSystem.lean
++++ lean435/PanelSystem.lean
+@@ -114,7 +114,7 @@
+     (show (a • x + b • y,0) ∈ liftRim (D.edgeSet j) ∩ liftRim (D.edgeSet k) from
+       ⟨⟨hz.1,rfl⟩,⟨hz.2,rfl⟩⟩)
+     ⟨a,b,ha,hb,hab,Prod.ext rfl (by simp)⟩
+-  exact ⟨⟨hx,hit.1.2.1⟩,⟨hy,hit.2.2.1⟩⟩
++  exact ⟨hx,hit.2.1⟩
+ 
+ end Panels
+ 
+--- original/ParentCount.lean
++++ lean435/ParentCount.lean
+@@ -30,8 +30,11 @@
+     (∑ i : p.Index, if p.Cut split i then 1 else 0) =
+       Nat.card {i : p.Leftover // split i} := by
+   rw [Fintype.sum_sum_type]
+-  simp only [Cut,Sum.elim_inl,Sum.elim_inr,if_false,Finset.sum_const_zero,zero_add]
+-  exact count_ones split
++  refine Eq.trans ?_ ((zero_add _).trans (count_ones split))
++  refine congrArg₂ Nat.add (Finset.sum_eq_zero ?_) ?_
++  · intro i _
++    exact if_neg (show ¬ p.Cut split (Sum.inl i) from id)
++  · exact Finset.sum_congr rfl (fun _ _ => rfl)
+ 
+ theorem piece_card (p : Peaks r univ z) (split : p.Leftover → Prop) :
+     Nat.card (p.Part split) = Nat.card p.Index + 3 * Nat.card {i : p.Leftover // split i} := by
+--- original/PatchContact.lean
++++ lean435/PatchContact.lean
+@@ -17,26 +17,26 @@
+   refine ⟨⟨Set.inter_subset_left, ?_⟩, ⟨Set.inter_subset_left, ?_⟩⟩
+   · intro x hx y hy z hz seg
+     obtain ⟨j,B,hB,tj,cB⟩ := witness z hz
+-    obtain ⟨xj,yj⟩ := (meet i j).2 hx hy ⟨hz.1,tj.1 hB⟩ seg
+-    obtain ⟨xb,yb⟩ := tj.2 xj.2 yj.2 hB seg
+-    exact ⟨⟨hx,cB.1 xb⟩,⟨hy,cB.1 yb⟩⟩
++    obtain ⟨xj,yj⟩ := (meet i j).bothEnds hx hy ⟨hz.1,tj.1 hB⟩ seg
++    have xb := tj.2 xj.2 yj.2 hB seg
++    exact ⟨hx,cB.1 xb⟩
+   · intro x hx y hy z hz seg
+     obtain ⟨j,B,hB,tj,cB⟩ := witness z ⟨hz.2,hz.1⟩
+-    obtain ⟨xb,yb⟩ := cB.2 hx hy hB seg
+-    obtain ⟨xi,yi⟩ := (meet j i).2 (tj.1 xb) (tj.1 yb) ⟨tj.1 hB,hz.2⟩ seg
+-    exact ⟨⟨hx,xi.2⟩,⟨hy,yi.2⟩⟩
++    obtain ⟨xb,yb⟩ := cB.bothEnds hx hy hB seg
++    have xi := (meet j i).2 (tj.1 xb) (tj.1 yb) ⟨tj.1 hB,hz.2⟩ seg
++    exact ⟨hx,xi.2⟩
+ 
+ theorem patch_restrict {A B C : Set X} (f : IsExtreme ℝ A B)
+     (ac : IsExtreme ℝ A (A ∩ C)) (ca : IsExtreme ℝ C (C ∩ A)) :
+     IsExtreme ℝ B (B ∩ C) ∧ IsExtreme ℝ C (B ∩ C) := by
+   refine ⟨⟨Set.inter_subset_left, ?_⟩, ⟨Set.inter_subset_right, ?_⟩⟩
+   · intro x hx y hy z hz seg
+-    obtain ⟨xc,yc⟩ := ac.2 (f.1 hx) (f.1 hy) ⟨f.1 hz.1,hz.2⟩ seg
+-    exact ⟨⟨hx,xc.2⟩,⟨hy,yc.2⟩⟩
++    have xc := ac.2 (f.1 hx) (f.1 hy) ⟨f.1 hz.1,hz.2⟩ seg
++    exact ⟨hx,xc.2⟩
+   · intro x hx y hy z hz seg
+-    obtain ⟨xa,ya⟩ := ca.2 hx hy ⟨hz.2,f.1 hz.1⟩ seg
+-    obtain ⟨xb,yb⟩ := f.2 xa.2 ya.2 hz.1 seg
+-    exact ⟨⟨xb,hx⟩,⟨yb,hy⟩⟩
++    obtain ⟨xa,ya⟩ := ca.bothEnds hx hy ⟨hz.2,f.1 hz.1⟩ seg
++    have xb := f.2 xa.2 ya.2 hz.1 seg
++    exact ⟨xb,hx⟩
+ 
+ #print axioms patch_exchange
+ #print axioms patch_restrict
+--- original/PeakCount.lean
++++ lean435/PeakCount.lean
+@@ -36,7 +36,7 @@
+     rw [← image_univ,ncard_image_of_injective _ (r.independent i).injective,ncard_univ,
+       Nat.card_eq_fintype_card,Fintype.card_fin]
+   rw [tetWeight,r.cone_skin_vertices i j ha eq,
+-    ncard_diff_singleton_of_mem (r.cone_apex i j ha eq) (finite_range _),size]
++    ncard_sdiff_singleton_of_mem (r.cone_apex i j ha eq),size]
+   decide
+ 
+ namespace Peaks
+--- original/PeakFaces.lean
++++ lean435/PeakFaces.lean
+@@ -64,11 +64,10 @@
+   rw [map_add,map_smul,map_smul,smul_eq_mul,smul_eq_mul] at eq
+   have sum : a * (L x-d) + b * (L y-d) = 0 := by
+     linarith only [eq,congrArg (fun r : ℝ => r*d) mass]
+-  obtain ⟨one,two⟩ := (add_eq_zero_iff_of_nonneg
++  obtain ⟨one,_⟩ := (add_eq_zero_iff_of_nonneg
+     (mul_nonneg ha.le (sub_nonneg.mpr (side x hx).1))
+     (mul_nonneg hb.le (sub_nonneg.mpr (side y hy).1))).mp sum
+-  exact ⟨(side x hx).2 (sub_eq_zero.mp ((mul_eq_zero.mp one).resolve_left ha.ne')),
+-    (side y hy).2 (sub_eq_zero.mp ((mul_eq_zero.mp two).resolve_left hb.ne'))⟩
++  exact (side x hx).2 (sub_eq_zero.mp ((mul_eq_zero.mp one).resolve_left ha.ne'))
+ 
+ theorem peak_facet (full : (interior (peak z g.body)).Nonempty) :
+     Facet (peak z g.body) g.body := by
+--- original/PeakLateral.lean
++++ lean435/PeakLateral.lean
+@@ -78,8 +78,8 @@
+         simp only [q,t,← h,mul_zero,add_zero,div_self (mul_pos ha pos).ne',
+           one_smul,zero_div,zero_smul]
+       exact same ▸ projected
+-    · exact (ex.2 hu hw projected ⟨_,_,div_pos (mul_pos ha pos) ht,
+-        div_pos (mul_pos hb p) ht,sum,rfl⟩).1
++    · exact ex.2 hu hw projected ⟨_,_,div_pos (mul_pos ha pos) ht,
++        div_pos (mul_pos hb p) ht,sum,rfl⟩
+   unfold peak
+   rw [← Cone.cone_hull z cv]
+   exact Or.inr (mem_iUnion₂.mpr ⟨u,first,by rw [segment_eq_image']; exact ⟨r,hr,rfl⟩⟩)
+@@ -89,8 +89,7 @@
+     IsExtreme ℝ (peak z g.body) (peak z E) := by
+   refine ⟨convexHull_mono (insert_subset_insert ex.1),?_⟩
+   intro x hx y hy p hp seg
+-  exact ⟨g.peak_endpoint full cv ex hx hy hp seg,
+-    g.peak_endpoint full cv ex hy hx hp (by rw [openSegment_symm]; exact seg)⟩
++  exact g.peak_endpoint full cv ex hx hy hp seg
+ 
+ #print axioms peak_project
+ #print axioms peak_lateral
+--- original/PeakMixed.lean
++++ lean435/PeakMixed.lean
+@@ -96,13 +96,13 @@
+   refine ⟨⟨inter_subset_left,?_⟩,⟨inter_subset_left,?_⟩⟩
+   · intro x hx y hy u hu seg
+     obtain ⟨b,hb⟩ := (peak_quad Q diag f (z f) u).mp hu.1
+-    obtain ⟨l,m⟩ := (p.exposed_half f i h b).2 hx hy ⟨hb,hu.2⟩ seg
+-    exact ⟨⟨hx,l.2⟩,hy,m.2⟩
++    have l := (p.exposed_half f i h b).2 hx hy ⟨hb,hu.2⟩ seg
++    exact ⟨hx,l.2⟩
+   · intro x hx y hy u hu seg
+     obtain ⟨b,hb⟩ := (peak_quad Q diag f (z f) u).mp hu.2
+     obtain ⟨j,eq⟩ := p.base f (mem_univ f) b
+-    obtain ⟨l,m⟩ := (r.contact i j).2 hx hy ⟨hu.1,eq.symm.subset hb⟩ seg
+-    exact ⟨⟨hx,join (eq.subset l.2)⟩,hy,join (eq.subset m.2)⟩
++    have l := (r.contact i j).2 hx hy ⟨hu.1,eq.symm.subset hb⟩ seg
++    exact ⟨hx,join (eq.subset l.2)⟩
+ 
+ #print axioms half_side
+ #print axioms exposed_half
+--- original/PeakSideFacets.lean
++++ lean435/PeakSideFacets.lean
+@@ -31,7 +31,7 @@
+   obtain ⟨k,ek⟩ := h m (cv.openSegment_subset hx hy between)
+   have extreme := g.corners k
+   rw [ek] at extreme
+-  obtain ⟨a,b⟩ := extreme.2 (ex.1 hx) (ex.1 hy) between
++  obtain ⟨a,b⟩ := (mem_extremePoints.mp extreme).2 x (ex.1 hx) y (ex.1 hy) between
+   rw [b,← a,← eq]
+   exact left_mem_segment ℝ _ _
+ 
+@@ -59,7 +59,7 @@
+   have apex : z f ∈ peak (z f) (Q.quad f).body := subset_convexHull ℝ _ (mem_insert _ _)
+   have line : (1-r) • z f + r • u ∈ openSegment ℝ (z f) u :=
+     ⟨_,_,sub_pos.mpr hr.2,hr.1,sub_add_cancel _ _,rfl⟩
+-  exact p.apex_not_base hf ((p.base_extreme hf).2 apex (peak_base _ _ hu) hit line).1
++  exact p.apex_not_base hf ((p.base_extreme hf).2 apex (peak_base _ _ hu) hit line)
+ 
+ include p in
+ theorem side_independent (hf : f ∈ A) (i : Fin 4) :
+@@ -126,8 +126,8 @@
+     have ex : IsExtreme ℝ (Q.quad f).body ((Q.quad f).body ∩ S) := by
+       refine ⟨inter_subset_left,?_⟩
+       intro x hx y hy w hw line
+-      obtain ⟨xs,ys⟩ := h.2.2.2.2 (peak_base _ _ hx) (peak_base _ _ hy) hw.2 line
+-      exact ⟨⟨hx,xs⟩,hy,ys⟩
++      have xs := h.2.2.2.2 (peak_base _ _ hx) (peak_base _ _ hy) hw.2 line
++      exact ⟨hx,xs⟩
+     obtain ⟨i,sub⟩ := (Q.quad f).extreme_in_side ((Q.quad f).convex.inter h.2.2.1) ex miss
+     refine Or.inr ⟨i,?_⟩
+     rw [gen]
+--- original/PerturbHeight.lean
++++ lean435/PerturbHeight.lean
+@@ -85,7 +85,7 @@
+     let F : (X → ℝ) → (X →ᵃ[ℝ] ℝ) := fun g => f + D (g - h)
+     let U : X → Set (X → ℝ) := fun x => {g | F g x < g x}
+     have op : IsOpen (⋂ x ∈ P.tips \ P.B i, U x) := by
+-      apply (P.tips_finite.diff _).isOpen_biInter
++      apply (P.tips_finite.sdiff).isOpen_biInter
+       intro x _
+       have ct : Continuous (fun g => F g x) :=
+         continuous_const.add ((cd x).comp (continuous_id.sub continuous_const))
+--- original/PlanarFan.lean
++++ lean435/PlanarFan.lean
+@@ -54,7 +54,7 @@
+ 
+ theorem compact (i) : IsCompact (P.B i) := by
+   rw [P.bases i]
+-  exact (P.finite.inter_of_left _).isCompact_convexHull
++  exact (P.finite.inter_of_left _).isCompact_convexHull ℝ
+ 
+ theorem convex (i) : Convex ℝ (P.B i) := by
+   rw [P.bases i]
+--- original/PlanarSides.lean
++++ lean435/PlanarSides.lean
+@@ -1,5 +1,5 @@
+ import PlanarFan
+-import Mathlib.Analysis.Convex.Normed
++import Mathlib.Analysis.Normed.Module.Convex
+ 
+ /-!
+ # The base pieces of a planar fan
+@@ -30,13 +30,26 @@
+   · rw [empty]
+     exact collinear_empty ℝ X
+   have strict : affineSpan ℝ (P.B i) < affineSpan ℝ (Tri P.frame) := by
+-    refine lt_of_le_not_le (affineSpan_mono ℝ ((P.base_sub i).trans P.planar)) ?_
++    refine lt_of_le_not_ge (affineSpan_mono ℝ ((P.base_sub i).trans P.planar)) ?_
+     exact fun h => P.v_not_span i (h (subset_affineSpan ℝ _ P.member))
+   have dim := Submodule.finrank_lt_finrank_of_lt
+     (AffineSubspace.direction_lt_of_nonempty strict ((affineSpan_nonempty ℝ).mpr ne))
+   rw [Tri,affineSpan_convexHull,direction_affineSpan,direction_affineSpan,
+     P.independent.finrank_vectorSpan (n := 2) (Fintype.card_fin 3)] at dim
+   exact collinear_iff_finrank_le_one.mpr (Nat.le_of_lt_succ dim)
++
++private theorem dist_split {x y z : X} (e : Wbtw ℝ x y z) :
++    dist x y + dist y z = dist x z := by
++  obtain ⟨a,b,ha,hb,total,rfl⟩ := e.mem_segment
++  have lo : x - (a • x + b • z) = b • (x - z) := by
++    rw [show a = 1 - b by linarith,sub_smul,one_smul,smul_sub]
++    abel
++  have hi : a • x + b • z - z = a • (x - z) := by
++    rw [show b = 1 - a by linarith,sub_smul,one_smul,smul_sub]
++    abel
++  rw [dist_eq_norm,dist_eq_norm,dist_eq_norm,lo,hi,norm_smul,norm_smul,
++    Real.norm_eq_abs,Real.norm_eq_abs,abs_of_nonneg ha,abs_of_nonneg hb,
++    ← add_mul,add_comm b,total,one_mul]
+ 
+ /-- A diameter pair in a finite collinear set spans the entire hull.
+     Both endpoints are selected from the generating set itself. -/
+@@ -54,11 +67,11 @@
+   rcases col.wbtw_or_wbtw_or_wbtw with mid | right | left
+   · exact mid.mem_segment
+   · have bound := diam z x hz hx
+-    rw [← right.dist_add_dist, dist_comm y x] at bound
++    rw [← dist_split right, dist_comm y x] at bound
+     have eq : z = y := dist_eq_zero.mp (le_antisymm (by linarith) dist_nonneg)
+     exact eq.symm ▸ right_mem_segment ℝ x y
+   · have bound := diam y z hy hz
+-    rw [← left.dist_add_dist, dist_comm y x] at bound
++    rw [← dist_split left, dist_comm y x] at bound
+     have eq : x = z := dist_eq_zero.mp (le_antisymm (by linarith) dist_nonneg)
+     exact eq ▸ left_mem_segment ℝ x y
+ 
+--- original/PlaneCut.lean
++++ lean435/PlaneCut.lean
+@@ -139,13 +139,9 @@
+   have left := mul_nonneg ha.le (sub_nonneg.mpr (hx i))
+   have right := mul_nonneg hb.le (sub_nonneg.mpr (hy i))
+   have combine := congrArg (fun t => t * level d s i) sum
+-  dsimp only at combine
+   have p : a * (normal L s i x - level d s i) = 0 := by
+     linarith only [left, right, eq, combine]
+-  have q : b * (normal L s i y - level d s i) = 0 := by
+-    linarith only [left, right, eq, combine]
+-  exact ⟨⟨hx, (on_plane L d s i x).mp (sub_eq_zero.mp ((mul_eq_zero.mp p).resolve_left ha.ne'))⟩,
+-    ⟨hy, (on_plane L d s i y).mp (sub_eq_zero.mp ((mul_eq_zero.mp q).resolve_left hb.ne'))⟩⟩
++  exact ⟨hx, (on_plane L d s i x).mp (sub_eq_zero.mp ((mul_eq_zero.mp p).resolve_left ha.ne'))⟩
+ 
+ theorem opposite {s t : I → Bool} {x : X} (hx : x ∈ cell L d s)
+     (hy : x ∈ cell L d t) {i : I} (ne : s i ≠ t i) : L i x = d i := by
+@@ -163,9 +159,9 @@
+     by_cases eq : s i = t i
+     · simpa only [normal, level, eq] using And.intro (hx i) (hy i)
+     · have contact := opposite L d hz.1 hz.2 eq
+-      obtain ⟨p,q⟩ := (cell_extreme L d s i).2 hx hy ⟨hz.1, contact⟩ seg
++      obtain ⟨p,q⟩ := (cell_extreme L d s i).bothEnds hx hy ⟨hz.1, contact⟩ seg
+       exact ⟨((on_plane L d t i x).mpr p.2).symm.le, ((on_plane L d t i y).mpr q.2).symm.le⟩
+-  exact ⟨⟨hx,fun i => (transfer i).1⟩, ⟨hy,fun i => (transfer i).2⟩⟩
++  exact ⟨hx,fun i => (transfer i).1⟩
+ 
+ /- Small perturbations and density off all the planes. -/
+ 
+--- original/Prescribed.lean
++++ lean435/Prescribed.lean
+@@ -3,7 +3,7 @@
+ import Matching
+ import Oriented
+ import FromSingular
+-import Mathlib.Topology.Homeomorph
++import Mathlib.Topology.Homeomorph.Lemmas
+ import Mathlib.Analysis.Convex.Topology
+ 
+ /-!
+--- original/Projection.lean
++++ lean435/Projection.lean
+@@ -257,9 +257,9 @@
+     have him : F M z ∈ openSegment ℝ (F M x) (F M y) := by
+       rw [← image_openSegment (hp hx) (hp hy)]
+       exact ⟨z,hseg,rfl⟩
+-    obtain ⟨ha,hb⟩ := he.2 (mem_image_of_mem _ hx) (mem_image_of_mem _ hy)
++    have ha := he.2 (mem_image_of_mem _ hx) (mem_image_of_mem _ hy)
+       (mem_image_of_mem _ hz) him
+-    exact ⟨(hi.mem_image_iff ht hx).mp ha, (hi.mem_image_iff ht hy).mp hb⟩
++    exact (hi.mem_image_iff ht hx).mp ha
+   · intro he
+     refine ⟨image_mono ht, ?_⟩
+     rintro _ ⟨x,hx,rfl⟩ _ ⟨y,hy,rfl⟩ _ ⟨z,hz,rfl⟩ hseg
+@@ -268,8 +268,8 @@
+     have hwz : w = z := hi (hs.segment_subset hx hy (openSegment_subset_segment ℝ x y hw))
+       (ht hz) heq
+     subst w
+-    obtain ⟨ha,hb⟩ := he.2 hx hy hz hw
+-    exact ⟨mem_image_of_mem _ ha, mem_image_of_mem _ hb⟩
++    have ha := he.2 hx hy hz hw
++    exact mem_image_of_mem _ ha
+ 
+ theorem image_extremePoints (hp : PositiveOn M s) (hi : InjOn (F M) s) (hs : Convex ℝ s) :
+     F M '' s.extremePoints ℝ = (F M '' s).extremePoints ℝ := by
+@@ -313,7 +313,7 @@
+   rw [h]
+   refine ⟨by simp only [mul_eq_zero, hd.ne', false_or], mul_pos_iff_of_pos_left hd, ?_⟩
+   simpa only [mul_zero] using
+-    (mul_lt_mul_left hd : (D M x)⁻¹ * L (lift x) < (D M x)⁻¹ * 0 ↔ L (lift x) < 0)
++    (mul_lt_mul_iff_right₀ hd : (D M x)⁻¹ * L (lift x) < (D M x)⁻¹ * 0 ↔ L (lift x) < 0)
+ 
+ /-- Transport an arbitrary indexed cover by convex cells meeting along common
+     extreme subsets. Both the incidence relation and the exact intersections
+--- original/ProjectionMesh.lean
++++ lean435/ProjectionMesh.lean
+@@ -20,7 +20,7 @@
+ /-- The actual corner set is finite, so the cell body is compact. -/
+ theorem cell_compact (c : HexCell) : IsCompact c.body := by
+   rw [c.hull]
+-  exact (finite_range c.corner).isCompact_convexHull
++  exact (finite_range c.corner).isCompact_convexHull (𝕜 := ℝ)
+ 
+ theorem cell_positive (c : HexCell) (hv : ∀ u, 0 < D M (c.corner u)) :
+     PositiveOn M c.body := by
+@@ -59,7 +59,7 @@
+   hull := projected_hull c hp
+   closed := by
+     rw [projected_hull c hp]
+-    exact (finite_range (F M ∘ c.corner)).isClosed_convexHull
++    exact (finite_range (F M ∘ c.corner)).isClosed_convexHull (𝕜 := ℝ)
+   extreme := by
+     intro u
+     rw [← image_extremePoints hp (injOn_of_homogeneous hm hp) c.convex]
+@@ -105,7 +105,8 @@
+     intro i j
+     have hi := injOn_of_homogeneous hm hp
+     have hp' : PositiveOn M (m.cell i).body := fun _ hx => hp (m.subset i hx)
+-    rw [mapCell_body, mapCell_body, ← image_inter hi (m.subset i) (m.subset j)]
++    change IsExtreme ℝ (F M '' (m.cell i).body) ((F M '' (m.cell i).body) ∩ (F M '' (m.cell j).body))
++    rw [← image_inter hi (m.subset i) (m.subset j)]
+     exact (image_isExtreme_iff hp' (hi.mono (m.subset i)) (m.cell i).convex
+       inter_subset_left).mpr (m.meet i j)
+ 
+--- original/Puncture.lean
++++ lean435/Puncture.lean
+@@ -105,7 +105,7 @@
+   obtain ⟨x,xk,xa,xb⟩ := isPreconnected_closed_iff.mp d.connected.isPreconnected
+     A B ac bc cover.subset (meet ak h.1) (meet bk h.2)
+   let W := ((A ∩ B) \ {x})ᶜ
+-  have ow : IsOpen W := (fin.diff _).isClosed.isOpen_compl
++  have ow : IsOpen W := (fin.sdiff).isClosed.isOpen_compl
+   have xw : x ∈ W := fun h => h.2 rfl
+   obtain ⟨R,D,ro,xr,sub,out,pc⟩ := punctured_chart d.manifold xk ow xw
+   have touch {S : Set X} (sk : S ⊆ K) (reg : closure (interior S) = S)
+--- original/PyramidCharge.lean
++++ lean435/PyramidCharge.lean
+@@ -55,8 +55,8 @@
+   have old : w a ∈ skinVertices K (Tet w) := by
+     rw [tetra_skin K ind]
+     exact ⟨mem_range_self _,ha⟩
+-  have le := ncard_le_ncard (cone_omits ind hz a) (fin.diff _)
+-  rw [ncard_diff_singleton_of_mem old fin] at le
++  have le := ncard_le_ncard (cone_omits ind hz a) (fin.sdiff)
++  rw [ncard_sdiff_singleton_of_mem old] at le
+   exact Nat.pow_le_pow_right (by decide) (by omega)
+ 
+ namespace Compatible
+--- original/PyramidFaces.lean
++++ lean435/PyramidFaces.lean
+@@ -35,7 +35,7 @@
+     · have u1 : u = 1 := by simpa [← eq] using sum
+       rw [← eq, u1, zero_smul, one_smul, add_zero] at he ⊢
+       exact hx.2 he
+-    obtain ⟨xe, ye⟩ := ex.2 hx.1 hy.1 he ⟨u,v,pu,pv,sum,rfl⟩
++    obtain ⟨xe, ye⟩ := ex.bothEnds hx.1 hy.1 he ⟨u,v,pu,pv,sum,rfl⟩
+     exact convex_convexHull ℝ (S ∩ E) (hx.2 xe) (hy.2 ye) hu hv sum
+   have all : convexHull ℝ S ⊆ D := convexHull_min initial closed
+   exact Set.Subset.antisymm (fun _ he => (all (ex.1 he)).2 he)
+@@ -63,7 +63,7 @@
+   have sub : range t ⊆ (Fin.cons z t : Fin 4 → X) '' (univ \ {0}) := by
+     rintro _ ⟨k,rfl⟩
+     exact ⟨k.succ, ⟨Set.mem_univ _, k.succ_ne_zero⟩, by rw [Fin.cons_succ]⟩
+-  apply hi.not_mem_affineSpan_diff 0 univ
++  apply hi.notMem_affineSpan_sdiff 0 univ
+   rw [Fin.cons_zero]
+   exact convexHull_subset_affineSpan _ (convexHull_mono sub hz)
+ 
+--- original/QuadNet.lean
++++ lean435/QuadNet.lean
+@@ -71,7 +71,7 @@
+   obtain ⟨i,hi⟩ := h
+   refine ⟨i,?_,convex_segment _ _,hi⟩
+   rw [← convexHull_pair]
+-  exact ((finite_singleton b).insert a).isCompact_convexHull.isClosed
++  exact (((finite_singleton b).insert a).isCompact_convexHull ℝ).isClosed
+ 
+ theorem Edge.split (h : c ∈ segment ℝ a b) :
+     segment ℝ a b = segment ℝ a c ∪ segment ℝ c b := by
+--- original/QuadNetJoin.lean
++++ lean435/QuadNetJoin.lean
+@@ -20,7 +20,7 @@
+     ∃ a b, x ∈ segment ℝ a b ∧ (D i).Edge a b ∧ (D j).Edge a b
+ 
+ theorem layout : Assembly.Layout S (fun i j => ((D i).g j).body) where
+-  closed _ _ := (finite_range _).isCompact_convexHull.isClosed
++  closed _ _ := ((finite_range _).isCompact_convexHull ℝ).isClosed
+   convex i j := ((D i).g j).convex
+   cover i := (D i).covers
+   meet i := (D i).meet
+--- original/QuadWedge.lean
++++ lean435/QuadWedge.lean
+@@ -1,5 +1,5 @@
+ import WedgeData
+-import Mathlib.LinearAlgebra.FiniteDimensional
++import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+ import Mathlib.Tactic.Ring
+ import Mathlib.Tactic.Linarith
+ 
+@@ -11,7 +11,7 @@
+ -/
+ 
+ namespace PolyHex.QuadWedge
+-open Cubical Prescribed Set
++open Cubical Prescribed Set Module
+ noncomputable section
+ 
+ private theorem vertex (g : Quad) (i : Fin 4) : g.v i ∈ g.body := (g.corners i).1
+@@ -44,7 +44,7 @@
+     z ∉ segment ℝ (g.v 0) (g.v 1) := by
+   intro hz
+   have hE : IsExtreme ℝ g.body (segment ℝ (g.v 0) (g.v 1)) := g.sides 0
+-  have h₂ := (hE.2 (vertex g 0) (vertex g 2) hz h02).2
++  have h₂ := hE.right_mem_of_mem_openSegment (vertex g 0) (vertex g 2) hz h02
+   have he := (mem_extremePoints_iff_forall_segment.mp (g.corners 2)).2
+     _ (vertex g 0) _ (vertex g 1) h₂
+   rcases he with he|he
+--- original/RadialCaps.lean
++++ lean435/RadialCaps.lean
+@@ -22,8 +22,8 @@
+   obtain ⟨w,hw,eq⟩ := line
+   have same := hi eq
+   subst w
+-  obtain ⟨l,r⟩ := h.2 hx hy hz hw
+-  exact ⟨mem_image_of_mem f l,mem_image_of_mem f r⟩
++  have l := h.2 hx hy hz hw
++  exact mem_image_of_mem f l
+ 
+ theorem radial_flat_extreme_iff {G E : Set Point} :
+     IsExtreme ℝ (flat '' G) (flat '' E) ↔ IsExtreme ℝ G E := by
+@@ -57,7 +57,6 @@
+     P.n i (r P v) + P.a i * P.η = k₀ P v * (P.c i + P.a i * (3 * P.η)) := by
+   rw [r,map_smul,smul_eq_mul,← face]
+   have hm := congrArg (fun x : ℝ => P.a i * x) (radial_den P up)
+-  dsimp only at hm
+   linarith only [hm]
+ 
+ theorem radial_r_inj {G : Set Point} (i : ι)
+--- original/RadialDistinct.lean
++++ lean435/RadialDistinct.lean
+@@ -34,7 +34,7 @@
+   obtain ⟨z,hz,hpos⟩ := pos
+   rw [eq] at hz
+   obtain ⟨w,hw,rfl⟩ := hz
+-  exact (neg_nonpos.mpr (up _ hw)).not_lt hpos
++  exact not_lt_of_ge (neg_nonpos.mpr (up _ hw)) hpos
+ 
+ theorem mirror_image_inj : mirror '' G = mirror '' H ↔ G = H :=
+   flip.injective.image_injective.eq_iff
+--- original/RadialLayers.lean
++++ lean435/RadialLayers.lean
+@@ -93,11 +93,11 @@
+ 
+ theorem solidB_lower :
+     ((solidB P g i face up).face 4).v = ((solidA P g i face).face 5).v := by
+-  rw [solidB,Radial.solid_bottom_order]
++  erw [solidB,Radial.solid_bottom_order]
+ 
+ theorem solidB_upper (j : Fin 4) :
+     ((solidB P g i face up).face 5).v j = flat (r P (flat.symm (g.v j)),0) := by
+-  rw [solidB,Radial.solid_top_order,radial_mirror P g i face up]
++  erw [solidB,Radial.solid_top_order,radial_mirror P g i face up]
+ 
+ theorem radial_patch :
+     flat.symm '' g.body = convexHull ℝ (range (flat.symm ∘ g.v)) := by
+@@ -118,7 +118,7 @@
+ 
+ theorem solidB_bottom :
+     ((solidB P g i face up).face 4).body = flat '' (q P '' (flat.symm '' g.body)) := by
+-  rw [solidB,Radial.solid_bottom,solidA_top]
++  erw [solidB,Radial.solid_bottom,solidA_top]
+ 
+ theorem solidB_top :
+     ((solidB P g i face up).face 5).body =
+@@ -138,8 +138,11 @@
+     (solidB P g i face up).cell.body =
+       convexHull ℝ (flat '' (q P '' (flat.symm '' g.body)) ∪
+         flat '' ((fun v => (r P v,(0 : ℝ))) '' (flat.symm '' g.body))) := by
+-  rw [← solidB_top P g i face up,← solidA_top P g i face,solidB,
+-    Radial.solid_body,Radial.solid_top]
++  erw [← solidB_top P g i face up,← solidA_top P g i face,solidB,
++    Radial.solid_body]
++  refine congrArg (fun Z : Set X => convexHull ℝ (((solidA P g i face).face 5).body ∪ Z)) ?_
++  symm
++  exact Radial.solid_top _ _ _ _ _ _ _ _ _ _ _
+ 
+ #print axioms radialNormal
+ #print axioms radialNormal_flat
+--- original/RadialSection.lean
++++ lean435/RadialSection.lean
+@@ -25,7 +25,7 @@
+   refine ⟨inter_subset_left,?_⟩
+   rintro x hx y hy _ ⟨_,hz⟩ ⟨a,b,ha,hb,_,rfl⟩
+   have zero := weighted_zero ha hb (hg x hx) (hg y hy) hz
+-  exact ⟨⟨hx,zero.1⟩,hy,zero.2⟩
++  exact ⟨hx,zero.1⟩
+ 
+ theorem upper_mirror_extreme (hg : ∀ v ∈ G, 0 ≤ v.2) (hh : ∀ v ∈ H, 0 ≤ v.2)
+     (ex : IsExtreme ℝ G (G ∩ H)) : IsExtreme ℝ G (G ∩ mirror '' H) := by
+@@ -79,13 +79,13 @@
+   have base := cv hv hw pa.le pb.le weights
+   have same := ray_unique P hd (sg base) (sg (ex.1 hu)) sum
+     (pos u (ex.1 hu) t (mem u (ex.1 hu))) ((mix_ray d e k l v w tot sum.ne').trans eq)
+-  obtain ⟨ev,ew⟩ := ex.2 hv hw hu ⟨_,_,pa,pb,weights,same.2⟩
++  have ev := ex.2 hv hw hu ⟨_,_,pa,pb,weights,same.2⟩
+   obtain ⟨ek,el⟩ := endpoint_weight ha hb tot same.1
+     (edge.imp (fun lo => ⟨lo v hv k hk,lo w hw l hl⟩)
+       (fun hi => ⟨hi v hv k hk,hi w hw l hl⟩))
+   subst k
+   subst l
+-  exact ⟨mem_image_of_mem _ ev,mem_image_of_mem _ ew⟩
++  exact mem_image_of_mem _ ev
+ 
+ theorem layerA_cross (sg : G ⊆ surface P) (sh : H ⊆ surface P)
+     (cv : Convex ℝ G) (ex : IsExtreme ℝ G (G ∩ H)) :
+--- original/Rational.lean
++++ lean435/Rational.lean
+@@ -13,7 +13,7 @@
+ -/
+ 
+ namespace PolyHex.Rational
+-open Prescribed RealWeights Set
++open Prescribed RealWeights Set Module
+ noncomputable section
+ 
+ variable {I : Type*}
+@@ -95,7 +95,8 @@
+   refine ⟨pos, fun j => (hw j).div (scalar_sum hw), ⟨fun j => div_nonneg (nonneg j) pos.le,
+     ?_⟩, fun j => ?_⟩
+   · unfold normalize
+-    rw [← Finset.sum_div, div_self pos.ne']
++    simp only [div_eq_mul_inv, ← Finset.sum_mul]
++    rw [← div_eq_mul_inv, div_self pos.ne']
+   · rw [normalize, lt_div_iff₀ pos, zero_mul]
+ 
+ theorem eval_point [Fintype I] {v : I → Point} {b : I → ℝ}
+--- original/RationalSlide.lean
++++ lean435/RationalSlide.lean
+@@ -61,7 +61,7 @@
+     slide_bijective fun y => P.roots d D y (P.line_strict L piece D slope y)
+   have cont : Continuous (slide D P.f) :=
+     (P.continuous.smul continuous_const).add continuous_id
+-  let f : X ≃ₜ X := Homeomorph.homeomorphOfContinuousClosed
++  let f : X ≃ₜ X := Equiv.toHomeomorphOfContinuousClosed
+     (Equiv.ofBijective (slide D P.f) bij) cont (P.slide_closed d D)
+   have fix : EqOn f id (interior K)ᶜ := by
+     intro x hx
+--- original/RealWeights.lean
++++ lean435/RealWeights.lean
+@@ -1,4 +1,4 @@
+-import Mathlib.Data.Real.Basic
++import Mathlib.Basic.Real.Basic
+ import Mathlib.Analysis.Normed.Module.Basic
+ import Weights
+ import Projective
+@@ -209,14 +209,14 @@
+     have tail : ∀ t ∈ xs, 0 ≤ t := fun t ht => nonneg t (List.mem_cons_of_mem a ht)
+     rcases List.mem_cons.mp mem with eq | hm
+     · exact add_pos_of_pos_of_nonneg (eq ▸ hx) (List.sum_nonneg tail)
+-    · exact add_pos_of_nonneg_of_pos (nonneg a (List.mem_cons_self a xs)) (ih tail hm)
++    · exact add_pos_of_nonneg_of_pos (nonneg a List.mem_cons_self) (ih tail hm)
+ 
+ theorem raw_positive (v : I → Point) {b w : I → ℝ} {indices : List I}
+     (hw : ∀ i, 0 < w i) (hb : ∀ i, 0 ≤ b i) (active : ∃ i ∈ indices, 0 < b i) :
+     0 < raw v b w indices 3 := by
+   rw [raw_last]
+   obtain ⟨i, mem, pos⟩ := active
+-  refine positive_sum (mul_pos (hw i) pos) ?_ (List.mem_map_of_mem _ mem)
++  refine positive_sum (mul_pos (hw i) pos) ?_ (List.mem_map_of_mem mem)
+   intro t ht
+   obtain ⟨j, _, rfl⟩ := List.mem_map.mp ht
+   exact mul_nonneg (hw j).le (hb j)
+--- original/Reflection.lean
++++ lean435/Reflection.lean
+@@ -87,7 +87,7 @@
+     simp only [ray, map_smul, smul_eq_mul]
+     constructor
+     · intro h
+-      apply (mul_le_mul_left hk).mp
++      apply (mul_le_mul_iff_right₀ hk).mp
+       linarith only [h]
+     · intro h
+       linarith only [mul_le_mul_of_nonneg_left h hk.le]
+@@ -480,7 +480,7 @@
+     exact ⟨v.1,by change (v.1,0) ∈ surface P; rw [← hy]; exact hv, congrArg Prod.fst he⟩
+   · rintro ⟨v,hv,rfl⟩
+     have h := (ray_surface_iff P P.pos.le 0 ht (v,0) le_rfl).mp hv
+-    simpa only [ray, sub_zero, mul_zero, add_zero] using h
++    simpa only [gs, ray, sub_zero, mul_zero, add_zero] using h
+ 
+ theorem belt_radial : belt P = sector P (rim P) := by
+   ext z
+--- original/ResidualInterfaces.lean
++++ lean435/ResidualInterfaces.lean
+@@ -54,7 +54,7 @@
+     rcases radial.extend y hy with eq|⟨z,hz,line⟩
+     · exact eq ▸ hv
+     · have sub := inc.trans (B.inside i)
+-      exact ((p.piece_meet R.split u v).2 (sub hy) (sub hz) ⟨hu,hv⟩ line).1.2
++      exact ((p.piece_meet R.split u v).2 (sub hy) (sub hz) ⟨hu,hv⟩ line).2
+   rcases O.classify (B.contact i) (B.inside i) ne mem hv with
+     ⟨g,_,_,fg,sub⟩|⟨W,w,_,fw,eq⟩
+   · have e := ((B.hex i).facet f).2 _ fg.1 (all.trans sub)
+--- original/RimHeight.lean
++++ lean435/RimHeight.lean
+@@ -70,7 +70,7 @@
+     have ha : f.linear (w-P.v) = f w - f P.v := f.linearMap_vsub _ _
+     rwa [fv,sub_zero] at ha
+   rw [← atw z,← eq,map_add,map_add,map_smul,map_smul,map_smul,map_smul,atw x,atw y,fx,fy,gx]
+-  exact add_lt_add_left (mul_lt_mul_of_neg_left (strict y hy ne) neg) _
++  exact add_lt_add_of_le_of_lt le_rfl (mul_lt_mul_of_neg_left (strict y hy ne) neg)
+ 
+ theorem outside_side (s : P.Supports h) (i : I)
+     (side : P.B i = segment ℝ x y) (ne : x ≠ y) {f : X →ᵃ[ℝ] ℝ}
+--- original/RimSeparation.lean
++++ lean435/RimSeparation.lean
+@@ -1,5 +1,5 @@
+ import FanHeight
+-import Mathlib.Analysis.NormedSpace.HahnBanach.Separation
++import Mathlib.Analysis.LocallyConvex.Separation
+ 
+ /-!
+ # Heights exposing each individual rim vertex
+@@ -56,7 +56,7 @@
+     rw [div_eq_inv_mul,mul_smul,same,inv_smul_smul₀ bp.ne']
+   have cl : IsClosed A := by
+     rw [show A = convexHull ℝ {x-P.v,P.v-y} from (convexHull_pair _ _).symm]
+-    exact (finite_singleton _).insert _ |>.isClosed_convexHull
++    exact (finite_singleton _).insert _ |>.isClosed_convexHull ℝ
+   obtain ⟨L,u,hu,hL⟩ := geometric_hahn_banach_point_closed (convex_segment _ _) cl miss
+   rw [map_zero] at hu
+   have lt := hu.trans (hL _ (right_mem_segment _ _ _))
+--- original/RouteConnected.lean
++++ lean435/RouteConnected.lean
+@@ -36,7 +36,8 @@
+     ReflTransGen R.Step u v := by
+   obtain ⟨d,hd,rfl⟩ := a
+   obtain ⟨e,he,rfl⟩ := b
+-  refine (R.to_finish d).trans (ReflTransGen.symmetric (fun _ _ => R.step_symm) ?_)
++  have sym : Std.Symm R.Step := ⟨fun _ _ => R.step_symm⟩
++  refine (R.to_finish d).trans (Std.Symm.symm (r := ReflTransGen R.Step) _ _ ?_)
+   rcases (R.track.path_eq d e).mp (hd.trans he.symm) with eq|eq
+   · rw [eq]
+     exact R.to_finish e
+--- original/Routing.lean
++++ lean435/Routing.lean
+@@ -304,8 +304,7 @@
+   · exact Nat.le_add_left _ _
+   · change ((if i = s then 1 else 0) + uses i a) + total (uses i) ps ≤
+       _ + (uses i a + total (uses i) ps)
+-    rw [Nat.add_assoc]
+-    exact Nat.le_refl _
++    exact (Nat.add_assoc _ _ _).le
+ 
+ theorem route_consumes (t : Shape k) (s i : Nat) :
+     cost (uses i) (route t s) ≤ Shape.slots true t s i := by
+--- original/SelectedEdges.lean
++++ lean435/SelectedEdges.lean
+@@ -20,9 +20,9 @@
+   obtain ⟨g, _, hk⟩ := Q.side k
+   refine ⟨inter_subset_left, ?_⟩
+   intro x hx y hy z hz hs
+-  obtain ⟨xg,yg⟩ := (Q.meet f g).2 (hj.1 hx) (hj.1 hy) ⟨hj.1 hz.1, hk.1 hz.2⟩ hs
+-  obtain ⟨xk,yk⟩ := hk.2 xg.2 yg.2 hz.2 hs
+-  exact ⟨⟨hx,xk⟩, ⟨hy,yk⟩⟩
++  obtain ⟨xg,yg⟩ := (Q.meet f g).bothEnds (hj.1 hx) (hj.1 hy) ⟨hj.1 hz.1, hk.1 hz.2⟩ hs
++  have xk := hk.2 xg.2 yg.2 hz.2 hs
++  exact ⟨hx,xk⟩
+ 
+ private theorem span_ends {a b x y : X} (ne : x ≠ y)
+     (hx : x ∈ ({a,b} : Set X)) (hy : y ∈ ({a,b} : Set X)) :
+@@ -57,7 +57,7 @@
+     Disjoint (openSegment ℝ (Q.edges j).1 (Q.edges j).2) (Q.edge k) := by
+   apply disjoint_left.mpr
+   intro z hz hk
+-  obtain ⟨hx,hy⟩ := (Q.edge_contact j k).2 (left_mem_segment ℝ _ _)
++  obtain ⟨hx,hy⟩ := (Q.edge_contact j k).bothEnds (left_mem_segment ℝ _ _)
+     (right_mem_segment ℝ _ _) ⟨openSegment_subset_segment ℝ _ _ hz,hk⟩ hz
+   exact ne (Q.edge_inclusion ((convex_segment _ _).segment_subset hx.2 hy.2))
+ 
+--- original/SharedCap.lean
++++ lean435/SharedCap.lean
+@@ -17,7 +17,7 @@
+     openSegment ℝ z y ⊆ interior (A ∪ B) := by
+   rintro _ ⟨a,b,ha,hb,sum,rfl⟩
+   let f : X → X := fun v => a⁻¹ • (v - b • y)
+-  have cf : Continuous f := (continuous_id.sub continuous_const).const_smul _
++  have cf : Continuous f := (continuous_id.fun_sub continuous_const).fun_const_smul _
+   have sub : f ⁻¹' interior (A ∪ B) ⊆ A ∪ B := by
+     intro v hv
+     have eq : a • f v + b • y = v := by
+--- original/SideRational.lean
++++ lean435/SideRational.lean
+@@ -80,10 +80,9 @@
+     (solidB P g i face up).cell.corner u =
+       HexSupport.stack (fun j => flat (q P (flat.symm (g.v j))))
+         (fun j => flat (r P (flat.symm (g.v j)),0)) u := by
+-  have eq : (solidB P g i face up).cell.corner u =
+-      HexSupport.stack ((solidB P g i face up).face 4).v ((solidB P g i face up).face 5).v u := by
+-    rw [solidB,Radial.solid_corner,Radial.solid_bottom_order,Radial.solid_top_order]
+-  rw [eq,solidB_lower,funext (solidA_upper P g i face),funext (solidB_upper P g i face up)]
++  change HexSupport.stack ((solidA P g i face).face 5).v
++    (Radial.q ((solidA P g i face).face 5) (flat (0,-P.η)) (ratioB P g)) u = _
++  rw [funext (radial_mirror P g i face up),funext (solidA_upper P g i face)]
+ 
+ section
+ variable (eta : Scalar P.η) (rat : ∀ j, RationalPoint (g.v j))
+--- original/SingularChains.lean
++++ lean435/SingularChains.lean
+@@ -61,7 +61,7 @@
+   map := extend σ
+   cont := by
+     rw [delta_eq,continuousOn_iff_continuous_restrict]
+-    have eq : (stdSimplex ℝ (Fin 3)).restrict (extend σ) = fun x => (σ x).val :=
++    have eq : (stdSimplex ℝ (Fin 3)).domRestrict (extend σ) = fun x => (σ x).val :=
+       funext fun x => extend_eq σ x.property
+     rw [eq]
+     exact continuous_subtype_val.comp σ.continuous
+@@ -81,8 +81,8 @@
+ 
+ theorem represent (c : TwoChain K) : ∃ l, ofList l = c := by
+   induction c using Finsupp.induction with
+-  | h0 => exact ⟨[],rfl⟩
+-  | ha σ b d _ nz ih =>
++  | zero => exact ⟨[],rfl⟩
++  | single_add σ b d _ nz ih =>
+     obtain ⟨l,rfl⟩ := ih
+     have hb : b = 1 := (by decide : ∀ a : ZMod 2, a ≠ 0 → a = 1) _ nz
+     exact ⟨toSimplex σ :: l,by rw [ofList,restrict_extend,hb]⟩
+--- original/SingularEvaluation.lean
++++ lean435/SingularEvaluation.lean
+@@ -47,8 +47,8 @@
+     test (pathIndicator (asPath p)) z = z p := by
+   classical
+   induction z using Finsupp.induction with
+-  | h0 => simp
+-  | ha q b z _ _ ih =>
++  | zero => simp
++  | single_add q b z _ _ ih =>
+     rw [map_add,ih,Finsupp.add_apply]
+     apply congrArg (· + z p)
+     rw [test,linearCombination_single,Finsupp.single_apply,bit]
+--- original/SingularHomology.lean
++++ lean435/SingularHomology.lean
+@@ -35,8 +35,8 @@
+ theorem at_boundary (f : X → Bool) (z : OneChain K) :
+     atPoints f (boundary₁ z) = test (ends f) z := by
+   induction z using Finsupp.induction with
+-  | h0 => simp
+-  | ha p b z _ _ ih =>
++  | zero => simp
++  | single_add p b z _ _ ih =>
+     rw [map_add,map_add,map_add,ih]
+     apply congrArg (· + _)
+     rw [boundary₁,linearCombination_single,map_smul,map_add,atPoints,linearCombination_single,
+@@ -53,9 +53,9 @@
+   let mark : X → Bool := fun y => decide (y = x.val)
+   have eq (d : ZeroChain K) : atPoints mark d = d x := by
+     induction d using Finsupp.induction with
+-    | h0 => simp
+-    | ha a b z _ _ ih =>
+-      rw [map_add,ih,add_apply]
++    | zero => simp
++    | single_add a b z _ _ ih =>
++      rw [map_add,ih,Finsupp.add_apply]
+       apply congrArg (· + z x)
+       rw [atPoints,linearCombination_single,single_apply,bit]
+       by_cases e : a = x <;> simp [mark,Subtype.val_inj,e]
+@@ -100,6 +100,9 @@
+   rintro _ ⟨z,rfl⟩
+   exact square_zero z
+ 
++-- Specialize the inherited group before synthesizing the quotient.
++local instance cycleAdd (K : Set X) : AddCommGroup ↥(cycles K) := inferInstance
++
+ def boundaries (K : Set X) : Submodule (ZMod 2) (cycles K) :=
+   (LinearMap.range boundary₂).comap (cycles K).subtype
+ 
+--- original/StarCone.lean
++++ lean435/StarCone.lean
+@@ -49,7 +49,7 @@
+     (rat : RationalPoint z) : ∃ f : s.Filling, f.center = z := by
+   let A := fun i => Tri (s.vertices i)
+   have cv (i) : Convex ℝ (A i) := convex_convexHull ℝ _
+-  have cl (i) : IsClosed (A i) := (finite_range (s.vertices i)).isCompact_convexHull.isClosed
++  have cl (i) : IsClosed (A i) := ((finite_range (s.vertices i)).isCompact_convexHull ℝ).isClosed
+   have faces : (⋃ i, A i) = frontier S := by
+     ext x
+     exact mem_iUnion.trans (s.cover x).symm
+--- original/StarLink.lean
++++ lean435/StarLink.lean
+@@ -26,7 +26,7 @@
+     rw [mem_iUnion]
+     exact ⟨fun ⟨i,hi,hx⟩ => ⟨⟨i,hi⟩,hx⟩, fun ⟨i,hx⟩ => ⟨i.val,i.property,hx⟩⟩
+   rw [eq]
+-  exact isCompact_iUnion (fun i => (finite_range (t.vertices i.val)).isCompact_convexHull)
++  exact isCompact_iUnion (fun i => ((finite_range (t.vertices i.val)).isCompact_convexHull ℝ))
+ 
+ theorem star_subset (v : X) : t.star v ⊆ K := by
+   rintro x ⟨i,_,hx⟩
+--- original/StarSurface.lean
++++ lean435/StarSurface.lean
+@@ -38,10 +38,10 @@
+   obtain ⟨j,hv,hy⟩ := hy
+   have ex := (t.link_facet i a).1.2.2.2
+   have xj : x ∈ Tet (t.vertices j) := (convex_convexHull ℝ _).openSegment_subset hv hy seg
+-  have yi := ((t.contact j i).2 hv hy ⟨xj,ex.1 hx⟩ seg).2.2
++  have yi := ((t.contact j i).right_mem_of_mem_openSegment hv hy ⟨xj,ex.1 hx⟩ seg).2
+   have vi : t.vertices i a ∈ Tet (t.vertices i) :=
+     subset_convexHull ℝ _ (mem_range_self a)
+-  have hit := (ex.2 vi yi hx seg).1
++  have hit := ex.2 vi yi hx seg
+   exact (opposite_vertex (t.independent i) a a).mp hit rfl
+ 
+ theorem opposite_frontier (i : Fin T) (a : Fin 4) :
+@@ -90,7 +90,7 @@
+   let I := {j : Fin T // v ∉ Tet (t.vertices j)}
+   let R := ⋃ j : I, Tet (t.vertices j.val)
+   have cl : IsClosed R := isClosed_iUnion_of_finite (fun j : I =>
+-    (finite_range (t.vertices j.val)).isClosed_convexHull)
++    ((finite_range (t.vertices j.val)).isClosed_convexHull ℝ))
+   have sub : interior K ∩ Rᶜ ⊆ t.star v := by
+     rintro y ⟨hy,miss⟩
+     obtain ⟨j,hj⟩ := (t.cover y).mp (interior_subset hy)
+--- original/StarVisibility.lean
++++ lean435/StarVisibility.lean
+@@ -34,7 +34,7 @@
+   let I := {i : Fin T // y ∉ Tet (t.vertices i)}
+   let V := (⋃ i : I, Tet (t.vertices i.val))ᶜ
+   have op : IsOpen V := (isClosed_iUnion_of_finite (fun i : I =>
+-    (finite_range (t.vertices i.val)).isClosed_convexHull)).isOpen_compl
++    ((finite_range (t.vertices i.val)).isClosed_convexHull ℝ))).isOpen_compl
+   refine ⟨V,op,?_,?_⟩
+   · intro h
+     obtain ⟨i,hi⟩ := mem_iUnion.mp h
+@@ -95,7 +95,7 @@
+     exact add_nonneg (mul_nonneg h (hb a)) (mul_nonneg hr.1 hz.le)
+   · have old := step i
+     rw [bary_step,bary_step,bary_vertex,if_neg eq,mul_zero,zero_add] at old
+-    exact old.trans (add_le_add_right (mul_le_mul_of_nonneg_left
++    exact old.trans (add_le_add_left (mul_le_mul_of_nonneg_left
+       (mul_le_of_le_one_left (hb i) hs) h) _)
+ 
+ /-- Interior points of a segment in one tetrahedron cannot enter another
+@@ -107,7 +107,7 @@
+   have seg : point v b s ∈ openSegment ℝ v b :=
+     ⟨1-s,s,sub_pos.mpr hs.2,hs.1,sub_add_cancel _ _,rfl⟩
+   have inside := (convex_convexHull ℝ _).openSegment_subset hv hb seg
+-  obtain ⟨hv',hb'⟩ := (t.contact i j).2 hv hb ⟨inside,hy⟩ seg
++  obtain ⟨hv',hb'⟩ := (t.contact i j).bothEnds hv hb ⟨inside,hy⟩ seg
+   exact ⟨hv'.2,hb'.2⟩
+ 
+ /-- The small-step conclusion holds at every point of the star, and the
+--- original/Stars.lean
++++ lean435/Stars.lean
+@@ -27,7 +27,7 @@
+     intro a ha b hb z hz seg
+     have aux (j : ι) (hj : x ∈ (m.cell j).body) :=
+       (m.meet i j).2 ha hb ⟨hz i hi,hz j hj⟩ seg
+-    exact ⟨fun j hj => (aux j hj).1.2,fun j hj => (aux j hj).2.2⟩
++    exact fun j hj => (aux j hj).2
+   obtain ⟨u,hu⟩ := (m.cell i).corner_in he ⟨x,fun _ hj => hj⟩
+   exact ⟨_,fun j hj => m.vertex_transfer (i:=i) (mem_range_self u) (hu j hj)⟩
+ 
+@@ -62,7 +62,7 @@
+ 
+ theorem star_open [Finite ι] (v : X) : IsOpen (m.star v) := by
+   have fin : m.vertices.Finite := finite_iUnion (fun _ => finite_range _)
+-  exact (fin.diff _).isClosed.isOpen_compl.inter
++  exact (fin.sdiff (t := {v})).isClosed.isOpen_compl.inter
+     (isClosed_iUnion_of_finite (fun _ => (m.cell _).closed)).isOpen_compl
+ 
+ theorem uniform_stars [Finite ι] (hc : IsCompact K) :
+@@ -144,7 +144,6 @@
+     (fun _ _ hx hy => m.diff_eq ((onCell hx).2 i hx) ((onCell hy).2 i hy))
+     n ((m.cell i).inside u) ((m.cell i).inside v)
+   rw [eq]
+-  dsimp only
+   rw [← same u,← same v,(m.cell i).color_at,(m.cell i).color_at]
+ 
+ /-- A single symmetric edge function works on every straight triangle
+--- original/Stellar.lean
++++ lean435/Stellar.lean
+@@ -1,6 +1,7 @@
+ import Mathlib.Analysis.Convex.Combination
+ import Mathlib.Analysis.Convex.Extreme
+-import Mathlib.Data.Real.Basic
++import Mathlib.Analysis.Convex.StdSimplex
++import Mathlib.Basic.Real.Basic
+ import Mathlib.Tactic.FieldSimp
+ import Mathlib.Tactic.Linarith
+ import Mathlib.Tactic.Ring
+@@ -254,10 +255,9 @@
+   rintro x hx y hy z hz ⟨u, v, hu, hv, _, rfl⟩
+   have tie := tie_of_mem hz
+   simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul] at tie
+-  obtain ⟨ex, ey⟩ := vanish hu hv (sub_nonneg.mpr (hx.2 j)) (sub_nonneg.mpr (hy.2 j))
+-    (by linarith only [tie])
+-  exact ⟨⟨hx, cell_of_tie hi hj hx (sub_eq_zero.mp ex).symm⟩,
+-    ⟨hy, cell_of_tie hi hj hy (sub_eq_zero.mp ey).symm⟩⟩
++  have ex := (vanish hu hv (sub_nonneg.mpr (hx.2 j)) (sub_nonneg.mpr (hy.2 j))
++    (by linarith only [tie])).1
++  exact ⟨hx, cell_of_tie hi hj hx (sub_eq_zero.mp ex).symm⟩
+ 
+ omit [DecidableEq ι] in
+ theorem shared (hi : 0 < a i) (hj : 0 < a j) :
+@@ -273,7 +273,7 @@
+   refine ⟨Set.inter_subset_left, fun sub => ?_⟩
+   have h := (sub (old_vertex_mem hi hij.symm)).2.2 i
+   simp [vertex, hij.symm] at h
+-  exact hi.not_le h
++  exact not_le_of_gt hi h
+ 
+ /- Traces on every old face, including the empty face. -/
+ 
+@@ -285,15 +285,14 @@
+   rintro x hx y hy z hz ⟨u, v, hu, hv, _, rfl⟩
+   have vanishAt (k : ι) (hk : k ∉ U) : x k = 0 ∧ y k = 0 :=
+     vanish hu hv (hx.1 k) (hy.1 k) (hz.2 k hk)
+-  exact ⟨⟨hx, fun k hk => (vanishAt k hk).1⟩, ⟨hy, fun k hk => (vanishAt k hk).2⟩⟩
++  exact ⟨hx, fun k hk => (vanishAt k hk).1⟩
+ 
+ omit [DecidableEq ι] in
+ theorem trace_extreme (a : ι → ℝ) (i : ι) (U : Set ι) :
+     IsExtreme ℝ (cell a i) (cell a i ∩ face U) := by
+   refine ⟨Set.inter_subset_left, ?_⟩
+   intro x hx y hy z hz seg
+-  obtain ⟨fx, fy⟩ := (face_extreme U).2 hx.1 hy.1 hz.2 seg
+-  exact ⟨⟨hx, fx⟩, ⟨hy, fy⟩⟩
++  exact ⟨hx, (face_extreme U).left_mem_of_mem_openSegment hx.1 hy.1 hz.2 seg⟩
+ 
+ omit [DecidableEq ι] in
+ /-- If U omits even one vertex in the support, the trace is an old face,
+--- original/StellarMap.lean
++++ lean435/StellarMap.lean
+@@ -9,6 +9,13 @@
+ subdivision. For four vertices in real three-space each new child spans
+ the whole ambient affine space.
+ -/
++
++/-- Mathlib now stores the left endpoint. Symmetry gives the other one. -/
++theorem IsExtreme.bothEnds {E : Type*} [AddCommGroup E] [Module ℝ E]
++    {A B : Set E} (h : IsExtreme ℝ A B) {x y z : E}
++    (hx : x ∈ A) (hy : y ∈ A) (hz : z ∈ B) (e : z ∈ openSegment ℝ x y) :
++    x ∈ B ∧ y ∈ B :=
++  ⟨h.left_mem_of_mem_openSegment hx hy hz e, h.right_mem_of_mem_openSegment hx hy hz e⟩
+ 
+ namespace PolyHex.StellarMap
+ noncomputable section
+@@ -134,8 +141,8 @@
+   have mem := convex_stdSimplex ℝ ι (sub hx) (sub hy) hr.le hs.le sum
+   have lift : r • x + s • y = z := eval_injective hv mem (sub (ex.1 hz))
+     (by rw [map_add, map_smul, map_smul, eq])
+-  obtain ⟨tx, ty⟩ := ex.2 hx hy hz ⟨r,s,hr,hs,sum,lift⟩
+-  exact ⟨⟨x,tx,rfl⟩, ⟨y,ty,rfl⟩⟩
++  have tx := ex.2 hx hy hz ⟨r,s,hr,hs,sum,lift⟩
++  exact ⟨x,tx,rfl⟩
+ 
+ theorem child_inter (hv : AffineIndependent ℝ v) (a : ι → ℝ) (i j : ι) :
+     child v a i ∩ child v a j = evaluate v '' (cell a i ∩ cell a j) :=
+--- original/Template.lean
++++ lean435/Template.lean
+@@ -1,7 +1,7 @@
+ import Mathlib.Analysis.Convex.Extreme
+ import Mathlib.Analysis.Convex.Combination
+ import Mathlib.Analysis.Normed.Module.Basic
+-import Mathlib.Data.Real.Basic
++import Mathlib.Basic.Real.Basic
+ import Mathlib.Tactic.Linarith
+ import Mathlib.Tactic.Ring
+ import Mathlib.Tactic.FieldSimp
+@@ -265,12 +265,7 @@
+     by_contra! lt
+     exact (ne_of_lt (add_lt_add_of_lt_of_le (mul_lt_mul_of_pos_left lt hs)
+       (mul_le_mul_of_nonneg_left (h.low y hy) ht.le))) (comb.trans sc.symm)
+-  have yline : form a b y = c := by
+-    apply le_antisymm (h.low y hy)
+-    by_contra! lt
+-    exact (ne_of_lt (add_lt_add_of_le_of_lt (mul_le_mul_of_nonneg_left (h.low x hx) hs.le)
+-      (mul_lt_mul_of_pos_left lt ht))) (comb.trans sc.symm)
+-  exact ⟨⟨hx,(h.trace x xline).mp hx⟩, ⟨hy,(h.trace y yline).mp hy⟩⟩
++  exact ⟨hx,(h.trace x xline).mp hx⟩
+ 
+ /-- A contact point cannot be interior, since a positive displacement
+     along the normal is already on the wrong side of the line. -/
+@@ -278,7 +273,7 @@
+     (hp : p ∈ interior L) (hr : p ∈ R) : False := by
+   let line (t : ℝ) : P := (p.1+t*a, p.2+t*b)
+   have cont : Continuous line :=
+-    (continuous_const.add (continuous_id.mul continuous_const)).prod_mk
++    (continuous_const.add (continuous_id.mul continuous_const)).prodMk
+       (continuous_const.add (continuous_id.mul continuous_const))
+   have h0 : (0 : ℝ) ∈ line ⁻¹' interior L := by
+     change line 0 ∈ interior L
+@@ -338,7 +333,7 @@
+   have distinct : rank i ≠ rank j := by
+     intro eq
+     apply ne
+-    cases i <;> cases j <;> norm_num [rank] at eq ⊢
++    cases i <;> cases j <;> first | rfl | simp [rank] at eq
+   rcases lt_or_gt_of_ne distinct with lt | gt
+   · exact barriers i j lt
+   · obtain ⟨a,b,c,h⟩ := barriers j i gt
+--- original/TerminalCap.lean
++++ lean435/TerminalCap.lean
+@@ -35,7 +35,7 @@
+   rcases radial.extend z zg with rfl|⟨y,hy,a,b,ha,hb,total,eq⟩
+   · exact ⟨U,o,zu,fun q hq => half q hq.1 (support q hq.2)⟩
+   let f : X → X := fun q => a⁻¹ • (q - b • y)
+-  have cf : Continuous f := (continuous_id.sub continuous_const).const_smul _
++  have cf : Continuous f := (continuous_id.fun_sub continuous_const).fun_const_smul _
+   have fx : f x = z := by
+     unfold f
+     rw [← eq,add_sub_cancel_right,inv_smul_smul₀ ha.ne']
+--- original/TetInsertion.lean
++++ lean435/TetInsertion.lean
+@@ -67,7 +67,7 @@
+   rw [range_comp,Fin.range_succAbove,compl_eq_univ_diff] at hy hx
+   have ex := (opposite_facet ind a).1.2.2.2
+   exact ha (ex.2 hv (ex.1 hy) hx
+-    ⟨1-r,r,sub_pos.mpr hr.2,hr.1,sub_add_cancel _ _,rfl⟩).1
++    ⟨1-r,r,sub_pos.mpr hr.2,hr.1,sub_add_cancel _ _,rfl⟩)
+ 
+ theorem insertTet_cover (ind : AffineIndependent ℝ w) (hv : v ∈ Tet w) (x : X) :
+     x ∈ Tet w ↔ ∃ a, v ∉ opposite w a ∧ x ∈ Tet (insertTet w v a) := by
+--- original/TetPassage.lean
++++ lean435/TetPassage.lean
+@@ -112,7 +112,7 @@
+     barycentric coordinate. -/
+ theorem frontier_slot {w : Fin 4 → X} (hw : AffineIndependent ℝ w)
+     {x : X} (hx : x ∈ frontier (Tet w)) : ∃ k, x ∈ opposite w k := by
+-  have mem : x ∈ Tet w := (finite_range w).isCompact_convexHull.isClosed.frontier_subset hx
++  have mem : x ∈ Tet w := ((finite_range w).isCompact_convexHull ℝ).isClosed.frontier_subset hx
+   rw [Tet,← image_univ,face_test hw] at mem
+   by_cases h : ∀ i, d hw i < L hw i x
+   · let U := {y : X | ∀ i, d hw i < L hw i y}
+@@ -140,8 +140,8 @@
+   have ex : IsExtreme ℝ (solid moving) (solid moving ∩ opposite v k) := by
+     refine ⟨inter_subset_left,?_⟩
+     intro x hx y hy z hz line
+-    have both := e.2 (subset moving hx) (subset moving hy) hz.2 line
+-    exact ⟨⟨hx,both.1⟩,hy,both.2⟩
++    have left := e.2 (subset moving hx) (subset moving hy) hz.2 line
++    exact ⟨hx,left⟩
+   have cv : Convex ℝ (solid moving ∩ opposite v k) :=
+     (convex_convexHull ℝ _).inter (opposite_facet ind k).1.2.2.1
+   rw [PyramidFaces.generated_by_vertices cv ex,← inter_assoc,
+--- original/TetPotential.lean
++++ lean435/TetPotential.lean
+@@ -23,7 +23,7 @@
+     intro a ha b hb z hz seg
+     have aux (j) (hj : x ∈ Tet (C.v j)) :=
+       (C.meet i j).2 ha hb ⟨hz i hi,hz j hj⟩ seg
+-    exact ⟨fun j hj => (aux j hj).1.2,fun j hj => (aux j hj).2.2⟩
++    exact fun j hj => (aux j hj).2
+   have cv : Convex ℝ A := by
+     intro u hu v hv a b ha hb sum j hj
+     exact (convex_convexHull ℝ _) (hu j hj) (hv j hj) ha hb sum
+@@ -64,7 +64,7 @@
+   obtain ⟨σ,hs,fix⟩ := selector C
+   let A (i : Fin n) := Tet (C.v i)
+   let p (i : Fin n) (x : X) := ω (C.v i 0) (σ x)
+-  have cl (i) : IsClosed (A i) := (finite_range _).isCompact_convexHull.isClosed
++  have cl (i) : IsClosed (A i) := ((finite_range _).isCompact_convexHull ℝ).isClosed
+   have diff (i) (x y : X) (hx : x ∈ A i) (hy : y ∈ A i) :
+       p i y - p i x = ω (σ x) (σ y) :=
+     h i _ (mem_range_self 0) _ (hs i x hx) _ (hs i y hy)
+--- original/TetRoute.lean
++++ lean435/TetRoute.lean
+@@ -73,7 +73,6 @@
+ theorem stage_mate (h : ¬ R.split i) :
+     O.stage i (R.mate i a) = O.stage i a := by
+   have eq := congrArg (fun b => (O.outside (R.port i b)).cap) (R.mate_mate i a)
+-  dsimp only at eq
+   rw [stage,stage,turnCap,turnCap,dif_neg h,dif_neg h,eq,union_comm]
+ 
+ theorem stage_inter (h : R.split i) :
+--- original/TetSeal.lean
++++ lean435/TetSeal.lean
+@@ -138,7 +138,7 @@
+   have sub : A ⊆ P := iUnion_subset inside
+   have inc (i : ι) : Tet (a i) ⊆ A := subset_iUnion (fun j => Tet (a j)) i
+   have cl : IsClosed A := isClosed_iUnion_of_finite fun i =>
+-    (finite_range (a i)).isClosed_convexHull
++    ((finite_range (a i)).isClosed_convexHull ℝ)
+   obtain ⟨i₀⟩ := ‹Nonempty ι›
+   have full : (interior (Tet (a i₀))).Nonempty :=
+     interior_convexHull_nonempty_iff_affineSpan_eq_top.mpr
+--- original/TetSkin.lean
++++ lean435/TetSkin.lean
+@@ -46,7 +46,7 @@
+     (hs : ∀ i k, opposite (a i) k ⊆ D ∨
+       ∃ j, j ≠ i ∧ opposite (a i) k ⊆ Tet (a j)) :
+     frontier (⋃ i, Tet (a i)) ⊆ D := by
+-  have closed (i : ι) : IsClosed (Tet (a i)) := (finite_range (a i)).isClosed_convexHull
++  have closed (i : ι) : IsClosed (Tet (a i)) := ((finite_range (a i)).isClosed_convexHull ℝ)
+   have reg := Residue.regular_union (fun i => Tet (a i)) closed
+     (fun _ => convex_convexHull ℝ _) (fun i => ⟨_,CenterSplit.center_mem (ind i)⟩)
+   refine frontier_of_thin_exception reg cl (thin_edges a) ?_
+--- original/TetTransport.lean
++++ lean435/TetTransport.lean
+@@ -95,7 +95,7 @@
+ 
+ theorem region_trace :
+     P.region ∩ frontier (p.piece R.split (R.owner (R.port i a))) = P.start.cap ∪ P.finish.cap := by
+-  have compact : IsCompact (Tet TetPassage.v) := (finite_range _).isCompact_convexHull
++  have compact : IsCompact (Tet TetPassage.v) := ((finite_range _).isCompact_convexHull ℝ)
+   have eq := P.injective_on.image_inter (TetPassage.subset P.moving)
+     compact.isClosed.frontier_subset
+   have fr : Projection.F P.e.toLinearMap '' frontier (Tet TetPassage.v) =
+--- original/ThinBarrier.lean
++++ lean435/ThinBarrier.lean
+@@ -39,8 +39,8 @@
+ private theorem shadow_dense (a : X) {L : Set (Set X)} (fin : L.Finite)
+     (col : ∀ S ∈ L, Collinear ℝ S) : Dense (shadow a L)ᶜ := by
+   classical
+-  refine fin.induction_on (C:=fun M =>
+-    (∀ S ∈ M, Collinear ℝ S) → Dense (shadow a M)ᶜ) ?_ ?_ col
++  refine Set.Finite.induction_on (motive := fun M _ =>
++    (∀ S ∈ M, Collinear ℝ S) → Dense (shadow a M)ᶜ) L fin ?_ ?_ col
+   · simp [shadow]
+   · intro S M _ _ ih h
+     have prev := ih (fun P hp => h P (mem_insert_of_mem S hp))
+--- original/TileAlong.lean
++++ lean435/TileAlong.lean
+@@ -24,8 +24,8 @@
+   rintro x hx y hy z ⟨hz,hit⟩ seg
+   obtain ⟨j,hj⟩ := mem_iUnion.mp hit
+   let b : Elem (ts ++ cs) := ⟨j.val,List.mem_append.mpr (Or.inr (sub j.val j.property))⟩
+-  obtain ⟨l,r⟩ := (m.meet a b).2 hx hy ⟨hz,hj⟩ seg
+-  exact ⟨⟨hx,mem_iUnion.mpr ⟨j,l.2⟩⟩,⟨hy,mem_iUnion.mpr ⟨j,r.2⟩⟩⟩
++  have l := (m.meet a b).2 hx hy ⟨hz,hj⟩ seg
++  exact ⟨hx,mem_iUnion.mpr ⟨j,l.2⟩⟩
+ 
+ #print axioms retain_along
+ end PolyHex.TileCert
+--- original/TileBoundary.lean
++++ lean435/TileBoundary.lean
+@@ -20,7 +20,7 @@
+     Exposed pts ts cs (tri::D) := by
+   intro t h
+   rcases List.mem_cons.mp h with rfl|h
+-  · exact ⟨a,List.getElem?_mem mem,i,face,Or.inl ⟨L,test⟩⟩
++  · exact ⟨a,List.mem_of_getElem? mem,i,face,Or.inl ⟨L,test⟩⟩
+   · exact tail _ h
+ 
+ theorem exposedInner (a : Block) (j : ℕ) (i : Fin 4) (b : Block) (l : ℕ)
+@@ -29,7 +29,7 @@
+     (tail : Exposed pts ts cs D) : Exposed pts ts cs (tri::D) := by
+   intro t h
+   rcases List.mem_cons.mp h with rfl|h
+-  · exact ⟨a,List.getElem?_mem mem,i,face,Or.inr ⟨b,List.getElem?_mem temp,test⟩⟩
++  · exact ⟨a,List.mem_of_getElem? mem,i,face,Or.inr ⟨b,List.mem_of_getElem? temp,test⟩⟩
+   · exact tail _ h
+ 
+ theorem boundary_eq {k : ℤ} (hk : 0 < k) (m : Mesh (ts ++ cs) k) (pairs : Pairs (ts ++ cs))
+--- original/TileInside.lean
++++ lean435/TileInside.lean
+@@ -66,7 +66,7 @@
+       obtain ⟨q,hq,eq⟩ := ih (ws:=ns) (Nat.succ.inj sz)
+         (fun x hx => sub x (List.mem_cons_of_mem _ hx))
+       rw [weighted,add_real,scale_real,eq,List.sum_cons]
+-      exact combine cv (sub p (List.mem_cons_self _ _)) hq n ns.sum
++      exact combine cv (sub p (List.mem_cons_self)) hq n ns.sum
+ 
+ theorem blended_sound {pts : List Point} {x : Point} {weights : List ℕ}
+     (h : blended pts x weights = true) (k : ℤ) :
+--- original/TileMesh.lean
++++ lean435/TileMesh.lean
+@@ -58,7 +58,7 @@
+   have : Nonempty (Elem l) := by
+     cases l with
+     | nil => exact (ne rfl).elim
+-    | cons a bs => exact ⟨⟨a, List.mem_cons_self a bs⟩⟩
++    | cons a bs => exact ⟨⟨a, List.mem_cons_self⟩⟩
+   refine sealed_cover (fun i : Elem l => i.val.real k) (convex_convexHull ℝ _)
+     (fun i => inside _ i.property) h.rank h.meet h.unique ?_
+   intro i j
+--- original/TilePack.lean
++++ lean435/TilePack.lean
+@@ -16,7 +16,7 @@
+ variable {ts cs : List Block} {k : ℤ} {P U : Set X}
+ 
+ def slot (ts : List Block) (i : Fin ts.length) : Elem ts :=
+-  ⟨ts.get i, List.get_mem ts i.val i.isLt⟩
++  ⟨ts.get i, List.get_mem ts i⟩
+ 
+ theorem slot_onto (ts : List Block) : Function.Surjective (slot ts) := by
+   rintro ⟨a,ha⟩
+--- original/TilePreserved.lean
++++ lean435/TilePreserved.lean
+@@ -33,9 +33,9 @@
+       exact gap1 away1
+     · rw [remainder_eq]
+       exact gap2 away2
+-    · exact List.mem_append.mpr (Or.inl (List.mem_cons_self _ _))
+-    · exact List.mem_append.mpr (Or.inl (List.mem_cons_of_mem _ (List.mem_cons_self _ _)))
+-    · exact List.mem_append.mpr (Or.inl (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_self _ _))))
++    · exact List.mem_append.mpr (Or.inl (List.mem_cons_self))
++    · exact List.mem_append.mpr (Or.inl (List.mem_cons_of_mem _ (List.mem_cons_self)))
++    · exact List.mem_append.mpr (Or.inl (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_self))))
+   exact (congrArg filling.Preserve parent_eq).mp h
+ 
+ #print axioms preserve
+@@ -55,9 +55,9 @@
+       exact gap1 away1
+     · rw [remainder_eq]
+       exact gap2 away2
+-    · exact List.mem_append.mpr (Or.inl (List.mem_cons_self _ _))
+-    · exact List.mem_append.mpr (Or.inl (List.mem_cons_of_mem _ (List.mem_cons_self _ _)))
+-    · exact List.mem_append.mpr (Or.inl (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_self _ _)))))
++    · exact List.mem_append.mpr (Or.inl (List.mem_cons_self))
++    · exact List.mem_append.mpr (Or.inl (List.mem_cons_of_mem _ (List.mem_cons_self)))
++    · exact List.mem_append.mpr (Or.inl (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_self)))))
+   exact (congrArg filling.Preserve parent_eq).mp h
+ 
+ #print axioms preserve
+@@ -79,10 +79,10 @@
+       exact gap2 away2
+     · rw [remainder_eq]
+       exact gap3 away2
+-    · exact List.mem_append.mpr (Or.inl (List.mem_cons_self _ _))
+-    · exact List.mem_append.mpr (Or.inl (List.mem_cons_of_mem _ (List.mem_cons_self _ _)))
+-    · exact List.mem_append.mpr (Or.inl (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_self _ _))))
+-    · exact List.mem_append.mpr (Or.inl (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_self _ _)))))
++    · exact List.mem_append.mpr (Or.inl (List.mem_cons_self))
++    · exact List.mem_append.mpr (Or.inl (List.mem_cons_of_mem _ (List.mem_cons_self)))
++    · exact List.mem_append.mpr (Or.inl (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_self))))
++    · exact List.mem_append.mpr (Or.inl (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_self)))))
+   exact (congrArg filling.Preserve parent_eq).mp h
+ 
+ #print axioms preserve
+@@ -104,10 +104,10 @@
+       exact gap2 away2
+     · rw [remainder_eq]
+       exact gap3 away2
+-    · exact List.mem_append.mpr (Or.inl (List.mem_cons_self _ _))
+-    · exact List.mem_append.mpr (Or.inl (List.mem_cons_of_mem _ (List.mem_cons_self _ _)))
+-    · exact List.mem_append.mpr (Or.inl (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_self _ _))))
+-    · exact List.mem_append.mpr (Or.inl (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_self _ _)))))
++    · exact List.mem_append.mpr (Or.inl (List.mem_cons_self))
++    · exact List.mem_append.mpr (Or.inl (List.mem_cons_of_mem _ (List.mem_cons_self)))
++    · exact List.mem_append.mpr (Or.inl (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_self))))
++    · exact List.mem_append.mpr (Or.inl (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_self)))))
+   exact (congrArg filling.Preserve parent_eq).mp h
+ 
+ #print axioms preserve
+--- original/TilePyrShapes.lean
++++ lean435/TilePyrShapes.lean
+@@ -20,7 +20,7 @@
+     hull (List.ofFn (fun i => Turns.scale s (f i))) (s * d) =
+       convexHull ℝ (range (fun i => (f i).real d)) := by
+   have points (g : Fin n → Point) : {p | p ∈ List.ofFn g} = range g :=
+-    Set.ext (List.mem_ofFn g)
++    Set.ext (fun _ => by simp only [mem_setOf_eq,List.mem_ofFn,mem_range])
+   have nz : (s : ℝ) ≠ 0 := by exact_mod_cast hs
+   rw [hull,points,← range_comp]
+   apply congrArg (convexHull ℝ)
+--- original/TileRings.lean
++++ lean435/TileRings.lean
+@@ -35,7 +35,7 @@
+ 
+ private theorem hull_points (p : Fin 3 → Point) (k : ℤ) :
+     hull (List.ofFn p) k = Tri (fun i => (p i).real k) := by
+-  have points : {x | x ∈ List.ofFn p} = range p := Set.ext (List.mem_ofFn p)
++  have points : {x | x ∈ List.ofFn p} = range p := Set.ext (fun _ => by simp only [mem_setOf_eq,List.mem_ofFn,mem_range])
+   rw [hull,points,← range_comp]
+   rfl
+ 
+@@ -43,7 +43,7 @@
+     (k : ℤ) (s : Fin n → Fin 3 → X) (h : ∀ i j, (p i j).real k = s i j) :
+     traces (List.ofFn (fun i => List.ofFn (p i))) k = range (fun i => Tri (s i)) := by
+   let f := fun i => List.ofFn (p i)
+-  have points : {x | x ∈ List.ofFn f} = range f := Set.ext (List.mem_ofFn f)
++  have points : {x | x ∈ List.ofFn f} = range f := Set.ext (fun _ => by simp only [mem_setOf_eq,List.mem_ofFn,mem_range])
+   rw [traces,points,← range_comp]
+   apply congrArg range
+   funext i
+--- original/TileSides.lean
++++ lean435/TileSides.lean
+@@ -67,7 +67,7 @@
+ 
+ private theorem hull_triple (p : Fin 3 → Point) (k : ℤ) :
+     hull (List.ofFn p) k = Tri (fun j => (p j).real k) := by
+-  have points : {x | x ∈ List.ofFn p} = range p := Set.ext (List.mem_ofFn p)
++  have points : {x | x ∈ List.ofFn p} = range p := Set.ext (fun _ => by simp only [mem_setOf_eq,List.mem_ofFn,mem_range])
+   rw [hull,points,← range_comp]
+   rfl
+ 
+@@ -137,7 +137,6 @@
+   funext j
+   fin_cases i <;> fin_cases j <;>
+     simp [tetra,Point.real,TetPassage.v,Frame.referenceTetra]
+-  rfl
+ 
+ private def aperturePoints (s : ℤ) (p : Fin 3 → Point) : Fin 4 → Point :=
+   fun i => Turns.scale s ((Turns.aperture36 (p 0) (p 1) (p 2)).vertex i)
+--- original/TileSkinHigh.lean
++++ lean435/TileSkinHigh.lean
+@@ -19,7 +19,7 @@
+ 
+ theorem surface_closed (D : List (List Point)) (k : ℤ) : IsClosed (surface D k) :=
+   D.finite_toSet.isClosed_biUnion (fun tri _ =>
+-    (tri.finite_toSet.image (fun p : Point => p.real k)).isClosed_convexHull)
++    ((tri.finite_toSet.image (fun p : Point => p.real k)).isClosed_convexHull ℝ))
+ 
+ def links (ts : List Block) (D : List (List Point)) (a : Block)
+     (r : Fin 4 → Bool × ℕ) : Bool :=
+@@ -49,7 +49,7 @@
+   | none => simp [eq] at ok
+   | some x =>
+     rw [eq] at ok
+-    exact ⟨x,List.getElem?_mem eq,ok⟩
++    exact ⟨x,List.mem_of_getElem? eq,ok⟩
+ 
+ theorem Linked.upper {k : ℤ} (l : Linked ts D ts) (m : Mesh ts k) :
+     frontier (support ts k) ⊆ surface D k := by
+--- original/TileSkinLow.lean
++++ lean435/TileSkinLow.lean
+@@ -63,10 +63,10 @@
+   have closed : IsClosed (hull pts k) := by
+     rw [← cover]
+     exact isClosed_iUnion_of_finite (fun j : Elem (ts ++ cs) =>
+-      (finite_range (j.val.real k)).isCompact_convexHull.isClosed)
++      ((finite_range (j.val.real k)).isCompact_convexHull ℝ).isClosed)
+   have reg : closure (interior (support cs k)) = support cs k :=
+     Residue.regular_union (fun j : Elem cs => Tet (j.val.real k))
+-      (fun _ => (finite_range _).isCompact_convexHull.isClosed)
++      (fun _ => ((finite_range _).isCompact_convexHull ℝ).isClosed)
+       (fun _ => convex_convexHull ℝ _)
+       (fun j => ⟨_,CenterSplit.center_mem (m.right.rank j)⟩)
+   have boundary := Residue.frontier_eq closed reg
+--- original/TileSplit.lean
++++ lean435/TileSplit.lean
+@@ -30,8 +30,7 @@
+     have eq : u * d + v * d = d := by rw [← add_mul,mass,one_mul]
+     have ax := mul_le_mul_of_nonneg_left (show L x ≤ d from hi hx) hu.le
+     have by' := mul_le_mul_of_nonneg_left (show L y ≤ d from hi hy) hv.le
+-    exact ⟨⟨hx,mul_left_cancel₀ hu.ne' (le_antisymm ax (by linarith only [hz,eq,by']))⟩,
+-      ⟨hy,mul_left_cancel₀ hv.ne' (le_antisymm by' (by linarith only [hz,eq,ax]))⟩⟩
++    exact ⟨hx,mul_left_cancel₀ hu.ne' (le_antisymm ax (by linarith only [hz,eq,by']))⟩
+   have sub : Tet a ∩ {x | L x = d} ⊆ Tet b := by
+     have cv := (convex_convexHull ℝ (range a)).inter (convex_hyperplane L.isLinear d)
+     rw [Tet,PyramidFaces.generated_by_vertices cv face]
+--- original/TileWitness.lean
++++ lean435/TileWitness.lean
+@@ -51,7 +51,7 @@
+     ts[j]?.getD a ∈ ts := by
+   cases eq : ts[j]? with
+   | none => exact ha
+-  | some b => exact List.getElem?_mem eq
++  | some b => exact List.mem_of_getElem? eq
+ 
+ theorem Certified.cover {k : ℤ} (h : Certified pts ts ts) (hk : 0 < k)
+     (ne : ts ≠ []) (m : Mesh ts k) : support ts k = hull pts k := by
+--- original/ToppChart.lean
++++ lean435/ToppChart.lean
+@@ -37,14 +37,14 @@
+   let g : X → X := fun y => if h : y ∈ U ∩ K then (e ⟨y,h⟩).val else 0
+   have cf : ContinuousOn f (V ∩ HalfSpace) := by
+     rw [continuousOn_iff_continuous_restrict]
+-    have eq : (V ∩ HalfSpace).restrict f = fun y => (e.symm y).val := by
++    have eq : (V ∩ HalfSpace).domRestrict f = fun y => (e.symm y).val := by
+       funext y
+       exact dif_pos y.property
+     rw [eq]
+     exact continuous_subtype_val.comp e.symm.continuous
+   have cg : ContinuousOn g (U ∩ K) := by
+     rw [continuousOn_iff_continuous_restrict]
+-    have eq : (U ∩ K).restrict g = fun y => (e y).val := by
++    have eq : (U ∩ K).domRestrict g = fun y => (e y).val := by
+       funext y
+       exact dif_pos y.property
+     rw [eq]
+--- original/ToppDual.lean
++++ lean435/ToppDual.lean
+@@ -33,7 +33,7 @@
+ 
+ private theorem isolated (fin : V.Finite) (x : X) :
+     ∃ W, IsOpen W ∧ x ∈ W ∧ ∀ y ∈ W, y ≠ x → y ∉ V :=
+-  ⟨(V \ {x})ᶜ,(fin.diff _).isClosed.isOpen_compl,fun k => k.2 rfl,
++  ⟨(V \ {x})ᶜ,(fin.sdiff (t := {x})).isClosed.isOpen_compl,fun k => k.2 rfl,
+     fun _ k ne h => k ⟨h,ne⟩⟩
+ 
+ omit [Finite ι] in
+--- original/ToppHalf.lean
++++ lean435/ToppHalf.lean
+@@ -62,6 +62,7 @@
+   rcases hs.eq_or_lt with zero|strict
+   · have one : t = 1 := by linarith
+     apply hy.2
++    change y = c
+     simpa only [← zero,one,zero_smul,one_smul,zero_add] using e
+   have eq : s * p i + t * y i = c i := congrFun e i
+   have mass := congrArg (fun a : ℝ => a * c i) st
+@@ -69,11 +70,9 @@
+   cases b
+   · have l := mul_lt_mul_of_pos_left (show p i < c i from off) strict
+     have r := mul_le_mul_of_nonneg_left (show y i ≤ c i from other) ht
+-    dsimp only at mass
+     linarith only [mass,eq,l,r]
+   · have l := mul_lt_mul_of_pos_left (show c i < p i from off) strict
+     have r := mul_le_mul_of_nonneg_left (show c i ≤ y i from other) ht
+-    dsimp only at mass
+     linarith only [mass,eq,l,r]
+ 
+ private theorem axis_point (hc : c ∈ HalfSpace) (hr : 0 < r)
+--- original/ToppOwners.lean
++++ lean435/ToppOwners.lean
+@@ -121,8 +121,8 @@
+   obtain ⟨y,hy,o⟩ := FacetGeometry.near_point isOpen_interior inside (Center.mean (range t))
+   have yt := a.1.2.2.1.openSegment_subset hx rad.member o
+   obtain ⟨j,ne,yj⟩ := TriangleNeighbors.second (fun k => Tet (r.vertices k)) r.cover
+-    (fun k => (finite_range _).isClosed_convexHull) i a.1 yt hy
+-  have hit := ((r.contact i j).2 (sub hx) (sub rad.member) ⟨sub yt,yj⟩ o).2.2
++    (fun k => ((finite_range _).isClosed_convexHull ℝ)) i a.1 yt hy
++  have hit := ((r.contact i j).right_mem_of_mem_openSegment (sub hx) (sub rad.member) ⟨sub yt,yj⟩ o).2
+   have sj : Tri t ⊆ Tet (r.vertices j) :=
+     FlagContact.center_forces rad (FlagContact.contact_down (r.contact i j) a.1.2.2.2 IsExtreme.rfl) hit
+   have eq := (a.2 _ (r.contact_proper ne.symm ⟨y,sub yt,yj⟩) (subset_inter sub sj)).symm
+--- original/ToppPath.lean
++++ lean435/ToppPath.lean
+@@ -19,7 +19,7 @@
+   obtain ⟨F⟩ := H
+   obtain ⟨u,hu⟩ := (h.comp F.continuous).square
+   have edge (t : I) : Prim (pull d (F.eval t)) univ (fun s => u (t,s)) :=
+-    hu.comp (p := fun s => (t,s)) (continuous_const.prod_mk continuous_id).continuousOn
++    hu.comp (p := fun s => (t,s)) (continuous_const.prodMk continuous_id).continuousOn
+       (mapsTo_univ _ _)
+   have left := edge 0
+   have right := edge 1
+@@ -27,7 +27,7 @@
+   rw [F.eval_one] at right
+   have constant (t : I) (a : A) (e : ∀ s, F (s,t) = a) : u (0,t) = u (1,t) := by
+     have ed := hu.comp (p := fun s => (s,t)) (U := univ)
+-      (continuous_id.prod_mk continuous_const).continuousOn (mapsTo_univ _ _)
++      (continuous_id.prodMk continuous_const).continuousOn (mapsTo_univ _ _)
+     have zz : Prim (pull (pull d F) (fun s => (s,t))) univ (fun _ => 0) := by
+       intro v _
+       exact Eventually.of_forall fun w => by simp only [pull,e,h.diag,sub_self]
+--- original/ToppPoint.lean
++++ lean435/ToppPoint.lean
+@@ -37,7 +37,7 @@
+   obtain ⟨p,q,h,other⟩ := opposite_pair_edge x ind miss i j ij a b
+   have ex := (opposite_facet ind k).1.2.2.2
+   have m (s : Fin 4) : v s ∈ Tet v := subset_convexHull ℝ _ (mem_range_self _)
+-  obtain ⟨r,s⟩ := ex.2 (m p) (m q) c h
++  obtain ⟨r,s⟩ := ex.bothEnds (m p) (m q) c h
+   rcases other k (Ne.symm ik) (Ne.symm jk) with rfl|rfl
+   · exact ((opposite_vertex ind _ _).mp r rfl).elim
+   · exact ((opposite_vertex ind _ _).mp s rfl).elim
+@@ -68,7 +68,7 @@
+       · intro g
+         have op := mem_openSegment_of_ne_left_right
+           (fun e => miss ⟨a,e⟩) (fun e => miss ⟨b,e⟩) g
+-        have both := edge.2 (m a) (m b) hx op
++        have both := edge.bothEnds (m a) (m b) hx op
+         exact ⟨ends a both.1,ends b both.2⟩
+       · rintro ⟨ha,hb⟩
+         rcases ha with rfl|rfl <;> rcases hb with rfl|rfl
+@@ -101,9 +101,9 @@
+   · rw [pointEdge,if_pos xt]
+     have sf := f.1.2.2.2
+     have vertex (u) : C.v i u ∈ Tet (C.v i) := subset_convexHull ℝ _ (mem_range_self _)
+-    have common := ((C.meet i l).2 (vertex p) (vertex q)
++    have common := ((C.meet i l).bothEnds (vertex p) (vertex q)
+       ⟨(opposite_facet (C.rank i) j).1.2.2.2.1 a,sf.1 xt⟩ h)
+-    have inT := sf.2 common.1.2 common.2.2 xt h
++    have inT := sf.bothEnds common.1.2 common.2.2 xt h
+     have lift (u) (hu : C.v i u ∈ Tri t) : C.v i u ∈ range t := by
+       have ext : C.v i u ∈ (Tet (C.v i)).extremePoints ℝ := by
+         rw [Tet,FlagContact.simplex_vertices (C.rank i)]
+--- original/TraceAlign.lean
++++ lean435/TraceAlign.lean
+@@ -99,7 +99,7 @@
+   obtain ⟨_,_,P,stage,tr⟩ := O.stage_rings i a
+   obtain ⟨C,S,skin,entry,exit,keep,along⟩ := ref.1 P.moving
+   obtain ⟨L,t,pres,contact⟩ := B.map_aligned skin keep P.e P.realizes.positive
+-    (finite_range _).isCompact_convexHull (TetPassage.subset P.moving)
++    ((finite_range _).isCompact_convexHull ℝ) (TetPassage.subset P.moving)
+     (convex_convexHull ℝ _) P.body_image (stage.trans eq.symm)
+     (fun tr' k => image_mono (union_subset entry exit) (tr tr' k))
+     (fun j => ⟨_,TetPassage.subset P.moving,along,(stage.trans eq.symm).trans (full j)⟩)
+--- original/TraceRational.lean
++++ lean435/TraceRational.lean
+@@ -76,7 +76,7 @@
+   obtain ⟨C,rat,S,skin,entry,exit,keep,along⟩ := rational_tetra_reference P.moving
+   obtain ⟨L,rl,t,pres,contact⟩ := B.map_aligned_rational skin keep P.e P.realizes.positive
+     rat (P.rational_map ha hr)
+-    (finite_range _).isCompact_convexHull (TetPassage.subset P.moving)
++    ((finite_range _).isCompact_convexHull ℝ) (TetPassage.subset P.moving)
+     (convex_convexHull ℝ _) P.body_image (stage.trans eq.symm)
+     (fun tr' k => image_mono (union_subset entry exit) (tr tr' k))
+     (fun j => ⟨_,TetPassage.subset P.moving,along,(stage.trans eq.symm).trans (full j)⟩)
+--- original/TraceStage.lean
++++ lean435/TraceStage.lean
+@@ -95,7 +95,7 @@
+   obtain ⟨_,_,P,stage,tr⟩ := O.stage_rings i a
+   obtain ⟨C,S,skin,entry,exit,keep⟩ := ref.1 P.moving
+   obtain ⟨L,t,pres⟩ := B.map_traced skin keep P.e P.realizes.positive
+-    (finite_range _).isCompact_convexHull (TetPassage.subset P.moving)
++    ((finite_range _).isCompact_convexHull ℝ) (TetPassage.subset P.moving)
+     (convex_convexHull ℝ _) P.body_image (stage.trans eq.symm)
+     (fun h k => image_mono (union_subset entry exit) (tr h k))
+   exact ⟨_,L,by split <;> simp,t,pres⟩
+--- original/TreeParity.lean
++++ lean435/TreeParity.lean
+@@ -35,7 +35,7 @@
+           · exact ⟨Or.inl rfl,eq.symm⟩
+           · exact ⟨Or.inr h.1,h.2⟩
+       have miss : k ∉ A := fun h => fresh h.1
+-      rw [same,ncard_insert_of_not_mem miss,bit,if_pos eq]
++      rw [same,ncard_insert_of_notMem miss,bit,if_pos eq]
+     · have same : {j | j ∈ insert k E ∧ parent j = i} = A := by
+         ext j
+         simp only [A,mem_setOf_eq,mem_insert_iff]
+@@ -94,15 +94,15 @@
+     (desc : ∀ i, i ≠ root → depth (parent i) + 1 = depth i) (L : Set V) :
+     ∃ E : Set V, root ∉ E ∧ ∀ i, tally parent E i % 2 =
+       ((if i ∈ L then 1 else 0) + (if i = root then L.ncard else 0)) % 2 := by
+-  refine (toFinite L).induction_on (C:=fun M =>
++  refine Set.Finite.induction_on (motive := fun M _ =>
+     ∃ E : Set V, root ∉ E ∧ ∀ i, tally parent E i % 2 =
+-      ((if i ∈ M then 1 else 0) + (if i = root then M.ncard else 0)) % 2) ?_ ?_
++      ((if i ∈ M then 1 else 0) + (if i = root then M.ncard else 0)) % 2) L (toFinite L) ?_ ?_
+   · exact ⟨∅,by simp,fun i => by simp [tally]⟩
+   · intro k S fresh fin ih
+     obtain ⟨E,skip,old⟩ := ih
+     obtain ⟨D,hd,step⟩ := path_toggle root parent depth desc E skip k
+     refine ⟨D,hd,fun i => ?_⟩
+-    rw [ncard_insert_of_not_mem fresh fin]
++    rw [ncard_insert_of_notMem fresh fin]
+     have h := old i
+     have a := step i
+     by_cases e : i = k
+--- original/TriBudget.lean
++++ lean435/TriBudget.lean
+@@ -21,7 +21,7 @@
+   constructor
+   · intro h eq
+     subst j
+-    exact hi.not_mem_affineSpan_diff i univ (convexHull_subset_affineSpan _ h)
++    exact hi.notMem_affineSpan_sdiff i univ (convexHull_subset_affineSpan _ h)
+   · intro ne
+     exact subset_convexHull ℝ _ ⟨i,⟨mem_univ _,ne⟩,rfl⟩
+ 
+--- original/TrianglePlanes.lean
++++ lean435/TrianglePlanes.lean
+@@ -11,7 +11,7 @@
+ record seams even on a planar patch containing several grid faces.
+ -/
+ namespace PolyHex.TrianglePlanes
+-open Set Prescribed Cubical Rational RealWeights
++open Set Prescribed Cubical Rational RealWeights Module
+ noncomputable section
+ 
+ theorem fourth (t : Fin 3 → X) (hi : AffineIndependent ℝ t) :
+--- original/TriangleSides.lean
++++ lean435/TriangleSides.lean
+@@ -62,7 +62,7 @@
+     rw [smul_add,smul_smul,one_div,← div_eq_inv_mul,smul_sub]
+     abel
+   rw [pair] at hitB
+-  exact (contact.2 hx (suba hp) ⟨ca.openSegment_subset hx (suba hp) seg,hitB⟩ seg).1.2
++  exact (contact.2 hx (suba hp) ⟨ca.openSegment_subset hx (suba hp) seg,hitB⟩ seg).2
+ 
+ theorem scale_inside (sub : Tri t ⊆ A) (cv : Convex ℝ A) (flat : ∀ x ∈ Tri t, L x = c)
+     {x : X} (hx : x ∈ interior A) {d : ℝ} (cd : c < d) (dx : d < L x) :
+--- original/TrimTets.lean
++++ lean435/TrimTets.lean
+@@ -30,7 +30,7 @@
+     (cover : P = (⋃ i, Tet (a i)) ∪ U)
+     (sep : ∀ i, Disjoint (interior (Tet (a i))) U) :
+     closure (interior P \ U) = ⋃ i, Tet (a i) := by
+-  have cl (i : I) : IsClosed (Tet (a i)) := (finite_range _).isCompact_convexHull.isClosed
++  have cl (i : I) : IsClosed (Tet (a i)) := ((finite_range _).isCompact_convexHull ℝ).isClosed
+   refine Subset.antisymm (closure_minimal ?_ (isClosed_iUnion_of_finite cl)) (iUnion_subset ?_)
+   · rintro x ⟨xp,xu⟩
+     exact (cover.subset (interior_subset xp)).resolve_right xu
+--- original/TurnBands.lean
++++ lean435/TurnBands.lean
+@@ -34,7 +34,7 @@
+ 
+ theorem roof_convex : Convex ℝ roof := convex_convexHull _ _
+ 
+-theorem roof_compact : IsCompact roof := (finite_range referencePyramid).isCompact_convexHull
++theorem roof_compact : IsCompact roof := (finite_range referencePyramid).isCompact_convexHull ℝ
+ 
+ theorem scaled_real (k : ℤ) (hk : 0 < k) (B : Quad) : (scaled k B).real k = B.real 1 := by
+   have h : (k : ℝ) ≠ 0 := by exact_mod_cast hk.ne'
+--- original/TurnContact.lean
++++ lean435/TurnContact.lean
+@@ -126,7 +126,7 @@
+     have small : u * L y + v * c < u * c + v * c :=
+       add_lt_add_of_lt_of_le (mul_lt_mul_of_pos_left (low hy : L y < c) pos) le_rfl
+     rw [← add_mul,mass,one_mul] at small
+-    exact small.not_le large
++    exact not_le_of_gt small large
+ 
+ theorem plate_nonempty (b : Bool) (k : Fin 5) : (plate b k).Nonempty :=
+   ⟨_,subset_convexHull ℝ _ (mem_range_self 0)⟩
+--- original/TurnRoof.lean
++++ lean435/TurnRoof.lean
+@@ -79,7 +79,7 @@
+   rw [map_add,map_smul,map_smul,smul_eq_mul,smul_eq_mul,onPlane] at bound
+   exact (not_lt_of_ge bound) (calc
+     d = a*d + b*d := by rw [← add_mul,sum,one_mul]
+-    _ < a*d + b*L w := add_lt_add_left (mul_lt_mul_of_pos_left hw hb) _)
++    _ < a*d + b*L w := add_lt_add_of_le_of_lt le_rfl (mul_lt_mul_of_pos_left hw hb))
+ 
+ theorem base_frontier : base ⊆ frontier roof := by
+   let L : Cubical.X →ₗ[ℝ] ℝ := -LinearMap.proj 2
+--- original/Visibility.lean
++++ lean435/Visibility.lean
+@@ -134,7 +134,9 @@
+   intro y hy t ht
+   have hp := sub_pos.mpr ht.2
+   let f : X → X := fun v => (1-t)⁻¹ • (v - t • y)
+-  have hf : Continuous f := (continuous_id.sub continuous_const).const_smul _
++  have hf : Continuous f := by
++    change Continuous ((1-t)⁻¹ • ((id : X → X) - fun _ : X => t • y))
++    exact (continuous_id.sub continuous_const).const_smul _
+   have hs : f ⁻¹' W ⊆ S := by
+     intro v hv
+     have hm := h (f v) hv y hy (1-t) ⟨hp.le,sub_le_self _ ht.1⟩
+@@ -204,8 +206,9 @@
+ 
+ theorem avoid_planes (A : Set (X →ₗ[ℝ] ℝ)) (hf : A.Finite) (hn : ∀ L ∈ A, L ≠ 0) (z : X) :
+     Dense {x | ∀ L ∈ A, L x ≠ L z} := by
+-  refine hf.induction_on (C := fun s => (∀ L ∈ s, L ≠ 0) →
+-    Dense {x | ∀ L ∈ s, L x ≠ L z}) ?_ ?_ hn
++  revert hn
++  refine Set.Finite.induction_on (motive := fun s _ => (∀ L ∈ s, L ≠ 0) →
++    Dense {x | ∀ L ∈ s, L x ≠ L z}) A hf ?_ ?_
+   · simp
+   · intro a s _ _ ih ha
+     have he : {x | ∀ L ∈ insert a s, L x ≠ L z} =
+--- original/VisibleLower.lean
++++ lean435/VisibleLower.lean
+@@ -22,6 +22,7 @@
+   obtain ⟨r,⟨hr,i,hit⟩,_⟩ := P.ray_exit (subset_convexHull ℝ _ hx) e
+   have p := convexHull_subset_affineSpan _ (P.fan_tips (P.base_sub i hit))
+   have q := (affineSpan ℝ P.tips).smul_vsub_vadd_mem r⁻¹ p m m
++  change x ∈ affineSpan ℝ P.tips
+   simpa only [vsub_eq_sub,vadd_eq_add,Cone.ray,add_sub_cancel_left,
+     inv_smul_smul₀ hr.ne',sub_add_cancel] using q
+ 
+@@ -83,7 +84,7 @@
+       · obtain ⟨y,⟨⟨i,hi⟩,s⟩,_⟩ := P.tip hx eq
+         exact ⟨i,y,hi,s⟩
+     have closed : IsClosed (⋃ t ∈ P.chosen h, Tri t) :=
+-      (P.chosen_finite h).isClosed_biUnion (fun t _ => (finite_range t).isClosed_convexHull)
++      (P.chosen_finite h).isClosed_biUnion (fun t _ => ((finite_range t).isClosed_convexHull ℝ))
+     have sub : openSegment ℝ P.v y ⊆ ⋃ t ∈ P.chosen h, Tri t :=
+       fun _ hit => by
+         obtain ⟨t,ht,pt⟩ := P.cover_short g gen i hy hit
+@@ -113,7 +114,7 @@
+   obtain ⟨_,l,_⟩ := s
+   obtain ⟨_,b,_⟩ := P.base_support g i ne
+   have a := l.support gen
+-  have ends := (b.contact a).2 (eq.symm.subset (left_mem_segment ℝ x y))
++  have ends := (b.contact a).bothEnds (eq.symm.subset (left_mem_segment ℝ x y))
+     (eq.symm.subset (right_mem_segment ℝ x y)) ⟨hit,hz⟩ line
+   have sub := eq.subset.trans (a.convex.segment_subset ends.1.2 ends.2.2)
+   have face := a.contact b
+--- original/WeightedHalfNodes.lean
++++ lean435/WeightedHalfNodes.lean
+@@ -65,7 +65,6 @@
+     add_zero,one_mul,h,div_one]
+   fin_cases j <;>
+     simp [base,HalfTemplate.s,HalfTemplate.i,HalfTemplate.m,node,HalfTemplate.embed,coeff]
+-  exact Or.inr rfl
+ 
+ theorem point_map {u v : Fin 3 → X} {a w : Fin 3 → ℝ} {M : Hom} {c : ℝ}
+     (hd : ∀ i, 0 < D M (u i)) (maps : ∀ i, F M (u i) = v i)

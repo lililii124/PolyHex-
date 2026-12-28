@@ -1,0 +1,23 @@
+{
+  "version": "4.35.0",
+  "source": "2c5db34de222671c0a1747825db729b3c99cd83d74eb3756fa01fcfb3351c94d",
+  "runner": "0311bc7779c01bd19ab18c782ade135739d60355d52a8fa5f4e9ac3501e17644",
+  "theorems": [
+    "prism_simply_connected",
+    "concave_obstruction",
+    "marked_vertex",
+    "straight_obstruction"
+  ],
+  "records": {
+    "compile.txt": "0de7c8bd123aff75beaeaafbf3e139561d49253bdce212adb4bcc496743a960f",
+    "modules.txt": "f420152aa5b2a6f6a3436a5258aa11683e2cc79d67f5b4b9305f4142762d9536",
+    "trace.txt": "67f1698f07d3901c2179bd9b75732d799d8a82269ac8680e386de57b0856771d",
+    "replay.txt": "4e9f9e8b511a9326356e8593eef280e84e73ccffaa3d34e34af33cd241f9983d"
+  },
+  "module_source": "0b2f9f400d84ae93356b2561359ae7f503e331c164f10c518df839564309d2f4",
+  "object": "08c202edd0759c1699dca56e56843e7ec910efd893081eb78423bcb3120df0cb",
+  "extra_parts": [
+    "e3b0f91f0c564aacfa15eea94ff05a25181d0a4d5d595cb58aa6409b620de31d",
+    "fada5164da17b98b2259f610731c0321890a6ab2012cf69914fc1ef9fcf62311"
+  ]
+}

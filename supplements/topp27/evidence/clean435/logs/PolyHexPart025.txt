@@ -1,0 +1,56 @@
+'PolyHex.TileCert.P1.pr49' depends on axioms: [propext, Classical.choice, Quot.sound]
+PolyHexPart025.lean:534:8: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+PolyHexPart025.lean:541:8: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+PolyHexPart025.lean:592:10: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+PolyHexPart025.lean:615:17: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+PolyHexPart025.lean:619:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+PolyHexPart025.lean:620:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'PolyHex.Topp.dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.peak_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.peak_quad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Peaks.subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Peaks.frontier_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Peaks.apex_out' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Peaks.half_inter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Peaks.inter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.peak_skin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.base_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.cone_omits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.half_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Compatible.two_skin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Compatible.pair_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.CenterSplit.away' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.CenterSplit.mixed_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.CenterSplit.mixed_contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.CenterSplit.cross_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.CenterSplit.cross_contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Compatible.Hat.continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Compatible.Hat.max_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Compatible.Hat.line_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Compatible.Hat.roots' depends on axioms: [propext, Classical.choice, Quot.sound]

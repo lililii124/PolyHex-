@@ -1,0 +1,151 @@
+PolyHexPart044.lean:64:14: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+PolyHexPart044.lean:115:14: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+'PolyHex.MirrorBand.Model.Compatible.node' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorBand.Model.Compatible.listed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorBand.Model.Compatible.whole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorBand.Model.Compatible.halves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorBand.Model.Compatible.agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorBand.Model.Compatible.upperNet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorBand.Model.Compatible.along' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorBand.Model.Compatible.panels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorBand.Model.Compatible.cap_g' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorBand.Model.Compatible.side_g' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorBand.Model.Compatible.upper_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.Exposed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.exposedNil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.exposedOuter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.exposedInner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.boundary_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.keep_tet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.keep_pyramid' depends on axioms: [propext, Classical.choice, Quot.sound]
+PolyHexPart044.lean:329:5: warning: Ambiguous namespace `Frame`: it is interpreted as `_root_.PolyHex.Frame` because this `open` occurs inside `namespace PolyHex.TileCert`, while `_root_.Frame` is silently not opened. Specify the namespace unambiguously, e.g. `_root_.PolyHex.Frame`. The warning can sometimes also be addressed by moving the `open` outside of the surrounding `namespace`.
+
+Note: This linter can be disabled with `set_option linter.ambiguousOpen false`
+PolyHexPart044.lean:344:83: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+PolyHexPart044.lean:352:83: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+PolyHexPart044.lean:385:25: warning: `Set.mem_diff` has been deprecated: Use `Set.mem_sdiff` instead
+
+Hint: Replace the deprecated name:
+  mem_s̲diff
+PolyHexPart044.lean:390:25: warning: `Set.mem_diff` has been deprecated: Use `Set.mem_sdiff` instead
+
+Hint: Replace the deprecated name:
+  mem_s̲diff
+'PolyHex.TileCert.T0.rim_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.T0.entry_ring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.T0.exit_ring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.T0.untouched' depends on axioms: [propext, Classical.choice, Quot.sound]
+PolyHexPart044.lean:472:43: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+PolyHexPart044.lean:472:47: warning: Unused tactic linter: `rfl` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+PolyHexPart044.lean:472:47: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+'PolyHex.TileCert.T1.rim_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.T1.entry_ring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.T1.exit_ring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.T1.untouched' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.P0.rim_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.P0.exit_ring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.P0.untouched' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.P1.rim_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.P1.exit_ring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.P1.untouched' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.tetRim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.pyramidSide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.pyramidRim' depends on axioms: [propext, Classical.choice, Quot.sound]
+PolyHexPart044.lean:604:28: warning: This simp argument is unused:
+  mem_range
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [lateral, lateralHalf, or_and_right, exists_or, eq_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PolyHexPart044.lean:609:66: warning: This simp argument is unused:
+  mem_range
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [mem_traces, mem_iUnion, List.mem_flatten, List.mem_ofFn]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PolyHexPart044.lean:619:19: warning: This simp argument is unused:
+  mem_range
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [mem_traces, or_and_right, exists_or, Bool.exists_bool, eq_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PolyHexPart044.lean:619:52: warning: This simp argument is unused:
+  Bool.exists_bool
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [mem_traces, mem_range, or_and_right, exists_or, eq_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PolyHexPart044.lean:623:83: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+'PolyHex.TileCert.columnPoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.columnPoint_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.edgeColumns' depends on axioms: [propext]
+'PolyHex.TileCert.sideTriple' depends on axioms: [propext]
+'PolyHex.TileCert.lateralHalf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.lateral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.mem_lateral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.T0.sides_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.T1.sides_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.P0.sides_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.P1.sides_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Routed.install' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Routed.frustum_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Routed.region_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Routed.residual_interface' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Routed.refine_regions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.channel_mesh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.channel_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.FillChannels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.from_channels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.of_channels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TetCover.meet_of_shared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TetCover.meet_of_facets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Peaks.Retained.RouteMarks.Openings.Traced' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolyHex.Prescribed.Peaks.Retained.RouteMarks.Openings.Channels.traced_meet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolyHex.MirrorBand.Model.splitHigh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorBand.Model.nets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorBand.Model.nets_g' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorBand.Model.split_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorBand.Model.split_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorBand.Model.compatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorBand.Model.panels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorBand.Model.cap_panel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorBand.Model.side_panel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorBand.Model.Rational.point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorBand.Model.Rational.triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorBand.Model.Rational.nets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorBand.Model.Rational.panels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorBand.weights_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorBand.weights_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorBand.base_marks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorBand.split_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.P0.exposed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.P0.linked' depends on axioms: [propext, Classical.choice, Quot.sound]

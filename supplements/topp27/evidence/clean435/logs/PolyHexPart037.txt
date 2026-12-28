@@ -1,0 +1,50 @@
+'PolyHex.TileCert.P0.pr15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.P1.pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+PolyHexPart037.lean:636:11: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+PolyHexPart037.lean:640:11: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+PolyHexPart037.lean:673:27: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+PolyHexPart037.lean:677:27: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+'PolyHex.Prescribed.Peaks.piece_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Peaks.piece_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Peaks.piece_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Peaks.piece_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Peaks.piece_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Peaks.piece_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Peaks.piece_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Peaks.piece_meet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Peaks.part_parent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Peaks.part_slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Peaks.part_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Peaks.part_restore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Peaks.piece_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Peaks.peak_piece' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Peaks.port_vertices_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Peaks.port_vertices_unsplit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Peaks.port_body' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Peaks.port_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Peaks.port_unsplit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Peaks.port_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Peaks.port_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Peaks.port_facet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Peaks.port_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Peaks.incident_ball' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Peaks.reflected_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Peaks.rest_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Peaks.rest_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Peaks.rest_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Peaks.rest_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Peaks.rest_misses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Peaks.one_pyramid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Peaks.side_neighbor' depends on axioms: [propext, Classical.choice, Quot.sound]

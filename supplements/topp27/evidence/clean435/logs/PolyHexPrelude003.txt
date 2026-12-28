@@ -1,0 +1,88 @@
+PolyHexPrelude003.lean:16:0: warning: 
+'Mathlib.Data.Real.Basic' has been deprecated: please replace this import by
+
+import Mathlib.Basic.Real.Basic
+PolyHexPrelude003.lean:230:20: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+'PolyHex.Reflection.gauge_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Reflection.ray_surface_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Reflection.ray_recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Reflection.ray_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Reflection.q_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Reflection.r_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Reflection.gb_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Reflection.section_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Reflection.mem_layerA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Reflection.mem_layerB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Reflection.r_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Reflection.r_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Reflection.strict_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Reflection.mem_Q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Reflection.first_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Reflection.second_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Reflection.belt_fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Reflection.coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Reflection.layerA_inter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Reflection.layerB_inter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Reflection.cross_inter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Reflection.radial_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Reflection.belt_radial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Reflection.belt_sectors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Reflection.sector_inter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Reflection.layerA_sector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Reflection.layerB_sector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Reflection.mirror_ray' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Reflection.halves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Reflection.full_coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Weights.exchange_of_cross' does not depend on any axioms
+'PolyHex.Weights.matched' does not depend on any axioms
+'PolyHex.Weights.normalized' does not depend on any axioms
+'PolyHex.Weights.complete31' does not depend on any axioms
+'PolyHex.Weights.trace31' depends on axioms: [propext]
+'PolyHex.Weights.complete22' does not depend on any axioms
+'PolyHex.Weights.trace22' depends on axioms: [propext]
+'PolyHex.Weights.complete40' does not depend on any axioms
+'PolyHex.Weights.trace40' depends on axioms: [propext]
+'PolyHex.Turns.initial_data' does not depend on any axioms
+'PolyHex.Turns.exit_zero' does not depend on any axioms
+'PolyHex.Turns.exit_one' does not depend on any axioms
+'PolyHex.Turns.positive_steps_and_determinants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Turns.containment_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Turns.separation_extrema' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Turns.adjacent_and_nonadjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Turns.positive_on_hull' does not depend on any axioms
+'PolyHex.Turns.separated_hulls' does not depend on any axioms
+'PolyHex.Turns.hulls_of_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Turns.both_turns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Assembly.face_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Assembly.Layout.contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Assembly.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Assembly.Assembled.contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Assembly.Assembled.trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Assembly.Assembled.whole_face' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Assembly.cell_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Assembly.count_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Assembly.uniform_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Assembly.assemble_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Assembly.relative_radial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Assembly.Assembled.preserve_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.BitExtension.Good.unique' depends on axioms: [Quot.sound]
+'PolyHex.BitExtension.extend_one' depends on axioms: [Quot.sound]
+'PolyHex.BitExtension.maximal_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.BitExtension.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Boundary.parity_point' does not depend on any axioms
+'PolyHex.Boundary.parity_pair' does not depend on any axioms
+'PolyHex.Boundary.parity_trace' does not depend on any axioms
+'PolyHex.Boundary.clear_diagonals' does not depend on any axioms
+'PolyHex.Boundary.solvable_iff_no_odd_original_boundary' does not depend on any axioms
+PolyHexPrelude003.lean:1878:34: warning: `IsExtreme.convex_diff` has been deprecated: Use `IsExtreme.convex_sdiff` instead
+'PolyHex.Cubical.bit_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Cubical.HexCell.convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Cubical.HexCell.vertices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Cubical.HexCell.corner_in' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Cubical.HexCell.color_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Cubical.Mesh.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Cubical.Mesh.vertex_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Cubical.Mesh.overlap' depends on axioms: [propext, Classical.choice, Quot.sound]

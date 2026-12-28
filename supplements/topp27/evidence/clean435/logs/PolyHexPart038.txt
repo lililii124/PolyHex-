@@ -1,0 +1,93 @@
+'PolyHex.Prescribed.TriangleNeighbors.scale_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.TriangleNeighbors.shared_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.TriangleNeighbors.plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.TriangleNeighbors.translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+PolyHexPart038.lean:175:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+PolyHexPart038.lean:181:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'PolyHex.MirrorTet.along' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorTet.panels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorTet.panels_g' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorTet.panels_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorTet.panels_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorTet.display_skin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorTet.display_distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorTet.display_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorTet.cell_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+PolyHexPart038.lean:252:22: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+PolyHexPart038.lean:252:30: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+PolyHexPart038.lean:252:39: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+'PolyHex.LocalSplit.oldFace_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.LocalSplit.face_fan_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.LocalSplit.FanSkin.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.LocalSplit.cut22_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.LocalSplit.cut22_shared' depends on axioms: [propext, Classical.choice, Quot.sound]
+PolyHexPart038.lean:346:16: warning: `stdSimplex` has been deprecated: Use `Convexity.StdSimplex` instead
+
+Note: The updated constant has a different type:
+  (R : Type u) → [LE R] → [AddCommMonoid R] → [One R] → Type v → Type (max u v)
+instead of
+  (𝕜 : Type u_2) → (ι : Type u_1) → [Semiring 𝕜] → [PartialOrder 𝕜] → [Fintype ι] → Set (ι → 𝕜)
+'PolyHex.TileRule.Labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileRule.Ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileRule.Ready.symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileRule.Ready.trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileRule.Ready.two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileRule.Ready.traces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileRule.tri_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileRule.tri_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileRule.fan_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.P0.pr7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Peaks.piece_labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Peaks.piece_in' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Peaks.original_facet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Peaks.piece_skin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Peaks.piece_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Peaks.piece_hull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Peaks.piece_points_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Peaks.piece_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+PolyHexPart038.lean:1029:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'PolyHex.Prescribed.Peaks.Blocks.combined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Peaks.Blocks.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Peaks.Blocks.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Peaks.Blocks.renumber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Peaks.Blocks.geometric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Peaks.Blocks.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Peaks.triangle_neighbor_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Peaks.side_neighbor_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorTet.imagePanel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorTet.image_skin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorTet.numbering' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorTet.fill86' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorTet.fill86_facet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorTet.fill86_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorTet.fill86_rational' depends on axioms: [propext, Classical.choice, Quot.sound]

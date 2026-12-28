@@ -1,0 +1,5 @@
+'PolyHex.TileCert.P1.full_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.P1.cone0_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.P1.cone1_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.P1.cone2_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.P1.cone3_cert' depends on axioms: [propext, Classical.choice, Quot.sound]

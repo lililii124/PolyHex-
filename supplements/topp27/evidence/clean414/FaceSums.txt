@@ -1,0 +1,3 @@
+'PolyHex.Topp.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Topp.cell_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Topp.slots_eq' depends on axioms: [propext, Classical.choice, Quot.sound]

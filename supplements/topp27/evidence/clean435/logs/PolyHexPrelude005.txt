@@ -1,0 +1,28 @@
+PolyHexPrelude005.lean:2:0: warning: 
+'Mathlib.Data.Real.Basic' has been deprecated: please replace this import by
+
+import Mathlib.Basic.Real.Basic
+'PolyHex.TriangleSystem.half_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TriangleSystem.solvable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TriangleSystem.row_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TriangleSystem.row_closed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TriangleSystem.eval_on_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TriangleSystem.phi_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TriangleSystem.restricted_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TriangleSystem.of_phi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TriangleSystem.of_no_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TriangleSystem.of_no_odd_geometric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Singular.trace_evaluation' does not depend on any axioms
+'PolyHex.Singular.tested_tag' depends on axioms: [propext]
+'PolyHex.Singular.tested_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Singular.tested_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Singular.continuous_affineTriangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Singular.affineTriangle_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Singular.straightSimplex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Singular.affineTriangle_vertices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Singular.affineTriangle_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Singular.straight_rim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Singular.triangle_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Singular.no_odd_of_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Singular.solution_of_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Singular.geometric_solution_of_even' depends on axioms: [propext, Classical.choice, Quot.sound]

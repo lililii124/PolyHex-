@@ -1,0 +1,14 @@
+{
+  "Lean": "4.35.0",
+  "example_sha256": "b1908a239b409856ec1e2d0c224c159b67a7debd72b4808714efe132c4266821",
+  "scope_sha256": "f6efc29a39c3ca9591209e64907ceb3e56a192fe2c5613db097b3158b38928e2",
+  "compiled_sha256": "b0f80bc5236ccf46fc7301b15b53c34754a7a5e097b901544540d3b5975720d1",
+  "import_sha256": "616ab28d3ac4b6c94ed1b4ea2b09ccaf4c3b5022e7c15ae09d1be8a32e21cc83",
+  "output": "'mem_extremePoints' depends on axioms: [propext, Quot.sound]\n'simply_connected_iff_paths_homotopic' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PolyHex.Singular.F2.cycleAdd' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PolyHex.Singular.F2.homologyClass_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PolyHex.TileCert.slot' does not depend on any axioms\n'PolyHex.TileCert.slot_onto' does not depend on any axioms\n'PolyHex.Prescribed.Unnumbered.topp27_explicit_geometry' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "status": "PASS",
+  "cycle_check_sha256": "bf843b2f5039073576948fd1afc030a6ff5903b3d0f8394bffab907cabeb04c9",
+  "cycle_module_sha256": "f9116f3901d1698c3393f3fcaa57919b6e73c23b07af08fba2a679527bc3699f",
+  "api_check_sha256": "363599f50864a4bf024c0dfc91032e4da544b7f901d7bd452608bdb8a713fb62",
+  "slot_check_sha256": "0906dac9bdae873f919ac67de14c9e5b71ac6977538afc6e50db37c1710cca04",
+  "slot_module_sha256": "31a3b21d4b39703d116f3f1a3dfcca6c553dc9faf838676f45271f5ea2e61740"
+}

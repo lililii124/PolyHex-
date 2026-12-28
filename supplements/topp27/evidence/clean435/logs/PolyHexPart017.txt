@@ -1,0 +1,119 @@
+'PolyHex.Prescribed.Refined.retile_indexed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Refined.retile_of_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Refined.Patch.sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Refined.star_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Refined.seam_subset_hull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Refined.seam_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Refined.seam_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Refined.star_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+PolyHexPart017.lean:329:48: warning: `stdSimplex` has been deprecated: Use `Convexity.StdSimplex` instead
+
+Note: The updated constant has a different type:
+  (R : Type u) → [LE R] → [AddCommMonoid R] → [One R] → Type v → Type (max u v)
+instead of
+  (𝕜 : Type u_2) → (ι : Type u_1) → [Semiring 𝕜] → [PartialOrder 𝕜] → [Fintype ι] → Set (ι → 𝕜)
+PolyHexPart017.lean:333:23: warning: `stdSimplex` has been deprecated: Use `Convexity.StdSimplex` instead
+
+Note: The updated constant has a different type:
+  (R : Type u) → [LE R] → [AddCommMonoid R] → [One R] → Type v → Type (max u v)
+instead of
+  (𝕜 : Type u_2) → (ι : Type u_1) → [Semiring 𝕜] → [PartialOrder 𝕜] → [Fintype ι] → Set (ι → 𝕜)
+PolyHexPart017.lean:346:57: warning: `stdSimplex` has been deprecated: Use `Convexity.StdSimplex` instead
+
+Note: The updated constant has a different type:
+  (R : Type u) → [LE R] → [AddCommMonoid R] → [One R] → Type v → Type (max u v)
+instead of
+  (𝕜 : Type u_2) → (ι : Type u_1) → [Semiring 𝕜] → [PartialOrder 𝕜] → [Fintype ι] → Set (ι → 𝕜)
+PolyHexPart017.lean:359:33: warning: `stdSimplex` has been deprecated: Use `Convexity.StdSimplex` instead
+
+Note: The updated constant has a different type:
+  (R : Type u) → [LE R] → [AddCommMonoid R] → [One R] → Type v → Type (max u v)
+instead of
+  (𝕜 : Type u_2) → (ι : Type u_1) → [Semiring 𝕜] → [PartialOrder 𝕜] → [Fintype ι] → Set (ι → 𝕜)
+PolyHexPart017.lean:360:11: warning: `continuousOn_iff_continuous_restrict` has been deprecated: Use `continuousOn_iff_continuous_domRestrict` instead
+
+Hint: Replace the deprecated name:
+  continuousOn_iff_continuous_r̵d̲o̲m̲R̲estrict
+PolyHexPart017.lean:364:13: warning: `stdSimplex` has been deprecated: Use `Convexity.StdSimplex` instead
+
+Note: The updated constant has a different type:
+  (R : Type u) → [LE R] → [AddCommMonoid R] → [One R] → Type v → Type (max u v)
+instead of
+  (𝕜 : Type u_2) → (ι : Type u_1) → [Semiring 𝕜] → [PartialOrder 𝕜] → [Fintype ι] → Set (ι → 𝕜)
+PolyHexPart017.lean:366:52: warning: `stdSimplex` has been deprecated: Use `Convexity.StdSimplex` instead
+
+Note: The updated constant has a different type:
+  (R : Type u) → [LE R] → [AddCommMonoid R] → [One R] → Type v → Type (max u v)
+instead of
+  (𝕜 : Type u_2) → (ι : Type u_1) → [Semiring 𝕜] → [PartialOrder 𝕜] → [Fintype ι] → Set (ι → 𝕜)
+PolyHexPart017.lean:368:13: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+PolyHexPart017.lean:373:17: warning: `continuousOn_iff_continuous_restrict` has been deprecated: Use `continuousOn_iff_continuous_domRestrict` instead
+
+Hint: Replace the deprecated name:
+  continuousOn_iff_continuous_r̵d̲o̲m̲R̲estrict
+PolyHexPart017.lean:374:15: warning: `stdSimplex` has been deprecated: Use `Convexity.StdSimplex` instead
+
+Note: The updated constant has a different type:
+  (R : Type u) → [LE R] → [AddCommMonoid R] → [One R] → Type v → Type (max u v)
+instead of
+  (𝕜 : Type u_2) → (ι : Type u_1) → [Semiring 𝕜] → [PartialOrder 𝕜] → [Fintype ι] → Set (ι → 𝕜)
+'PolyHex.Singular.F2.delta_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Singular.F2.segmentMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Singular.F2.inclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Singular.F2.boundary₂' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Singular.F2.restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Singular.F2.toSimplex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Singular.F2.restrict_extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Singular.F2.ofList' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Singular.F2.represent' depends on axioms: [propext, Classical.choice, Quot.sound]
+PolyHexPart017.lean:493:8: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+PolyHexPart017.lean:505:8: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+PolyHexPart017.lean:518:8: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+'PolyHex.HalfTemplate.base_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.HalfTemplate.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.HalfTemplate.side_extreme' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.HalfTemplate.trace_extreme' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.HalfTemplate.trace_si' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.HalfTemplate.trace_im' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.HalfTemplate.trace_sm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Reflection.mirror_belt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Reflection.mirror_inter_belt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Reflection.belt_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Reflection.layerA_belt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Reflection.layerB_belt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Reflection.mirror_layerA_belt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Reflection.mirror_layerB_belt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Reflection.upper_zero_extreme' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Reflection.upper_mirror_extreme' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Reflection.mirror_mirror_extreme' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Reflection.mirror_upper_extreme' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Reflection.sweep_section_extreme' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Reflection.layerA_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Reflection.layerB_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Reflection.radial_flat_extreme_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Reflection.radial_q_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Reflection.radial_q_extreme' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Reflection.radial_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Reflection.radial_r_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Reflection.radial_r_extreme' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Reflection.solidA_g' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Reflection.solidA_q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Reflection.solidB_q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Reflection.solidB_r' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Reflection.layerA_g_extreme' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Reflection.layerA_q_extreme' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Reflection.layerB_q_extreme' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Reflection.layerB_r_extreme' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.P0.pr95' depends on axioms: [propext, Classical.choice, Quot.sound]

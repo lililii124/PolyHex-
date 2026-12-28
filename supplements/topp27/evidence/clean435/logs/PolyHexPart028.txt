@@ -1,0 +1,118 @@
+'PolyHex.TileCert.P1.pr38' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Quad.peak_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Quad.peak_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Quad.peak_extreme' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Quad.peak_facet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Peaks.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Peaks.base_extreme' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Peaks.base_facet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Peaks.contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Peaks.distinct_bodies' depends on axioms: [propext, Classical.choice, Quot.sound]
+PolyHexPart028.lean:710:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+PolyHexPart028.lean:712:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+'PolyHex.Prescribed.PyramidStep.children_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.PyramidStep.bases_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.PyramidStep.contained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.PyramidStep.cost_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Compatible.Hat.slide_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Compatible.Hat.move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Compatible.rational_same_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+PolyHexPart028.lean:864:58: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+PolyHexPart028.lean:864:62: warning: Unused tactic linter: `rfl` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+PolyHexPart028.lean:864:62: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+PolyHexPart028.lean:871:58: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+PolyHexPart028.lean:871:62: warning: Unused tactic linter: `rfl` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+PolyHexPart028.lean:871:62: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+'_private.PolyHexPart028.0.PolyHex.TetPassage.source_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.PolyHexPart028.0.PolyHex.TetPassage.target_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.PolyHexPart028.0.PolyHex.TetPassage.supports' depends on axioms: [propext, Quot.sound]
+'PolyHex.TetPassage.planes' depends on axioms: [propext, Classical.choice, Quot.sound]
+PolyHexPart028.lean:911:8: warning: This simp argument is unused:
+  mem_range
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Fin.exists_fin_succ, Block.real, or_and_right, exists_or, eq_comm, or_comm, or_left_comm, or_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PolyHexPart028.lean:911:19: warning: This simp argument is unused:
+  Fin.exists_fin_succ
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [mem_range, Block.real, or_and_right, exists_or, eq_comm, or_comm, or_left_comm, or_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PolyHexPart028.lean:912:36: warning: This simp argument is unused:
+  or_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [mem_range, Fin.exists_fin_succ, Block.real, or_and_right, exists_or, eq_comm, or_comm, or_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'PolyHex.TileCert.T0.parent_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.T0.band_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+PolyHexPart028.lean:971:31: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+PolyHexPart028.lean:971:35: warning: Unused tactic linter: `rfl` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+PolyHexPart028.lean:971:35: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+PolyHexPart028.lean:978:31: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+PolyHexPart028.lean:978:35: warning: Unused tactic linter: `rfl` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+PolyHexPart028.lean:978:35: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+'PolyHex.TileCert.T1.parent_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.T1.band_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Grid.degree_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Grid.isCycle_iff_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Grid.cycleClass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Grid.nullBoundary_iff_vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Grid.conditions_iff_homology' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.WeightedHalf.net' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.WeightedHalf.net_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.WeightedHalf.net_g' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.WeightedHalf.quad_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.WeightedHalf.body_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.WeightedHalf.net_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.WeightedHalf.mid_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorBand.factors_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorBand.factors_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorBand.frame_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorBand.frame_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorBand.Model.frame_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorBand.lift_parallelogram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorBand.Model.parallel_hi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorBand.Model.column_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorTet.full_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorTet.half_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorTet.mem_tet_bary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorTet.mem_subface' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorTet.full_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorTet.half_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorTet.solid_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorTet.upper_eq' depends on axioms: [propext, Classical.choice, Quot.sound]

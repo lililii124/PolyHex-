@@ -1,0 +1,213 @@
+'PolyHex.Prescribed.Grid.side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Grid.segments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Grid.translation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Grid.matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.named_facet' depends on axioms: [propext, Quot.sound]
+'PolyHex.Prescribed.Output.boundary_face' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Output.original_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Output.intact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.necessity' depends on axioms: [propext, Classical.choice, Quot.sound]
+PolyHexPart003.lean:265:60: warning: `stdSimplex` has been deprecated: Use `Convexity.StdSimplex` instead
+
+Note: The updated constant has a different type:
+  (R : Type u) → [LE R] → [AddCommMonoid R] → [One R] → Type v → Type (max u v)
+instead of
+  (𝕜 : Type u_2) → (ι : Type u_1) → [Semiring 𝕜] → [PartialOrder 𝕜] → [Fintype ι] → Set (ι → 𝕜)
+PolyHexPart003.lean:321:24: warning: `stdSimplex` has been deprecated: Use `Convexity.StdSimplex` instead
+
+Note: The updated constant has a different type:
+  (R : Type u) → [LE R] → [AddCommMonoid R] → [One R] → Type v → Type (max u v)
+instead of
+  (𝕜 : Type u_2) → (ι : Type u_1) → [Semiring 𝕜] → [PartialOrder 𝕜] → [Fintype ι] → Set (ι → 𝕜)
+PolyHexPart003.lean:326:33: warning: `stdSimplex` has been deprecated: Use `Convexity.StdSimplex` instead
+
+Note: The updated constant has a different type:
+  (R : Type u) → [LE R] → [AddCommMonoid R] → [One R] → Type v → Type (max u v)
+instead of
+  (𝕜 : Type u_2) → (ι : Type u_1) → [Semiring 𝕜] → [PartialOrder 𝕜] → [Fintype ι] → Set (ι → 𝕜)
+PolyHexPart003.lean:331:29: warning: `stdSimplex` has been deprecated: Use `Convexity.StdSimplex` instead
+
+Note: The updated constant has a different type:
+  (R : Type u) → [LE R] → [AddCommMonoid R] → [One R] → Type v → Type (max u v)
+instead of
+  (𝕜 : Type u_2) → (ι : Type u_1) → [Semiring 𝕜] → [PartialOrder 𝕜] → [Fintype ι] → Set (ι → 𝕜)
+'PolyHex.Aperture.cover_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Aperture.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Aperture.image_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Aperture.tri_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Aperture.q_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Aperture.s_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Aperture.p_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Aperture.cap_tri' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Aperture.cap_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Aperture.ring_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.make_cochain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Cochain.original_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Cochain.diagonal_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Cochain.closes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Cochain.local_labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Cochain.traces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.route_for_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.CubeExample.side_index' depends on axioms: [propext, Quot.sound]
+'PolyHex.CubeExample.index_unique' depends on axioms: [propext, Quot.sound]
+'PolyHex.Prescribed.Output.edge_contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Output.exact_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Quad.rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Quad.center_forces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Output.corner_on_quad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Output.exact_vertices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Output.diagonal_contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Output.exact_facets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Singular.consistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Singular.extend_singular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Singular.Extension.even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Singular.extension_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+PolyHexPart003.lean:893:12: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+PolyHexPart003.lean:895:12: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+PolyHexPart003.lean:900:12: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+PolyHexPart003.lean:917:14: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+PolyHexPart003.lean:921:14: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+PolyHexPart003.lean:924:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+PolyHexPart003.lean:967:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+PolyHexPart003.lean:1003:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+PolyHexPart003.lean:1019:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+'PolyHex.Prescribed.Pairing.count_single' depends on axioms: [propext]
+'PolyHex.Prescribed.Pairing.count_pair' depends on axioms: [propext]
+'PolyHex.Prescribed.Pairing.enumerate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.LocalKernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Projection.image_properFace_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Projection.image_facet_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Projection.facet_preimage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Projection.quad_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Projection.projected_quad_hull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Projection.mapQuad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Projection.mapQuad_body' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Projection.mapQuad_v' depends on axioms: [propext, Classical.choice, Quot.sound]
+PolyHexPart003.lean:1255:56: warning: `stdSimplex` has been deprecated: Use `Convexity.StdSimplex` instead
+
+Note: The updated constant has a different type:
+  (R : Type u) → [LE R] → [AddCommMonoid R] → [One R] → Type v → Type (max u v)
+instead of
+  (𝕜 : Type u_2) → (ι : Type u_1) → [Semiring 𝕜] → [PartialOrder 𝕜] → [Fintype ι] → Set (ι → 𝕜)
+'PolyHex.Rational.open_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Rational.rational_dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Rational.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Rational.normalization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Rational.positive_combination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Rational.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Rational.matrix_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Rational.transform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Rational.projective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Rational.reference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Rational.compose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Rational.rational_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Rational.map_from_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Rational.inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Rational.rational_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Rational.tetrahedron' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Rational.diagonal_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Rational.diagonal_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Rational.pyramid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Grid.edge_contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Grid.edge_inclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Grid.edge_open_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Grid.edge_intersection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Grid.selection_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Grid.Selection.selected_intersection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Grid.Selection.unique_common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Grid.Selection.selected_open_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Grid.Selection.path_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+PolyHexPart003.lean:1758:10: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+PolyHexPart003.lean:1762:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+'PolyHex.Prescribed.Grid.Selection.synchronize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.QuadWedge.Side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.parity_selectedEdges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.NullBoundary.endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.NullBoundary.even_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.NullBoundary.isCycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Grid.conditions_iff_cycles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Grid.boundsChain_isCycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Grid.conditions_iff_edge_sets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.only_if' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.no_mesh_of_odd_faces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.no_mesh_of_odd_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.matrix_necessity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.size_of_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+PolyHexPart003.lean:2200:41: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+PolyHexPart003.lean:2200:50: warning: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+PolyHexPart003.lean:2200:41: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+PolyHexPart003.lean:2200:50: warning: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+PolyHexPart003.lean:2206:28: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+PolyHexPart003.lean:2208:28: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+PolyHexPart003.lean:2241:31: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+PolyHexPart003.lean:2242:21: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+PolyHexPart003.lean:2334:2: warning: Unused tactic linter: `change z ∈ patch x ∩ cube ↔ e z ∈ (e '' patch x) ∩ Prescribed.HalfSpace` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'PolyHex.CubeExample.octantChart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.CubeExample.octant_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.CubeExample.cube_manifold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.CubeExample.cube_solid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.CubeExample.domain' depends on axioms: [propext, Classical.choice, Quot.sound]

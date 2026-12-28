@@ -1,0 +1,10 @@
+Lean 4.35.0 eb6cafb7290e8bd5f2937522d8d804f58f02bafc
+Project modules 1
+Modules with private parts 1
+Repeated theorem records 0
+Compiler-stage auxiliaries excluded 0
+Distinct project declarations 11
+Theorem declarations 8
+Transitive dependencies including roots 11557
+Axioms [Classical.choice, Quot.sound, propext]
+Kernel replay passed

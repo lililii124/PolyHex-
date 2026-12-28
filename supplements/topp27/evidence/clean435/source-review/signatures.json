@@ -1,0 +1,693 @@
+{
+  "status": "REVIEW",
+  "strict": false,
+  "ok": true,
+  "blocking": 0,
+  "scope": "Source text only. Headers of theorem/lemma/example, complete definitions, ordered context.",
+  "limitations": "No elaboration, proof-body or imported API verification. See SignatureDiff.py.",
+  "original_files": 543,
+  "port_files": 543,
+  "compared_files": 543,
+  "original_counts": {
+    "#print": 3844,
+    "abbrev": 125,
+    "def": 3781,
+    "definition_bodies": 4058,
+    "delimiter_:=": 6210,
+    "delimiter_where": 18,
+    "delimiter_|": 6,
+    "end": 986,
+    "example": 6,
+    "headers_with_top_level_let_or_have": 33,
+    "import": 1207,
+    "include": 162,
+    "inductive": 14,
+    "instance": 11,
+    "local": 28,
+    "namespace": 782,
+    "omit": 38,
+    "open": 797,
+    "proof_headers": 6234,
+    "section": 204,
+    "set_option": 104,
+    "structure": 127,
+    "theorem": 6228,
+    "universe": 4,
+    "variable": 682
+  },
+  "port_counts": {
+    "#print": 3844,
+    "abbrev": 125,
+    "def": 3781,
+    "definition_bodies": 4059,
+    "delimiter_:=": 6212,
+    "delimiter_where": 18,
+    "delimiter_|": 6,
+    "end": 986,
+    "example": 6,
+    "headers_with_top_level_let_or_have": 33,
+    "import": 1214,
+    "include": 162,
+    "inductive": 14,
+    "instance": 12,
+    "local": 28,
+    "namespace": 782,
+    "omit": 38,
+    "open": 797,
+    "proof_headers": 6236,
+    "section": 204,
+    "set_option": 105,
+    "structure": 127,
+    "theorem": 6230,
+    "universe": 4,
+    "variable": 682
+  },
+  "digest_rule": "SHA256 over sorted paired UTF-8 filenames, each followed by NUL and SHA256(raw file) bytes",
+  "original_sha256": "788a1e100b87bce35d4d4cc55484fb7d256162812ce7acb9dccd9b0ff27503a4",
+  "port_sha256": "173acbaebe940a9c7ca9957dcb88030c86f8d71b96ae7c87423c01064626171a",
+  "change_counts": {
+    "added import": 8,
+    "added instance": 1,
+    "added set_option": 1,
+    "added theorem": 2,
+    "changed def": 5,
+    "changed import": 11,
+    "changed open": 5,
+    "removed import": 1
+  },
+  "errors": 0,
+  "review": 34,
+  "issues": [],
+  "differences": [
+    {
+      "module": "Assembly.lean",
+      "source": "baseline/formal/Assembly.lean",
+      "changes": [
+        {
+          "change": "changed",
+          "kind": "import",
+          "name": "",
+          "level": "review",
+          "original_line": 3,
+          "port_line": 3,
+          "diff": [
+            "@@ -1 +1 @@",
+            "-import Mathlib.Data.Real.Basic",
+            "+import Mathlib.Basic.Real.Basic"
+          ]
+        },
+        {
+          "change": "added",
+          "kind": "import",
+          "name": "",
+          "level": "review",
+          "original_line": null,
+          "port_line": 6,
+          "diff": [
+            "@@ -0,0 +1 @@",
+            "+import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Basic"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "BeltHex.lean",
+      "source": "baseline/formal/BeltHex.lean",
+      "changes": [
+        {
+          "change": "changed",
+          "kind": "open",
+          "name": "",
+          "level": "review",
+          "original_line": 13,
+          "port_line": 13,
+          "diff": [
+            "@@ -1 +1 @@",
+            "-open Set HexSupport Prescribed",
+            "+open Set HexSupport Prescribed Module"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "CubeDomain.lean",
+      "source": "baseline/formal/CubeDomain.lean",
+      "changes": [
+        {
+          "change": "added",
+          "kind": "import",
+          "name": "",
+          "level": "review",
+          "original_line": null,
+          "port_line": 1,
+          "diff": [
+            "@@ -0,0 +1 @@",
+            "+import Mathlib.Analysis.Convex.PathConnected"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "CubePosetWalk.lean",
+      "source": "baseline/formal/CubePosetWalk.lean",
+      "changes": [
+        {
+          "change": "changed",
+          "kind": "import",
+          "name": "",
+          "level": "review",
+          "original_line": 3,
+          "port_line": 3,
+          "diff": [
+            "@@ -1 +1 @@",
+            "-import Mathlib.Analysis.NormedSpace.HahnBanach.Separation",
+            "+import Mathlib.Analysis.LocallyConvex.Separation"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "CubicalAssembly.lean",
+      "source": "baseline/formal/CubicalAssembly.lean",
+      "changes": [
+        {
+          "change": "added",
+          "kind": "import",
+          "name": "",
+          "level": "review",
+          "original_line": null,
+          "port_line": 1,
+          "diff": [
+            "@@ -0,0 +1 @@",
+            "+import StellarMap"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "FaceDuality.lean",
+      "source": "lean/FaceDuality.lean",
+      "changes": [
+        {
+          "change": "added",
+          "kind": "import",
+          "name": "",
+          "level": "review",
+          "original_line": null,
+          "port_line": 1,
+          "diff": [
+            "@@ -0,0 +1 @@",
+            "+import Mathlib.Algebra.Field.ZMod"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "ForestWalk.lean",
+      "source": "baseline/formal/ForestWalk.lean",
+      "changes": [
+        {
+          "change": "added",
+          "kind": "import",
+          "name": "",
+          "level": "review",
+          "original_line": null,
+          "port_line": 3,
+          "diff": [
+            "@@ -0,0 +1 @@",
+            "+import Mathlib.Data.Fintype.EquivFin"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "Frame.lean",
+      "source": "baseline/formal/Frame.lean",
+      "changes": [
+        {
+          "change": "changed",
+          "kind": "import",
+          "name": "",
+          "level": "review",
+          "original_line": 4,
+          "port_line": 4,
+          "diff": [
+            "@@ -1 +1 @@",
+            "-import Mathlib.LinearAlgebra.FiniteDimensional",
+            "+import Mathlib.LinearAlgebra.FiniteDimensional.Basic"
+          ]
+        },
+        {
+          "change": "changed",
+          "kind": "open",
+          "name": "",
+          "level": "review",
+          "original_line": 16,
+          "port_line": 16,
+          "diff": [
+            "@@ -1 +1 @@",
+            "-open Set",
+            "+open Set Module"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "HexFrontier.lean",
+      "source": "baseline/formal/HexFrontier.lean",
+      "changes": [
+        {
+          "change": "changed",
+          "kind": "import",
+          "name": "",
+          "level": "review",
+          "original_line": 5,
+          "port_line": 5,
+          "diff": [
+            "@@ -1 +1 @@",
+            "-import Mathlib.Analysis.NormedSpace.HahnBanach.Separation",
+            "+import Mathlib.Analysis.LocallyConvex.Separation"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "HexLattice.lean",
+      "source": "baseline/formal/HexLattice.lean",
+      "changes": [
+        {
+          "change": "changed",
+          "kind": "def",
+          "name": "cell",
+          "level": "review",
+          "proof_field": "Cubical.HexCell.closed",
+          "original_line": 91,
+          "port_line": 91,
+          "diff": [
+            "@@ -5,3 +5,3 @@",
+            "   hull := rfl",
+            "-  closed := (finite_range p).isCompact_convexHull.isClosed",
+            "+  closed := ((finite_range p).isCompact_convexHull ℝ).isClosed",
+            "   extreme := P.extreme_vertex"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "LowerDual.lean",
+      "source": "baseline/formal/LowerDual.lean",
+      "changes": [
+        {
+          "change": "changed",
+          "kind": "import",
+          "name": "",
+          "level": "review",
+          "original_line": 2,
+          "port_line": 2,
+          "diff": [
+            "@@ -1 +1 @@",
+            "-import Mathlib.Analysis.NormedSpace.HahnBanach.Separation",
+            "+import Mathlib.Analysis.LocallyConvex.Separation"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "MirrorBandIncidence.lean",
+      "source": "baseline/formal/MirrorBandIncidence.lean",
+      "changes": [
+        {
+          "change": "added",
+          "kind": "set_option",
+          "name": "",
+          "level": "review",
+          "original_line": null,
+          "port_line": 31,
+          "diff": [
+            "@@ -0,0 +1 @@",
+            "+set_option synthInstance.maxSize 512"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "PanelCycle.lean",
+      "source": "lean/PanelCycle.lean",
+      "changes": [
+        {
+          "change": "added",
+          "kind": "import",
+          "name": "",
+          "level": "review",
+          "original_line": null,
+          "port_line": 3,
+          "diff": [
+            "@@ -0,0 +1 @@",
+            "+import Mathlib.Topology.Connected.TotallyDisconnected"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "PlanarSides.lean",
+      "source": "baseline/formal/PlanarSides.lean",
+      "changes": [
+        {
+          "change": "changed",
+          "kind": "import",
+          "name": "",
+          "level": "review",
+          "original_line": 2,
+          "port_line": 2,
+          "diff": [
+            "@@ -1 +1 @@",
+            "-import Mathlib.Analysis.Convex.Normed",
+            "+import Mathlib.Analysis.Normed.Module.Convex"
+          ]
+        },
+        {
+          "change": "added",
+          "kind": "theorem",
+          "name": "dist_split",
+          "level": "review",
+          "original_line": null,
+          "port_line": 41,
+          "diff": [
+            "@@ -0,0 +1,2 @@",
+            "+private theorem dist_split {x y z : X} (e : Wbtw ℝ x y z) :",
+            "+    dist x y + dist y z = dist x z"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "Prescribed.lean",
+      "source": "baseline/formal/Prescribed.lean",
+      "changes": [
+        {
+          "change": "changed",
+          "kind": "import",
+          "name": "",
+          "level": "review",
+          "original_line": 6,
+          "port_line": 6,
+          "diff": [
+            "@@ -1 +1 @@",
+            "-import Mathlib.Topology.Homeomorph",
+            "+import Mathlib.Topology.Homeomorph.Lemmas"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "ProjectionMesh.lean",
+      "source": "baseline/formal/ProjectionMesh.lean",
+      "changes": [
+        {
+          "change": "changed",
+          "kind": "def",
+          "name": "mapCell",
+          "level": "review",
+          "proof_field": "Cubical.HexCell.closed",
+          "original_line": 54,
+          "port_line": 54,
+          "diff": [
+            "@@ -8,3 +8,3 @@",
+            "     rw [projected_hull c hp]",
+            "-    exact (finite_range (F M ∘ c.corner)).isClosed_convexHull",
+            "+    exact (finite_range (F M ∘ c.corner)).isClosed_convexHull (𝕜 := ℝ)",
+            "   extreme := by"
+          ]
+        },
+        {
+          "change": "changed",
+          "kind": "def",
+          "name": "mapMesh",
+          "level": "review",
+          "proof_field": "Cubical.Mesh.meet",
+          "original_line": 93,
+          "port_line": 93,
+          "diff": [
+            "@@ -15,3 +15,4 @@",
+            "     have hp' : PositiveOn M (m.cell i).body := fun _ hx => hp (m.subset i hx)",
+            "-    rw [mapCell_body, mapCell_body, ← image_inter hi (m.subset i) (m.subset j)]",
+            "+    change IsExtreme ℝ (F M '' (m.cell i).body) ((F M '' (m.cell i).body) ∩ (F M '' (m.cell j).body))",
+            "+    rw [← image_inter hi (m.subset i) (m.subset j)]",
+            "     exact (image_isExtreme_iff hp' (hi.mono (m.subset i)) (m.cell i).convex"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "QuadWedge.lean",
+      "source": "baseline/formal/QuadWedge.lean",
+      "changes": [
+        {
+          "change": "changed",
+          "kind": "import",
+          "name": "",
+          "level": "review",
+          "original_line": 2,
+          "port_line": 2,
+          "diff": [
+            "@@ -1 +1 @@",
+            "-import Mathlib.LinearAlgebra.FiniteDimensional",
+            "+import Mathlib.LinearAlgebra.FiniteDimensional.Basic"
+          ]
+        },
+        {
+          "change": "changed",
+          "kind": "open",
+          "name": "",
+          "level": "review",
+          "original_line": 14,
+          "port_line": 14,
+          "diff": [
+            "@@ -1 +1 @@",
+            "-open Cubical Prescribed Set",
+            "+open Cubical Prescribed Set Module"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "Rational.lean",
+      "source": "baseline/formal/Rational.lean",
+      "changes": [
+        {
+          "change": "changed",
+          "kind": "open",
+          "name": "",
+          "level": "review",
+          "original_line": 16,
+          "port_line": 16,
+          "diff": [
+            "@@ -1 +1 @@",
+            "-open Prescribed RealWeights Set",
+            "+open Prescribed RealWeights Set Module"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "RealWeights.lean",
+      "source": "baseline/formal/RealWeights.lean",
+      "changes": [
+        {
+          "change": "changed",
+          "kind": "import",
+          "name": "",
+          "level": "review",
+          "original_line": 1,
+          "port_line": 1,
+          "diff": [
+            "@@ -1 +1 @@",
+            "-import Mathlib.Data.Real.Basic",
+            "+import Mathlib.Basic.Real.Basic"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "RimSeparation.lean",
+      "source": "baseline/formal/RimSeparation.lean",
+      "changes": [
+        {
+          "change": "changed",
+          "kind": "import",
+          "name": "",
+          "level": "review",
+          "original_line": 2,
+          "port_line": 2,
+          "diff": [
+            "@@ -1 +1 @@",
+            "-import Mathlib.Analysis.NormedSpace.HahnBanach.Separation",
+            "+import Mathlib.Analysis.LocallyConvex.Separation"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "SingularChains.lean",
+      "source": "baseline/formal/SingularChains.lean",
+      "changes": [
+        {
+          "change": "changed",
+          "kind": "def",
+          "name": "toSimplex",
+          "level": "review",
+          "proof_field": "Simplex.cont",
+          "original_line": 60,
+          "port_line": 60,
+          "diff": [
+            "@@ -4,3 +4,3 @@",
+            "     rw [delta_eq,continuousOn_iff_continuous_restrict]",
+            "-    have eq : (stdSimplex ℝ (Fin 3)).restrict (extend σ) = fun x => (σ x).val :=",
+            "+    have eq : (stdSimplex ℝ (Fin 3)).domRestrict (extend σ) = fun x => (σ x).val :=",
+            "       funext fun x => extend_eq σ x.property"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "SingularHomology.lean",
+      "source": "baseline/formal/SingularHomology.lean",
+      "changes": [
+        {
+          "change": "added",
+          "kind": "instance",
+          "name": "cycleAdd",
+          "level": "review",
+          "original_line": null,
+          "port_line": 104,
+          "diff": [
+            "@@ -0,0 +1 @@",
+            "+local instance cycleAdd (K : Set X) : AddCommGroup ↥(cycles K) := inferInstance"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "Stellar.lean",
+      "source": "baseline/formal/Stellar.lean",
+      "changes": [
+        {
+          "change": "removed",
+          "kind": "import",
+          "name": "",
+          "level": "review",
+          "original_line": 3,
+          "port_line": null,
+          "diff": [
+            "@@ -1 +0,0 @@",
+            "-import Mathlib.Data.Real.Basic"
+          ]
+        },
+        {
+          "change": "added",
+          "kind": "import",
+          "name": "",
+          "level": "review",
+          "original_line": null,
+          "port_line": 3,
+          "diff": [
+            "@@ -0,0 +1 @@",
+            "+import Mathlib.Analysis.Convex.StdSimplex"
+          ]
+        },
+        {
+          "change": "added",
+          "kind": "import",
+          "name": "",
+          "level": "review",
+          "original_line": null,
+          "port_line": 4,
+          "diff": [
+            "@@ -0,0 +1 @@",
+            "+import Mathlib.Basic.Real.Basic"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "StellarMap.lean",
+      "source": "baseline/formal/StellarMap.lean",
+      "changes": [
+        {
+          "change": "added",
+          "kind": "theorem",
+          "name": "IsExtreme.bothEnds",
+          "level": "review",
+          "original_line": null,
+          "port_line": 14,
+          "diff": [
+            "@@ -0,0 +1,4 @@",
+            "+theorem IsExtreme.bothEnds {E : Type*} [AddCommGroup E] [Module ℝ E]",
+            "+    {A B : Set E} (h : IsExtreme ℝ A B) {x y z : E}",
+            "+    (hx : x ∈ A) (hy : y ∈ A) (hz : z ∈ B) (e : z ∈ openSegment ℝ x y) :",
+            "+    x ∈ B ∧ y ∈ B"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "Template.lean",
+      "source": "baseline/formal/Template.lean",
+      "changes": [
+        {
+          "change": "changed",
+          "kind": "import",
+          "name": "",
+          "level": "review",
+          "original_line": 4,
+          "port_line": 4,
+          "diff": [
+            "@@ -1 +1 @@",
+            "-import Mathlib.Data.Real.Basic",
+            "+import Mathlib.Basic.Real.Basic"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "TilePack.lean",
+      "source": "baseline/formal/TilePack.lean",
+      "changes": [
+        {
+          "change": "changed",
+          "kind": "def",
+          "name": "slot",
+          "level": "review",
+          "proof_field": "Subtype.property",
+          "original_line": 18,
+          "port_line": 18,
+          "diff": [
+            "@@ -1,2 +1,2 @@",
+            " def slot (ts : List Block) (i : Fin ts.length) : Elem ts :=",
+            "-  ⟨ts.get i, List.get_mem ts i.val i.isLt⟩",
+            "+  ⟨ts.get i, List.get_mem ts i⟩"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "TrianglePlanes.lean",
+      "source": "baseline/formal/TrianglePlanes.lean",
+      "changes": [
+        {
+          "change": "changed",
+          "kind": "open",
+          "name": "",
+          "level": "review",
+          "original_line": 14,
+          "port_line": 14,
+          "diff": [
+            "@@ -1 +1 @@",
+            "-open Set Prescribed Cubical Rational RealWeights",
+            "+open Set Prescribed Cubical Rational RealWeights Module"
+          ]
+        }
+      ]
+    }
+  ]
+}

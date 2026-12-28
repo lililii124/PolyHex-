@@ -1,0 +1,207 @@
+'PolyHex.CubeExample.ends_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.CubeExample.quad_facet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.CubeExample.grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.CubeExample.output' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.CubeExample.rational_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.CubeExample.full_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Projection.linearLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Projection.linear_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Projection.linear_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.SolidHex.linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.SolidHex.linear_body' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.SolidHex.linear_corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.SolidHex.linear_face' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.SolidHex.linear_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+PolyHexPart005.lean:345:44: warning: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'PolyHex.Prescribed.Grid.SameEdges.degree_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Grid.SameEdges.isCycle_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Grid.SameEdges.bounds_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Grid.SameEdges.nullBoundary_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Grid.SameEdges.boundsChain_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Grid.SameEdges.conditions_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Grid.orient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Grid.reorient_nullBoundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Grid.reorient_conditions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Pieces.combined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Pieces.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Pieces.produce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Pieces.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Output.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Filling.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.on_triangulation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.linear_of_construct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.reduce_to_construction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Compatible.slide_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Compatible.slide_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Compatible.increasing_of_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+PolyHexPart005.lean:672:31: warning: `Set.diff_subset` has been deprecated: Use `Set.sdiff_subset` instead
+
+Hint: Replace the deprecated name:
+  s̲diff_subset
+'PolyHex.TetCover.Along' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TetCover.Along.map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TetCover.Along.mapRest' depends on axioms: [propext, Classical.choice, Quot.sound]
+PolyHexPart005.lean:728:21: warning: `Set.diff_subset` has been deprecated: Use `Set.sdiff_subset` instead
+
+Hint: Replace the deprecated name:
+  s̲diff_subset
+'PolyHex.TetCover.HasSkin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TetCover.HasSkin.contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TetCover.HasSkin.map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TetCover.HasSkin.mapRest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.RationalVertex.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.RationalVertex.retraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.RationalVertex.project_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.RationalVertex.commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.RationalVertex.rational_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.RationalVertex.extreme' depends on axioms: [propext, Classical.choice, Quot.sound]
+PolyHexPart005.lean:925:49: warning: `stdSimplex` has been deprecated: Use `Convexity.StdSimplex` instead
+
+Note: The updated constant has a different type:
+  (R : Type u) → [LE R] → [AddCommMonoid R] → [One R] → Type v → Type (max u v)
+instead of
+  (𝕜 : Type u_2) → (ι : Type u_1) → [Semiring 𝕜] → [PartialOrder 𝕜] → [Fintype ι] → Set (ι → 𝕜)
+PolyHexPart005.lean:926:26: warning: `convex_stdSimplex` has been deprecated: Use `Convexity.StdSimplex.instConvexSpace` instead
+
+Note: The updated constant has a different type:
+  {R : Type u_1} →
+    {I : Type u_5} →
+      [inst : PartialOrder R] →
+        [inst_1 : Semiring R] → [inst_2 : IsStrictOrderedRing R] → Convexity.ConvexSpace R (Convexity.StdSimplex R I)
+instead of
+  ∀ (𝕜 : Type u_2) (ι : Type u_1) [inst : Semiring 𝕜] [inst_1 : PartialOrder 𝕜] [inst_2 : Fintype ι] [IsOrderedRing 𝕜],
+    Convex 𝕜 (stdSimplex 𝕜 ι)
+PolyHexPart005.lean:930:19: warning: `ite_eq_mem_stdSimplex` has been deprecated: no replacement
+'PolyHex.Aperture.contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Aperture.tile_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Aperture.proper_contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.PolyHexPart005.0.PolyHex.Aperture.check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.PolyHexPart005.0.PolyHex.Aperture.image_patch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.PolyHexPart005.0.PolyHex.Aperture.real_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.FacetGeometry.near_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.FacetGeometry.extreme_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.FacetGeometry.larger_facet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.FacetGeometry.interior_private' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.FacetGeometry.proper_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.FacetGeometry.center_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.FacetGeometry.second_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.HexSupport.Planes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.HexSupport.stack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.HexSupport.stack_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.HexSupport.stack_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.HexSupport.stack_body' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.HullVertices.eq_hull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.HullVertices.face_hull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.HullVertices.face_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.HullVertices.face_has_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.HullVertices.finite_faces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.HullVertices.eq_cell_hull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.HullVertices.bounded_cell_hull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.HullVertices.halfspaces_hull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.HullVertices.active_cell_hull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.HullVertices.slice_hull' depends on axioms: [propext, Classical.choice, Quot.sound]
+PolyHexPart005.lean:1380:8: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+'PolyHex.HullVertices.common_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.HullVertices.face_is_slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.HullVertices.subfacet_plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.HullVertices.facet_plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.HullVertices.facet_hull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.HullVertices.center_radial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.HullVertices.center_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.HullVertices.Flag.prepend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.HullVertices.flag_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.HullVertices.flag_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.HullVertices.four_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+PolyHexPart005.lean:1733:10: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+PolyHexPart005.lean:1737:20: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+PolyHexPart005.lean:1753:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+'PolyHex.Prescribed.Grid.mem_unorderedEdges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Grid.pair_subsets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Grid.degree_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Grid.directed_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Grid.bounds_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Grid.bounds_iff_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Grid.bounds_evenDegrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Grid.conditions_iff_unordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Quad.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.half_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.half_hull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.half_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.convex_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.triangleNumbering' depends on axioms: [propext, Classical.choice, Quot.sound]
+PolyHexPart005.lean:1925:21: warning: `Set.diff_subset` has been deprecated: Use `Set.sdiff_subset` instead
+
+Hint: Replace the deprecated name:
+  s̲diff_subset
+'PolyHex.TetCover.Preserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TetCover.Preserve.map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TetCover.Preserve.mapRest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.FacetGeometry.off_plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.FacetGeometry.takes_or' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.FacetGeometry.one_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.FacetGeometry.opposite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.FacetGeometry.shared_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.FacetGeometry.neighbor_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.HexSupport.Planes.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.HexSupport.Planes.on_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.HexSupport.Planes.inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.HexSupport.Planes.off_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.HexSupport.Planes.diag_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.HexSupport.Planes.right_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.HexSupport.Planes.local_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.HexSupport.Planes.decompose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.HexSupport.Planes.ratio_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.HexSupport.Planes.ratio_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.HexSupport.Planes.ratio_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.HexSupport.Planes.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.HexSupport.wall_on' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.HexSupport.wall_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.HexSupport.wall_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.HexSupport.Integer.normal' depends on axioms: [propext]
+'PolyHex.HexSupport.Integer.Valid' depends on axioms: [propext, Quot.sound]
+'PolyHex.HexSupport.Integer.cut_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.HexSupport.Integer.vertex_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.HexSupport.Integer.planes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Reflection.flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Reflection.flat_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Reflection.flat_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Reflection.flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Reflection.flip_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+PolyHexPart005.lean:2339:5: warning: Ambiguous namespace `Frame`: it is interpreted as `_root_.PolyHex.Frame` because this `open` occurs inside `namespace PolyHex.Turns`, while `_root_.Frame` is silently not opened. Specify the namespace unambiguously, e.g. `_root_.PolyHex.Frame`. The warning can sometimes also be addressed by moving the `open` outside of the surrounding `namespace`.
+
+Note: This linter can be disabled with `set_option linter.ambiguousOpen false`
+'PolyHex.Turns.roof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Turns.base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Turns.exitTri' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Turns.plate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Turns.band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Turns.band_hull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Turns.plate_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Turns.roof_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Turns.roof_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Turns.scaled_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Turns.layer_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Turns.layer_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Turns.plate_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Turns.plate_last' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -43,7 +43,7 @@ def check():
                      ('compiled','evidence/raw414/RawSignature.lean')]:
         require(raw[key+'_sha256']==table[name],name)
     print('Matched',len(table),'files, the recorded proof hashes and both replay traces.')
-    print('File consistency only. Use check414.py for a fresh Lean run.')
+    print('File consistency only. Run the versioned checks in README.md for fresh Lean runs.')
     return report
 
 def prepare(repo,expected):

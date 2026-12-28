@@ -1,0 +1,4 @@
+'PolyHex.Prescribed.Compatible.unique_exterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Compatible.shared_face' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Compatible.common_internal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Compatible.two_owners' depends on axioms: [propext, Classical.choice, Quot.sound]

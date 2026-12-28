@@ -1,0 +1,94 @@
+{
+  "CheckScope": {
+    "source": "a4eb7d1a35522c853d7d55e16426a14d907c9ae43db3e4f1d777ff06b4991634",
+    "object": "e7eb1b7baae17eada2467a85d84af052a17f91e1915a6948f3283d65dc9bed42"
+  },
+  "FaceDuality": {
+    "source": "4868269771a340127bd3a03614e7bfd0cdd3afcfee9605db2c4e6cfe201005fc",
+    "object": "b01b11868ea77bd15c14f5f5f4d23dd0e3fc52d2cd28772829f6f32780941c6e"
+  },
+  "ToppOwners": {
+    "source": "ee815ab40ac5fd50e823f156b42f290bb037c96073db1c0d332366dc02f45a43",
+    "object": "e29487b9b26e1955b35f7690bf6c2417c1e658ed43c711e17d445cfddb833209"
+  },
+  "ToppFlat": {
+    "source": "037bc4bd5fe2c3ec4159e2dac83a866cd99dd72395c66c91438aa2a1c7682f40",
+    "object": "308cee299f5e3aff361474a9c6a5b7a0360dd9bf94af6127ed4893dee55afeb7"
+  },
+  "ToppTarget": {
+    "source": "d279bdd9831c390032acfe4e36d7be777719821ef67f5bd2debb08299d0c93af",
+    "object": "5b7685562b6d82c8c954a42bb26f6e85187aabfda33ef84d2e1b6d3ec842573c"
+  },
+  "EvenBoundary": {
+    "source": "aed791471e161c5b357c87f51df71454328f70defec54545c44b92ab6b1a1716",
+    "object": "aaeecffb6545bf37d7c6d4e53bcb0f7beffc21fc9b0a3c6e0bc4675d97d15f7d"
+  },
+  "PanelAlgebra": {
+    "source": "fa8a41d680a7297dad07dc2b7e35f2abea7fc47eece2c1aada7d8e0d670c27a3",
+    "object": "022d98144f96fd7949008dda5ec553ae16e53819249340af69a47fc982bb86d5"
+  },
+  "ToppPath": {
+    "source": "5957207c168754d66e3a559ac374c4aaa03d111bbf47be7713df04414a2ba9ed",
+    "object": "f515a7474d94b11031cea0463d30397ab8212154a259a0d07527cd791502db1b"
+  },
+  "ToppRim": {
+    "source": "600e76c94227aa9a0106e7960abb97496e6a4955f2898c3113ad129f104b58ac",
+    "object": "ec959eab22238df088736da055faa166057844b68c2a7c32781151a6f261c92d"
+  },
+  "ToppPrimal": {
+    "source": "cc148738139a87fb93d2ea2a64a8de20ab8bedbfaaf51ebd7e660b153780ec5c",
+    "object": "7314c409dea25017f0d7c3d774fa88818a3a8f53ff28599f60599671c53eefca"
+  },
+  "ToppPoint": {
+    "source": "d2c3a6ad4d789b869354fae2a70900a639a96603b46444638f86f8e1648c0869",
+    "object": "154f639a1752b487febe36e0131cdde9a4f5063134e0e17ad9ad8ed3ae4b450b"
+  },
+  "ToppTrace": {
+    "source": "b709c9862e38c12254805ce5c5169f18779a3b96b8ac5cf521d05cb5e285838a",
+    "object": "302b128342c008ce17e9c2c640c9485bb2c9aea17a172b15bbf36aefb64d2f04"
+  },
+  "TetPotential": {
+    "source": "968a669f7af6c435d8a6fae49cba2e306dfb9b35a5f412b19c077f05841826f3",
+    "object": "a59db3900591d4f51e8849f4d95bba68544d15c43039d6cd21e7479b474db25a"
+  },
+  "ToppHalf": {
+    "source": "80443ad426b31f427d68b605f898ea5feebc6a90b62ae4e034e093ca03e75340",
+    "object": "b34ee522aec7c8661abce62ca157c3e41997fd1764d06acc3ced6c74db39102c"
+  },
+  "IncidentCells": {
+    "source": "c30ebe042224772a0532156abde460bcda14e5b006e76e14944bd9d6b6f46b6c",
+    "object": "49af015c3f34da2ba7c925bac3876e8783f0616e815e542ff2a658890a7f5521"
+  },
+  "ToppChart": {
+    "source": "12e7d5cec958cf9b4d5fbe3f5f0afe498b0ec91d02f4a065990f90b57d881ebb",
+    "object": "88f2ae9e72bc99db77e66f3ad02d9c641a957647d27ab275ea87307fdfbd4cc0"
+  },
+  "ToppDual": {
+    "source": "f82a6be19090c6148111461a264707818fae87b3697bf8e04b5991b2da4a6a2d",
+    "object": "8485db7110196f0ffec5f77aaebd1bf6c4d6375b2f1b26e6ffce1466e48cdb4b"
+  },
+  "InsideFaces": {
+    "source": "b49a82d0c86de22ca0d3c34c38a9b15d67eba7aa2fb16b22431faa87b0a9ecf7",
+    "object": "2181611e26faf5cdd831d4f3a451f5c225516f6a46feb26553a8cb951ad7164b"
+  },
+  "FaceSums": {
+    "source": "f08c9353c46a10fc2b8af4910668debb9fcd025fb321939188bd29ae7a7bdc45",
+    "object": "7b9167b7bb32060f37b11f93e5fc1ee998d68bc0c69fe656ef13a5978d062941"
+  },
+  "PanelCycle": {
+    "source": "e0e3da5a344ebcdcab71a62f24ba662c4ef45ede5215d9cef8c962e8e038800d",
+    "object": "797f4c429ad39bd6189b6d996899929407993870bdcbe8a6304c628ed61a7a30"
+  },
+  "CloseTrace": {
+    "source": "4340b579dc9826a42a5ed71715276fee35f116467426e36b6430e145255a27bd",
+    "object": "9a477bc47f4261102e1a52b4656b0e0cc6a0dfe090164b128836e7eac1ef7c42"
+  },
+  "TOPP27": {
+    "source": "2593d90b4fb225f27b8f8e78457ee19facb9a93e659cca0420b2e71f105933d7",
+    "object": "b7ca75a0f5c03a5f2aaa8884dd201eea73da54626375fbc9c1434de08d19a79f"
+  },
+  "TOPP27Geometry": {
+    "source": "27c799ebf8e5afbe529394fcfbb5d65c2480ba2c29a3e067cbe17383c4697875",
+    "object": "becfdeebabd5d2cd948cb160a33034a2b63dd4980e947c4a13a58659478c32cf"
+  }
+}

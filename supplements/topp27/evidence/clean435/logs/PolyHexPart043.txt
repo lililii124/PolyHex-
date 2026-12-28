@@ -1,0 +1,434 @@
+'PolyHex.Prescribed.Unnumbered.Lists.halves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Unnumbered.Lists.compatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Unnumbered.Lists.triangulation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Unnumbered.half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Unnumbered.Triangulation' depends on axioms: [propext, Classical.choice, Quot.sound]
+PolyHexPart043.lean:230:19: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+PolyHexPart043.lean:231:19: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+PolyHexPart043.lean:234:17: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+PolyHexPart043.lean:236:17: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+PolyHexPart043.lean:244:19: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+PolyHexPart043.lean:245:19: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+PolyHexPart043.lean:248:17: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+PolyHexPart043.lean:250:17: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+'PolyHex.MirrorBand.Model.point_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorBand.Model.point_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorBand.Model.point_extreme' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorBand.Model.triple_sites' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorBand.Model.triple_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorBand.Model.patch_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorBand.Model.patch_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorBand.Model.patch_hull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorBand.Model.point_in_patch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorBand.Model.patch_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorBand.Model.patch_inter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorBand.index_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.slot_onto' does not depend on any axioms
+'PolyHex.TileCert.slot_injective' depends on axioms: [propext, Quot.sound]
+'PolyHex.TileCert.Mesh.number' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.number_facet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.retain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.onFace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.onFace_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.onFace_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.Border' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.Border.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PolyHexPart043.lean:562:6: warning: Unused tactic linter: `change IsExtreme ℝ P.hex.cell.body (P.hex.cell.body ∩ P.hex.cell.body)` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'PolyHex.Prescribed.Peaks.Retained.RouteMarks.Openings.Canonical' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolyHex.Prescribed.Peaks.Retained.RouteMarks.Openings.canonical_tet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolyHex.Prescribed.Peaks.Retained.RouteMarks.Openings.canonical_place' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolyHex.Prescribed.Peaks.Retained.RouteMarks.Openings.canonical_install' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolyHex.Prescribed.Peaks.Retained.RouteMarks.Openings.Canonical.sizes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolyHex.Prescribed.Peaks.Retained.RouteMarks.Openings.Canonical.small' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolyHex.Prescribed.Peaks.Retained.RouteMarks.Openings.Batch.idle_no_trace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolyHex.Prescribed.Peaks.Retained.RouteMarks.Openings.Batch.idle_no_trace_rev' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolyHex.Prescribed.Peaks.Retained.RouteMarks.Openings.Channels.support_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolyHex.Prescribed.Peaks.Retained.RouteMarks.Openings.Channels.inside' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolyHex.Prescribed.Peaks.Retained.RouteMarks.Openings.Channels.subset' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolyHex.Prescribed.Peaks.Retained.RouteMarks.Openings.Channels.compact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolyHex.Prescribed.Peaks.Retained.RouteMarks.Openings.Channels.cover' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolyHex.Prescribed.Peaks.Retained.RouteMarks.Openings.Channels.distinct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolyHex.Prescribed.Peaks.Retained.RouteMarks.Openings.Channels.meet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolyHex.Prescribed.Peaks.Retained.RouteMarks.Openings.Channels.mesh' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolyHex.Prescribed.Peaks.Retained.RouteMarks.Openings.Channels.regular' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolyHex.Prescribed.Peaks.Retained.RouteMarks.Openings.Channels.base' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolyHex.Prescribed.Peaks.Retained.RouteMarks.Openings.Channels.skin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolyHex.Prescribed.Peaks.Retained.RouteMarks.Openings.Channels.trace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolyHex.Prescribed.Peaks.Retained.RouteMarks.Openings.Channels.exact_skin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolyHex.Prescribed.Peaks.Retained.RouteMarks.Openings.Channels.paired_window' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolyHex.Prescribed.Peaks.Retained.RouteMarks.Openings.Channels.open_passage' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolyHex.ReferenceTets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TetCover.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Peaks.Retained.RouteMarks.Passage.rest_tets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolyHex.Prescribed.Peaks.Retained.RouteMarks.TurnChart.rest_tets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolyHex.Prescribed.Peaks.Retained.RouteMarks.Openings.Batch.idle_rest' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolyHex.Prescribed.Peaks.Retained.RouteMarks.Openings.Placed.idle_tets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolyHex.Prescribed.Peaks.Retained.RouteMarks.Openings.Placed.tetra_tets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolyHex.Prescribed.Peaks.Retained.RouteMarks.Openings.Placed.pyramid_tets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolyHex.Prescribed.Peaks.Retained.RouteMarks.Openings.Placed.rest_tets_cases' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolyHex.Prescribed.Peaks.Retained.RouteMarks.Openings.Placed.rest_tets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolyHex.Prescribed.Peaks.Retained.RouteMarks.Openings.Channels.rest_tets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.PolyHexPart043.0.PolyHex.Prescribed.Peaks.Retained.RouteMarks.Openings.Placed.turn_missing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolyHex.Prescribed.Peaks.Retained.RouteMarks.Openings.Placed.caps_disjoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolyHex.Prescribed.Peaks.Retained.RouteMarks.Openings.Placed.caps_missing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolyHex.Prescribed.Peaks.Retained.RouteMarks.Openings.Placed.ends_boundary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolyHex.Prescribed.Peaks.Retained.RouteMarks.Openings.Placed.ends_contact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolyHex.Prescribed.Peaks.Retained.RouteMarks.Openings.Placed.sides_rest' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolyHex.Prescribed.Peaks.Retained.RouteMarks.Openings.Placed.sides_frontier' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolyHex.Prescribed.Peaks.Retained.RouteMarks.Openings.Batch.Terminal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.PolyHexPart043.0.PolyHex.Prescribed.Peaks.Retained.RouteMarks.Openings.Placed.end_band' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.PolyHexPart043.0.PolyHex.Prescribed.Peaks.Retained.RouteMarks.Openings.Placed.turn_terminals' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolyHex.Prescribed.Peaks.Retained.RouteMarks.Openings.Placed.terminal_pair' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolyHex.Prescribed.Peaks.Retained.RouteMarks.Openings.Placed.boundary_end' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolyHex.MirrorBand.Model.seam' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorBand.Model.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorBand.all_certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorBand.pair_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+PolyHexPart043.lean:1363:12: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+'PolyHex.MirrorBand.Model.middle_extreme' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorBand.Model.patch_rim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorBand.Model.edge_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorBand.Model.rim_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorBand.Model.middle_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorBand.Model.edge_private' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorBand.flat_in_segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorBand.flat_in_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.retain_along' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.P0.full_mesh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.P0.full_hull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.P0.full_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.P0.temp_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.P0.remainder_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.P0.filling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.P1.full_mesh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.P1.full_hull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.P1.full_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.P1.temp_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.P1.remainder_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.P1.filling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.T0.full_mesh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.T0.full_hull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.T0.full_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.T0.temp_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.T0.remainder_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.T0.filling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.T1.full_mesh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.T1.full_hull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.T1.full_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.T1.temp_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.T1.remainder_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.T1.filling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.surface' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.surface_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.links' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.Linked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.linkCons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.linkNil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.Linked.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+PolyHexPart043.lean:1729:62: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+PolyHexPart043.lean:1730:23: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+PolyHexPart043.lean:1738:62: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+PolyHexPart043.lean:1739:23: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+'PolyHex.Prescribed.Peaks.Retained.RouteMarks.Openings.stage_endpoints' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolyHex.Prescribed.Peaks.Retained.RouteMarks.Openings.stage_rings' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolyHex.Prescribed.Peaks.Retained.RouteMarks.Openings.turn_rings' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PolyHexPart043.lean:1822:25: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+PolyHexPart043.lean:1823:6: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+PolyHexPart043.lean:1828:10: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+PolyHexPart043.lean:1828:36: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+PolyHexPart043.lean:1834:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+PolyHexPart043.lean:1834:22: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+PolyHexPart043.lean:1844:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'PolyHex.Prescribed.Peaks.Retained.RouteMarks.Openings.Channels.count' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolyHex.Prescribed.Peaks.Retained.RouteMarks.Openings.Channels.bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolyHex.Prescribed.Peaks.Retained.RouteMarks.Openings.Placed.count' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolyHex.Prescribed.Peaks.Retained.RouteMarks.Openings.Channels.Link' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolyHex.Prescribed.Peaks.Retained.RouteMarks.Openings.Channels.link_symm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolyHex.Prescribed.Peaks.Retained.RouteMarks.Openings.Channels.same_parent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolyHex.Prescribed.Peaks.Retained.RouteMarks.Openings.Channels.link_step' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolyHex.Prescribed.Peaks.Retained.RouteMarks.Openings.Channels.step_link' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolyHex.Prescribed.Peaks.Retained.RouteMarks.Openings.Channels.walk_lift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolyHex.Prescribed.Peaks.Retained.RouteMarks.Openings.Channels.connected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolyHex.Prescribed.Peaks.Retained.RouteMarks.Openings.Channels.base_owner' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolyHex.Prescribed.Peaks.Retained.RouteMarks.Openings.Channels.leaves_connected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolyHex.Prescribed.Peaks.Retained.RouteMarks.Openings.Channels.path' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolyHex.Prescribed.Peaks.Retained.RouteMarks.Openings.Channels.visits' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolyHex.Prescribed.Peaks.Retained.RouteMarks.Openings.Channels.path_connected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolyHex.Prescribed.Peaks.Retained.RouteMarks.Openings.Channels.base_path' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolyHex.Prescribed.Peaks.Retained.RouteMarks.Openings.Channels.path_surjective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolyHex.Prescribed.Peaks.Retained.RouteMarks.Openings.Channels.two_bases' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolyHex.Prescribed.Peaks.Retained.RouteMarks.Openings.Channels.Region' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolyHex.Prescribed.Peaks.Retained.RouteMarks.Openings.Channels.region' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolyHex.Prescribed.Peaks.Retained.RouteMarks.Openings.Channels.regions_cover' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolyHex.Prescribed.Peaks.Retained.RouteMarks.Openings.Channels.region_private' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolyHex.Prescribed.Peaks.Retained.RouteMarks.Openings.Channels.region_count' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolyHex.Prescribed.Peaks.Retained.RouteMarks.Openings.Channels.region_compact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolyHex.Prescribed.Peaks.Retained.RouteMarks.Openings.Channels.region_regular' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolyHex.Prescribed.Peaks.Retained.RouteMarks.Openings.Batch.lateral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolyHex.Prescribed.Peaks.Retained.RouteMarks.Openings.Batch.sides' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolyHex.Prescribed.Peaks.Retained.RouteMarks.Openings.Batch.exterior' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolyHex.Prescribed.Peaks.Retained.RouteMarks.Openings.Placed.lateral_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolyHex.Prescribed.Peaks.Retained.RouteMarks.Openings.Placed.sides_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolyHex.Prescribed.Peaks.Retained.RouteMarks.Openings.Placed.rim' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolyHex.Prescribed.Peaks.Retained.RouteMarks.Openings.Placed.exterior_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolyHex.Prescribed.Peaks.Retained.RouteMarks.Openings.Placed.frontier_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolyHex.Prescribed.Peaks.Retained.RouteMarks.Openings.Placed.cap_pair' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolyHex.MirrorBand.Model.rim_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorBand.Model.base_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorBand.Model.strict_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorBand.Model.rim_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorBand.Model.rim_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorBand.pair_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorBand.pair_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorBand.pair_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+PolyHexPart043.lean:2412:41: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+'PolyHex.TileCert.traces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.mem_traces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.traces_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.union_traces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Peaks.Retained.RouteMarks.Openings.Placed.missing_window' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolyHex.Prescribed.Peaks.Retained.RouteMarks.Openings.Channels.rest_on_window' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolyHex.Prescribed.Peaks.Retained.RouteMarks.Openings.Channels.rest_trace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolyHex.Prescribed.Peaks.Retained.RouteMarks.Openings.Channels.rest_untouched' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolyHex.Prescribed.Peaks.Retained.RouteMarks.Openings.Batch.miss_window' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

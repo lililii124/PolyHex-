@@ -1,0 +1,9 @@
+{
+  "lean": "Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "binary_sha256": "ec7a472d1c12a09b0c0c718f7427c2be527b3f5f07810fdbe076c2507c7a91ea",
+  "mathlib_archive_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "mathlib_archive_sha256": "ec8a2f2298585a13cdc4d0423befb76e14a6114e8470a5506f72604cd6a563e0",
+  "lake_manifest_sha256": "6fcb8417bf0d6056cebf3c9f9bacd4569f21f3b9c571c60649150b9118b55147",
+  "checked_entries": 8627,
+  "scope": "Mathlib.lean, Mathlib/**/*.lean, lean-toolchain and lake-manifest.json in the source archive. No external object rebuild."
+}

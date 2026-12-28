@@ -79,3 +79,23 @@ def run414(argv, *, replay=False, **kwargs):
         return q.guarded_run(argv,name=label,light=not replay,cap=float(cap),strict=True,**kwargs)
     with turn(8192 if replay else 2400):
         return subprocess.run(argv,**kwargs)
+
+def run435(argv, *, label, cwd, env, full=False):
+    """Run a single 4.35 check or replay. Keep all diagnostics for verification."""
+    import subprocess
+    gate=os.environ.get('TOPP_MEMORY_GATE')
+    if gate:
+        spec=importlib.util.spec_from_file_location('shared_memory_gate',gate)
+        q=importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(q)
+        cap=float(os.environ.get('TOPP_REPLAY435_LIMIT','6.25') if full
+                  else os.environ.get('TOPP_MODULE_LIMIT','2.5'))
+        # Large Windows jobs reserve the full commit estimate. The queue's
+        # reduced-commit mode is limited to jobs capped at 2.5 GiB or less.
+        result=q.guarded_run(argv,name=os.environ.get('TOPP_JOB','geometry')+'-'+label,
+                             cap=cap,light=False,strict=cap<=2.5,guard_ram=5.25,guard_commit=5.25,
+                             cwd=cwd,env=env,capture_output=True)
+        result.stdout+=result.stderr
+        return result
+    with turn(9216 if full else 8192):
+        return subprocess.run(argv,cwd=cwd,env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)

@@ -1,0 +1,105 @@
+'PolyHex.LocalSplit.allocation22' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.LocalSplit.overlap22_fan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.LocalSplit.overlap22_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.LocalSplit.overlap22' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.LocalSplit.join22' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.LocalSplit.join22_facet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.LocalSplit.join22_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.LocalSplit.join22_skin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.LocalSplit.join22_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.LocalSplit.join22_numbered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileRule.Ready.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileRule.Ready.whole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileRule.Ready.vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileRule.Ready.common_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileRule.Ready.common_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileRule.third' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.P0.pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+PolyHexPart039.lean:764:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'PolyHex.Prescribed.Peaks.piece_private' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Peaks.PartsFilled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Peaks.PartsFilled.combined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Peaks.PartsFilled.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Peaks.PartsFilled.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Peaks.PartsFilled.renumber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Peaks.PartsFilled.geometric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Peaks.PartsFilled.complete_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Peaks.PartsFilled.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Peaks.adj_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Peaks.proper_contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Peaks.adj_of_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Peaks.neighbor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Peaks.neighbor_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Peaks.neighbor_apex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Peaks.by_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.noncollinear_facet' depends on axioms: [propext, Classical.choice, Quot.sound]
+PolyHexPart039.lean:1012:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'PolyHex.MirrorTet.source_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorTet.source_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorTet.source_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorTet.source_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorTet.source_indep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorTet.source_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorTet.unitWeights_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorTet.unitWeights_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorTet.unit_halves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorTet.sourceNet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorTet.sourceNet_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorTet.top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorTet.top_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorTet.top_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorTet.top_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorTet.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorTet.top_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TetCover.inside_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TetCover.strict_private' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TetCover.vertex_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TetCover.vertices_meet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TetCover.shared_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Peaks.piece_diag_owner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Peaks.piece_base_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Peaks.piece_base_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Peaks.interior_agreement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Peaks.anchor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Peaks.across_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Peaks.agreement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Peaks.dual_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Peaks.has_leftover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorTet.cuts_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorTet.cuts_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorTet.cuts_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorTet.cuts_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorTet.top_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorTet.top_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorTet.standardPanels' depends on axioms: [propext, Classical.choice, Quot.sound]
+PolyHexPart039.lean:1408:2: warning: Unused tactic linter: `all_goals rfl` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+PolyHexPart039.lean:1408:12: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+'PolyHex.LocalSplit.PairRat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.LocalSplit.PieceRat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.LocalSplit.chart_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.LocalSplit.singletons_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.LocalSplit.PieceRat.chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.LocalSplit.PieceRat.ratios' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.LocalSplit.target_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.LocalSplit.target_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.LocalSplit.compatibility' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.LocalSplit.face_weights_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.LocalSplit.all_prescribed' depends on axioms: [propext, Classical.choice, Quot.sound]

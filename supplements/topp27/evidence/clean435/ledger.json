@@ -1,0 +1,1255 @@
+{
+  "PolyHexPrelude001": {
+    "record": {
+      "source": "51d9b373cf8ab8a1951e2bea7167ee419ea2117046ea2df292a23b4db2bccca8",
+      "imports": {}
+    },
+    "object": "ab7d8016dc294ec5bd40d8a49271bea36d324b0de04dcefc012b98be9332f5ca",
+    "log": "1f686025a3909de19eade851d955b1b73dc7b02d6117b4ad2e6e6ee6bbcdd649",
+    "parts": {
+      "PolyHexPrelude001.olean": "ab7d8016dc294ec5bd40d8a49271bea36d324b0de04dcefc012b98be9332f5ca",
+      "PolyHexPrelude001.olean.server": "9a6dd8e4187d4bd2077cc56c43d2aaf59c0492e4f5dbdf09310b1f3b952f6cf6",
+      "PolyHexPrelude001.olean.private": "e85a7566f001f2b4e90ef100078bc7a85a128b28d49ecf02e44b11a74e76ccc2",
+      "PolyHexPrelude001.ir.sig": "408f2033b51042f5db0f535144b96a5a446f48ed9fe11c623d0b3fabc3183971",
+      "PolyHexPrelude001.ir": "4c78bc86860cd9be8468b1860bda524bf9efe231097910a54792e00a75e095e7"
+    }
+  },
+  "PolyHexPrelude002": {
+    "record": {
+      "source": "be4afcdcafffcbe7275631121639be0a807df197b55ee1de9a3af5768a51354f",
+      "imports": {}
+    },
+    "object": "1e0e77ffb9d96f019dcb26f0d4a40596862f79fa66f5dc766371b5bd1bf8ef5c",
+    "log": "bfcaf90bdef47857fd2cd53ab8a1a2a2ab6d84a03e9058ef6af9da616ce075c8",
+    "parts": {
+      "PolyHexPrelude002.olean": "1e0e77ffb9d96f019dcb26f0d4a40596862f79fa66f5dc766371b5bd1bf8ef5c",
+      "PolyHexPrelude002.olean.server": "3fc90155b6666bc0494e89d6e4f2a1beded7f9fdced46471e45ad3c4280ece47",
+      "PolyHexPrelude002.olean.private": "eb4ddf8c29c731ba77bcbb2addf9dc022d113f549cd7ecda27f0638f7a69b452",
+      "PolyHexPrelude002.ir.sig": "b2c4897636c82d240b11543a450bef552a4b23b65bcd28b97f5322ca25cacbd6",
+      "PolyHexPrelude002.ir": "eaac1cba7d0db3df400f5e6e61d95a8128d505d77ec2ca1f78f57ac013b48f0d"
+    }
+  },
+  "PolyHexPrelude003": {
+    "record": {
+      "source": "8bb46c488177e1951029d3bb78e5ebbc70e3c3ab2fa7c817720098bd29d8eba6",
+      "imports": {
+        "PolyHexPrelude001": "ab7d8016dc294ec5bd40d8a49271bea36d324b0de04dcefc012b98be9332f5ca"
+      }
+    },
+    "object": "a9dcc9c8eb3ffe78c430b752a5aa2d02ca2d6d0257cf0dbd36fbee61a49fe91e",
+    "log": "e38dc9670cbc3a1a6edc01db2d177fee8e3eb9d1ad8a6ffb22a6401933f042c3",
+    "parts": {
+      "PolyHexPrelude003.olean": "a9dcc9c8eb3ffe78c430b752a5aa2d02ca2d6d0257cf0dbd36fbee61a49fe91e",
+      "PolyHexPrelude003.olean.server": "21a6959ab8633ba2a0b98b708c4d105e3cdc8b17d418fdda5fd8264b0cb63387",
+      "PolyHexPrelude003.olean.private": "7c74b1bc92e4181345748b0a44a25d443ad4f6f772558db8447584c81b9d16f3",
+      "PolyHexPrelude003.ir.sig": "0eabac4961a740bd5f1c6448053dcc6e0b5b520f451f2ce99b92d3bb438c6f79",
+      "PolyHexPrelude003.ir": "9712afd0739a1f8be35bf5189bc18cbec26cb9d5427f38f05c764920ac41e61d"
+    }
+  },
+  "PolyHexPrelude004": {
+    "record": {
+      "source": "33b6457aab6e297d7720f8234683f2d895e797c9b587707319fd407a340de8ec",
+      "imports": {
+        "PolyHexPrelude001": "ab7d8016dc294ec5bd40d8a49271bea36d324b0de04dcefc012b98be9332f5ca",
+        "PolyHexPrelude002": "1e0e77ffb9d96f019dcb26f0d4a40596862f79fa66f5dc766371b5bd1bf8ef5c",
+        "PolyHexPrelude003": "a9dcc9c8eb3ffe78c430b752a5aa2d02ca2d6d0257cf0dbd36fbee61a49fe91e"
+      }
+    },
+    "object": "94341b81567b484cb7fb6042bf2ad85241c0d3d80b88ba04c8edf1bb6c436cd7",
+    "log": "621854db0f678e5c359415e4f8df94cfe0ed49f3fafede21b4065646dbd42b57",
+    "parts": {
+      "PolyHexPrelude004.olean": "94341b81567b484cb7fb6042bf2ad85241c0d3d80b88ba04c8edf1bb6c436cd7",
+      "PolyHexPrelude004.olean.server": "20e69987f7beda4370193e7663bd33640fc83edf68d38a325518adf5d60c18a0",
+      "PolyHexPrelude004.olean.private": "2643a3320f83ecbba943605fcd53881df2c7dae04b8af89beecd76a43d73c722",
+      "PolyHexPrelude004.ir.sig": "ee0948c3cf145c89fbc50a8640f82687884d0f45d9dbc85de39294e4af46ac32",
+      "PolyHexPrelude004.ir": "7333731ecb37ab2ba62ae213c4267ad393ed9f0f4fc53eabc5451c5e2f4d2f73"
+    }
+  },
+  "PolyHexPrelude005": {
+    "record": {
+      "source": "8f63c01f272f8a97d30c415b5c1434d3b9b3c565abf36bdd8e62184c8f2deda0",
+      "imports": {
+        "PolyHexPrelude004": "94341b81567b484cb7fb6042bf2ad85241c0d3d80b88ba04c8edf1bb6c436cd7",
+        "PolyHexPrelude003": "a9dcc9c8eb3ffe78c430b752a5aa2d02ca2d6d0257cf0dbd36fbee61a49fe91e"
+      }
+    },
+    "object": "e613245e4c8398203d2e07ead4876301957014c9c3df407a7ff6bdd28f3b1de6",
+    "log": "a46a20047270c13e183bcc5e0967fcd66b7ee9073aaf230c7721ad0dd8dabbfb",
+    "parts": {
+      "PolyHexPrelude005.olean": "e613245e4c8398203d2e07ead4876301957014c9c3df407a7ff6bdd28f3b1de6",
+      "PolyHexPrelude005.olean.server": "bc024d8efdc74942c472f24b51d89014dedcc2220fca6438b482f86c3046dec9",
+      "PolyHexPrelude005.olean.private": "3480449145f7f63fec15f45980745c9a8f0bda0e858d2730a590c1bb430ecfae",
+      "PolyHexPrelude005.ir.sig": "22d5a4f4694387059eb1e6e53316fbbf0a18410f96e0a4110e9e2bfea0ea6aab",
+      "PolyHexPrelude005.ir": "6a83eb3c12ca984beff251311a3855cfc945fa6814287504ce3517ab96b10029"
+    }
+  },
+  "PolyHexPart001": {
+    "record": {
+      "source": "c8e0b6d7c1d9cf8bb9911459cbfdfa8c5edaea22078aa2347e92a51e7db458f4",
+      "imports": {
+        "PolyHexPrelude001": "ab7d8016dc294ec5bd40d8a49271bea36d324b0de04dcefc012b98be9332f5ca",
+        "PolyHexPrelude003": "a9dcc9c8eb3ffe78c430b752a5aa2d02ca2d6d0257cf0dbd36fbee61a49fe91e",
+        "PolyHexPrelude004": "94341b81567b484cb7fb6042bf2ad85241c0d3d80b88ba04c8edf1bb6c436cd7"
+      }
+    },
+    "object": "339565cee18c7e6043e55737688c358f68d4fd7b29229a3e755b5c0ad3fa3f00",
+    "log": "db8534e899c90063b1e3b4676052209af40b4573292b63bcdb9504febb2b40f6",
+    "parts": {
+      "PolyHexPart001.olean": "339565cee18c7e6043e55737688c358f68d4fd7b29229a3e755b5c0ad3fa3f00",
+      "PolyHexPart001.olean.server": "8c5924595b8ee616d4dab4cb3a52eb43df202df9b3343e8a50f62fee75c29fff",
+      "PolyHexPart001.olean.private": "9ff38a21bcfc2e6ca5ebe6d68f6c690a2da9dafa3a4fd4cdf18632e3e57d9e2d",
+      "PolyHexPart001.ir.sig": "fb1dae8db2772ac2c54bc92430bf45d2d26e416afec9c9816ab79a06bd481823",
+      "PolyHexPart001.ir": "f53e5ad97986f2d311ddf18653b8206c2a66744640c03f0c33c2e142e4f3fae5"
+    }
+  },
+  "PolyHexPart002": {
+    "record": {
+      "source": "314d23df274fdbe5432895fbe6d617779fbf7314b6f61dcbc5c5b5efe82b5872",
+      "imports": {
+        "PolyHexPart001": "339565cee18c7e6043e55737688c358f68d4fd7b29229a3e755b5c0ad3fa3f00",
+        "PolyHexPrelude004": "94341b81567b484cb7fb6042bf2ad85241c0d3d80b88ba04c8edf1bb6c436cd7",
+        "PolyHexPrelude003": "a9dcc9c8eb3ffe78c430b752a5aa2d02ca2d6d0257cf0dbd36fbee61a49fe91e",
+        "PolyHexPrelude005": "e613245e4c8398203d2e07ead4876301957014c9c3df407a7ff6bdd28f3b1de6",
+        "PolyHexPrelude001": "ab7d8016dc294ec5bd40d8a49271bea36d324b0de04dcefc012b98be9332f5ca"
+      }
+    },
+    "object": "ecd2dd2c626b022468a6b768de2947f964873f0b5488f0a0da904e3d573ceb99",
+    "log": "a888148d365830a384bcfdacc11af70c4fb7c6b1f151f212642387a2165499e3",
+    "parts": {
+      "PolyHexPart002.olean": "ecd2dd2c626b022468a6b768de2947f964873f0b5488f0a0da904e3d573ceb99",
+      "PolyHexPart002.olean.server": "9e237ea8eed9d7a64efb6e580e5c525930091a9459569d29474828be83f93330",
+      "PolyHexPart002.olean.private": "bc22228bb304350968f410f84ba95b2f8505841a850ab7525c56ae41e23bf254",
+      "PolyHexPart002.ir.sig": "54216aeb8cc2d5e5cee727be4597098c2ef41ccf786a67ff1158163228ef58c2",
+      "PolyHexPart002.ir": "4977e4d56cef18097a749a0e821c85e8651d919db695be0e90d5a1cbcefaa9fb"
+    }
+  },
+  "PolyHexPart003": {
+    "record": {
+      "source": "6b186d9eae786659c853aecce748f93fc046b982d36b8e6ee6efee51180ef295",
+      "imports": {
+        "PolyHexPart002": "ecd2dd2c626b022468a6b768de2947f964873f0b5488f0a0da904e3d573ceb99",
+        "PolyHexPart001": "339565cee18c7e6043e55737688c358f68d4fd7b29229a3e755b5c0ad3fa3f00",
+        "PolyHexPrelude002": "1e0e77ffb9d96f019dcb26f0d4a40596862f79fa66f5dc766371b5bd1bf8ef5c",
+        "PolyHexPrelude005": "e613245e4c8398203d2e07ead4876301957014c9c3df407a7ff6bdd28f3b1de6",
+        "PolyHexPrelude001": "ab7d8016dc294ec5bd40d8a49271bea36d324b0de04dcefc012b98be9332f5ca",
+        "PolyHexPrelude004": "94341b81567b484cb7fb6042bf2ad85241c0d3d80b88ba04c8edf1bb6c436cd7",
+        "PolyHexPrelude003": "a9dcc9c8eb3ffe78c430b752a5aa2d02ca2d6d0257cf0dbd36fbee61a49fe91e"
+      }
+    },
+    "object": "b117403876976b23d5ac5b23eba29441aa762720f0c02b294ae58859a6f1a981",
+    "log": "db912033f7f0f08b41d70cbd528b46503ff2ee0035b8b5afc4a905fda52bc003",
+    "parts": {
+      "PolyHexPart003.olean": "b117403876976b23d5ac5b23eba29441aa762720f0c02b294ae58859a6f1a981",
+      "PolyHexPart003.olean.server": "2051276c8264fb97613aa0151675b7cd51293b15adc5400bf2eb443f9136eec8",
+      "PolyHexPart003.olean.private": "aa69a1e818f7339c829ddc7799d715fc177a8d9298e278274bf7f01a93d8fd1e",
+      "PolyHexPart003.ir.sig": "4a84e2c75d5b37354c1a0c9c85cda9991923a315d7e0efff7315b886cef18caf",
+      "PolyHexPart003.ir": "9e1a8ecf7363fd65a8e94bf61b0ef06913a9db83e831ba780a11c1cdf2a51911"
+    }
+  },
+  "PolyHexPart004": {
+    "record": {
+      "source": "6a6e4bfad283ae28b312c18dfe5d79cfc6411bf32d32163afa297bfb72edad31",
+      "imports": {
+        "PolyHexPart003": "b117403876976b23d5ac5b23eba29441aa762720f0c02b294ae58859a6f1a981",
+        "PolyHexPart002": "ecd2dd2c626b022468a6b768de2947f964873f0b5488f0a0da904e3d573ceb99",
+        "PolyHexPrelude003": "a9dcc9c8eb3ffe78c430b752a5aa2d02ca2d6d0257cf0dbd36fbee61a49fe91e",
+        "PolyHexPart001": "339565cee18c7e6043e55737688c358f68d4fd7b29229a3e755b5c0ad3fa3f00",
+        "PolyHexPrelude002": "1e0e77ffb9d96f019dcb26f0d4a40596862f79fa66f5dc766371b5bd1bf8ef5c"
+      }
+    },
+    "object": "2f52012bd0ca269f0f572d48c952faad6a558ba8cd073197595cf184ff0fec16",
+    "log": "2107270f26e781bedb64eb85425aedaaaf816485c87ce1d107062921c6e0ddfc",
+    "parts": {
+      "PolyHexPart004.olean": "2f52012bd0ca269f0f572d48c952faad6a558ba8cd073197595cf184ff0fec16",
+      "PolyHexPart004.olean.server": "531183131b1bc9770067ef7a3a83d44364e65da3b18e3fa154567077429d1a9d",
+      "PolyHexPart004.olean.private": "7a14daed976c26dd9c06523dbbff33341f18b99ef159fb2a3725614618e385fd",
+      "PolyHexPart004.ir.sig": "d1fb35ea90e1bd0738c2473a55e1607542b96fd59bdff9e35ba7e5ba26abc975",
+      "PolyHexPart004.ir": "795b706798745dbd3fb2ed79f835f12bdb6afa046b5c9d3d307ef8e12f4fcaa4"
+    }
+  },
+  "PolyHexPart005": {
+    "record": {
+      "source": "4be3abecbc26b0fdf102e86fa40cd77481a016984e8aaabd1584712d1749b81d",
+      "imports": {
+        "PolyHexPart003": "b117403876976b23d5ac5b23eba29441aa762720f0c02b294ae58859a6f1a981",
+        "PolyHexPart004": "2f52012bd0ca269f0f572d48c952faad6a558ba8cd073197595cf184ff0fec16",
+        "PolyHexPrelude002": "1e0e77ffb9d96f019dcb26f0d4a40596862f79fa66f5dc766371b5bd1bf8ef5c",
+        "PolyHexPrelude004": "94341b81567b484cb7fb6042bf2ad85241c0d3d80b88ba04c8edf1bb6c436cd7",
+        "PolyHexPrelude003": "a9dcc9c8eb3ffe78c430b752a5aa2d02ca2d6d0257cf0dbd36fbee61a49fe91e",
+        "PolyHexPart002": "ecd2dd2c626b022468a6b768de2947f964873f0b5488f0a0da904e3d573ceb99"
+      }
+    },
+    "object": "fe2597be60dc9f3a70da8f58ed0a723dd502091ee826ec98e1a57022192f6d20",
+    "log": "36c1f8a585b043772ec23be3d67a13b80c71e8aba3c6c940053c7b270141560f",
+    "parts": {
+      "PolyHexPart005.olean": "fe2597be60dc9f3a70da8f58ed0a723dd502091ee826ec98e1a57022192f6d20",
+      "PolyHexPart005.olean.server": "a2d95f30c29121c1b1b54fca2ef093ad8131cfa44829f94de30ccd2880f27951",
+      "PolyHexPart005.olean.private": "3c04cd4a37ac817b46f03671f5feed65e1e13c2b91d319788dd87c8e456c65c4",
+      "PolyHexPart005.ir.sig": "e7d111727a3a13387199f099c13f72bdd3c466090ffeb61c8790193eb7716910",
+      "PolyHexPart005.ir": "bb64f1a5ae52c8a4257ee3f5ee665202cad37cf0f040a800d8510a75809091f0"
+    }
+  },
+  "PolyHexPart006": {
+    "record": {
+      "source": "4fe2902846e1b54f3cf17f5dfeb8a920357fd722a9e337ab7456541346d4337a",
+      "imports": {
+        "PolyHexPart005": "fe2597be60dc9f3a70da8f58ed0a723dd502091ee826ec98e1a57022192f6d20",
+        "PolyHexPrelude002": "1e0e77ffb9d96f019dcb26f0d4a40596862f79fa66f5dc766371b5bd1bf8ef5c",
+        "PolyHexPart003": "b117403876976b23d5ac5b23eba29441aa762720f0c02b294ae58859a6f1a981",
+        "PolyHexPart004": "2f52012bd0ca269f0f572d48c952faad6a558ba8cd073197595cf184ff0fec16",
+        "PolyHexPrelude003": "a9dcc9c8eb3ffe78c430b752a5aa2d02ca2d6d0257cf0dbd36fbee61a49fe91e",
+        "PolyHexPrelude004": "94341b81567b484cb7fb6042bf2ad85241c0d3d80b88ba04c8edf1bb6c436cd7"
+      }
+    },
+    "object": "b0c694d8e215ee6319f4bae5892e1db52bdee2674c258dce617193671be0b574",
+    "log": "959fb0ce432d1b00fddb4be222c44cbaf159b2867a79c08a3e022285465d0e6a",
+    "parts": {
+      "PolyHexPart006.olean": "b0c694d8e215ee6319f4bae5892e1db52bdee2674c258dce617193671be0b574",
+      "PolyHexPart006.olean.server": "ce737f1d3ad01ec73fc1471ee16cc87e661d26a091628585ed5d0f4a8a40fe6b",
+      "PolyHexPart006.olean.private": "cf6369de8407e9601a400dc12867e340278d3d7b73191f3103881dd30d22f61f",
+      "PolyHexPart006.ir.sig": "32e51975c85f5e7812b47aea7e82a738fbe988174fe419dc6b0abacfc3da334b",
+      "PolyHexPart006.ir": "5354132e2ba97f232b9e739d10baebbeca485d88c0e79e45915534230db5954f"
+    }
+  },
+  "PolyHexPart007": {
+    "record": {
+      "source": "e6270fdeeeb1e667d6a2acd7130eba014ad15838b6181d277c7de5ff5a78e1a8",
+      "imports": {
+        "PolyHexPart005": "fe2597be60dc9f3a70da8f58ed0a723dd502091ee826ec98e1a57022192f6d20",
+        "PolyHexPart001": "339565cee18c7e6043e55737688c358f68d4fd7b29229a3e755b5c0ad3fa3f00",
+        "PolyHexPart006": "b0c694d8e215ee6319f4bae5892e1db52bdee2674c258dce617193671be0b574",
+        "PolyHexPart004": "2f52012bd0ca269f0f572d48c952faad6a558ba8cd073197595cf184ff0fec16",
+        "PolyHexPart002": "ecd2dd2c626b022468a6b768de2947f964873f0b5488f0a0da904e3d573ceb99"
+      }
+    },
+    "object": "9f31abbcf9bede0c81e202d5fdc6aeb2dd813380fa49467994d3adfd9c1cabae",
+    "log": "1cfcb1f7ea54169c85b411c11b4abfd7fac84dba76d447705f66b371098fca36",
+    "parts": {
+      "PolyHexPart007.olean": "9f31abbcf9bede0c81e202d5fdc6aeb2dd813380fa49467994d3adfd9c1cabae",
+      "PolyHexPart007.olean.server": "4f4a01ba90daeb3174bd19e4f73c8381451d6b75c38d35d15c8a2f8f3a5e0a27",
+      "PolyHexPart007.olean.private": "7245b28f1dd26e4ae1553c837f665256b41577e209709e49c5fd19caa1086be7",
+      "PolyHexPart007.ir.sig": "c92cdba76abb449a9125744aaec0dcfb3fe446aef1282657eef4cb78ee860319",
+      "PolyHexPart007.ir": "3151ce74bd47501698be0970e65769be10a621e0cfdf4a82a2f1779bc8c7b409"
+    }
+  },
+  "PolyHexPart008": {
+    "record": {
+      "source": "363fc353257b4fb71f53615e2c18b68a3672373562b17636d6f199dc88dd92af",
+      "imports": {
+        "PolyHexPart007": "9f31abbcf9bede0c81e202d5fdc6aeb2dd813380fa49467994d3adfd9c1cabae",
+        "PolyHexPart006": "b0c694d8e215ee6319f4bae5892e1db52bdee2674c258dce617193671be0b574",
+        "PolyHexPart004": "2f52012bd0ca269f0f572d48c952faad6a558ba8cd073197595cf184ff0fec16",
+        "PolyHexPart002": "ecd2dd2c626b022468a6b768de2947f964873f0b5488f0a0da904e3d573ceb99",
+        "PolyHexPart005": "fe2597be60dc9f3a70da8f58ed0a723dd502091ee826ec98e1a57022192f6d20",
+        "PolyHexPrelude001": "ab7d8016dc294ec5bd40d8a49271bea36d324b0de04dcefc012b98be9332f5ca"
+      }
+    },
+    "object": "9e13e1f4edcd7766c08bc42493773957e8ecbb211430f906db31eba35c454807",
+    "log": "5f34e29b33d520e9bfa4ed3cc9cce4a47ef3bfe09eab5e292bf929ada1ea7933",
+    "parts": {
+      "PolyHexPart008.olean": "9e13e1f4edcd7766c08bc42493773957e8ecbb211430f906db31eba35c454807",
+      "PolyHexPart008.olean.server": "bd8dd9de014974ea9b0b5f10b6b658f1cb66b833cba2b4b45c6cfdb1bc31e17f",
+      "PolyHexPart008.olean.private": "50e01227eaeac200319ee46da9235a777dbbb013c0d5341732925e8cc596b6fb",
+      "PolyHexPart008.ir.sig": "db6e626b0bf4652f350a04cd3e89be366de4a92743744353e4c7032c42ce41a8",
+      "PolyHexPart008.ir": "fa17a916e903fabc9350c545b41fd46233f4a2a7a6359305535174bcb80e0e27"
+    }
+  },
+  "PolyHexPart009": {
+    "record": {
+      "source": "a70071d63004f59c2b9fa93028616ae712348c65abbf30bdcec0445c1227be59",
+      "imports": {
+        "PolyHexPart008": "9e13e1f4edcd7766c08bc42493773957e8ecbb211430f906db31eba35c454807",
+        "PolyHexPart004": "2f52012bd0ca269f0f572d48c952faad6a558ba8cd073197595cf184ff0fec16",
+        "PolyHexPart005": "fe2597be60dc9f3a70da8f58ed0a723dd502091ee826ec98e1a57022192f6d20",
+        "PolyHexPart006": "b0c694d8e215ee6319f4bae5892e1db52bdee2674c258dce617193671be0b574",
+        "PolyHexPart007": "9f31abbcf9bede0c81e202d5fdc6aeb2dd813380fa49467994d3adfd9c1cabae",
+        "PolyHexPrelude002": "1e0e77ffb9d96f019dcb26f0d4a40596862f79fa66f5dc766371b5bd1bf8ef5c",
+        "PolyHexPart003": "b117403876976b23d5ac5b23eba29441aa762720f0c02b294ae58859a6f1a981"
+      }
+    },
+    "object": "d302721d49ce6766f0cf51684d7cab641ec84ea4e4e5942183c6ab3ed403ce25",
+    "log": "7a16ebc5a6af2ca402036405a3b81defa047b7b3e6a4441d8939e3cffa660c55",
+    "parts": {
+      "PolyHexPart009.olean": "d302721d49ce6766f0cf51684d7cab641ec84ea4e4e5942183c6ab3ed403ce25",
+      "PolyHexPart009.olean.server": "0fe36c8368096a6586fa1020229a5c7b9dd2490384e99216181edc918831a26b",
+      "PolyHexPart009.olean.private": "f443d71f5daa8dd01400dc1c59b15b291cecdad0fb4c12c7b9588092d41df41a",
+      "PolyHexPart009.ir.sig": "a4e84b63eedd61c03650276637d5a49ec7ec249aecec630dc5c124877450b3cb",
+      "PolyHexPart009.ir": "53374846bf382541da97701f6e0e4ffa88f53a9363d77529a9e49d2bc1494acc"
+    }
+  },
+  "PolyHexPart010": {
+    "record": {
+      "source": "77ff69f6143e7e056b08bdf228dbf261b9c78fec45367af34a98c3a6f6e44fa1",
+      "imports": {
+        "PolyHexPart009": "d302721d49ce6766f0cf51684d7cab641ec84ea4e4e5942183c6ab3ed403ce25",
+        "PolyHexPart006": "b0c694d8e215ee6319f4bae5892e1db52bdee2674c258dce617193671be0b574",
+        "PolyHexPart008": "9e13e1f4edcd7766c08bc42493773957e8ecbb211430f906db31eba35c454807",
+        "PolyHexPart007": "9f31abbcf9bede0c81e202d5fdc6aeb2dd813380fa49467994d3adfd9c1cabae",
+        "PolyHexPart005": "fe2597be60dc9f3a70da8f58ed0a723dd502091ee826ec98e1a57022192f6d20",
+        "PolyHexPart003": "b117403876976b23d5ac5b23eba29441aa762720f0c02b294ae58859a6f1a981"
+      }
+    },
+    "object": "f2f2a2df45029801af7b80b009874853c30ffe9123f0f95e92422e55ec5bdac6",
+    "log": "e0e8a4b77df50f8d984f2ae77d6d7c16e2e863f9e1c9a5f1e6c39bc11edbffc6",
+    "parts": {
+      "PolyHexPart010.olean": "f2f2a2df45029801af7b80b009874853c30ffe9123f0f95e92422e55ec5bdac6",
+      "PolyHexPart010.olean.server": "6487210677c42d0a68f2f555c3d00efff4a1494dcc452634f30d0370dc621ad6",
+      "PolyHexPart010.olean.private": "74f563f6b3ecc60f22dc82c13121ee84007894c93da4fdc878346351c6e80e37",
+      "PolyHexPart010.ir.sig": "a8995961063dd17ff2cca91a002e875ed77ad881ff57a5c849cb8b90afbe25a2",
+      "PolyHexPart010.ir": "0bc1d32f8387e11c96c37343e9d2eb41f3202dee02c62959dafac645002b5e18"
+    }
+  },
+  "PolyHexPart012": {
+    "record": {
+      "source": "f3ada33a4a7c66ecef64c16bcf92f2edd3bf0ab4609b2be083ddf229c861c002",
+      "imports": {
+        "PolyHexPart010": "f2f2a2df45029801af7b80b009874853c30ffe9123f0f95e92422e55ec5bdac6"
+      }
+    },
+    "object": "d876e3471784777d19a27da79f630627d11ef5ffb93a3b1e8c655015b6d46ed2",
+    "log": "70f9a23abaac03946c1b0569a9ab13fd17c4d2aaab4c9ec1bc47bb0de4220f87",
+    "parts": {
+      "PolyHexPart012.olean": "d876e3471784777d19a27da79f630627d11ef5ffb93a3b1e8c655015b6d46ed2",
+      "PolyHexPart012.olean.server": "117489da3e2d6090f22de6cf27065be9aa22a9645e927d72c32cb18a5f9215f3",
+      "PolyHexPart012.olean.private": "744b4f9e192f36b498cb9b6abfda7549d29b7ac14fb96763a87d0a5abad2c876",
+      "PolyHexPart012.ir.sig": "02d4716d09ab423fcef2ac45983c2136fc3eb1eefa99a89077ebef366180b6b0",
+      "PolyHexPart012.ir": "39c2c1ad4a94f594dc0d013c64bcdc8288af2bef21273c794b2814f2c2212c58"
+    }
+  },
+  "PolyHexPart013": {
+    "record": {
+      "source": "279752bb318f892eb3f0142df277ef693450e44f50acc9db8cdb7dd727f6a70b",
+      "imports": {
+        "PolyHexPart010": "f2f2a2df45029801af7b80b009874853c30ffe9123f0f95e92422e55ec5bdac6",
+        "PolyHexPart008": "9e13e1f4edcd7766c08bc42493773957e8ecbb211430f906db31eba35c454807",
+        "PolyHexPart005": "fe2597be60dc9f3a70da8f58ed0a723dd502091ee826ec98e1a57022192f6d20"
+      }
+    },
+    "object": "dbfe98d683dbb3f3a525ab2529a630402844d073b72f95634ebfa55f7f9944f7",
+    "log": "9ba23a52d9dbe7d286653127f264a62c10e033eebf2ba36443a2d714c29f2fab",
+    "parts": {
+      "PolyHexPart013.olean": "dbfe98d683dbb3f3a525ab2529a630402844d073b72f95634ebfa55f7f9944f7",
+      "PolyHexPart013.olean.server": "5e28c3a59a79455900b9c59e00b0bf080aceba1edffc9e2641b3d99d69c2fe3c",
+      "PolyHexPart013.olean.private": "8b7e847a09b2e7c352cd2db57d921b7d49c57f63f309b1378f69de52082b11df",
+      "PolyHexPart013.ir.sig": "73408fff808183b7d07732bb3ac6cd83f738091fa5c30d63edac744cad5da12d",
+      "PolyHexPart013.ir": "8060465da75ebb826b65ac19042fa177f3e439bbcad984a63e9c909b1e33a9ec"
+    }
+  },
+  "PolyHexPart011": {
+    "record": {
+      "source": "f608fa3e8922b9a3e91ceed7f77fbaadee1618621fb6efe508223abc4a82d28c",
+      "imports": {
+        "PolyHexPart009": "d302721d49ce6766f0cf51684d7cab641ec84ea4e4e5942183c6ab3ed403ce25",
+        "PolyHexPart008": "9e13e1f4edcd7766c08bc42493773957e8ecbb211430f906db31eba35c454807",
+        "PolyHexPart010": "f2f2a2df45029801af7b80b009874853c30ffe9123f0f95e92422e55ec5bdac6",
+        "PolyHexPart007": "9f31abbcf9bede0c81e202d5fdc6aeb2dd813380fa49467994d3adfd9c1cabae",
+        "PolyHexPart003": "b117403876976b23d5ac5b23eba29441aa762720f0c02b294ae58859a6f1a981",
+        "PolyHexPrelude004": "94341b81567b484cb7fb6042bf2ad85241c0d3d80b88ba04c8edf1bb6c436cd7",
+        "PolyHexPart006": "b0c694d8e215ee6319f4bae5892e1db52bdee2674c258dce617193671be0b574"
+      }
+    },
+    "object": "ed9248ca989cdfc6d91c01cbb5b73689e7d2066795c21ac7bf7bd3f39609ef93",
+    "log": "5016aaab1711e8956569c7a146fad6ce03b162e49406894ad11d82dabf4476dc",
+    "parts": {
+      "PolyHexPart011.olean": "ed9248ca989cdfc6d91c01cbb5b73689e7d2066795c21ac7bf7bd3f39609ef93",
+      "PolyHexPart011.olean.server": "5982be8e25ee86671735cd57337846df6a7a6b424c5e61a748472b0ad64e47c6",
+      "PolyHexPart011.olean.private": "59757ed24eaa6517a8be918d9d353c7d5b7b32a2f97b046a476de2d957260d5d",
+      "PolyHexPart011.ir.sig": "8f7dd95eaff2fec8019f72ff116bec805a70e5ce7f9dda528029d8e0b56e7b3f",
+      "PolyHexPart011.ir": "6888f66218e88123fc5b60b2d1bce5854d7547896b763d5e1f495d2722689812"
+    }
+  },
+  "PolyHexPart015": {
+    "record": {
+      "source": "ecea49b09b363d89cd584ac59e583549a29b977978f8c43d41117d5eb1f3b7f4",
+      "imports": {
+        "PolyHexPart011": "ed9248ca989cdfc6d91c01cbb5b73689e7d2066795c21ac7bf7bd3f39609ef93",
+        "PolyHexPart007": "9f31abbcf9bede0c81e202d5fdc6aeb2dd813380fa49467994d3adfd9c1cabae",
+        "PolyHexPart012": "d876e3471784777d19a27da79f630627d11ef5ffb93a3b1e8c655015b6d46ed2",
+        "PolyHexPart010": "f2f2a2df45029801af7b80b009874853c30ffe9123f0f95e92422e55ec5bdac6"
+      }
+    },
+    "object": "e3b0471de677c4b4a3a9b9b49d8a23b0cd282e4433de56791a29f1497bfbe46a",
+    "log": "98ea63e0bb89216a622dcb6639dfa3a4a71abbfd0c8a1fd5cf70c2ff901b7b7d",
+    "parts": {
+      "PolyHexPart015.olean": "e3b0471de677c4b4a3a9b9b49d8a23b0cd282e4433de56791a29f1497bfbe46a",
+      "PolyHexPart015.olean.server": "742e46941fd66e38ca82da24460d9286e1d115843e257fa9285fa0685c72ad1f",
+      "PolyHexPart015.olean.private": "a67894d6f0c5c047799f0b6e359fb3c526cf52f7a458946d12107568b0c5aeb3",
+      "PolyHexPart015.ir.sig": "5e13f8045ff977f2fa5ceda9cd8a0a67fa7976102814715cfb4732aec38949e4",
+      "PolyHexPart015.ir": "d4b9943c16ca9a62dd5e1821ef555f84f302d59547f771bb0f65e023f90397c0"
+    }
+  },
+  "PolyHexPart014": {
+    "record": {
+      "source": "3cb1ed471757a553064d576f26ea04600587e1921058deabfd7d537c46a0aa2f",
+      "imports": {
+        "PolyHexPart010": "f2f2a2df45029801af7b80b009874853c30ffe9123f0f95e92422e55ec5bdac6",
+        "PolyHexPart009": "d302721d49ce6766f0cf51684d7cab641ec84ea4e4e5942183c6ab3ed403ce25",
+        "PolyHexPart005": "fe2597be60dc9f3a70da8f58ed0a723dd502091ee826ec98e1a57022192f6d20",
+        "PolyHexPart007": "9f31abbcf9bede0c81e202d5fdc6aeb2dd813380fa49467994d3adfd9c1cabae",
+        "PolyHexPart011": "ed9248ca989cdfc6d91c01cbb5b73689e7d2066795c21ac7bf7bd3f39609ef93",
+        "PolyHexPart004": "2f52012bd0ca269f0f572d48c952faad6a558ba8cd073197595cf184ff0fec16",
+        "PolyHexPart006": "b0c694d8e215ee6319f4bae5892e1db52bdee2674c258dce617193671be0b574",
+        "PolyHexPart002": "ecd2dd2c626b022468a6b768de2947f964873f0b5488f0a0da904e3d573ceb99",
+        "PolyHexPart003": "b117403876976b23d5ac5b23eba29441aa762720f0c02b294ae58859a6f1a981"
+      }
+    },
+    "object": "7afd02e8d7d5d294b6b775724c1766cdf15143e7070a8c52f56cfe065e4ad117",
+    "log": "84429394e5057b20944b6f19a8156d13261bc7a27ad56931eb3d0d4ed55a13a0",
+    "parts": {
+      "PolyHexPart014.olean": "7afd02e8d7d5d294b6b775724c1766cdf15143e7070a8c52f56cfe065e4ad117",
+      "PolyHexPart014.olean.server": "bf4ed511d318694501ccf3aa01d4b567a3dede826616947a55fe8d0ff97bc995",
+      "PolyHexPart014.olean.private": "e854ad4d0d8b60b519fd1298a319a893bf0b8116c9afb9b256a5434f6da66e45",
+      "PolyHexPart014.ir.sig": "fb2adbad23aab37fa061707a74b8716b37ef8dc769489e472a00b1126a928eed",
+      "PolyHexPart014.ir": "0b68c05cd5e88548060b334db5159dcd5202d150359186b503e14afeba301894"
+    }
+  },
+  "PolyHexPart016": {
+    "record": {
+      "source": "efd010b793915b029797fbdea0aeac0e96341921ff3b250952cef57a58979f61",
+      "imports": {
+        "PolyHexPart013": "dbfe98d683dbb3f3a525ab2529a630402844d073b72f95634ebfa55f7f9944f7",
+        "PolyHexPart010": "f2f2a2df45029801af7b80b009874853c30ffe9123f0f95e92422e55ec5bdac6",
+        "PolyHexPart014": "7afd02e8d7d5d294b6b775724c1766cdf15143e7070a8c52f56cfe065e4ad117",
+        "PolyHexPart003": "b117403876976b23d5ac5b23eba29441aa762720f0c02b294ae58859a6f1a981",
+        "PolyHexPart001": "339565cee18c7e6043e55737688c358f68d4fd7b29229a3e755b5c0ad3fa3f00",
+        "PolyHexPart009": "d302721d49ce6766f0cf51684d7cab641ec84ea4e4e5942183c6ab3ed403ce25",
+        "PolyHexPart008": "9e13e1f4edcd7766c08bc42493773957e8ecbb211430f906db31eba35c454807",
+        "PolyHexPart011": "ed9248ca989cdfc6d91c01cbb5b73689e7d2066795c21ac7bf7bd3f39609ef93",
+        "PolyHexPart006": "b0c694d8e215ee6319f4bae5892e1db52bdee2674c258dce617193671be0b574",
+        "PolyHexPart004": "2f52012bd0ca269f0f572d48c952faad6a558ba8cd073197595cf184ff0fec16"
+      }
+    },
+    "object": "15566e581b1566c4d66a98f9fb7a080f51b2c53f397eb8f231d1cbfd922a067d",
+    "log": "0d7f45ede001b7b59af83a36545d278425f87d26eb523857ed8db884aca6cd8d",
+    "parts": {
+      "PolyHexPart016.olean": "15566e581b1566c4d66a98f9fb7a080f51b2c53f397eb8f231d1cbfd922a067d",
+      "PolyHexPart016.olean.server": "94bb5a1ea6763498f254abfea709ac013dfc86256c549490c6d61d632625aa80",
+      "PolyHexPart016.olean.private": "82e804ded568f282a436f0b9d56a6eb757a834281b0ca5a144f249b91694b9e6",
+      "PolyHexPart016.ir.sig": "bd76c44bfd7a7b1143b1e34c92aea63bb184734ce0ddd05e48e216a3ec713bc9",
+      "PolyHexPart016.ir": "814c7adf14c494959a5e2873d60992414fc9be2018a6f729c5cce62cbb1047c0"
+    }
+  },
+  "PolyHexPart017": {
+    "record": {
+      "source": "b117e4e2f755c519babf5427acde7dddbbb4cdce10b3749f572e3419500ab6a8",
+      "imports": {
+        "PolyHexPart014": "7afd02e8d7d5d294b6b775724c1766cdf15143e7070a8c52f56cfe065e4ad117",
+        "PolyHexPart011": "ed9248ca989cdfc6d91c01cbb5b73689e7d2066795c21ac7bf7bd3f39609ef93",
+        "PolyHexPart015": "e3b0471de677c4b4a3a9b9b49d8a23b0cd282e4433de56791a29f1497bfbe46a",
+        "PolyHexPart008": "9e13e1f4edcd7766c08bc42493773957e8ecbb211430f906db31eba35c454807",
+        "PolyHexPart007": "9f31abbcf9bede0c81e202d5fdc6aeb2dd813380fa49467994d3adfd9c1cabae",
+        "PolyHexPart010": "f2f2a2df45029801af7b80b009874853c30ffe9123f0f95e92422e55ec5bdac6"
+      }
+    },
+    "object": "f6b6b333d5ff9fa6320fe0d9cb2f70016cabd5b1fc6920e3df877b007ecd0872",
+    "log": "efe4a423ea8c868cf8ed8b9733ace4c1af580a907f051161796de48afa34e95a",
+    "parts": {
+      "PolyHexPart017.olean": "f6b6b333d5ff9fa6320fe0d9cb2f70016cabd5b1fc6920e3df877b007ecd0872",
+      "PolyHexPart017.olean.server": "9ef18dfd7664384a04e39e5d580cd28375e4e538f56f0115c57922b337b675e5",
+      "PolyHexPart017.olean.private": "6065bf789e787e8b8e71c4fcd67148f6bc9e59384372202bc7c451b5c496c004",
+      "PolyHexPart017.ir.sig": "653052f117ca112bbecad655986eec7b54be8332e5744d0be72188d644811e6a",
+      "PolyHexPart017.ir": "2501ca19dfd3a327ce7991c0973892fb129c4c995c26af9c8497e074a017e4f9"
+    }
+  },
+  "PolyHexPart018": {
+    "record": {
+      "source": "d7e3a622d9dc4c7275574a8015c3dfc7f517246c8f503fae0f17a9449e7b5497",
+      "imports": {
+        "PolyHexPart016": "15566e581b1566c4d66a98f9fb7a080f51b2c53f397eb8f231d1cbfd922a067d",
+        "PolyHexPart010": "f2f2a2df45029801af7b80b009874853c30ffe9123f0f95e92422e55ec5bdac6",
+        "PolyHexPart008": "9e13e1f4edcd7766c08bc42493773957e8ecbb211430f906db31eba35c454807",
+        "PolyHexPart009": "d302721d49ce6766f0cf51684d7cab641ec84ea4e4e5942183c6ab3ed403ce25",
+        "PolyHexPart017": "f6b6b333d5ff9fa6320fe0d9cb2f70016cabd5b1fc6920e3df877b007ecd0872",
+        "PolyHexPart007": "9f31abbcf9bede0c81e202d5fdc6aeb2dd813380fa49467994d3adfd9c1cabae",
+        "PolyHexPart011": "ed9248ca989cdfc6d91c01cbb5b73689e7d2066795c21ac7bf7bd3f39609ef93",
+        "PolyHexPart014": "7afd02e8d7d5d294b6b775724c1766cdf15143e7070a8c52f56cfe065e4ad117",
+        "PolyHexPart003": "b117403876976b23d5ac5b23eba29441aa762720f0c02b294ae58859a6f1a981"
+      }
+    },
+    "object": "afcf280b8596228891193b1f176b175777524499ec066ebbe63ac47cfefe811e",
+    "log": "e68ff52029afed134a313e594706fbe3cd6d5a3681df97c77d247d7f58fd83f5",
+    "parts": {
+      "PolyHexPart018.olean": "afcf280b8596228891193b1f176b175777524499ec066ebbe63ac47cfefe811e",
+      "PolyHexPart018.olean.server": "1b69d4e060af2cab11c7c8560f8b84b5de98975f7cbfb0a81efba6790b75c004",
+      "PolyHexPart018.olean.private": "c19281b56856b635f9f7dfdf9da8c0f9dc8793ce73ce3e6fc3aef1184c139d5d",
+      "PolyHexPart018.ir.sig": "7df46c1fc8dfdee351a3e7cc53600462fcd1f08bceb8db4fbe1bb2aee293fb91",
+      "PolyHexPart018.ir": "2a2d06f08bc7f400fb0c1cbaa669b81f3ec2545cde60f36784ae6f8e3ce1e25b"
+    }
+  },
+  "PolyHexPart019": {
+    "record": {
+      "source": "fab662f0db7642a8f799d4e1f3c0efb148685113b8443c117201a1dc33c022b4",
+      "imports": {
+        "PolyHexPart017": "f6b6b333d5ff9fa6320fe0d9cb2f70016cabd5b1fc6920e3df877b007ecd0872",
+        "PolyHexPart010": "f2f2a2df45029801af7b80b009874853c30ffe9123f0f95e92422e55ec5bdac6"
+      }
+    },
+    "object": "9b9ba9355ef47778a4706c95811f972eca34c0df09740f6cd7db64baa52e95f3",
+    "log": "d46327f50ff86389940026c7489a141e95fac04893408aa00bebf877a59aee5b",
+    "parts": {
+      "PolyHexPart019.olean": "9b9ba9355ef47778a4706c95811f972eca34c0df09740f6cd7db64baa52e95f3",
+      "PolyHexPart019.olean.server": "77d0f363e653215592ace3dc57802e3b2a2f69fd94003a56836e35b69d1b0bda",
+      "PolyHexPart019.olean.private": "70c673bd248f87ff48f0cd3aaf46ce4be93139f655994cdc969750ef8bac5901",
+      "PolyHexPart019.ir.sig": "25b0e4aa4273edcd5ba7bb3ea943145b728b05ae5578a52ad78945f93a5c195f",
+      "PolyHexPart019.ir": "04be29d9195ab56b2a97306fee582180c592200ef36651bba932ab809f3ed018"
+    }
+  },
+  "PolyHexPart021": {
+    "record": {
+      "source": "e38e79eead7816b52e4ae516bb989e24aebb4a120d18cd6d17088c6d32617515",
+      "imports": {
+        "PolyHexPart010": "f2f2a2df45029801af7b80b009874853c30ffe9123f0f95e92422e55ec5bdac6",
+        "PolyHexPart018": "afcf280b8596228891193b1f176b175777524499ec066ebbe63ac47cfefe811e"
+      }
+    },
+    "object": "7b124a0a9e4c6a5741b40bdc82c99fb78a2e4a8166e6afcdd895ae39956a8e78",
+    "log": "61170669041ac18309d912b32dea44cb242a20def8fd4b1f20af7e98363e2b7f",
+    "parts": {
+      "PolyHexPart021.olean": "7b124a0a9e4c6a5741b40bdc82c99fb78a2e4a8166e6afcdd895ae39956a8e78",
+      "PolyHexPart021.olean.server": "8c32bc9cb5b146092f5349d8ff1fccf399ecaf7e08217fa9c3d254b9f5d6381c",
+      "PolyHexPart021.olean.private": "14bf0103863b16f120e017579b956d7f9911de3f66549ab8234e42f860c26e6b",
+      "PolyHexPart021.ir.sig": "296c752d088478b4d6acce2b4bc6e87f2f40cf84696609575945e6051f270d53",
+      "PolyHexPart021.ir": "17ea6b1b5d20ae7cf00d628526f8ded87f113cb502c6e7ea21b222ffe887cd69"
+    }
+  },
+  "PolyHexPart022": {
+    "record": {
+      "source": "cfbcc871be1ee1b487ceeaf2457bbd5f3a69ed9a7cc29106c55ce49f25d37a59",
+      "imports": {
+        "PolyHexPart010": "f2f2a2df45029801af7b80b009874853c30ffe9123f0f95e92422e55ec5bdac6",
+        "PolyHexPart018": "afcf280b8596228891193b1f176b175777524499ec066ebbe63ac47cfefe811e"
+      }
+    },
+    "object": "71b3b842b21642d204f41036cad40af2ed4ec897e503f331ce410c0b16c4ed81",
+    "log": "db81c707e0594342457ba2cf00b3c392531d1e24f87eea5f4b27736dd083ce54",
+    "parts": {
+      "PolyHexPart022.olean": "71b3b842b21642d204f41036cad40af2ed4ec897e503f331ce410c0b16c4ed81",
+      "PolyHexPart022.olean.server": "839b2737cf9e6bde0e212ecb7fd0e9d9182cc9a0e0c767df5b8a60bf808ceeb6",
+      "PolyHexPart022.olean.private": "575cb66fc6487ca009e6674519cf449e46d8677418241456262d70b1a184b62f",
+      "PolyHexPart022.ir.sig": "aaa92fd76c46de5bbbd50c18363505e9d4b3effc9554e6b03d8ca0f0bcf79fac",
+      "PolyHexPart022.ir": "2b7f9f332153c4067a0dd6cbcf055705fac749f66551fa2078726035d727c7e2"
+    }
+  },
+  "PolyHexPart023": {
+    "record": {
+      "source": "e26bb8c10a004ab6fc14de9404a649d4c82e09d5768cb16ee673037e65926dc5",
+      "imports": {
+        "PolyHexPart010": "f2f2a2df45029801af7b80b009874853c30ffe9123f0f95e92422e55ec5bdac6",
+        "PolyHexPart018": "afcf280b8596228891193b1f176b175777524499ec066ebbe63ac47cfefe811e",
+        "PolyHexPart016": "15566e581b1566c4d66a98f9fb7a080f51b2c53f397eb8f231d1cbfd922a067d",
+        "PolyHexPart007": "9f31abbcf9bede0c81e202d5fdc6aeb2dd813380fa49467994d3adfd9c1cabae",
+        "PolyHexPart005": "fe2597be60dc9f3a70da8f58ed0a723dd502091ee826ec98e1a57022192f6d20",
+        "PolyHexPart014": "7afd02e8d7d5d294b6b775724c1766cdf15143e7070a8c52f56cfe065e4ad117",
+        "PolyHexPart003": "b117403876976b23d5ac5b23eba29441aa762720f0c02b294ae58859a6f1a981",
+        "PolyHexPart019": "9b9ba9355ef47778a4706c95811f972eca34c0df09740f6cd7db64baa52e95f3",
+        "PolyHexPart015": "e3b0471de677c4b4a3a9b9b49d8a23b0cd282e4433de56791a29f1497bfbe46a"
+      }
+    },
+    "object": "91cc129582c800eb881e97af8886bfe473735f55ca7dfede8400c514273079a7",
+    "log": "7ffb2d1c41ad7cdf07e1d73a27c7ec1fd4459d2e1e7aba738cd103192d4270ad",
+    "parts": {
+      "PolyHexPart023.olean": "91cc129582c800eb881e97af8886bfe473735f55ca7dfede8400c514273079a7",
+      "PolyHexPart023.olean.server": "e1657aa2b92f04ee005bbe49ecb067e3cfa3b315b73656d48f8044bfcd17b634",
+      "PolyHexPart023.olean.private": "d10254796770bf96b6e13f9c351b2d2c310843ab5b79c4c239d2aa155fbbe879",
+      "PolyHexPart023.ir.sig": "10f903dd300292cb97397fe8b78425fb0c50a996e89a22d6460ec86bb318440b",
+      "PolyHexPart023.ir": "7b0909c3d7699cdeb09010b7247f4d14d992af6227c9c4eded71ca86ebf423b4"
+    }
+  },
+  "PolyHexPart024": {
+    "record": {
+      "source": "2616a745dacac8926eda4974818431c24c2a69757151d3560df2a17dbeae0a35",
+      "imports": {
+        "PolyHexPart019": "9b9ba9355ef47778a4706c95811f972eca34c0df09740f6cd7db64baa52e95f3",
+        "PolyHexPart010": "f2f2a2df45029801af7b80b009874853c30ffe9123f0f95e92422e55ec5bdac6"
+      }
+    },
+    "object": "f44bb8dc2f123a802e06811f9e8f85447ce9a8403897c71e7694d5222aa35cad",
+    "log": "31beca505f741b965a53d9be463ea57cb3535cc92d5d2d4cebb37d2a6152883a",
+    "parts": {
+      "PolyHexPart024.olean": "f44bb8dc2f123a802e06811f9e8f85447ce9a8403897c71e7694d5222aa35cad",
+      "PolyHexPart024.olean.server": "e4a5737321c35838edc4b49e6c70465a6e1b4c67d31f1e3afa25ddeb163d0dd2",
+      "PolyHexPart024.olean.private": "fabc7a8dbda791f7fbd553e48ccc04cda1a5c7181cb7a6519becfd510a1f55b3",
+      "PolyHexPart024.ir.sig": "e9a55a76d1136e58ce0ec2d424a1e75a8349c59180d38eb17ed56c194dbf703f",
+      "PolyHexPart024.ir": "008fc8991b181a218e4a5ecf828acd0a8df996bed2e69588a096b58cfbefe3a6"
+    }
+  },
+  "PolyHexPart027": {
+    "record": {
+      "source": "8dedb8880c87dc45c49e7f5b78126f04e4fb7ed76d99af2921582d9f62835604",
+      "imports": {
+        "PolyHexPart024": "f44bb8dc2f123a802e06811f9e8f85447ce9a8403897c71e7694d5222aa35cad",
+        "PolyHexPart010": "f2f2a2df45029801af7b80b009874853c30ffe9123f0f95e92422e55ec5bdac6"
+      }
+    },
+    "object": "142216027d4e274a7147b2e9d59635edea6567fd9f46603d2e0427f371cb2418",
+    "log": "8a49cc10cad84458eeec0c92f94886e675eb49fa7b3ac1d1d67a2b389d276298",
+    "parts": {
+      "PolyHexPart027.olean": "142216027d4e274a7147b2e9d59635edea6567fd9f46603d2e0427f371cb2418",
+      "PolyHexPart027.olean.server": "c8ff351c395bc36300b35462cdc66a4cd84a25cfcc28987dfb03f5e936ab94a6",
+      "PolyHexPart027.olean.private": "4cf8b039a18feeea44bff768bfb1fcbca6e5d96b7c960da6a2710f4c21ac6061",
+      "PolyHexPart027.ir.sig": "9b7d8c198435b8a9617ca8906f26699d701a8e4e8d4c7fb82d25f0dfb8f8e85d",
+      "PolyHexPart027.ir": "623eabafe985a086c75128542b941be2693c4009db3cded3360abc261f9bfb89"
+    }
+  },
+  "PolyHexPart020": {
+    "record": {
+      "source": "d56210967df901efab99625daa59e4cf5c2464126ca9e0428a5a12cfe9d3127e",
+      "imports": {
+        "PolyHexPart018": "afcf280b8596228891193b1f176b175777524499ec066ebbe63ac47cfefe811e",
+        "PolyHexPart010": "f2f2a2df45029801af7b80b009874853c30ffe9123f0f95e92422e55ec5bdac6"
+      }
+    },
+    "object": "958a6c2e5581fe68d365b5c0d32c532429d420b7c68e8ea946ccba53ca8fb346",
+    "log": "77e098570e3cb55761d4cddc1740a227266b9fb9e9b2bf8065f7f6c2ab80e5c7",
+    "parts": {
+      "PolyHexPart020.olean": "958a6c2e5581fe68d365b5c0d32c532429d420b7c68e8ea946ccba53ca8fb346",
+      "PolyHexPart020.olean.server": "897bc84e85aac73bea49b9241615bd0718b439a104ea27f37acf0cd725cdd663",
+      "PolyHexPart020.olean.private": "842d7e8ecdc3c8de679b1f81ce67a944e4efeadfc45e9de0172efc85fcb14644",
+      "PolyHexPart020.ir.sig": "3a2ae1cae00b28234a99ea751c1c13b4377d71a24ae0eff5bc8bf05c99da5bfa",
+      "PolyHexPart020.ir": "0d79c7fd4fd0047b834417724bb3b365b16605772993d703f17d4459782b9ae3"
+    }
+  },
+  "PolyHexPart025": {
+    "record": {
+      "source": "b9c8c4f1c97c4c675737f1a7387cee731dcb4ed200d638951b7654b3aedf4fef",
+      "imports": {
+        "PolyHexPart020": "958a6c2e5581fe68d365b5c0d32c532429d420b7c68e8ea946ccba53ca8fb346",
+        "PolyHexPart010": "f2f2a2df45029801af7b80b009874853c30ffe9123f0f95e92422e55ec5bdac6",
+        "PolyHexPart023": "91cc129582c800eb881e97af8886bfe473735f55ca7dfede8400c514273079a7",
+        "PolyHexPart005": "fe2597be60dc9f3a70da8f58ed0a723dd502091ee826ec98e1a57022192f6d20"
+      }
+    },
+    "object": "df1fad53b26fd7a11c9ee64f32883ca6bd0dbda2d1c52b866344f8d0f8a11147",
+    "log": "cdcc408fd23d781e0ec3aeec6b3be554b3cac6c337943cf97d76d8112214bb69",
+    "parts": {
+      "PolyHexPart025.olean": "df1fad53b26fd7a11c9ee64f32883ca6bd0dbda2d1c52b866344f8d0f8a11147",
+      "PolyHexPart025.olean.server": "e23306043e0b3337d4ed8c69b6bc63968c9b9187b2601754cee02c8bdcab193c",
+      "PolyHexPart025.olean.private": "1c9892a9ac42d004ae9ebeb93b250beb1da6d2de38d2954bf22ab12cbd0d9db0",
+      "PolyHexPart025.ir.sig": "67fa138aa733bc8673d64461b3c23a855d3f3750a6ac9da7863fc4209e47967f",
+      "PolyHexPart025.ir": "ff33cd7f7a50dd3b60e7793a336d8f6146cc0ea8f292e3671986aa6139f95592"
+    }
+  },
+  "PolyHexPart026": {
+    "record": {
+      "source": "f2c8bd5d159dc5cd5177d30afa70f203d89af497d4f4fc91a0049f3ddb71a521",
+      "imports": {
+        "PolyHexPart003": "b117403876976b23d5ac5b23eba29441aa762720f0c02b294ae58859a6f1a981",
+        "PolyHexPart023": "91cc129582c800eb881e97af8886bfe473735f55ca7dfede8400c514273079a7",
+        "PolyHexPart008": "9e13e1f4edcd7766c08bc42493773957e8ecbb211430f906db31eba35c454807",
+        "PolyHexPart010": "f2f2a2df45029801af7b80b009874853c30ffe9123f0f95e92422e55ec5bdac6",
+        "PolyHexPart014": "7afd02e8d7d5d294b6b775724c1766cdf15143e7070a8c52f56cfe065e4ad117",
+        "PolyHexPart011": "ed9248ca989cdfc6d91c01cbb5b73689e7d2066795c21ac7bf7bd3f39609ef93",
+        "PolyHexPart007": "9f31abbcf9bede0c81e202d5fdc6aeb2dd813380fa49467994d3adfd9c1cabae",
+        "PolyHexPart004": "2f52012bd0ca269f0f572d48c952faad6a558ba8cd073197595cf184ff0fec16"
+      }
+    },
+    "object": "f9116f3901d1698c3393f3fcaa57919b6e73c23b07af08fba2a679527bc3699f",
+    "log": "63daeb6577bd421b52f2e6e44a6f8513ce1bf4ac5f3ef7202290d54a301b9026",
+    "parts": {
+      "PolyHexPart026.olean": "f9116f3901d1698c3393f3fcaa57919b6e73c23b07af08fba2a679527bc3699f",
+      "PolyHexPart026.olean.server": "8b4b36a5ac8e973ed74b3db5fbdbd8b527760e4134c4966fe17570021c4a2e49",
+      "PolyHexPart026.olean.private": "1a86429d42cc8465aff931c04c5008b7768c4c006c1ac5c4e35b22d964bbb572",
+      "PolyHexPart026.ir.sig": "1269f46787a70f5249d0593f32b4fda9b15b2a11586b5c95b7e5bd48942edf97",
+      "PolyHexPart026.ir": "8414fd7cc5542119ee14535db134eb796846e88638ff5d04665905871c42b8c7"
+    }
+  },
+  "PolyHexPart028": {
+    "record": {
+      "source": "87b686b2371b5d99421e0b721caa70d739f8db790232e4382eca50f2e2b20a1e",
+      "imports": {
+        "PolyHexPart025": "df1fad53b26fd7a11c9ee64f32883ca6bd0dbda2d1c52b866344f8d0f8a11147",
+        "PolyHexPart010": "f2f2a2df45029801af7b80b009874853c30ffe9123f0f95e92422e55ec5bdac6",
+        "PolyHexPart006": "b0c694d8e215ee6319f4bae5892e1db52bdee2674c258dce617193671be0b574",
+        "PolyHexPart014": "7afd02e8d7d5d294b6b775724c1766cdf15143e7070a8c52f56cfe065e4ad117",
+        "PolyHexPart008": "9e13e1f4edcd7766c08bc42493773957e8ecbb211430f906db31eba35c454807",
+        "PolyHexPart003": "b117403876976b23d5ac5b23eba29441aa762720f0c02b294ae58859a6f1a981",
+        "PolyHexPart005": "fe2597be60dc9f3a70da8f58ed0a723dd502091ee826ec98e1a57022192f6d20",
+        "PolyHexPart026": "f9116f3901d1698c3393f3fcaa57919b6e73c23b07af08fba2a679527bc3699f",
+        "PolyHexPart004": "2f52012bd0ca269f0f572d48c952faad6a558ba8cd073197595cf184ff0fec16"
+      }
+    },
+    "object": "7ea900932fd051703b301ec39cb315de4515ba7b52553b6a73a644e61680374b",
+    "log": "421672e09a475dcc353d6c90c243a3d493ae41d821bcbf450be97081222be916",
+    "parts": {
+      "PolyHexPart028.olean": "7ea900932fd051703b301ec39cb315de4515ba7b52553b6a73a644e61680374b",
+      "PolyHexPart028.olean.server": "ff9cb33b14b5e2e91883e9e91471a7e5036d091cd87c541bc4f4fd4304a717d6",
+      "PolyHexPart028.olean.private": "d17770467e92b129a271426460bcc4951383dc51d693d93eaa48bfd5546a114a",
+      "PolyHexPart028.ir.sig": "179373bd4797322a406248b2090d459a7861f243f0760258f464cb4285c28c26",
+      "PolyHexPart028.ir": "62d448346ba5f851a58983d6f7e193e95cbe7b1d63051fa56e9d7b468b09ce4e"
+    }
+  },
+  "PolyHexPart029": {
+    "record": {
+      "source": "d8458a67940df4772bb18128c167b3f0d7ba9d23ab534f1135704d66020df00c",
+      "imports": {
+        "PolyHexPart026": "f9116f3901d1698c3393f3fcaa57919b6e73c23b07af08fba2a679527bc3699f",
+        "PolyHexPart010": "f2f2a2df45029801af7b80b009874853c30ffe9123f0f95e92422e55ec5bdac6",
+        "PolyHexPart017": "f6b6b333d5ff9fa6320fe0d9cb2f70016cabd5b1fc6920e3df877b007ecd0872",
+        "PolyHexPart011": "ed9248ca989cdfc6d91c01cbb5b73689e7d2066795c21ac7bf7bd3f39609ef93",
+        "PolyHexPart001": "339565cee18c7e6043e55737688c358f68d4fd7b29229a3e755b5c0ad3fa3f00",
+        "PolyHexPart027": "142216027d4e274a7147b2e9d59635edea6567fd9f46603d2e0427f371cb2418"
+      }
+    },
+    "object": "d44db05a544bb4c749632f6dc6818490de773b36df4bb07cf8faa754e64a4cea",
+    "log": "226541931bfb3b0cb1e0df634ffc73bb00401d6f048aa2ea8d737ee327e2cb49",
+    "parts": {
+      "PolyHexPart029.olean": "d44db05a544bb4c749632f6dc6818490de773b36df4bb07cf8faa754e64a4cea",
+      "PolyHexPart029.olean.server": "762e36654ec55a30b422733a5c11ada0f357d460d2035079fb76e4ca582928fc",
+      "PolyHexPart029.olean.private": "e43fd45e79dd7482fab0bb2a79aea3737a71c50ffaa3e32989de6a64ac99ccb8",
+      "PolyHexPart029.ir.sig": "d733a847c9f8a1969833a31d9af44e2120f80120f4008ea657b7167d3249910d",
+      "PolyHexPart029.ir": "03230c8ef669ef11c91c8a577c991c942a4059d04594d3aa494b3f6f659d77ed"
+    }
+  },
+  "PolyHexPart030": {
+    "record": {
+      "source": "05e1f89a18beed1be3240b3a8cf68599fb04cbe28aea2d0d9dd25dfad62af5ec",
+      "imports": {
+        "PolyHexPart028": "7ea900932fd051703b301ec39cb315de4515ba7b52553b6a73a644e61680374b",
+        "PolyHexPart010": "f2f2a2df45029801af7b80b009874853c30ffe9123f0f95e92422e55ec5bdac6",
+        "PolyHexPart023": "91cc129582c800eb881e97af8886bfe473735f55ca7dfede8400c514273079a7",
+        "PolyHexPart017": "f6b6b333d5ff9fa6320fe0d9cb2f70016cabd5b1fc6920e3df877b007ecd0872",
+        "PolyHexPart029": "d44db05a544bb4c749632f6dc6818490de773b36df4bb07cf8faa754e64a4cea",
+        "PolyHexPart005": "fe2597be60dc9f3a70da8f58ed0a723dd502091ee826ec98e1a57022192f6d20",
+        "PolyHexPart007": "9f31abbcf9bede0c81e202d5fdc6aeb2dd813380fa49467994d3adfd9c1cabae"
+      }
+    },
+    "object": "40f136bd9e6eb5002aac28ee32627027f450f1c063f6f6d02503726cfcbcff19",
+    "log": "434a0e40f8b3c49e77178d5bec7ed5f2c9af6d48da65392fbe61d67de1b703c6",
+    "parts": {
+      "PolyHexPart030.olean": "40f136bd9e6eb5002aac28ee32627027f450f1c063f6f6d02503726cfcbcff19",
+      "PolyHexPart030.olean.server": "3cd3e334ceb4e08180c788abde0c4bfe23f67c31d15e1f3de1fbec744924add0",
+      "PolyHexPart030.olean.private": "7e632c88baf99d9e68b594175f81a17fe574e6cca9657df2e4a64ec93afe3fb7",
+      "PolyHexPart030.ir.sig": "982367f98398e0751a2d02219cd5c94a94b7338f8a44128aec954943a6e18389",
+      "PolyHexPart030.ir": "accb44cec7bd64d33873d8c15393f7d8cd9c1f0bbd4c0934cc460aee8b2f7106"
+    }
+  },
+  "PolyHexPart031": {
+    "record": {
+      "source": "dcb76e6cb47a3a993b23d639eadea949709fe5b12af59d953bd286cda5be61dd",
+      "imports": {
+        "PolyHexPart029": "d44db05a544bb4c749632f6dc6818490de773b36df4bb07cf8faa754e64a4cea",
+        "PolyHexPart010": "f2f2a2df45029801af7b80b009874853c30ffe9123f0f95e92422e55ec5bdac6"
+      }
+    },
+    "object": "2a1a9320f71f65507ff409322d0221d85e5ce35c1b1be2db4a55fb242d821514",
+    "log": "541cb98096700a6233a012fa74534c25448d69a009f095bb5c7488ca0fbd0fa3",
+    "parts": {
+      "PolyHexPart031.olean": "2a1a9320f71f65507ff409322d0221d85e5ce35c1b1be2db4a55fb242d821514",
+      "PolyHexPart031.olean.server": "8be3133def6614b514633f826816e659fdb8c9d5684e5e3885d2b0c458eca13c",
+      "PolyHexPart031.olean.private": "5c13f0c2da3b3598bb811ddb5fb84da8e225e3a6fdf838c63053402a183f5584",
+      "PolyHexPart031.ir.sig": "e3994dad93962cf1148bf1c27a9ccafb3bf5cdb9d7c845897deee28d0baeb68c",
+      "PolyHexPart031.ir": "3d68ad4d2fc2a1a2a1b3a9584226f7f5dd3698676e61f86b52e7cc608b467f70"
+    }
+  },
+  "PolyHexPart032": {
+    "record": {
+      "source": "abdf21fc23731116732ffc486b7a8c77e8a00cb157b6e102299ea9df60c1a4b3",
+      "imports": {
+        "PolyHexPart030": "40f136bd9e6eb5002aac28ee32627027f450f1c063f6f6d02503726cfcbcff19",
+        "PolyHexPart010": "f2f2a2df45029801af7b80b009874853c30ffe9123f0f95e92422e55ec5bdac6",
+        "PolyHexPart028": "7ea900932fd051703b301ec39cb315de4515ba7b52553b6a73a644e61680374b",
+        "PolyHexPart016": "15566e581b1566c4d66a98f9fb7a080f51b2c53f397eb8f231d1cbfd922a067d",
+        "PolyHexPart018": "afcf280b8596228891193b1f176b175777524499ec066ebbe63ac47cfefe811e",
+        "PolyHexPart026": "f9116f3901d1698c3393f3fcaa57919b6e73c23b07af08fba2a679527bc3699f",
+        "PolyHexPart029": "d44db05a544bb4c749632f6dc6818490de773b36df4bb07cf8faa754e64a4cea",
+        "PolyHexPart007": "9f31abbcf9bede0c81e202d5fdc6aeb2dd813380fa49467994d3adfd9c1cabae",
+        "PolyHexPart014": "7afd02e8d7d5d294b6b775724c1766cdf15143e7070a8c52f56cfe065e4ad117",
+        "PolyHexPart011": "ed9248ca989cdfc6d91c01cbb5b73689e7d2066795c21ac7bf7bd3f39609ef93"
+      }
+    },
+    "object": "9e1eaf70c8709c1562552234b1ba8a06869c655247158b0bf22996d4d88e8e8c",
+    "log": "61682df7184536f4486a8e2d05bde21b89163fc4034f3130488e6aa1448ab6b5",
+    "parts": {
+      "PolyHexPart032.olean": "9e1eaf70c8709c1562552234b1ba8a06869c655247158b0bf22996d4d88e8e8c",
+      "PolyHexPart032.olean.server": "2221aa346cbb7172e60b84678acbafbfcd58937b994c50a79a9331f5b7fcd24c",
+      "PolyHexPart032.olean.private": "aeb16a6be928201337610770f7ffdae3ac2843358c50bec3e71e3fd9b8316b76",
+      "PolyHexPart032.ir.sig": "e4716003777cb6859e82cd8c2b82b4eaeddf4f0fadfe38d250316dc82b731dd8",
+      "PolyHexPart032.ir": "df80beeba6e445c391c8843ffb21104a702ec49553e192452c9382cc7aeded0a"
+    }
+  },
+  "PolyHexPart033": {
+    "record": {
+      "source": "7b4a938f75465ed3875ecd088d79128f97f004adab5ab92ca1a7b0ccd01b7c15",
+      "imports": {
+        "PolyHexPart031": "2a1a9320f71f65507ff409322d0221d85e5ce35c1b1be2db4a55fb242d821514",
+        "PolyHexPart010": "f2f2a2df45029801af7b80b009874853c30ffe9123f0f95e92422e55ec5bdac6"
+      }
+    },
+    "object": "50fce0413fbca41132d86e87d6d69a6c85a2ed02b1ba94cd4af5c6f715b1930b",
+    "log": "a1cce212a433f7ed461921f63cc21647206a2d4517a9ff468002576364435f9c",
+    "parts": {
+      "PolyHexPart033.olean": "50fce0413fbca41132d86e87d6d69a6c85a2ed02b1ba94cd4af5c6f715b1930b",
+      "PolyHexPart033.olean.server": "514d2baca546c3367181cc4687da6b3281ca027b9c5c3203a67f3a44e58d42dc",
+      "PolyHexPart033.olean.private": "565ab4a22e65c7580209857a7afcd825189aff64fd9c23d6b45e256293712257",
+      "PolyHexPart033.ir.sig": "52a29738c48d281f81d2d00e0451f455c87aa8d312ae15be678be385339056d5",
+      "PolyHexPart033.ir": "6f9b95a434ab951ca4e9b35abe8e35c049be7522de82438f6cca3c64d7fddebd"
+    }
+  },
+  "PolyHexPart034": {
+    "record": {
+      "source": "a0546f1dd9d168a4031182d8810266539b056267b8afd409e6be1e46d6116217",
+      "imports": {
+        "PolyHexPart032": "9e1eaf70c8709c1562552234b1ba8a06869c655247158b0bf22996d4d88e8e8c",
+        "PolyHexPart010": "f2f2a2df45029801af7b80b009874853c30ffe9123f0f95e92422e55ec5bdac6",
+        "PolyHexPart008": "9e13e1f4edcd7766c08bc42493773957e8ecbb211430f906db31eba35c454807",
+        "PolyHexPart003": "b117403876976b23d5ac5b23eba29441aa762720f0c02b294ae58859a6f1a981",
+        "PolyHexPart030": "40f136bd9e6eb5002aac28ee32627027f450f1c063f6f6d02503726cfcbcff19",
+        "PolyHexPart026": "f9116f3901d1698c3393f3fcaa57919b6e73c23b07af08fba2a679527bc3699f"
+      }
+    },
+    "object": "558b5ea7d48d805d85a0ffa52ae172306aab315359816a3d21cc169603e37697",
+    "log": "fe7f160f3b7fb01ac9c2378299035bb679360cf72e19c532a237f53c86a35ffd",
+    "parts": {
+      "PolyHexPart034.olean": "558b5ea7d48d805d85a0ffa52ae172306aab315359816a3d21cc169603e37697",
+      "PolyHexPart034.olean.server": "02fb09d952ce6a341781956308ba11a72eee6fc6e2ae5e589509d605e8e673ac",
+      "PolyHexPart034.olean.private": "564c251af1ef5a4799db2af611bd303ad454498c8194da8ec0b2130aff9ea87a",
+      "PolyHexPart034.ir.sig": "0ba777367f77c50f6c93b7e27aabca901fe72d12413cad8d95c87224407adc84",
+      "PolyHexPart034.ir": "71c98bb0c8c77f5ef2a300f372a4971272cfd152a6264458ed763d83e886dded"
+    }
+  },
+  "PolyHexPart035": {
+    "record": {
+      "source": "c6042fa19c8619ad6579ed98ce54d19962208f81aacb4f1fcea6dfef2a7ae720",
+      "imports": {
+        "PolyHexPart033": "50fce0413fbca41132d86e87d6d69a6c85a2ed02b1ba94cd4af5c6f715b1930b",
+        "PolyHexPart010": "f2f2a2df45029801af7b80b009874853c30ffe9123f0f95e92422e55ec5bdac6"
+      }
+    },
+    "object": "c6953b0ce24428766f45c1baf55ba2e6b4c6c2df30db01f0ca436401e542afb6",
+    "log": "d76ca6161821cab5633a9cdad147717c23de9dfd02e2673fa404a67dcabfa809",
+    "parts": {
+      "PolyHexPart035.olean": "c6953b0ce24428766f45c1baf55ba2e6b4c6c2df30db01f0ca436401e542afb6",
+      "PolyHexPart035.olean.server": "cb7fd6d5956e5649ab0fc1c1868dda6d1b49029b8849ffb89add3d7fffc29b74",
+      "PolyHexPart035.olean.private": "48fe7691197ec55dbde3cd97137ee9309a6b5073f9e600f5dac6daee00f5f88a",
+      "PolyHexPart035.ir.sig": "a9d56f6d18b1fd5a31bbda84799f3c80c25daa3a7885bd2bc23845fbf92c478a",
+      "PolyHexPart035.ir": "e400fac46ddba2650486afe564ec0da315ccd4a5f7dd7a05661669cf8da713ee"
+    }
+  },
+  "PolyHexPart036": {
+    "record": {
+      "source": "09fb50c4d4f464f1a1ca9f4db15bd79ad8ddd965449fc0e4c4e2a27b7ff1c8a5",
+      "imports": {
+        "PolyHexPart034": "558b5ea7d48d805d85a0ffa52ae172306aab315359816a3d21cc169603e37697",
+        "PolyHexPart010": "f2f2a2df45029801af7b80b009874853c30ffe9123f0f95e92422e55ec5bdac6",
+        "PolyHexPart007": "9f31abbcf9bede0c81e202d5fdc6aeb2dd813380fa49467994d3adfd9c1cabae"
+      }
+    },
+    "object": "d70adac0b18d7a4f24be0c3507d776958370bb0d8297b0cf71e3846567e021a3",
+    "log": "951d7b2a51d5ffe2652696ce8e7ca50ad062f88a44e185289fe03d64069dd2c6",
+    "parts": {
+      "PolyHexPart036.olean": "d70adac0b18d7a4f24be0c3507d776958370bb0d8297b0cf71e3846567e021a3",
+      "PolyHexPart036.olean.server": "d25c02133747d9b681fdfbdc81b598c9e414edb6346f26a41a92ab4f4c3ae476",
+      "PolyHexPart036.olean.private": "3750f0bb41fadcd8ad3b12d50605360bf2a1b16406fb392b3b290123d1b7d7ac",
+      "PolyHexPart036.ir.sig": "4a18b704cd9ee3d86245add7e509fdfb40dbc3cb36671e8db040ba7cbf090e7f",
+      "PolyHexPart036.ir": "d71ad5cd2c5d0f2bfecef9a2a9f2e0fdab6e708ec17320fd352b260adb339e16"
+    }
+  },
+  "PolyHexPart037": {
+    "record": {
+      "source": "f20c7b75139d2d9a991e0a43106dcc924752092e4b3d4174ecd1b2fc7afbfd4a",
+      "imports": {
+        "PolyHexPart035": "c6953b0ce24428766f45c1baf55ba2e6b4c6c2df30db01f0ca436401e542afb6",
+        "PolyHexPart010": "f2f2a2df45029801af7b80b009874853c30ffe9123f0f95e92422e55ec5bdac6",
+        "PolyHexPart036": "d70adac0b18d7a4f24be0c3507d776958370bb0d8297b0cf71e3846567e021a3",
+        "PolyHexPart025": "df1fad53b26fd7a11c9ee64f32883ca6bd0dbda2d1c52b866344f8d0f8a11147",
+        "PolyHexPart003": "b117403876976b23d5ac5b23eba29441aa762720f0c02b294ae58859a6f1a981",
+        "PolyHexPart032": "9e1eaf70c8709c1562552234b1ba8a06869c655247158b0bf22996d4d88e8e8c"
+      }
+    },
+    "object": "b0bae1d3339e040f9fe1a08102e5d532c262123b3a424abf0078216808e1e8dd",
+    "log": "bb020643d909fba2af8c70d1ce7b8d2bf3375efa73f93b1fd2f55ebf55dc1842",
+    "parts": {
+      "PolyHexPart037.olean": "b0bae1d3339e040f9fe1a08102e5d532c262123b3a424abf0078216808e1e8dd",
+      "PolyHexPart037.olean.server": "e31948acefcffb3125910d8748c2ebd71b0f94e426830bcc0cf18eff5602721c",
+      "PolyHexPart037.olean.private": "8e31a20340fd3c25bc3c30d44b2e9ecbb4bc254cd5d6cef6610a0081cc9acb91",
+      "PolyHexPart037.ir.sig": "6dacef21294c222bd6e8f3fdd1e878bf165e2692371c50dc42ec6dce5f6bf5aa",
+      "PolyHexPart037.ir": "5a22cf906f56f23dce7fc0d5ce007c0dc10eae7f56387f3e79303cf1cf4fadaa"
+    }
+  },
+  "PolyHexPart038": {
+    "record": {
+      "source": "09785bc54e6609cb958131add292c5bd1f05c1157df65b2035212bd989568f2d",
+      "imports": {
+        "PolyHexPart036": "d70adac0b18d7a4f24be0c3507d776958370bb0d8297b0cf71e3846567e021a3",
+        "PolyHexPart032": "9e1eaf70c8709c1562552234b1ba8a06869c655247158b0bf22996d4d88e8e8c",
+        "PolyHexPart037": "b0bae1d3339e040f9fe1a08102e5d532c262123b3a424abf0078216808e1e8dd",
+        "PolyHexPart010": "f2f2a2df45029801af7b80b009874853c30ffe9123f0f95e92422e55ec5bdac6",
+        "PolyHexPart030": "40f136bd9e6eb5002aac28ee32627027f450f1c063f6f6d02503726cfcbcff19",
+        "PolyHexPart011": "ed9248ca989cdfc6d91c01cbb5b73689e7d2066795c21ac7bf7bd3f39609ef93"
+      }
+    },
+    "object": "eccf60b3cbafbee105f03c06375662cf6679897b79473022c7cbe18a4048a708",
+    "log": "21873aaf1774300842fcb31a016fca7bdd02790bfc2bc62f49c6ac0903468b0e",
+    "parts": {
+      "PolyHexPart038.olean": "eccf60b3cbafbee105f03c06375662cf6679897b79473022c7cbe18a4048a708",
+      "PolyHexPart038.olean.server": "ba774ad2d34d695f2743a12b99bacc56be3655d8ddb9479b71bebf9874803cd0",
+      "PolyHexPart038.olean.private": "8f2909916aaa1381e18ccbe058c58fa67102a9cafc1273926a0caeffce5db4f5",
+      "PolyHexPart038.ir.sig": "213ca171107117ecb328fc1cfcb8d4bd71bb2a7b0668092c7b59ce34a845e667",
+      "PolyHexPart038.ir": "067e1564305d643ecd36786165cabecd51a5598a7289e05b562d7dde35d37f5d"
+    }
+  },
+  "PolyHexPart039": {
+    "record": {
+      "source": "ece0869494dd32e793cd352e9e64b2607c83f17b0d1d6175999abf337d3b574b",
+      "imports": {
+        "PolyHexPart038": "eccf60b3cbafbee105f03c06375662cf6679897b79473022c7cbe18a4048a708",
+        "PolyHexPart010": "f2f2a2df45029801af7b80b009874853c30ffe9123f0f95e92422e55ec5bdac6",
+        "PolyHexPart008": "9e13e1f4edcd7766c08bc42493773957e8ecbb211430f906db31eba35c454807",
+        "PolyHexPart037": "b0bae1d3339e040f9fe1a08102e5d532c262123b3a424abf0078216808e1e8dd",
+        "PolyHexPart018": "afcf280b8596228891193b1f176b175777524499ec066ebbe63ac47cfefe811e",
+        "PolyHexPart009": "d302721d49ce6766f0cf51684d7cab641ec84ea4e4e5942183c6ab3ed403ce25",
+        "PolyHexPart030": "40f136bd9e6eb5002aac28ee32627027f450f1c063f6f6d02503726cfcbcff19",
+        "PolyHexPart004": "2f52012bd0ca269f0f572d48c952faad6a558ba8cd073197595cf184ff0fec16",
+        "PolyHexPart025": "df1fad53b26fd7a11c9ee64f32883ca6bd0dbda2d1c52b866344f8d0f8a11147",
+        "PolyHexPart032": "9e1eaf70c8709c1562552234b1ba8a06869c655247158b0bf22996d4d88e8e8c"
+      }
+    },
+    "object": "70815c4c850cd714cc6174eb4043e3a88785df2640dac0a302c8cf3ca06be1a4",
+    "log": "0e266ad3c5b5cfe8d217c7939d60a0ebf863e8ec84b593728d6805b072072769",
+    "parts": {
+      "PolyHexPart039.olean": "70815c4c850cd714cc6174eb4043e3a88785df2640dac0a302c8cf3ca06be1a4",
+      "PolyHexPart039.olean.server": "56b4b8bf9c222387a3e76c6c8fdbb9923d4f8aada8d9493bc874cb894100cd01",
+      "PolyHexPart039.olean.private": "76d1ba1c9268b64aeac58b0e55b97c157035fc1e26414d4c9265a629b63ffa3f",
+      "PolyHexPart039.ir.sig": "eca3c9451134e8105fa7bf1ff815da4eb132ad28b159f593110fa62df7755373",
+      "PolyHexPart039.ir": "3e5317c49fb9478612419bdc26464c133c98113bb401366dd93720a8f3d41a52"
+    }
+  },
+  "PolyHexPart040": {
+    "record": {
+      "source": "316eef5e6a66824b59c84699c319148ff602cd85e59d5c5be640a21d748672d7",
+      "imports": {
+        "PolyHexPart039": "70815c4c850cd714cc6174eb4043e3a88785df2640dac0a302c8cf3ca06be1a4",
+        "PolyHexPart038": "eccf60b3cbafbee105f03c06375662cf6679897b79473022c7cbe18a4048a708",
+        "PolyHexPart032": "9e1eaf70c8709c1562552234b1ba8a06869c655247158b0bf22996d4d88e8e8c",
+        "PolyHexPrelude001": "ab7d8016dc294ec5bd40d8a49271bea36d324b0de04dcefc012b98be9332f5ca",
+        "PolyHexPart037": "b0bae1d3339e040f9fe1a08102e5d532c262123b3a424abf0078216808e1e8dd",
+        "PolyHexPart026": "f9116f3901d1698c3393f3fcaa57919b6e73c23b07af08fba2a679527bc3699f",
+        "PolyHexPart034": "558b5ea7d48d805d85a0ffa52ae172306aab315359816a3d21cc169603e37697",
+        "PolyHexPart001": "339565cee18c7e6043e55737688c358f68d4fd7b29229a3e755b5c0ad3fa3f00",
+        "PolyHexPart008": "9e13e1f4edcd7766c08bc42493773957e8ecbb211430f906db31eba35c454807",
+        "PolyHexPart036": "d70adac0b18d7a4f24be0c3507d776958370bb0d8297b0cf71e3846567e021a3",
+        "PolyHexPart004": "2f52012bd0ca269f0f572d48c952faad6a558ba8cd073197595cf184ff0fec16",
+        "PolyHexPart007": "9f31abbcf9bede0c81e202d5fdc6aeb2dd813380fa49467994d3adfd9c1cabae",
+        "PolyHexPart002": "ecd2dd2c626b022468a6b768de2947f964873f0b5488f0a0da904e3d573ceb99"
+      }
+    },
+    "object": "f0b46d8dffb91ac97c2f48ecf47901f0e2def8f31a9664649c407507ae6c791d",
+    "log": "afd0c7161fed95ff8ed781f58656767af5d07128c309123b637071eec524d5d9",
+    "parts": {
+      "PolyHexPart040.olean": "f0b46d8dffb91ac97c2f48ecf47901f0e2def8f31a9664649c407507ae6c791d",
+      "PolyHexPart040.olean.server": "10ae87f2f0271c8272c41640e5e78fc711a002d9df386dcf90aee3c2134498af",
+      "PolyHexPart040.olean.private": "b03156c40889b7a943477f7545a9f7a719e083f0c0e8756e297e38a294eec57f",
+      "PolyHexPart040.ir.sig": "fe6c13f8ae687982faf7a83f3b7f6fd4ce6188b6e1a63ba7881e8a974dc78f02",
+      "PolyHexPart040.ir": "495391581de76ad8c2b6e29c9d26ca3046527cb48235a84bfd471640ce8af670"
+    }
+  },
+  "PolyHexPart041": {
+    "record": {
+      "source": "21f4e1abc8f079af9c298ad71de46c83f5b44b6f457977676debf266ca30fefa",
+      "imports": {
+        "PolyHexPart040": "f0b46d8dffb91ac97c2f48ecf47901f0e2def8f31a9664649c407507ae6c791d",
+        "PolyHexPart007": "9f31abbcf9bede0c81e202d5fdc6aeb2dd813380fa49467994d3adfd9c1cabae",
+        "PolyHexPart008": "9e13e1f4edcd7766c08bc42493773957e8ecbb211430f906db31eba35c454807",
+        "PolyHexPart002": "ecd2dd2c626b022468a6b768de2947f964873f0b5488f0a0da904e3d573ceb99",
+        "PolyHexPart036": "d70adac0b18d7a4f24be0c3507d776958370bb0d8297b0cf71e3846567e021a3",
+        "PolyHexPart009": "d302721d49ce6766f0cf51684d7cab641ec84ea4e4e5942183c6ab3ed403ce25",
+        "PolyHexPart003": "b117403876976b23d5ac5b23eba29441aa762720f0c02b294ae58859a6f1a981",
+        "PolyHexPart026": "f9116f3901d1698c3393f3fcaa57919b6e73c23b07af08fba2a679527bc3699f",
+        "PolyHexPart004": "2f52012bd0ca269f0f572d48c952faad6a558ba8cd073197595cf184ff0fec16",
+        "PolyHexPart039": "70815c4c850cd714cc6174eb4043e3a88785df2640dac0a302c8cf3ca06be1a4",
+        "PolyHexPart006": "b0c694d8e215ee6319f4bae5892e1db52bdee2674c258dce617193671be0b574",
+        "PolyHexPart038": "eccf60b3cbafbee105f03c06375662cf6679897b79473022c7cbe18a4048a708"
+      }
+    },
+    "object": "b3077d480f97764fd09844258b0af3cd639016ee80ea46c08fcecb8cf51c4ef5",
+    "log": "9a9b3fede62062150fefe3b029bedf0a3298d85d859b2cf1cd95368b5ec05511",
+    "parts": {
+      "PolyHexPart041.olean": "b3077d480f97764fd09844258b0af3cd639016ee80ea46c08fcecb8cf51c4ef5",
+      "PolyHexPart041.olean.server": "5729d0f503904c483208a487004d34d2a1bea271033de3a156d61fe7586566e0",
+      "PolyHexPart041.olean.private": "e4056e845f209ffe87b0ec18e21bfeb2f1898aa9fd9af1be759eb414d6bf04e5",
+      "PolyHexPart041.ir.sig": "9f1a90280743a70075d74ab4003a30c9e59c68dfeaf32fa221fdb6bd914ee1a9",
+      "PolyHexPart041.ir": "d42e4b4b690c86ad0c12d3578ae9de0752b01a5492ebfd65838178761f88b4f0"
+    }
+  },
+  "PolyHexPart042": {
+    "record": {
+      "source": "2622a6fb15c73c1821957034956e6a9aa0cab5d54f6000a7be527bff283c0bce",
+      "imports": {
+        "PolyHexPart041": "b3077d480f97764fd09844258b0af3cd639016ee80ea46c08fcecb8cf51c4ef5",
+        "PolyHexPart003": "b117403876976b23d5ac5b23eba29441aa762720f0c02b294ae58859a6f1a981",
+        "PolyHexPart006": "b0c694d8e215ee6319f4bae5892e1db52bdee2674c258dce617193671be0b574",
+        "PolyHexPart028": "7ea900932fd051703b301ec39cb315de4515ba7b52553b6a73a644e61680374b",
+        "PolyHexPart008": "9e13e1f4edcd7766c08bc42493773957e8ecbb211430f906db31eba35c454807",
+        "PolyHexPart040": "f0b46d8dffb91ac97c2f48ecf47901f0e2def8f31a9664649c407507ae6c791d",
+        "PolyHexPart016": "15566e581b1566c4d66a98f9fb7a080f51b2c53f397eb8f231d1cbfd922a067d",
+        "PolyHexPart026": "f9116f3901d1698c3393f3fcaa57919b6e73c23b07af08fba2a679527bc3699f",
+        "PolyHexPart023": "91cc129582c800eb881e97af8886bfe473735f55ca7dfede8400c514273079a7",
+        "PolyHexPart005": "fe2597be60dc9f3a70da8f58ed0a723dd502091ee826ec98e1a57022192f6d20",
+        "PolyHexPart004": "2f52012bd0ca269f0f572d48c952faad6a558ba8cd073197595cf184ff0fec16",
+        "PolyHexPart025": "df1fad53b26fd7a11c9ee64f32883ca6bd0dbda2d1c52b866344f8d0f8a11147",
+        "PolyHexPart014": "7afd02e8d7d5d294b6b775724c1766cdf15143e7070a8c52f56cfe065e4ad117",
+        "PolyHexPart030": "40f136bd9e6eb5002aac28ee32627027f450f1c063f6f6d02503726cfcbcff19"
+      }
+    },
+    "object": "cb3e891fde02b6627b5703ba4954e4905a364a0a8ffbe1dd07acaef79fba1f62",
+    "log": "e6caccb6c2b3d02b49d371f0d74d63bf8518c9ae3c0c1efe6cb0d651f95e0fba",
+    "parts": {
+      "PolyHexPart042.olean": "cb3e891fde02b6627b5703ba4954e4905a364a0a8ffbe1dd07acaef79fba1f62",
+      "PolyHexPart042.olean.server": "ed619ac0dc0e20e5c489af26a4dbc1e7c933e98dd67b942ed5f8e6b615af4f46",
+      "PolyHexPart042.olean.private": "a0b9ae3a3d82edc5839b6e71dea66f11a51a46182b9d2ede34783f06417b5b75",
+      "PolyHexPart042.ir.sig": "506eaab1d15bd3b14adbf8ddef384054aa4a929c054410ae24bb94cce16ed619",
+      "PolyHexPart042.ir": "56780e825518d7f32f0c830110628c3a391406fe1a1c45ff1aa84795b24f835e"
+    }
+  },
+  "PolyHexPart043": {
+    "record": {
+      "source": "a23e89d74de924763d68efd81e46490de4842e14984bd25fc094ab8a8e1c660e",
+      "imports": {
+        "PolyHexPart042": "cb3e891fde02b6627b5703ba4954e4905a364a0a8ffbe1dd07acaef79fba1f62",
+        "PolyHexPart039": "70815c4c850cd714cc6174eb4043e3a88785df2640dac0a302c8cf3ca06be1a4",
+        "PolyHexPart005": "fe2597be60dc9f3a70da8f58ed0a723dd502091ee826ec98e1a57022192f6d20",
+        "PolyHexPart004": "2f52012bd0ca269f0f572d48c952faad6a558ba8cd073197595cf184ff0fec16",
+        "PolyHexPart018": "afcf280b8596228891193b1f176b175777524499ec066ebbe63ac47cfefe811e",
+        "PolyHexPart008": "9e13e1f4edcd7766c08bc42493773957e8ecbb211430f906db31eba35c454807",
+        "PolyHexPart006": "b0c694d8e215ee6319f4bae5892e1db52bdee2674c258dce617193671be0b574",
+        "PolyHexPart023": "91cc129582c800eb881e97af8886bfe473735f55ca7dfede8400c514273079a7",
+        "PolyHexPart021": "7b124a0a9e4c6a5741b40bdc82c99fb78a2e4a8166e6afcdd895ae39956a8e78",
+        "PolyHexPart013": "dbfe98d683dbb3f3a525ab2529a630402844d073b72f95634ebfa55f7f9944f7",
+        "PolyHexPart037": "b0bae1d3339e040f9fe1a08102e5d532c262123b3a424abf0078216808e1e8dd",
+        "PolyHexPart022": "71b3b842b21642d204f41036cad40af2ed4ec897e503f331ce410c0b16c4ed81",
+        "PolyHexPart028": "7ea900932fd051703b301ec39cb315de4515ba7b52553b6a73a644e61680374b",
+        "PolyHexPart014": "7afd02e8d7d5d294b6b775724c1766cdf15143e7070a8c52f56cfe065e4ad117",
+        "PolyHexPart040": "f0b46d8dffb91ac97c2f48ecf47901f0e2def8f31a9664649c407507ae6c791d",
+        "PolyHexPart041": "b3077d480f97764fd09844258b0af3cd639016ee80ea46c08fcecb8cf51c4ef5",
+        "PolyHexPart029": "d44db05a544bb4c749632f6dc6818490de773b36df4bb07cf8faa754e64a4cea"
+      }
+    },
+    "object": "31a3b21d4b39703d116f3f1a3dfcca6c553dc9faf838676f45271f5ea2e61740",
+    "log": "1bcdf7bd9d21aeb63b4375b9372c1f9a87ca78ce20bb96d765061a364366dd95",
+    "parts": {
+      "PolyHexPart043.olean": "31a3b21d4b39703d116f3f1a3dfcca6c553dc9faf838676f45271f5ea2e61740",
+      "PolyHexPart043.olean.server": "99138a2879c8bc28ae711abe21ff71574827fef352709b95a23b3de660385b93",
+      "PolyHexPart043.olean.private": "ebe4e27798adc23e5ff4f3b5acfa19fea63892fe12b75f9d4d4dbd863769daa3",
+      "PolyHexPart043.ir.sig": "28d4868ec4be1ea88dc75e87580b0b1a0f36ce666b48b9e067d6b9840b6229cb",
+      "PolyHexPart043.ir": "1cbd4439dd07f309c1df5a3d0d771df037aa1939680a6b22335ba3af963aa876"
+    }
+  },
+  "PolyHexPart044": {
+    "record": {
+      "source": "058f6d894b7dc0b470f5744f92b41f12fa2dc5d28f72993a9abde6061edc8453",
+      "imports": {
+        "PolyHexPart043": "31a3b21d4b39703d116f3f1a3dfcca6c553dc9faf838676f45271f5ea2e61740",
+        "PolyHexPart005": "fe2597be60dc9f3a70da8f58ed0a723dd502091ee826ec98e1a57022192f6d20",
+        "PolyHexPart013": "dbfe98d683dbb3f3a525ab2529a630402844d073b72f95634ebfa55f7f9944f7",
+        "PolyHexPart014": "7afd02e8d7d5d294b6b775724c1766cdf15143e7070a8c52f56cfe065e4ad117",
+        "PolyHexPart012": "d876e3471784777d19a27da79f630627d11ef5ffb93a3b1e8c655015b6d46ed2",
+        "PolyHexPart026": "f9116f3901d1698c3393f3fcaa57919b6e73c23b07af08fba2a679527bc3699f",
+        "PolyHexPrelude004": "94341b81567b484cb7fb6042bf2ad85241c0d3d80b88ba04c8edf1bb6c436cd7",
+        "PolyHexPart041": "b3077d480f97764fd09844258b0af3cd639016ee80ea46c08fcecb8cf51c4ef5",
+        "PolyHexPart009": "d302721d49ce6766f0cf51684d7cab641ec84ea4e4e5942183c6ab3ed403ce25",
+        "PolyHexPart010": "f2f2a2df45029801af7b80b009874853c30ffe9123f0f95e92422e55ec5bdac6",
+        "PolyHexPart030": "40f136bd9e6eb5002aac28ee32627027f450f1c063f6f6d02503726cfcbcff19"
+      }
+    },
+    "object": "b13d99112faf23dc9812c7360e74522542061aa551632b07bb321f7b3cdf0558",
+    "log": "8dbfca93ccaf8afc0b3669cab3d7f7d0a28c2f3221c4dc420ddb806658811f42",
+    "parts": {
+      "PolyHexPart044.olean": "b13d99112faf23dc9812c7360e74522542061aa551632b07bb321f7b3cdf0558",
+      "PolyHexPart044.olean.server": "f0d1774994c6b29a05f3d8fdcca174a250594f57c66a9613c95e68ef2880babc",
+      "PolyHexPart044.olean.private": "4189e060b5137bb5ad784f00b55c52396852b00c816d98918d5b1ae19fe3a99c",
+      "PolyHexPart044.ir.sig": "b934a0bad672bec5a6083328090f3730f12b747f4f95a9d18d4d4e72ba5c8e0b",
+      "PolyHexPart044.ir": "75ea759db3ea8cdbcc89f6e2028983019479bb036ad03df560f1823aead488dd"
+    }
+  },
+  "PolyHexPart045": {
+    "record": {
+      "source": "7635e1f80278c5c93300f51caa7ca210b5c679b5c94fb8c7be91899ab1ec4f8f",
+      "imports": {
+        "PolyHexPart013": "dbfe98d683dbb3f3a525ab2529a630402844d073b72f95634ebfa55f7f9944f7",
+        "PolyHexPart044": "b13d99112faf23dc9812c7360e74522542061aa551632b07bb321f7b3cdf0558",
+        "PolyHexPart043": "31a3b21d4b39703d116f3f1a3dfcca6c553dc9faf838676f45271f5ea2e61740",
+        "PolyHexPart005": "fe2597be60dc9f3a70da8f58ed0a723dd502091ee826ec98e1a57022192f6d20",
+        "PolyHexPart014": "7afd02e8d7d5d294b6b775724c1766cdf15143e7070a8c52f56cfe065e4ad117",
+        "PolyHexPart018": "afcf280b8596228891193b1f176b175777524499ec066ebbe63ac47cfefe811e",
+        "PolyHexPart004": "2f52012bd0ca269f0f572d48c952faad6a558ba8cd073197595cf184ff0fec16",
+        "PolyHexPrelude001": "ab7d8016dc294ec5bd40d8a49271bea36d324b0de04dcefc012b98be9332f5ca",
+        "PolyHexPart032": "9e1eaf70c8709c1562552234b1ba8a06869c655247158b0bf22996d4d88e8e8c"
+      }
+    },
+    "object": "2924c32d8a3b8f52de4b3b974805a8385a472f46200a1cd0da9ce240899825a8",
+    "log": "a981910cc21e760032ff0abf283460a37a13c1ee17cc5018e4f3c0099a768954",
+    "parts": {
+      "PolyHexPart045.olean": "2924c32d8a3b8f52de4b3b974805a8385a472f46200a1cd0da9ce240899825a8",
+      "PolyHexPart045.olean.server": "0e3068a48a65183023d2b7fed0ff596a2c220e505615bbc9a275db70d1eddefa",
+      "PolyHexPart045.olean.private": "377404bd1213c37cc9808512a1bbfdfc058076756dd880561ebce26cbbca77f6",
+      "PolyHexPart045.ir.sig": "b0cde740f9e0db9608c14bf07d3afae35413c9f05f2ac2dc56c90352809858cd",
+      "PolyHexPart045.ir": "0fd0a7de4070d849ae41e1c1bb41224257d0d98da78069e5739cf1de1b9d4d86"
+    }
+  },
+  "PolyHexPart046": {
+    "record": {
+      "source": "63e0195d31e8d3a821469ec9db7c8dc880314d242848a7e013e59f8705db9f60",
+      "imports": {
+        "PolyHexPart010": "f2f2a2df45029801af7b80b009874853c30ffe9123f0f95e92422e55ec5bdac6",
+        "PolyHexPart045": "2924c32d8a3b8f52de4b3b974805a8385a472f46200a1cd0da9ce240899825a8"
+      }
+    },
+    "object": "8c6f9b9b559cca28e09366074e49fe3e35a40d47cfe56292808f8d6aca36712f",
+    "log": "a3b3d90742c3be2db4eb5cc86685b513031a681d683ed66d9ba9c8ea993ef220",
+    "parts": {
+      "PolyHexPart046.olean": "8c6f9b9b559cca28e09366074e49fe3e35a40d47cfe56292808f8d6aca36712f",
+      "PolyHexPart046.olean.server": "2d4590af02805a03d00c45bf55110b8779a8252ff2e43eb1c919be7b7672d1e7",
+      "PolyHexPart046.olean.private": "cb0421258784ed7ccf19febe7b2df069762d5d4a8f18d3a7f4b7f56c85a268a8",
+      "PolyHexPart046.ir.sig": "0216452cf447096d2153d77f52162800120b6f64ed4bf52abe87be5a4af6e7c1",
+      "PolyHexPart046.ir": "e811796b1bdaae6611b52c48427661dc28b4005dd3b98896895d7cf5b589246c"
+    }
+  },
+  "PolyHexPart047": {
+    "record": {
+      "source": "0e3b6428f69457f6f0f5d47b079b233ca010961017c7fc1e1832e14cc89c0652",
+      "imports": {
+        "PolyHexPart045": "2924c32d8a3b8f52de4b3b974805a8385a472f46200a1cd0da9ce240899825a8",
+        "PolyHexPart042": "cb3e891fde02b6627b5703ba4954e4905a364a0a8ffbe1dd07acaef79fba1f62",
+        "PolyHexPart005": "fe2597be60dc9f3a70da8f58ed0a723dd502091ee826ec98e1a57022192f6d20",
+        "PolyHexPart030": "40f136bd9e6eb5002aac28ee32627027f450f1c063f6f6d02503726cfcbcff19",
+        "PolyHexPart044": "b13d99112faf23dc9812c7360e74522542061aa551632b07bb321f7b3cdf0558",
+        "PolyHexPart046": "8c6f9b9b559cca28e09366074e49fe3e35a40d47cfe56292808f8d6aca36712f",
+        "PolyHexPart043": "31a3b21d4b39703d116f3f1a3dfcca6c553dc9faf838676f45271f5ea2e61740",
+        "PolyHexPart004": "2f52012bd0ca269f0f572d48c952faad6a558ba8cd073197595cf184ff0fec16",
+        "PolyHexPart003": "b117403876976b23d5ac5b23eba29441aa762720f0c02b294ae58859a6f1a981",
+        "PolyHexPart011": "ed9248ca989cdfc6d91c01cbb5b73689e7d2066795c21ac7bf7bd3f39609ef93"
+      }
+    },
+    "object": "dcf7b70fb9d6fd44f81b69f26048125c037917b1254fba0b013363510405a0ff",
+    "log": "2038aaac9de633dcde5a943ce8fcae51b642f3133669b12f7af5789f4cd806c8",
+    "parts": {
+      "PolyHexPart047.olean": "dcf7b70fb9d6fd44f81b69f26048125c037917b1254fba0b013363510405a0ff",
+      "PolyHexPart047.olean.server": "da3e5406846b8aee8390b28f3641906a596b05064e8f89e88bae59e066df18db",
+      "PolyHexPart047.olean.private": "3fee403633e57caf8840cea398b6cdb545be3d1ab3ecc2a69ecfc099c0c60b68",
+      "PolyHexPart047.ir.sig": "341a3db34b22fdbbd66c2884b24f6ccf42f5377770657b2e421b3f30b49300bb",
+      "PolyHexPart047.ir": "0143c9e2d13c7711d51db9330173c87145a476a2f52ef61fdca73e49828eca47"
+    }
+  },
+  "PolyHexPart048": {
+    "record": {
+      "source": "fb1e42954e69c17d3a67c3916feaedc4bd3f05ae5a278a77a9d34e208b53dc29",
+      "imports": {
+        "PolyHexPart042": "cb3e891fde02b6627b5703ba4954e4905a364a0a8ffbe1dd07acaef79fba1f62",
+        "PolyHexPart047": "dcf7b70fb9d6fd44f81b69f26048125c037917b1254fba0b013363510405a0ff",
+        "PolyHexPart043": "31a3b21d4b39703d116f3f1a3dfcca6c553dc9faf838676f45271f5ea2e61740",
+        "PolyHexPart030": "40f136bd9e6eb5002aac28ee32627027f450f1c063f6f6d02503726cfcbcff19",
+        "PolyHexPart040": "f0b46d8dffb91ac97c2f48ecf47901f0e2def8f31a9664649c407507ae6c791d",
+        "PolyHexPart041": "b3077d480f97764fd09844258b0af3cd639016ee80ea46c08fcecb8cf51c4ef5",
+        "PolyHexPart045": "2924c32d8a3b8f52de4b3b974805a8385a472f46200a1cd0da9ce240899825a8",
+        "PolyHexPart014": "7afd02e8d7d5d294b6b775724c1766cdf15143e7070a8c52f56cfe065e4ad117",
+        "PolyHexPart010": "f2f2a2df45029801af7b80b009874853c30ffe9123f0f95e92422e55ec5bdac6",
+        "PolyHexPart036": "d70adac0b18d7a4f24be0c3507d776958370bb0d8297b0cf71e3846567e021a3",
+        "PolyHexPart006": "b0c694d8e215ee6319f4bae5892e1db52bdee2674c258dce617193671be0b574",
+        "PolyHexPart028": "7ea900932fd051703b301ec39cb315de4515ba7b52553b6a73a644e61680374b",
+        "PolyHexPart005": "fe2597be60dc9f3a70da8f58ed0a723dd502091ee826ec98e1a57022192f6d20",
+        "PolyHexPart026": "f9116f3901d1698c3393f3fcaa57919b6e73c23b07af08fba2a679527bc3699f"
+      }
+    },
+    "object": "7e09fb46e79b41fe8dc3ad32c074fa5b94be6bd9c2af221e6483fff840734425",
+    "log": "d0f040fd9f1c0c97a534b2a105561c2dd7320eb0593940e07c4def3d1d6b63db",
+    "parts": {
+      "PolyHexPart048.olean": "7e09fb46e79b41fe8dc3ad32c074fa5b94be6bd9c2af221e6483fff840734425",
+      "PolyHexPart048.olean.server": "a493d76adb7e5a07ea419e23f354afd6d2e4be6c36bf025a12e4a0337754f33f",
+      "PolyHexPart048.olean.private": "414272d6d7e64113e768dfe7722c72f81708bc52561dd03634d251cdb75e0701",
+      "PolyHexPart048.ir.sig": "40615bc9b137eed42c7825d06b70739b75a6dece53e15306187f0fded8b59042",
+      "PolyHexPart048.ir": "2bd68700be069a9efa8a1c227eb3465c42fef49e9cf4c867f00d87fca8177406"
+    }
+  },
+  "PolyHexPart049": {
+    "record": {
+      "source": "f9569a8d70ae9122cb43a14b68fabb63ac768323d2ae9591b90b64f41b3a1607",
+      "imports": {
+        "PolyHexPart048": "7e09fb46e79b41fe8dc3ad32c074fa5b94be6bd9c2af221e6483fff840734425"
+      }
+    },
+    "object": "8d09527c88d9578cf311bd8723a1bb1452eef3f7b7543d916173e8e4879c0fc9",
+    "log": "4b3500750e1cf5b11d8fddea4f79c888e91b178f51bdc239cbbc898582f81e62",
+    "parts": {
+      "PolyHexPart049.olean": "8d09527c88d9578cf311bd8723a1bb1452eef3f7b7543d916173e8e4879c0fc9",
+      "PolyHexPart049.olean.server": "5bf9347c873f14718e776e67bf0a43f4768bc4434528ef423eda60a33f749d45",
+      "PolyHexPart049.olean.private": "07c13c587b291d0966778619d2894242bb596cef31f92a5a9ed8ad36eaa904c2",
+      "PolyHexPart049.ir.sig": "616f66f24a6d8f5524b560d7279f32c2fccf3404e8cf5633318b1c055bc2acad",
+      "PolyHexPart049.ir": "bca5d9452509513630ee0307137eaccf9d20c7a4fbb7287d959e065bab32a39b"
+    }
+  },
+  "PolyHexPart050": {
+    "record": {
+      "source": "9127510644ef8e4fce9a1105adb9e9b4cec03c71751ca2d29d87c55f75c6a9c9",
+      "imports": {
+        "PolyHexPart048": "7e09fb46e79b41fe8dc3ad32c074fa5b94be6bd9c2af221e6483fff840734425",
+        "PolyHexPrelude002": "1e0e77ffb9d96f019dcb26f0d4a40596862f79fa66f5dc766371b5bd1bf8ef5c",
+        "PolyHexPart016": "15566e581b1566c4d66a98f9fb7a080f51b2c53f397eb8f231d1cbfd922a067d",
+        "PolyHexPart003": "b117403876976b23d5ac5b23eba29441aa762720f0c02b294ae58859a6f1a981",
+        "PolyHexPart039": "70815c4c850cd714cc6174eb4043e3a88785df2640dac0a302c8cf3ca06be1a4",
+        "PolyHexPart025": "df1fad53b26fd7a11c9ee64f32883ca6bd0dbda2d1c52b866344f8d0f8a11147",
+        "PolyHexPrelude004": "94341b81567b484cb7fb6042bf2ad85241c0d3d80b88ba04c8edf1bb6c436cd7"
+      }
+    },
+    "object": "c5c136f76348f7a5dbd57aadc325993edeaee70487ea105342f51bcaec6b2f8f",
+    "log": "58f5069fbeb46e04f055ac1dedbbb127f749a6455cf712ab2bc96fac4a018257",
+    "parts": {
+      "PolyHexPart050.olean": "c5c136f76348f7a5dbd57aadc325993edeaee70487ea105342f51bcaec6b2f8f",
+      "PolyHexPart050.olean.server": "6a913855d34ea1884c37349d8533b282f9bc909a21ae43365cb9c0bd83e8b1c8",
+      "PolyHexPart050.olean.private": "00d670489d09398797b47358537d32b586af7bb606d1869a1a0cff2861be216c",
+      "PolyHexPart050.ir.sig": "e60441dc43e5b1eda1ff45a8e7425f2e529d3a5620d368f8666e1693d6908ba2",
+      "PolyHexPart050.ir": "5b327719a7e6d94aa49a9d5a93649b94bc73b08259f1a8144bc64fae9614d9b6"
+    }
+  },
+  "PolyHexPart051": {
+    "record": {
+      "source": "a8d920522c395eb8efb9bba57c1150dea5152a050e85a914399203bc2ef1abeb",
+      "imports": {
+        "PolyHexPart050": "c5c136f76348f7a5dbd57aadc325993edeaee70487ea105342f51bcaec6b2f8f"
+      }
+    },
+    "object": "7267b10bf68de1c5a64d0eb3a08c6ea437324982f5464197d156455713c3ea3a",
+    "log": "f8b467b2745033b00511f87d0aa6279bb8a52a8ef8b482cdff97f433c509d4aa",
+    "parts": {
+      "PolyHexPart051.olean": "7267b10bf68de1c5a64d0eb3a08c6ea437324982f5464197d156455713c3ea3a",
+      "PolyHexPart051.olean.server": "608d4b4310419464bf7a0d5aae4bc624c807157714d6c9c041a9e6281e3fddff",
+      "PolyHexPart051.olean.private": "226d19a4e34ae40ecb1852b92008f19c4bdc4bb639983d1e1fdf5247b4f0f4c0",
+      "PolyHexPart051.ir.sig": "5a131d810f42a599d460fec4a9f34211e6c81bd6836104b2bc53d58257651342",
+      "PolyHexPart051.ir": "fca2e9f5b5ac60f6003197e663910206bab906113ed87f4c43e3e2b1bc7ad457"
+    }
+  },
+  "PolyHexPart052": {
+    "record": {
+      "source": "4fe8a783a6ae44c9881ae017ad19c767319b76fac8e5f1a11f3d18fa1608f86a",
+      "imports": {
+        "PolyHexPart051": "7267b10bf68de1c5a64d0eb3a08c6ea437324982f5464197d156455713c3ea3a",
+        "PolyHexPart049": "8d09527c88d9578cf311bd8723a1bb1452eef3f7b7543d916173e8e4879c0fc9"
+      }
+    },
+    "object": "616ab28d3ac4b6c94ed1b4ea2b09ccaf4c3b5022e7c15ae09d1be8a32e21cc83",
+    "log": "a1d298f51fd56c91671c889630419293f0196c60447a0fb7b889c17bce982a33",
+    "parts": {
+      "PolyHexPart052.olean": "616ab28d3ac4b6c94ed1b4ea2b09ccaf4c3b5022e7c15ae09d1be8a32e21cc83",
+      "PolyHexPart052.olean.server": "75579ad18d1c425acccade17e9670d2452ee40c19d24a10467481a778f35f57c",
+      "PolyHexPart052.olean.private": "9e1ab9688764fa34fdc101717991a832bbdab4a2bb803d88b0d5dc3698ca6c80",
+      "PolyHexPart052.ir.sig": "e13fecb30aebc854a1c98f6e16a42e78402e88af45d844b013089fb4d5568c99",
+      "PolyHexPart052.ir": "423149f1b638556e23519eba3ce758c9de9ad8dde802164956c0d4592ee57a7a"
+    }
+  },
+  "PolyHexPart053": {
+    "record": {
+      "source": "3cd18a044cb94f9d3d58048af5b0342750cd9a823a1697faf0e2de243e3fc165",
+      "imports": {
+        "PolyHexPart052": "616ab28d3ac4b6c94ed1b4ea2b09ccaf4c3b5022e7c15ae09d1be8a32e21cc83"
+      }
+    },
+    "object": "ef96335c0f730764147795d2a630e9ad1f810b0d0ecb80fbcf105ab4147d62ff",
+    "log": "e1a45fe8d82c779381b0090640416f5fa3fac6b98400c8c3934893d1f8adc269",
+    "parts": {
+      "PolyHexPart053.olean": "ef96335c0f730764147795d2a630e9ad1f810b0d0ecb80fbcf105ab4147d62ff",
+      "PolyHexPart053.olean.server": "98ef3b3d9ff7e139190eed34d4d2c3891f274607717ff313ea0af0a8129e5d8e",
+      "PolyHexPart053.olean.private": "fb0a7d2d43341d5bc48274122579941e49f7c5237d1296ef17dd2e6ce2f188f0",
+      "PolyHexPart053.ir.sig": "b805cad96a60d7cab61c73c04899940bcde5ce7c8391ae5fec4797aae29be436",
+      "PolyHexPart053.ir": "cbbf923c490a5ae88a3c23ef0822e14460a8eb78dd7acdd03559f40e3cc051dc"
+    }
+  }
+}

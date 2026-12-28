@@ -17,10 +17,19 @@
   "scope_check": "validation/RawSignature.lean",
   "source_check": "bootstrap.py",
   "full_build": "check414.py",
-  "verification": "Local Lean kernel replay of baseline objects and freshly compiled downstream modules.",
+  "verification": "Local compilation, independent replay and external geometry applications.",
   "axioms": [
     "Classical.choice",
     "Quot.sound",
     "propext"
-  ]
+  ],
+  "first_supplement": "b8dfbced173762ce75dbd157c31b51e81ca2fcec",
+  "port_lean": "4.35.0",
+  "port_mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "port_build": "check435.py --modules",
+  "port_replay": "evidence/clean435/replay/replay.txt",
+  "scope_tests": "validation/PrismObstruction.lean",
+  "proof": "Proof.md",
+  "scope_comparison": "Scope.md",
+  "original_replay": "evidence/clean414/combined.txt"
 }

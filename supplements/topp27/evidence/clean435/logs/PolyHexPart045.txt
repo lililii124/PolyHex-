@@ -1,0 +1,87 @@
+'PolyHex.TileCert.P1.exposed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.P1.linked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.retain_skin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.T0.exposed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.T0.linked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.T1.exposed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.T1.linked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.T0.g1' does not depend on any axioms
+'PolyHex.TileCert.T0.g2' does not depend on any axioms
+'PolyHex.TileCert.T0.gap1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.T0.gap2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.T1.g1' does not depend on any axioms
+'PolyHex.TileCert.T1.g2' does not depend on any axioms
+'PolyHex.TileCert.T1.gap1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.T1.gap2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.P0.g1' does not depend on any axioms
+'PolyHex.TileCert.P0.g2' does not depend on any axioms
+'PolyHex.TileCert.P0.gap1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.P0.gap2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.P0.gap3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.P1.g1' does not depend on any axioms
+'PolyHex.TileCert.P1.g2' does not depend on any axioms
+'PolyHex.TileCert.P1.gap1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.P1.gap2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.P1.gap3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Marking.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Marking.zero_patch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Marking.zero_tet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Marking.zero_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Marking.Columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Marking.Side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Marking.Columns.side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Marking.Columns.side_mu' depends on axioms: [propext, Classical.choice, Quot.sound]
+PolyHexPart045.lean:1286:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'PolyHex.Prescribed.Peaks.Retained.rest_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+PolyHexPart045.lean:1333:6: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+'PolyHex.Prescribed.Peaks.Retained.RouteMarks.Openings.Channels.rest_tets_parent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolyHex.Prescribed.Peaks.Retained.RouteMarks.Openings.Channels.cover_tets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolyHex.Prescribed.Routed.rest_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.ReferenceTraces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.ReferenceTraces.tets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Peaks.Retained.RouteMarks.Openings.Batch.map_traced' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolyHex.Prescribed.Peaks.Retained.RouteMarks.Openings.Batch.idle_traced' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolyHex.Prescribed.Peaks.Retained.RouteMarks.Openings.Batch.turn_traced' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolyHex.Prescribed.Peaks.Retained.RouteMarks.Openings.Batch.stage_traced' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolyHex.Prescribed.Peaks.Retained.RouteMarks.Openings.Canonical.traced' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolyHex.MirrorBand.Model.lateral_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorBand.Model.lateral_bottom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorBand.Model.lateral_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorBand.Model.bothNets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorBand.Model.cap_body_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorBand.Model.side_body_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorBand.Model.skin_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorBand.Model.filling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorBand.topEquiv' does not depend on any axioms
+'PolyHex.MirrorBand.top_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorBand.boundary_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.MirrorBand.filling_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.reference_tets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.T0.skin_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.T1.skin_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.P0.skin_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.P1.skin_exact' depends on axioms: [propext, Classical.choice, Quot.sound]

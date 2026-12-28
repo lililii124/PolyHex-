@@ -1,0 +1,102 @@
+'PolyHex.Prescribed.Unnumbered.boundary_parity_of_simply_connected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolyHex.Prescribed.Unnumbered.cycles_iff_even_of_simply_connected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolyHex.Prescribed.Unnumbered.topp27' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Unnumbered.topp27_sufficiency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Unnumbered.all_boundary_cycles_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Unnumbered.topp27_simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Unnumbered.topp27_explicit_geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem PolyHex.Prescribed.Unnumbered.topp27 : ∀ {K : Set X} {B : Finset Tuple},
+  Domain K → Surface K B → SimplyConnectedSpace ↑K → ((∃ C, Unnumbered.Mesh K B C) ↔ B.card % 2 = 0) :=
+<not imported>
+theorem PolyHex.Prescribed.Unnumbered.topp27_sufficiency : ∀ {K : Set X} {B : Finset Tuple},
+  Domain K → Surface K B → SimplyConnectedSpace ↑K → B.card % 2 = 0 → ∃ C, Unnumbered.Mesh K B C :=
+<not imported>
+theorem PolyHex.Prescribed.Unnumbered.topp27_explicit_geometry : ∀ {K : Set X} {B : Finset Tuple},
+  Domain K →
+    Surface K B →
+      SimplyConnectedSpace ↑K →
+        ((∃ C,
+            K = ⋃ A ∈ C, A ∧
+              (∀ A ∈ C,
+                  IsCompact A ∧
+                    Convex ℝ A ∧ (interior A).Nonempty ∧ Nonempty (FacePoset A ≃o FacePoset CubeExample.cube)) ∧
+                (∀ A ∈ C, ∀ D ∈ C, A ≠ D → Disjoint (interior A) D) ∧
+                  (∀ A ∈ C, ∀ D ∈ C, Assembly.Face A (A ∩ D) ∧ Assembly.Face D (A ∩ D)) ∧
+                    (∀ A ∈ C, ∀ (S : Set X), Facet A S → ∃ v, StrictPlanar v ∧ S = BoundaryQuads.body v) ∧
+                      (∀ (S : Set X), (∃ A ∈ C, Facet A S) ∧ S ⊆ frontier K ↔ ∃ v ∈ B, S = BoundaryQuads.body v) ∧
+                        (∀ (x y : X),
+                            (x ≠ y ∧ ∃ A ∈ C, IsExtreme ℝ A (segment ℝ x y)) ∧ segment ℝ x y ⊆ frontier K ↔
+                              Edge B {x, y}) ∧
+                          (∀ (x : X), (x ∈ frontier K ∧ ∃ A ∈ C, x ∈ extremePoints ℝ A) ↔ ∃ v ∈ B, x ∈ range v) ∧
+                            (∀ (x y z : X), Edge B {x, y} → z ∈ openSegment ℝ x y → ∀ A ∈ C, z ∉ extremePoints ℝ A) ∧
+                              (RationalSurface B → RationalMesh C) ∧
+                                ∀ (δ : Tuple → Bool) (T : Finset Tuple),
+                                  Triangulation K B δ T → C.card ≤ 385568 * T.card) ↔
+          B.card % 2 = 0) :=
+<not imported>
+structure PolyHex.Prescribed.Domain (K : Set X) : Prop
+number of parameters: 1
+fields:
+  PolyHex.Prescribed.Domain.compact : IsCompact K
+  PolyHex.Prescribed.Domain.connected : IsConnected K
+  PolyHex.Prescribed.Domain.solid : closure (interior K) = K
+  PolyHex.Prescribed.Domain.manifold : Manifold K
+constructor:
+  PolyHex.Prescribed.Domain.mk {K : Set X} (compact : IsCompact K) (connected : IsConnected K)
+    (solid : closure (interior K) = K) (manifold : Manifold K) : Domain K
+@[expose] def PolyHex.Prescribed.Manifold : Set X → Prop :=
+fun K => ∀ x ∈ K, ∃ U V, IsOpen U ∧ IsOpen V ∧ x ∈ U ∧ Nonempty (↑(U ∩ K) ≃ₜ ↑(V ∩ HalfSpace))
+structure PolyHex.Prescribed.Unnumbered.Surface (K : Set X) (B : Finset Tuple) : Prop
+number of parameters: 2
+fields:
+  PolyHex.Prescribed.Unnumbered.Surface.strict : ∀ v ∈ B, StrictPlanar v
+  PolyHex.Prescribed.Unnumbered.Surface.meet : ∀ v ∈ B,
+      ∀ w ∈ B, v ≠ w → BoundaryQuads.Contact v (BoundaryQuads.body v ∩ BoundaryQuads.body w)
+  PolyHex.Prescribed.Unnumbered.Surface.twice : ∀ (E : Set X),
+      (∃ v ∈ B, ∃ j, BoundaryQuads.side v j = E) →
+        ∃ v ∈ B, ∃ w ∈ B, v ≠ w ∧ ∀ z ∈ B, (∃ j, BoundaryQuads.side z j = E) ↔ z = v ∨ z = w
+  PolyHex.Prescribed.Unnumbered.Surface.skin : ∀ (x : X), x ∈ frontier K ↔ ∃ v ∈ B, x ∈ BoundaryQuads.body v
+constructor:
+  PolyHex.Prescribed.Unnumbered.Surface.mk {K : Set X} {B : Finset Tuple} (strict : ∀ v ∈ B, StrictPlanar v)
+    (meet : ∀ v ∈ B, ∀ w ∈ B, v ≠ w → BoundaryQuads.Contact v (BoundaryQuads.body v ∩ BoundaryQuads.body w))
+    (twice :
+      ∀ (E : Set X),
+        (∃ v ∈ B, ∃ j, BoundaryQuads.side v j = E) →
+          ∃ v ∈ B, ∃ w ∈ B, v ≠ w ∧ ∀ z ∈ B, (∃ j, BoundaryQuads.side z j = E) ↔ z = v ∨ z = w)
+    (skin : ∀ (x : X), x ∈ frontier K ↔ ∃ v ∈ B, x ∈ BoundaryQuads.body v) : Surface K B
+@[expose] def PolyHex.Prescribed.StrictPlanar : (Fin 4 → X) → Prop :=
+fun v =>
+  (∃ n, n ≠ 0 ∧ ∀ (i : Fin 4), n (v i) = n (v 0)) ∧
+    ∀ (i : Fin 4), ∃ L d, L (v i) = d ∧ L (v (i + 1)) = d ∧ ∀ (j : Fin 4), j ≠ i → j ≠ i + 1 → d < L (v j)
+class SimplyConnectedSpace.{u_3} (X : Type u_3) [TopologicalSpace X] : Prop
+number of parameters: 2
+fields:
+  SimplyConnectedSpace.equiv_unit : Nonempty (FundamentalGroupoid X ≌ CategoryTheory.Discrete Unit)
+constructor:
+  SimplyConnectedSpace.mk.{u_3} {X : Type u_3} [TopologicalSpace X]
+    (equiv_unit : Nonempty (FundamentalGroupoid X ≌ CategoryTheory.Discrete Unit)) : SimplyConnectedSpace X
+@[expose] def PolyHex.Prescribed.Unnumbered.Cycles : Set X → Finset Tuple → Prop :=
+fun K B =>
+  B.card % 2 = 0 ∧
+    ∀ (E : Finset (Set X)), (∀ e ∈ E, Edge B e) → Unordered.EvenDegrees E → Unordered.Bounds K E → E.card % 2 = 0
+structure PolyHex.Prescribed.Unnumbered.Mesh (K : Set X) (B : Finset Tuple) (C : Finset (Set X)) : Prop
+number of parameters: 3
+fields:
+  PolyHex.Prescribed.Unnumbered.Mesh.compact : ∀ A ∈ C, IsCompact A
+  PolyHex.Prescribed.Unnumbered.Mesh.convex : ∀ A ∈ C, Convex ℝ A
+  PolyHex.Prescribed.Unnumbered.Mesh.cube : ∀ A ∈ C, Nonempty (FacePoset A ≃o FacePoset CubeExample.cube)
+  PolyHex.Prescribed.Unnumbered.Mesh.cover : ∀ (x : X), x ∈ K ↔ ∃ A ∈ C, x ∈ A
+  PolyHex.Prescribed.Unnumbered.Mesh.meet : ∀ A ∈ C, ∀ D ∈ C, IsExtreme ℝ A (A ∩ D)
+  PolyHex.Prescribed.Unnumbered.Mesh.skin : ∀ (S : Set X),
+      (∃ A ∈ C, Facet A S) ∧ S ⊆ frontier K ↔ ∃ v ∈ B, S = BoundaryQuads.body v
+constructor:
+  PolyHex.Prescribed.Unnumbered.Mesh.mk {K : Set X} {B : Finset Tuple} {C : Finset (Set X)}
+    (compact : ∀ A ∈ C, IsCompact A) (convex : ∀ A ∈ C, Convex ℝ A)
+    (cube : ∀ A ∈ C, Nonempty (FacePoset A ≃o FacePoset CubeExample.cube)) (cover : ∀ (x : X), x ∈ K ↔ ∃ A ∈ C, x ∈ A)
+    (meet : ∀ A ∈ C, ∀ D ∈ C, IsExtreme ℝ A (A ∩ D))
+    (skin : ∀ (S : Set X), (∃ A ∈ C, Facet A S) ∧ S ⊆ frontier K ↔ ∃ v ∈ B, S = BoundaryQuads.body v) :
+    Unnumbered.Mesh K B C

@@ -1,0 +1,8 @@
+Project modules 1
+Repeated theorem records 0
+Compiler-stage auxiliaries excluded 0
+Distinct project declarations 12
+Theorem declarations 9
+Kernel replay passed
+Transitive dependencies including roots 9557
+Axioms [Classical.choice, Quot.sound, propext]

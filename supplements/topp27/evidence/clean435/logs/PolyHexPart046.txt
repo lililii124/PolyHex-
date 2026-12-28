@@ -1,0 +1,8 @@
+'PolyHex.TileCert.P0.away1' depends on axioms: [propext]
+'PolyHex.TileCert.P0.away2' depends on axioms: [propext]
+'PolyHex.TileCert.P1.away1' depends on axioms: [propext]
+'PolyHex.TileCert.P1.away2' depends on axioms: [propext]
+'PolyHex.TileCert.T0.away1' depends on axioms: [propext]
+'PolyHex.TileCert.T0.away2' depends on axioms: [propext]
+'PolyHex.TileCert.T1.away1' depends on axioms: [propext]
+'PolyHex.TileCert.T1.away2' depends on axioms: [propext]

@@ -1,0 +1,12 @@
+'PolyHex.TileCert.P1.pr111' depends on axioms: [propext, Classical.choice, Quot.sound]
+PolyHexPart013.lean:610:36: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+'PolyHex.TileCert.P0.band_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.P0.parent_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.P0.band_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.P1.band_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.P1.parent_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.P1.band_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.T0.pairs' depends on axioms: [propext, Classical.choice, Quot.sound]

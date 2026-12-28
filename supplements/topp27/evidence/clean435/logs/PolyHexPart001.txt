@@ -1,0 +1,383 @@
+PolyHexPart001.lean:53:11: warning: `stdSimplex` has been deprecated: Use `Convexity.StdSimplex` instead
+
+Note: The updated constant has a different type:
+  (R : Type u) → [LE R] → [AddCommMonoid R] → [One R] → Type v → Type (max u v)
+instead of
+  (𝕜 : Type u_2) → (ι : Type u_1) → [Semiring 𝕜] → [PartialOrder 𝕜] → [Fintype ι] → Set (ι → 𝕜)
+PolyHexPart001.lean:56:11: warning: `stdSimplex` has been deprecated: Use `Convexity.StdSimplex` instead
+
+Note: The updated constant has a different type:
+  (R : Type u) → [LE R] → [AddCommMonoid R] → [One R] → Type v → Type (max u v)
+instead of
+  (𝕜 : Type u_2) → (ι : Type u_1) → [Semiring 𝕜] → [PartialOrder 𝕜] → [Fintype ι] → Set (ι → 𝕜)
+PolyHexPart001.lean:58:35: warning: `stdSimplex` has been deprecated: Use `Convexity.StdSimplex` instead
+
+Note: The updated constant has a different type:
+  (R : Type u) → [LE R] → [AddCommMonoid R] → [One R] → Type v → Type (max u v)
+instead of
+  (𝕜 : Type u_2) → (ι : Type u_1) → [Semiring 𝕜] → [PartialOrder 𝕜] → [Fintype ι] → Set (ι → 𝕜)
+PolyHexPart001.lean:63:24: warning: `stdSimplex` has been deprecated: Use `Convexity.StdSimplex` instead
+
+Note: The updated constant has a different type:
+  (R : Type u) → [LE R] → [AddCommMonoid R] → [One R] → Type v → Type (max u v)
+instead of
+  (𝕜 : Type u_2) → (ι : Type u_1) → [Semiring 𝕜] → [PartialOrder 𝕜] → [Fintype ι] → Set (ι → 𝕜)
+PolyHexPart001.lean:64:34: warning: `stdSimplex` has been deprecated: Use `Convexity.StdSimplex` instead
+
+Note: The updated constant has a different type:
+  (R : Type u) → [LE R] → [AddCommMonoid R] → [One R] → Type v → Type (max u v)
+instead of
+  (𝕜 : Type u_2) → (ι : Type u_1) → [Semiring 𝕜] → [PartialOrder 𝕜] → [Fintype ι] → Set (ι → 𝕜)
+PolyHexPart001.lean:87:10: warning: `convex_stdSimplex` has been deprecated: Use `Convexity.StdSimplex.instConvexSpace` instead
+
+Note: The updated constant has a different type:
+  {R : Type u_1} →
+    {I : Type u_5} →
+      [inst : PartialOrder R] →
+        [inst_1 : Semiring R] → [inst_2 : IsStrictOrderedRing R] → Convexity.ConvexSpace R (Convexity.StdSimplex R I)
+instead of
+  ∀ (𝕜 : Type u_2) (ι : Type u_1) [inst : Semiring 𝕜] [inst_1 : PartialOrder 𝕜] [inst_2 : Fintype ι] [IsOrderedRing 𝕜],
+    Convex 𝕜 (stdSimplex 𝕜 ι)
+PolyHexPart001.lean:94:10: warning: `convex_stdSimplex` has been deprecated: Use `Convexity.StdSimplex.instConvexSpace` instead
+
+Note: The updated constant has a different type:
+  {R : Type u_1} →
+    {I : Type u_5} →
+      [inst : PartialOrder R] →
+        [inst_1 : Semiring R] → [inst_2 : IsStrictOrderedRing R] → Convexity.ConvexSpace R (Convexity.StdSimplex R I)
+instead of
+  ∀ (𝕜 : Type u_2) (ι : Type u_1) [inst : Semiring 𝕜] [inst_1 : PartialOrder 𝕜] [inst_2 : Fintype ι] [IsOrderedRing 𝕜],
+    Convex 𝕜 (stdSimplex 𝕜 ι)
+PolyHexPart001.lean:122:12: warning: `ite_eq_mem_stdSimplex` has been deprecated: no replacement
+PolyHexPart001.lean:124:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+PolyHexPart001.lean:168:30: warning: `stdSimplex` has been deprecated: Use `Convexity.StdSimplex` instead
+
+Note: The updated constant has a different type:
+  (R : Type u) → [LE R] → [AddCommMonoid R] → [One R] → Type v → Type (max u v)
+instead of
+  (𝕜 : Type u_2) → (ι : Type u_1) → [Semiring 𝕜] → [PartialOrder 𝕜] → [Fintype ι] → Set (ι → 𝕜)
+PolyHexPart001.lean:169:20: warning: `stdSimplex` has been deprecated: Use `Convexity.StdSimplex` instead
+
+Note: The updated constant has a different type:
+  (R : Type u) → [LE R] → [AddCommMonoid R] → [One R] → Type v → Type (max u v)
+instead of
+  (𝕜 : Type u_2) → (ι : Type u_1) → [Semiring 𝕜] → [PartialOrder 𝕜] → [Fintype ι] → Set (ι → 𝕜)
+PolyHexPart001.lean:176:8: warning: `ite_eq_mem_stdSimplex` has been deprecated: no replacement
+PolyHexPart001.lean:180:38: warning: `ite_eq_mem_stdSimplex` has been deprecated: no replacement
+PolyHexPart001.lean:197:22: warning: `stdSimplex` has been deprecated: Use `Convexity.StdSimplex` instead
+
+Note: The updated constant has a different type:
+  (R : Type u) → [LE R] → [AddCommMonoid R] → [One R] → Type v → Type (max u v)
+instead of
+  (𝕜 : Type u_2) → (ι : Type u_1) → [Semiring 𝕜] → [PartialOrder 𝕜] → [Fintype ι] → Set (ι → 𝕜)
+PolyHexPart001.lean:197:40: warning: `ite_eq_mem_stdSimplex` has been deprecated: no replacement
+PolyHexPart001.lean:199:29: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+PolyHexPart001.lean:204:27: warning: `stdSimplex` has been deprecated: Use `Convexity.StdSimplex` instead
+
+Note: The updated constant has a different type:
+  (R : Type u) → [LE R] → [AddCommMonoid R] → [One R] → Type v → Type (max u v)
+instead of
+  (𝕜 : Type u_2) → (ι : Type u_1) → [Semiring 𝕜] → [PartialOrder 𝕜] → [Fintype ι] → Set (ι → 𝕜)
+PolyHexPart001.lean:207:33: warning: `stdSimplex` has been deprecated: Use `Convexity.StdSimplex` instead
+
+Note: The updated constant has a different type:
+  (R : Type u) → [LE R] → [AddCommMonoid R] → [One R] → Type v → Type (max u v)
+instead of
+  (𝕜 : Type u_2) → (ι : Type u_1) → [Semiring 𝕜] → [PartialOrder 𝕜] → [Fintype ι] → Set (ι → 𝕜)
+PolyHexPart001.lean:218:28: warning: `stdSimplex` has been deprecated: Use `Convexity.StdSimplex` instead
+
+Note: The updated constant has a different type:
+  (R : Type u) → [LE R] → [AddCommMonoid R] → [One R] → Type v → Type (max u v)
+instead of
+  (𝕜 : Type u_2) → (ι : Type u_1) → [Semiring 𝕜] → [PartialOrder 𝕜] → [Fintype ι] → Set (ι → 𝕜)
+PolyHexPart001.lean:244:30: warning: `stdSimplex` has been deprecated: Use `Convexity.StdSimplex` instead
+
+Note: The updated constant has a different type:
+  (R : Type u) → [LE R] → [AddCommMonoid R] → [One R] → Type v → Type (max u v)
+instead of
+  (𝕜 : Type u_2) → (ι : Type u_1) → [Semiring 𝕜] → [PartialOrder 𝕜] → [Fintype ι] → Set (ι → 𝕜)
+PolyHexPart001.lean:255:74: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+PolyHexPart001.lean:305:48: warning: `stdSimplex` has been deprecated: Use `Convexity.StdSimplex` instead
+
+Note: The updated constant has a different type:
+  (R : Type u) → [LE R] → [AddCommMonoid R] → [One R] → Type v → Type (max u v)
+instead of
+  (𝕜 : Type u_2) → (ι : Type u_1) → [Semiring 𝕜] → [PartialOrder 𝕜] → [Fintype ι] → Set (ι → 𝕜)
+PolyHexPart001.lean:360:33: warning: `stdSimplex` has been deprecated: Use `Convexity.StdSimplex` instead
+
+Note: The updated constant has a different type:
+  (R : Type u) → [LE R] → [AddCommMonoid R] → [One R] → Type v → Type (max u v)
+instead of
+  (𝕜 : Type u_2) → (ι : Type u_1) → [Semiring 𝕜] → [PartialOrder 𝕜] → [Fintype ι] → Set (ι → 𝕜)
+PolyHexPart001.lean:377:13: warning: `ite_eq_mem_stdSimplex` has been deprecated: no replacement
+PolyHexPart001.lean:377:52: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+'PolyHex.Stellar.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Stellar.face_hull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Stellar.newVertex_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Stellar.cell_hull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Stellar.shared_hull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Stellar.shared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Stellar.proper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Stellar.trace_extreme' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Stellar.trace_avoids' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Stellar.trace_avoids_shared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Stellar.unchanged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Stellar.trace_contains' depends on axioms: [propext, Classical.choice, Quot.sound]
+PolyHexPart001.lean:456:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+PolyHexPart001.lean:457:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+PolyHexPart001.lean:462:2: warning: Unused tactic linter: `change f a - g a = f b - g b` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+PolyHexPart001.lean:489:49: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+PolyHexPart001.lean:669:54: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+'PolyHex.Forest.Track.first_tip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Forest.Track.last_tip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Forest.Track.ends_distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Forest.Track.finish_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Forest.Track.finish_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Forest.Track.path_rev' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Forest.Track.path_finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Forest.Track.path_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Forest.Track.path_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Forest.Track.path_ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Forest.Track.path_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Forest.Track.path_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Forest.Track.tipsEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Forest.Track.paths_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+PolyHexPart001.lean:762:26: warning: Overlapping instance parameters in `wave`:
+
+⚠️ There are 2 `[Finite D]` instances; one is sufficient.
+
+Note: This linter can be disabled with `set_option linter.overlappingInstances false`
+PolyHexPart001.lean:770:11: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+PolyHexPart001.lean:791:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+PolyHexPart001.lean:791:23: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+PolyHexPart001.lean:796:10: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+PolyHexPart001.lean:796:20: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+PolyHexPart001.lean:797:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+PolyHexPart001.lean:797:20: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+PolyHexPart001.lean:802:10: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+PolyHexPart001.lean:802:20: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+PolyHexPart001.lean:803:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+PolyHexPart001.lean:803:20: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+'PolyHex.Forest.Track.phases' depends on axioms: [propext, Classical.choice, Quot.sound]
+PolyHexPart001.lean:867:28: warning: `stdSimplex` has been deprecated: Use `Convexity.StdSimplex` instead
+
+Note: The updated constant has a different type:
+  (R : Type u) → [LE R] → [AddCommMonoid R] → [One R] → Type v → Type (max u v)
+instead of
+  (𝕜 : Type u_2) → (ι : Type u_1) → [Semiring 𝕜] → [PartialOrder 𝕜] → [Fintype ι] → Set (ι → 𝕜)
+PolyHexPart001.lean:881:18: warning: `stdSimplex` has been deprecated: Use `Convexity.StdSimplex` instead
+
+Note: The updated constant has a different type:
+  (R : Type u) → [LE R] → [AddCommMonoid R] → [One R] → Type v → Type (max u v)
+instead of
+  (𝕜 : Type u_2) → (ι : Type u_1) → [Semiring 𝕜] → [PartialOrder 𝕜] → [Fintype ι] → Set (ι → 𝕜)
+PolyHexPart001.lean:882:39: warning: `stdSimplex` has been deprecated: Use `Convexity.StdSimplex` instead
+
+Note: The updated constant has a different type:
+  (R : Type u) → [LE R] → [AddCommMonoid R] → [One R] → Type v → Type (max u v)
+instead of
+  (𝕜 : Type u_2) → (ι : Type u_1) → [Semiring 𝕜] → [PartialOrder 𝕜] → [Fintype ι] → Set (ι → 𝕜)
+PolyHexPart001.lean:892:41: warning: `stdSimplex` has been deprecated: Use `Convexity.StdSimplex` instead
+
+Note: The updated constant has a different type:
+  (R : Type u) → [LE R] → [AddCommMonoid R] → [One R] → Type v → Type (max u v)
+instead of
+  (𝕜 : Type u_2) → (ι : Type u_1) → [Semiring 𝕜] → [PartialOrder 𝕜] → [Fintype ι] → Set (ι → 𝕜)
+PolyHexPart001.lean:908:57: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+PolyHexPart001.lean:911:41: warning: `stdSimplex` has been deprecated: Use `Convexity.StdSimplex` instead
+
+Note: The updated constant has a different type:
+  (R : Type u) → [LE R] → [AddCommMonoid R] → [One R] → Type v → Type (max u v)
+instead of
+  (𝕜 : Type u_2) → (ι : Type u_1) → [Semiring 𝕜] → [PartialOrder 𝕜] → [Fintype ι] → Set (ι → 𝕜)
+PolyHexPart001.lean:915:35: warning: `stdSimplex` has been deprecated: Use `Convexity.StdSimplex` instead
+
+Note: The updated constant has a different type:
+  (R : Type u) → [LE R] → [AddCommMonoid R] → [One R] → Type v → Type (max u v)
+instead of
+  (𝕜 : Type u_2) → (ι : Type u_1) → [Semiring 𝕜] → [PartialOrder 𝕜] → [Fintype ι] → Set (ι → 𝕜)
+PolyHexPart001.lean:917:36: warning: `ite_eq_mem_stdSimplex` has been deprecated: no replacement
+PolyHexPart001.lean:933:65: warning: `stdSimplex` has been deprecated: Use `Convexity.StdSimplex` instead
+
+Note: The updated constant has a different type:
+  (R : Type u) → [LE R] → [AddCommMonoid R] → [One R] → Type v → Type (max u v)
+instead of
+  (𝕜 : Type u_2) → (ι : Type u_1) → [Semiring 𝕜] → [PartialOrder 𝕜] → [Fintype ι] → Set (ι → 𝕜)
+PolyHexPart001.lean:948:30: warning: `stdSimplex` has been deprecated: Use `Convexity.StdSimplex` instead
+
+Note: The updated constant has a different type:
+  (R : Type u) → [LE R] → [AddCommMonoid R] → [One R] → Type v → Type (max u v)
+instead of
+  (𝕜 : Type u_2) → (ι : Type u_1) → [Semiring 𝕜] → [PartialOrder 𝕜] → [Fintype ι] → Set (ι → 𝕜)
+PolyHexPart001.lean:957:15: warning: `stdSimplex` has been deprecated: Use `Convexity.StdSimplex` instead
+
+Note: The updated constant has a different type:
+  (R : Type u) → [LE R] → [AddCommMonoid R] → [One R] → Type v → Type (max u v)
+instead of
+  (𝕜 : Type u_2) → (ι : Type u_1) → [Semiring 𝕜] → [PartialOrder 𝕜] → [Fintype ι] → Set (ι → 𝕜)
+PolyHexPart001.lean:961:14: warning: `convex_stdSimplex` has been deprecated: Use `Convexity.StdSimplex.instConvexSpace` instead
+
+Note: The updated constant has a different type:
+  {R : Type u_1} →
+    {I : Type u_5} →
+      [inst : PartialOrder R] →
+        [inst_1 : Semiring R] → [inst_2 : IsStrictOrderedRing R] → Convexity.ConvexSpace R (Convexity.StdSimplex R I)
+instead of
+  ∀ (𝕜 : Type u_2) (ι : Type u_1) [inst : Semiring 𝕜] [inst_1 : PartialOrder 𝕜] [inst_2 : Fintype ι] [IsOrderedRing 𝕜],
+    Convex 𝕜 (stdSimplex 𝕜 ι)
+PolyHexPart001.lean:988:14: warning: `stdSimplex` has been deprecated: Use `Convexity.StdSimplex` instead
+
+Note: The updated constant has a different type:
+  (R : Type u) → [LE R] → [AddCommMonoid R] → [One R] → Type v → Type (max u v)
+instead of
+  (𝕜 : Type u_2) → (ι : Type u_1) → [Semiring 𝕜] → [PartialOrder 𝕜] → [Fintype ι] → Set (ι → 𝕜)
+PolyHexPart001.lean:994:30: warning: `stdSimplex` has been deprecated: Use `Convexity.StdSimplex` instead
+
+Note: The updated constant has a different type:
+  (R : Type u) → [LE R] → [AddCommMonoid R] → [One R] → Type v → Type (max u v)
+instead of
+  (𝕜 : Type u_2) → (ι : Type u_1) → [Semiring 𝕜] → [PartialOrder 𝕜] → [Fintype ι] → Set (ι → 𝕜)
+PolyHexPart001.lean:1038:14: warning: `stdSimplex` has been deprecated: Use `Convexity.StdSimplex` instead
+
+Note: The updated constant has a different type:
+  (R : Type u) → [LE R] → [AddCommMonoid R] → [One R] → Type v → Type (max u v)
+instead of
+  (𝕜 : Type u_2) → (ι : Type u_1) → [Semiring 𝕜] → [PartialOrder 𝕜] → [Fintype ι] → Set (ι → 𝕜)
+'PolyHex.StellarMap.eval_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.StellarMap.eval_face' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.StellarMap.eval_simplex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.StellarMap.cover_hull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.StellarMap.child_hull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.StellarMap.child_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.StellarMap.tetrahedron_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.StellarMap.eval_extreme' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.StellarMap.child_inter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.StellarMap.shared_face' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.StellarMap.shared_proper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.StellarMap.shared_vertices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.StellarMap.tetrahedron_shared_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.StellarMap.trace_on_child' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.StellarMap.trace_missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.StellarMap.trace_on_old_face' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.StellarMap.trace_unchanged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.StellarMap.trace_subdivided' depends on axioms: [propext, Classical.choice, Quot.sound]
+PolyHexPart001.lean:1116:43: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+PolyHexPart001.lean:1164:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'PolyHex.Topp.Flat.integrate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Cubical.assemble_cubical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Cubical.segment_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Cubical.edge_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Cubical.Mesh.edge_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Cubical.Mesh.no_edge_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+PolyHexPart001.lean:1370:6: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+'PolyHex.Cubical.assemble_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Cubical.exposed_face' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Cubical.Mesh.edgeCount_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Cubical.assembled_edgeCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Cubical.assemble_certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Projection.denominator_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Projection.image_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Projection.denominator_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Projection.image_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Projection.image_openSegment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Projection.image_segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Projection.positive_region_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Projection.positive_convexHull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Projection.image_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Projection.preimage_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Projection.image_convexHull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Projection.injOn_of_homogeneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Projection.inverse_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Projection.inverse_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Projection.image_inter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Projection.image_convex_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Projection.image_isExtreme_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Projection.image_extremePoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Projection.face_preimage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Projection.plane_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Projection.transport_complex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Projection.transport_hulls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Projection.continuousOn_F' depends on axioms: [propext, Classical.choice, Quot.sound]

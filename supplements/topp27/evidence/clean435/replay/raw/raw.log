@@ -1,0 +1,7 @@
+'mem_extremePoints' depends on axioms: [propext, Quot.sound]
+'simply_connected_iff_paths_homotopic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Singular.F2.cycleAdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Singular.F2.homologyClass_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.TileCert.slot' does not depend on any axioms
+'PolyHex.TileCert.slot_onto' does not depend on any axioms
+'PolyHex.Prescribed.Unnumbered.topp27_explicit_geometry' depends on axioms: [propext, Classical.choice, Quot.sound]

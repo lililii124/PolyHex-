@@ -1,0 +1,2450 @@
+{
+  "lean414": {
+    "matched_replayed_objects": 519,
+    "object_sha256": {
+      "ActualPaths": "b28b07efddb543b550b4e516e10940709645209e1e0322629b70cf6ad45b2665",
+      "AllPeaks": "779a1a4e77ea28eb40810bfecd49d394c705626713cd9431e7702eb7284a26cb",
+      "Along": "f2b194fa4c715cd0642223003cecaff027817af08d7bc21784c3370060ed98db",
+      "Aperture": "c9ebdb177dbdd69fa0bc9b40e83d8f5ddb5d931bcf15bc43f47b6707feb8eb72",
+      "ApertureCover": "4fe7e61b2ab62feeffab536ea5c9ebc20f74c9fb850d1c922b36ed8f98c95c03",
+      "ApertureFaces": "a597918a8d0558882a34390993e2b1ae173b32989779a0a425f82762273d4d00",
+      "Assembly": "d22721317da4b1a94df6ea1718588026f43c8d8d2ec66c4a472e8b2ee069b21b",
+      "AttachedTree": "995b6c51cd3df64065ebb00da88249255bed914fba99d3740ca22d76b792eb5c",
+      "AutomaticAssembly": "2d055900b94ebb4038e9f1ae3836650c45497c4f5c7b0d407187abc4101d3cb8",
+      "BandBoundary": "f76fb1e72450a6c36970f812df944892de65b362795056e1ff817e284b63e665",
+      "BatchContacts": "175e8ce85495ba5275ac17f1c71dd5c71e841212e8c6d67cd6f5072a2bffaaf3",
+      "BeltContact": "255e8344975aa0294a964e235af524273efa0147b1c38a1995f3ddb327b586ef",
+      "BeltFaces": "9ed465e7658cacdb5204cb39327ca75fe86e789f3451120858065f044babe236",
+      "BeltHex": "8b753dce564a8d35568083d7714efe4714d64fe4a68d8ff5485afef2137139f2",
+      "BeltHull": "0b60047eb6492e7ddd72c8ff9e6c0ec1110871f81fed1ffbb5ccc1ec566d7d75",
+      "BeltInterface": "72528ecf01bccc5392a7cbea5c88620645f21dc88a482a98d4bb482671f365d7",
+      "BeltLayers": "9a54de452a6bfb66bcfb10d6cf44a79fc8bf41c4928bf3b517f7998cccd17399",
+      "BeltProfile": "705fde1ccade741f51672e471a9b9561d4ccdb067088fa1ecd33ba5238fdb08c",
+      "BeltRational": "75e8a06dff9112ea3079f8e7e5a80e2928be2eebe0d4b1fe58d9472ccbbd4944",
+      "BitExtension": "58c8c1f9ae84ccf27a52f9ea9307a761e70657d84355b715f5b31d3118018d33",
+      "Boundary": "fde6858de8b4b69280939e021de3c948c96602f613f7766d9b25bb226ad4cef7",
+      "BoundaryApex": "05bac8a8bc9ee9c9ff42cc803874971c5099ff6de5179e029ae7dd4d5755fb46",
+      "BoundaryCycleClass": "726644f7a9a757c7b9769928a442c77dead5cb80dabed3384cc2981d7c6841f4",
+      "BoundaryFiniteMesh": "76df322e6f55d0cfa23be52aaf6644297d321632e77266f2177300072b677e5a",
+      "BoundaryFiniteSkin": "08a45b6cff3d127b17f25fb82eff83804b42bdad70d5d3a6e849db6d4c6e03a6",
+      "BoundaryFiniteTets": "499e3dcb465ac7d2d2b1a10764363d7f4588a9dca7e68a3969698437b2f5ff42",
+      "BoundaryJoint": "7ccf44efeb64647f8afb964cc3a844e4dad9f2b981b3b8ff10d1746756c1cbdb",
+      "BoundaryPhase": "a2719e7b67e3b3b5651eaea2ea15fce0c77010f34d0c3dbb68e4f8886a5adc91",
+      "BoundaryPolyhedral": "121f529bdf357499b33a3483b2da7b817656b6f15226bfe5be2998920706ef0e",
+      "BoundaryQuadContact": "9f5b19a9da720971e3a07e5f5dbf62ded8a7c9d83a923423b797262178f827b6",
+      "BoundaryQuadGrid": "efd977f2cd990e56fb04fc949ecdd000c9f7b68b4dad8d24d427b3ab8c22fb9e",
+      "BoundaryStart": "36204400d5dbb5d59dd7de9521f216cb6b7d845f74c7e41dc1a2995f6139be9d",
+      "BoundaryTriangles": "f7a23c286fb9ac83e3835371eba68da6ad86b8efcef2f27797c8fd79cc22d64d",
+      "BoundaryUnnumbered": "461032a0e2ead9c3b13631a725288bdd4cf0b1a14f3bb69d0afd009947441561",
+      "CanonicalPlacement": "8e11a1aa79cbebffc2e35116a8e1c22b1c850454d79ed416696a8f3858f3e2b8",
+      "CapInterior": "0f197d703ade1df5fa5e15cb66f5b3231120283516a027f3298791ff6808cb6d",
+      "CapRelative": "3325502e85fe11ac2c183ead3cc3e4543d8ad9d9377186169a1e95c3d95c1bf0",
+      "CarriedEdges": "f0bf78e8fc666a5bfa730997e14f5e8ec284f807d804b198749128418e2a759a",
+      "CellCount": "559a1e727cee181610d57170f04fc7ebe1171fc7126ddcf3db2ee44a47ec9a5f",
+      "Center": "42b3ecfb753d5debbfeaba477eccc2692b45c4cc7c07746b15e357765b24b2f7",
+      "CenterContact": "b0cee4cceefa11aee67a5b2c18e9e64dc4a508e5725fcdf65b81dfab872b3388",
+      "CenterFill": "8e516bc33022981b716016babef9a6b71fe8b85c6f64be23e08f08dc9b70d992",
+      "CenterRegions": "d383238312517506ae9255467d0f3cc6e029d8666afdeda9b851d6df9123fbcf",
+      "CenterSkin": "f112218e6ff7279ddef0c6a434cf3caef4f038fe5e52d088acdd06e6356e8720",
+      "CenterSplit": "b398ee4ae8cc4f5bb658472a93b4e505fb3b8e3fcf83e588be038dec134e2adf",
+      "ChannelComplete": "d7c3d550c6cbad87390e993a68623084efe49df17e0b5a9c2cfadb757b980d4c",
+      "ChannelCount": "04b664599e5de44a2f8697ad610296de007389b175b1d7918077826b79c75a4b",
+      "ChannelFilling": "f4706b269e8fcb07e17747b723855b1557939a5d16841d5cb4b44106391a5286",
+      "ChannelLinks": "eec3f08ee851086052ee0d6d4016e0bf2219af2b245c011e8a9ea9cde1afadab",
+      "ChannelMesh": "87eccdd75d75cd935903a79bb0fe1b2e6741d3f13588c3b213e113d0a64414d0",
+      "ChannelRational": "562735f4e0a3c5829988ee2093de4e130dc6ab0a913d2d2c3a786cd9d8b1243c",
+      "ChannelReduction": "d6f67fe57e41012e566dbf4375e218a5378ed15faca9faf02f5f079572ae66e6",
+      "ChannelRegions": "085272776633348d3a0132ce78c400f064bca85592edaf3d91b7a0642b47eca6",
+      "ChartRational": "b63b865698406a9bf541c6b79dc36092ae899db770e3d66de12a71f41ba8945e",
+      "Charts": "4895a51e43bbf986576ec0d24ab63bc5cf7686f9bd0bd935e48bf35894b93fd7",
+      "CleanGrid": "b322e4e9a394bb0239680ed132a6b63ad80376ceacda09daa037f57bbdc991f9",
+      "Cleanup": "884df8de2f0e8fa5e8c077b8f69be8161670226e1e2782c77ab2ca7c3ff7c325",
+      "CoarseFill": "7769d9021a713428150630e7e6f1010fc12c35385d930d0f39f982c3233c4b45",
+      "CoarseMesh": "e25c2fc4f839acfd3203ecae80026ec868939c9a1fa8b4f2752ba9d277358be8",
+      "CoarseReduction": "7f24148b6d381e811649d0667d87bd5626b92d36489dd7b09833a882bfab0667",
+      "CoarseRegions": "a13266bb12cfe6b4e6119e72c709daae77ac9752fefd634fbcc6f4d1ec8871c2",
+      "Cochains": "a322de54be5849d0674ed4adf49027d3ea96b515b8f8bbaf0da683c783d14272",
+      "ColorFrustum": "8a96377c0ec4984738373c624921f23327521aaf5ae038a00d4a4d19f73bd530",
+      "ColorRealized": "58765471345d64115659bbdd4b67119ddb5dcb50f4713e8f4ff411ad511f3980",
+      "ColorRings": "bdf89a05d54257ca4975aac76fae7b1393a501e52e63ff43b73288a8c25f7c7f",
+      "ColorSeparation": "37ff8d8bec25fb5991bf91308a4daa0127c8931753cd802f3c4cc722736978bd",
+      "ColoredChannels": "bbe5d3309ab21e7af56b61a7fb6b6b58ce0446be499f1125b2aab68b22f00233",
+      "ColumnColor": "c4a0bf220daee62eac6dfc2131320e5a51fbcb831d019d2e800c076ee33b62d2",
+      "CommonVertices": "fa0ca00a236501e84152808baa6fe4d127a1aa40d5f312317f5c6ed63a43e411",
+      "CompatibleHat": "b8aba98c4d32963cc0a6b25ff62176cbf4f776bf8a533c055aaa9940ea93cc85",
+      "CompatibleRefinement": "f5df87de12c27a20718988a48ef05ad4b7efe96d3312b7ac9df63796a399d068",
+      "CompatibleTransport": "daff6e5465f2f6dcc6a517be801963bbbad826da6871662f6b1e3b6d625e0748",
+      "Cone": "422be44bc8f21124eb38d4e67bf4cf5b92290d442caa1683fd743aa97e9d1411",
+      "ConeGrid": "2f9c4ca6f5e22e9abeec14abb9fc12af5d87cb1afd38a66c21d11f32796cdc86",
+      "ConePreservation": "69d9c293d834b38c42fb632411bfd8195a21b88b4bd17eec1e7b5d7c8670a77b",
+      "ConeSimplex": "25ad863ed0d619a8ddbd47913f3c8815481c4dd16b3dd7f99187b24aa6afd94d",
+      "CubeDomain": "0bfe46d0b649375cb0891a73ba091757ea61e1e9403cf2d2d6fd1dfb98976cd1",
+      "CubeExample": "f566f9f140e3a5d4f78511e99b4460d6dbedb040462685010c8b698d8cee2f36",
+      "CubeFaces": "32ebe709ffa795c63b91374ec1524e68e11ec731203451488ed883b73e254e24",
+      "CubeFacesIff": "ac96a814b0cee93ba1ca1be44cb27657fe02275c3289df4c45ca7ec06534cdeb",
+      "CubeMeshIff": "f3c95c36736336f061397b3216dc3d9bd39481cc11b0522b0188bb711ced893d",
+      "CubeMeshSkin": "baabfcb54f341524ed2781b01081d38b0a0dcf5092d48b2d62db8a79b13d769c",
+      "CubeOutput": "8b1e2bf9dc7619a43f1933ae73fc07aa1cccff470afc84150c495d22527d2905",
+      "CubePosetConverse": "c1bd76c87b2a4a29cb22cbffef968f5b67a41bc0565334f583b8cd5d362a2da3",
+      "CubePosetWalk": "7a6ee91edd577e8d6a53933b4a2d69624d9d89ea29720a4d82916bf6d92707a8",
+      "CubePosetWalls": "a1eae846e8487c3199fc46412c922610d6412bf6e165f4b506b731731b84d9e1",
+      "CubePrescribed": "30ac0dac22ede02ab69efa107535ced00f61cdd866db92f097a6fb2cded5590a",
+      "CubeQuads": "a4cc747ce2a56e82eba59ddbd64873daaae4d9bb8e66a9af4186df65cf325c22",
+      "CubeRun": "132db6e881c791f11060685302f3fba0c714ed20f0ea0bad9ccd8036d5c48272",
+      "CubeSides": "cced46cf2f0c082aba8829e72118392051365f96c51b8223b9430d4703556bcc",
+      "Cubical": "a96f1f749d30cbbd510ea47fa68b3aa6ded00d77679455536494cddd8b6504f4",
+      "CubicalAssembly": "70e317afd841d3ca7bf71c3b6c39841353e544e052526e8198ab1162a9c38564",
+      "CutGrid": "ce68093644607d66ffde657686561d018adccea23a968e594ad53fe5d1782029",
+      "CycleBoundary": "ccb5116040bec27e528b539331b741afcac4a5a6aeb75553a260dbb9eea340fd",
+      "CycleBounds": "0ac17a3fa0713f59d1547cfcbb06d2b0c3bc776f1f4715a5524cc723a97bf884",
+      "CycleEdges": "5d8a312dd7c98f9843921172de65cd5153d13fac7bcfcc36c5e07d0e6b90ca83",
+      "CycleHomology": "0bb04bd4200e992f4eaa4ce965fe443b9aa584c6b9cdfb9532ce241ad94b8c8e",
+      "CycleOrientation": "b6e8c348ccfaeca8bf1aaf74656b9c12c7110e88852ecc022836b6db141e66f7",
+      "CycleTheorem": "6d57350c6ae8be258fc097d1e4f8ebdd0db552190503ac7373b9e92b136219b4",
+      "DiagonalCenter": "740c2a862a5d257ee7e47b8cdc3ea0866f41c6afd640cec94cbb90a96d6fd18a",
+      "DiagonalEdge": "cdbed98a55baed50e57ce0a8c4c8d9ad5f45c36800b74be74c5257468e7492d2",
+      "DualConnectivity": "7d9c18e30871af49d72e0afc9600139e8f967739802ae06a18e6613cddea7801",
+      "DualTree": "ff87e6d904dd1d3cfefa18cfddbbbbf396a76b290f7c34189eaea34a7667695b",
+      "Dyadic": "c0fd6b16bc8a213856ad52b6598fc5d5622767875fa7c362b2d5b4f26520172a",
+      "EdgeLink": "404681922d1fa92ad334d1f6c321f61de98a1a442096544b675f8b771bf10a85",
+      "EndCaps": "f3c59c71c81b901f99a18bae554897b201984ea0466fd8c7476c8ce107e6c3f3",
+      "ExactSkin": "a95ddc1a6ddf86a5e86d4a8a4349a2df1f2572f71db3570c7edc17f572e83e7f",
+      "ExchangeFill": "6d8fbc85ca488bed4d0c144144b6935b72ee5ca563e2d513cb4f63b2be6182be",
+      "Extension": "bfca218824a068b3e8c7a48d7bcd2eb65ecaf0ba72739b1a3c66c55d36d6c3dc",
+      "ExtractFan": "cb14bb2a26750d0eeceaaf8b1e73af13fb9373dd49981d927951d9b55b88858c",
+      "FaceRule": "041efe514d8435cea14a8164cdc3c2218acecdab8412603145a55a52825eaea8",
+      "FaceTraces": "2b9f4737c3bfdbffaacda68a1c7ccf3226063b06fd2b322014079b99144f1bfe",
+      "FacetGeometry": "08ba8ec64252e778f52789227be38f7a0885546888f50dff0bd874dc5e7c3baf",
+      "FacetMultiplicity": "44d37780125bf3711291de26b8b66efcb0dfbbddcc548134963a65ae325e11f9",
+      "FacetPairs": "e1088a53070615df4a3cd7418200ab3e3d6c276991d9bb02ad8c586f0806399b",
+      "FacetSlots": "d80f0775f037438c31d3e412f0d6e5ed25e59e08555b68ff49930e773335c0e2",
+      "FacetTransport": "b282220da36bbc9d8996950892c487d0fd86637c39c595324aaa387cf141d9f1",
+      "FanContacts": "c484d451ee2d1057ac8a266e950ec5b4ba8af1d69d02fe9848a9baea916cd570",
+      "FanHeight": "d7ff826ef8be1c69aa4fc332cf3822222fad6efdb3d2517c53027565b1969ac6",
+      "FanInterpolation": "77edaffb6d10257b9258666f4a51b084361cfbb648b9f8e12e71ce3f22df552d",
+      "FilledChannels": "d0baf5081cbb943f7c28d3c174fac55377360d9d6d30cdb523e8bc9d0b7112a6",
+      "FillingAssembly": "658d11d297b15aab2ce498bbf70cb7a6ba54a98bdaa248b8b5378a705aa7029f",
+      "FillingMap": "d4204b991f7ccac1e162a1fe0862c5991bfc80291fa162cbe8496effda2e76a0",
+      "FittedChannels": "a808f93ac48bf8888eb8d0c3402535e381d259e8b687d66677ec11278e5c4bda",
+      "FlagContact": "1bc686f2b247587a05f5f62a1bae59a50f3173dc8a25802f701d85b1e397a756",
+      "FlagCover": "9ffd245126e112389d9fce0130e0e4c53bcc45b9ceb56dd2d4057f449f9c899f",
+      "FlagPurity": "a07c2436ca3180bb217f3051fe6630bab750ed2779a32c9b569d944182e8c892",
+      "FoldPlanes": "0bb6bbcca9abc5ec81c223b5c183e1fb6e4959e0a6c26bc8c2561cbfe68a2aa9",
+      "ForestMarks": "d4775bb00f2592fb997f9926dc9cbd88aede5ca7070dbbe1160ebf120197c6cb",
+      "ForestPairs": "af6069bbd37e35ee01db265f1eec6b7d3e0d9d815f1de07dfaf800c3ec91f070",
+      "ForestPhase": "cade95f2b750a802907e702ba959dd4166ed1dc98e6780360c0a82e6a8e7c3c5",
+      "ForestWalk": "962f7601d660aed963815988df95a7d5112d07eded190317dd4b2166a1b0a58b",
+      "Frame": "872fed89d8711d4cb1972b0685865fedae2131dc29bff138faab15c291bcfaec",
+      "FromSingular": "dd83d0896f73e9341a795b1bb64c7d411f043c609c1978fa5f573de2921744f2",
+      "GenericHeight": "030dd60b77038a74aa55a4676ed404b4d214704a7a92787a005bd5ac02d084ff",
+      "GlobalAlong": "a3e2fdc369fb672895fafdc229ed857fcbd4985d16248abc20d9fe559570211a",
+      "GlobalSeparator": "cc3903d4ca921cbab7d40ad4ab49f8b5c111bc29b4c81dabd3712563699c0bd2",
+      "Gluing": "6d4f5e02dd81e56ca6d093f6f90296ef8ddb979bf1f16958d3dab93d05489c02",
+      "HalfFacets": "9da664f71722c0173efb2b19dd15543fe9237492f13ddd16a21637b0babdabab",
+      "HalfTemplate": "6da9d434127775f41c940beb9317d79f1a3f7f4a30a649248c4261c86349dbda",
+      "HalfTemplateBoundary": "ba57207bd04775970da92a2bbac0cd00a33e8cea818eab9ee0a8dd0dcedd6262",
+      "HalfTemplateNodes": "4872339001a917d8fa87c922c42fc856797f11a983a4db151b68104630103529",
+      "HalfTemplateQuad": "9d5976b047698ed92f03c43c5634f69252f8c69d5531df7c0cce5ce8125bd969",
+      "HalfTemplateTrace": "0c477750d4f1ffcfbc75e892f91f350ff885a79d9decaf83c7c0911883223af9",
+      "HatData": "c2c1dd82f472cc15a80a91ebc9324f00abba75acf9446b76c3c63089f85eacf8",
+      "HatLines": "549c09288b4928b3ab061b69f4c97f8946efd474d9d3f14f06d5dbd340b5c2a7",
+      "HexBasis": "dfa4e6f083a60a6528305d18ba0e7379169ec9661aef4b1823f2cec040270b39",
+      "HexCertificate": "1b63db18aaa9c5595979226509d290eb0b061e88a0dba63d8bd1daaf4c15ebc7",
+      "HexDiagonal": "480f884b583514822a8fa7d7d04422130d3f0649d4c20cae783c33fad6d7ff2e",
+      "HexExpose": "57caf556459a028c49824404a7b746030ff23d659b5a38979e84396f009975fc",
+      "HexFilling": "fb8856b8a0fdacd824fbb0f34750262e71d803f103fa7c788a2d8e67213f8f26",
+      "HexFrontier": "049254777262857dea7847e4a648304921de724b84ee869c9c5166da9125fb55",
+      "HexLattice": "82210baf0840141f968e231c4169f5bc4331f92a37fc58934c36765df191d115",
+      "HexSupport": "d119293eb5fc3a86e526818e67a4984bb9d987e90db9d634ee37ae1577df69c7",
+      "HexTangent": "cca66ff961159ad611a567e4aa63757102298e65420e0b60691d83629deb3418",
+      "HomologyTheorem": "ab43d81dae05d4c0848331a3ffeb01e37aa25655bac9e2123c55a1dd5976d9bc",
+      "HullVertices": "efd1d3b6f5c2d9a2e05da7acaea8927ffdd15d56de37ec9e47a823a42d6316da",
+      "IncidentQuad": "eb0c73a95a8bac844201dfa04e23880a33e38ad315a7c3d4118a5a0c97f32c10",
+      "InitialGrid": "639deb2020cbccb111dbc0c9efa106f9856e59547f3e1d6ddd2aaf0d067a15ea",
+      "InsertBase": "7a0f648506b8521b0a11b800cdeffd08c6c1d29e0fa05a0c6ed7f61f213b01ed",
+      "InsertGrid": "a1f0e091bc3aea7a193d452eb23c1ab805c0815f184bd5eda1b8115a8d05ebdf",
+      "InsertMeet": "4b5d63101a75e1aaca3dbb0e3dccd131789a16ea08865557883b86a0e81690a6",
+      "KernelMarks": "ffbd2995d0185d349cbf2faa5618268ab7db2c859efa0db5bd02aa8458fcd884",
+      "KernelStart": "7e70390fb26d414f3753e6ae1a04f9ab2efba7d59d1778a714589daf122986bf",
+      "LateralRest": "f8c61aa98acee65dd102e43effc6dc8612964d87e3390ed61afe08fb7456806f",
+      "LayerExtreme": "b09ff24adad9bffc594da4a9da92bae4937f3977956144f9d31ccacee642eb3d",
+      "LayerHull": "2415b6c745be703a0b9cd7ce8ecd579c5a4bbfe6dd83fbc882f54c957683a597",
+      "LayerPair": "bcb04317a3fb334d380fb480335a6ecee9abe34e71d21ad177408e115706d20c",
+      "LiftFaces": "5aa7a9e4e5b8d6a81ccbe606ddd37b4d5478bfd14f09faa1727aad3b44a20759",
+      "LinearSolid": "b2c85dff1d8c56e28dc776e0ef960002279c932604ea6b910f31e21ad579144e",
+      "LinkTriangle": "66e955ffa741bbd6beca6a023bc5f9d9fe406ef28b20d4b1c6c34dd5279f0794",
+      "LocalExceptions": "0bf5e11db8748aee14bdbbfb8f621488212ca73bb653062a729a9d3fcbd71a9a",
+      "LocalKernel": "94b9df40fcfe2f3aab73e46928e284929aeaf34910ad9b852b14826afda58333",
+      "LocalRest": "bd2709f882289553ab27a0cae06fc64fcc0ad24ad63bbd72e881680a38eef311",
+      "LocalSplit": "dd6df085e5bbeed2540cf8420e5eba091f235c0219b98f4a07e713d1a331a657",
+      "LocalToGlobal": "a9fd560fc892b29861192bb08873e722a72ab86a9ef77f6df6c60fda3f2623ac",
+      "LowerDual": "1f96e2ceeae661123d94e87aa9b7015ff61d3bea6472db4ce46099a9c72f0193",
+      "LowerHull": "56de7db1a179021d03e73b2c380f6bfa3c8ca108dc6f31dbb27c85f3c9fa6404",
+      "MappedRest": "901959242d1db255c08976900316563269c9e333ff8d4e5df91413f6981c7ea8",
+      "MappedSkin": "9e7e7d6ceca134b1dd092bf913919adb0c012dd05244b6d18803378d70f76293",
+      "MarkedContacts": "73a66bbb8b6e5198cb9b7d07152147e916ee35c4555e33c101b279f8268de596",
+      "Marks": "4c153eacdd33901487da299d29f1c8d33d923d16279e72c41bf506c7fa7a66d7",
+      "Matching": "3529a03b5971b25c9bfcde141a465de1fae163035bfdf3676ede4ced5ad3b5d5",
+      "MirrorBandAllocation": "d5cb1a2a09b1746eccf6d1234934a2c0d38236ba62b0ac39adaf580a1147a719",
+      "MirrorBandChart": "ae61f31248f539dc48a2315b5428a7853f80a249bf08917dd84c1c377d269160",
+      "MirrorBandContacts": "60f6977862ad928bae860be6692556bd6dc11ef620d88ea80127c1177ba3fd73",
+      "MirrorBandFill": "b8608e63ebabcfdbb2afac049bc807ce014711942d126145724c4c1bb8869e41",
+      "MirrorBandFits": "cf38eed27f1d7b65d95d33057091d2a3433dd296ef41ef87b354fe1e723d9503",
+      "MirrorBandFrame": "08834a06bb1e53da552cccdba61a45dcffde3ef66b0e41735161ff614dd29784",
+      "MirrorBandFrustum": "a76b78d83d2bde158fe350f77c8e1ef7608a9fa391060833971a5770ecc87dbd",
+      "MirrorBandGrid": "001e3cec2714e4a4b8c3814e10547f7c24599d1d98b0d587a7c0ecf887e7f2b6",
+      "MirrorBandHull": "7cff799414d32ab86bd4988102e889c15274fd06fd732b2a9fb291e1ecc8a3a6",
+      "MirrorBandIncidence": "b7a529dbea8ed98290abac2e197f2e72187a35cc9253fcdfbea26136d7cdce1e",
+      "MirrorBandIntegers": "4476afa88c6850ed71f7851e4d246d720846981f71b67ffdfe83a15f95d7277e",
+      "MirrorBandJoin": "d4cfb7ea8fe5f2d4a841fe4d4d6617da12415a846c6866820906fb97ce2ea038",
+      "MirrorBandLateral": "d6be1005c6a7463edf0c6ab31b115de278c94f68190b2b27260ed2af69ccb730",
+      "MirrorBandModel": "5cbf511b58d70062d977a1b9d91cd2070e598d6f608ae729979b5625ee7b0a9f",
+      "MirrorBandPanels": "2f3624b73cdc52344de85f5eed7b398844fb7e3743f50fcbbf4e8af4d5eac94f",
+      "MirrorBandPlanes": "a65485739c62a1921f6e91a7f1cad296b7280df944e72357567e3863077e3bb7",
+      "MirrorBandRealized": "44162c7c5a60f4ca9c3ef53690ea269f95f92018183456ca7c7c5875aeed8c40",
+      "MirrorBandReferences": "5fa22cb9c1f947d1b7901b36d54ec567d4a83712f818351b03b39d9953cb8d32",
+      "MirrorBandRest": "ca8a91cdabcd62734c9379c87103090aa935ab0c765d2ca443e127a820ed8e64",
+      "MirrorBandRim": "db410be825aac8691a760fd3b41aa2893357b228fa021f68359859a3605237d8",
+      "MirrorBandSites": "e6df06b642756887459bc4ba127fde41480d7f236960a18267bd6be8da4b72e4",
+      "MirrorBandSource": "4826309762667ebb1bdbfcf740eec0f2941990e5c43237bc58dbe041694f9fdb",
+      "MirrorBandSplit": "9fef260428cf30884662e749089071ff25593042c759dc158e4b44c2530197eb",
+      "MirrorBandTemplateRest": "1caf6b57044885ba93217fe8648ffacc3a237fc230753a74cf23278d80e81209",
+      "MirrorBandTraces": "40ae35329b47b0792b5038b73f508326dc11ba5adc0844561a0e568674ed3921",
+      "MirrorBandTransfer": "ff0d5789c1a911ae9ec2ca35068474940ff6ad28d9a65b31d44058e8f6805bd9",
+      "MirrorBandWeights": "005ebb7dff1e01654ad9e43c0f8380ee84ee3d2b0cf6afc92061cd578030e251",
+      "MirrorTetBase": "323c53e3cff80c766bfe5c086732e8206102db853366df70ea4c78b555fd8026",
+      "MirrorTetCount": "44add28d7d6786409a1c625288ccc0d8f76b8119b3a365481ecbc6654fd7b692",
+      "MirrorTetCuts": "daba2a1e717cfbf691f2beff472d2275bdf68eeb3277bb818793a8eb08d6b30c",
+      "MirrorTetFaces": "5b27396fe56f7f572357a23a59abbbe2fef4276135a0d26295bd62e1c988b1db",
+      "MirrorTetFill": "93a8c41c9df242527f68a2d2c317f9179498f40ba4d3d69ff39a714cdb558973",
+      "MirrorTetHull": "9d43dafd7fe7089bd5be1c73506776eb6a9c4eef7884329c802f32b0e599b82d",
+      "MirrorTetMap": "4ec00f3755cdef5b1269f76b80374d295126c0eb05a70be8666e71de7837bf07",
+      "MirrorTetPair": "27ca4341a34233da55be23fce6e46a95a0812d03c6c55f8b9a8a76f755028eab",
+      "MirrorTetPanels": "8964dd7ce6722e8b23528fe9d8a0fec8d32fb985de12751b6598e5af79e4d445",
+      "MirrorTetRim": "94b3eabadb4ee0cf3f0ebf8da09ab6f4935857bc1107273b3515f5180a68643b",
+      "MirrorTetRings": "94b75f8e37ca1d4aaa40cac3fd770e5ee004d494aebb30a95128363df59c0703",
+      "MirrorTetSeams": "4f8093f31928f7ee2858658bde6b4f5489718450a01bc14f4db2557623c0c50d",
+      "MirrorTetStandard": "700ea8a9fdc2f7f46d7c9ab6fa975ee6cf1e6b750101d454180ecd89476aa357",
+      "MirrorTetTemplates": "2284ad51aaa6d7bf6e906e8b6aad5719bb01ad712d7d628afd60704563dcb869",
+      "MixedReduction": "5cf1679af45facc5dc0cdafd95108f32e6c8f6b3159ae1805a25add016fe0b0f",
+      "MixedRegions": "89ca39ee46b2a8bf3053a6f2cd6a9bcfe82bceebda63e34a2306cb1aedcdc54a",
+      "MovingLines": "9b02c002dc7c66e3f949031de243722a9968d913aeb55de0e8c2ab2779215c28",
+      "Necessity": "b3171b536c99044ecf5e10181d7123e16f5c0fb5faf72461f538e32a797b3d64",
+      "NoncollinearSites": "f510a528c442ea991d3b16d6b29a0f4fe4145a78b21b440079ad8d81a3399955",
+      "OpeningChart": "a7c1d9c456bef36fdfbab65fbbc79392053692e60b54a22317c251127172d0f3",
+      "OpeningCharts": "94f58e3b1555d9bbf562041fdc6b65de4f6e1b84b190d32db613f18419d1581f",
+      "OpeningFaces": "a0e7f5cdb172aa8da6aa5c0c0f2a74c58ecbdbc79d61892c5def7b418741cb8f",
+      "OpeningKeys": "e3f0b0f7bb6d091a0a2701ba68adca6bcda44d3514cad65c68b159dbedf3e956",
+      "OpeningMatch": "dd21695d7730abba66fe0a90a23d9b58868ea709a33cfcd7aeccf71fd28bb277",
+      "OpeningPhase": "e4483e5d22ee44b81c43fa3c0b5630d36d7a590630f63c496fb613370215f61d",
+      "OpeningRemainder": "afe32481027ad71db8f295d15deb38ba08c4f471bf0339c67d0c338eb5b90da8",
+      "OpeningTraces": "7d00b57d35bca7f340669b9a38ef000e5eb0846313ca6b4e9bb1004cf630abb7",
+      "Oriented": "3b420a906dbd8c009e914439fcf3400b72322c062e3fc99b9aecaa8b62e46487",
+      "PanelContacts": "bd1edb180cf0731e842e0ee40633d86f5c0d9c2e3db3deef90aa5f9f748d8661",
+      "PanelMesh": "ac64085ae974f9d6e5259965f32421a46842dbf2bb20303542ca5bc7f7fd45b0",
+      "PanelRational": "038f4ea3f2aaf67450509e054b2ee0e4a02ec7761b09830bbc3f4d5c1d9cc6fb",
+      "PanelSeal": "91c945fed90175eea5e874dc145533fbebd4012ba41aeaf6e710d8067813ae76",
+      "PanelSystem": "6c2d8ea789f653d414bd323d4e1fdb23fb1da7e658b377cf4024e7e8b5deed2b",
+      "ParentCount": "d8318b5f90eb63b9209303e6a8c1129af082d90701532df19ff04afbad55590c",
+      "Parity": "5e4c0074b9961813ef74b031d85673be50d45943f87be871346c88cf6c7b60d9",
+      "PassageBatch": "2f288fe7a7d036e50394cb9e4b3b43271dde92d049a0c1d4040fa3ed6e6a6f30",
+      "PassageCharts": "77fa5c0a282b05399bfed02088811d817cfb1d5119e98c39aee2c17b4a26a1ff",
+      "PassageOrder": "53436a5a9c97e78cafda8c661167be632e03d517231f7c77fca4ca0f155601bc",
+      "PassagePorts": "b426467be867d666f8cde7002cb3cfe4a66df04a3c533d2e3c442ef76da767b6",
+      "PatchContact": "8c3e4b7c47db8da2c69ca4abaf3efdfaed579844a24834992e02772d36848e79",
+      "PeakCount": "74029e8e4c504e76c55cadcc5bee076a4c047fa34d6e38f2f15b86a444499939",
+      "PeakExclusion": "e2808a50d776b4b1e9cf0339ee1a782711ee26ce56f6fa6a53afcd3d891f9fff",
+      "PeakFaces": "7e5240f52dcbbbc89e8c1ec6c405c316164f2cdf32a52c6aac2fae78d939ab0b",
+      "PeakIntersection": "74b8eff0af422cd1b638a18151f4f3aed35feaef102ebc8db3fb57f273850872",
+      "PeakLateral": "c4620462af264dd353cb6799725678a30f44ff0dcae7f3f4f3e8c61f1894d754",
+      "PeakMixed": "da29a2e8af4c41068782e8b0386f20975e84de051cf8d2f461af219f220cfb8a",
+      "PeakNeighbor": "8e0c9e1a507fb3dee259f7517c280a0ffbb8c079e8a2aca0f7c4bc714672934c",
+      "PeakSideFacets": "b62e4a26703892406383ea0a5989f5fc9d8fe61e65f759dfb4538c72fb9d8112",
+      "PeakUnique": "d54729adb5b59b13c3518a85e9565b4b0fb8ad4fea2a3cec64a4f225b607bfa5",
+      "PerturbHeight": "fb84e46d52e0d2d1aa45c4f9db77a7d64907dc1169e7ab0060f2a65ce73c0381",
+      "PhysicalColors": "5e435743bb27209c4ddaa123b4b7aebb0fb3dcd779ad817cba6b4aa04c011185",
+      "PieceCharts": "bf2a9af2880d9b9c5644ba143408ac9df1a1aee44e44f58362c658d49c1598b7",
+      "PieceColor": "bbef4dbd71f4027071c470f769b4e76cc48bd708e7d31f5650455f0f7279c5f9",
+      "PiecePlacement": "7953aba875b0b1e2128db427d6cf9a9f8b23a4ed731966d0900b4610f5db9f83",
+      "PieceSkin": "165ea19637818853d69dabf184c71b1c256ec7ef4ab807bc71d4e1137ff036a8",
+      "PlacedCaps": "12cbbbac96f317d9890447259aff4fdbf49c5730b7fea9aa9287fb08cde88ce9",
+      "PlacedChannels": "26e035f3ea616a63452bf43d188780fdc991b18866e94334f24582a41dbb831d",
+      "PlacedSides": "8a6223ad8289ecdef149ea61e977b4c474c96a14ed0ec2e96ee929c350f46808",
+      "PlanarFan": "b433db251102768d194093359691eb62567d47fdf1e639b295cdf2e661f99054",
+      "PlanarRays": "ce434a2ea6d42c232ae060b4980771c05c06b7efacfa7d159ff184d2933ed1bc",
+      "PlanarReduction": "1a4bcdd7ff3e0d945137dd5331ee8608c7e53dfbc26d1f32b4fa2009a34c39f8",
+      "PlanarSides": "0431a9218d902b5fa5ddcef5c4c917058a0a323dfa41cc6de39193708017776e",
+      "PlaneCheck": "9827b5d6cb35a27da5566007eee6a45f66b8387824cda67260222e0e4573f031",
+      "PlaneCut": "fdf9ec659ef8df51457ea6188dc982ecb3197b5d4d3aaf73e6ee592b14714da2",
+      "PortMarks": "1acc84144f975c0ead90b8f1d548cc25a08eac0583de58894adf29f7efa96020",
+      "Prescribed": "f7b1fd140169366e8eca1c1d3513eb6865c3e52464dbfb5faa52686bb0f2ae9d",
+      "PrescribedBoundary": "9b8af8b0d1bdad7549157bb43f93766b4497ef9f62cf858d2cad049bdcc5d4e2",
+      "PreserveFaces": "099dae1147ce2dfbb93f678e20e803701e24a27b751c5b3fc29b8d49bc44af4d",
+      "PrivateBase": "d9a2dfa8c88af47dc6c16c06d0dca9d42d1587973040dc457cd142a5e293bca8",
+      "ProjectFaces": "69939ffe161f5363ad2b74a5391f9ef289cb8af313a1ad4573ead2e0c483520c",
+      "ProjectInterior": "da6a315728d9e3d895399823a89ad71441f817f01ecaed11091159ec4bcd68f3",
+      "Projection": "036dd7771b2b3d5116f2f825570bbda9b3b539ae1efba2e58ee0988ef8fe7433",
+      "ProjectionMesh": "b0bf9a8e07895a6a438236bdda8db647d27f7e286abf1b40f4ca16764f9e31e2",
+      "Projective": "b54ddc1e4c49a33f3f72cdf3db053caae38f473dfe60a0464e597785bc119118",
+      "Puncture": "63cd3ffb767f8380015e4b4e53ec5b8c2b45ba65b0c2507289e7d8c385a18497",
+      "PyramidBudget": "388a748f9cc973831d4857e1822cc8f4b02a6dbcd7050e77ec0215e6ff395ba8",
+      "PyramidCharge": "a1e9affff0434676fa24f42bc56beb0ff2e660318da195f713ca267f92a14247",
+      "PyramidChart": "339139dc712a6f0eb6c12ae69729f181de85c26f22b9ba7aabdab0b37e9c022e",
+      "PyramidCost": "facf436619454a850303842de901accb0d0a016e02a44d7ae4ba7a4cffe3974e",
+      "PyramidFaces": "993e4247bc7d36863a813a2694b5705a1d9672cadf97e4ba6596bc98def1a2f4",
+      "PyramidPlacement": "6763b718af1b6fb143419b4f32ba586729a6a1497752a3b3a7a815846282d6a1",
+      "PyramidStep": "0aa36126004afe22a3f1521a1016f9c7be90a869ab2bf2554bd4e0bc7762a4ac",
+      "PyramidSymmetry": "11b8646743009258628d0e2bfa98a5d76a11894ea9f9b92d5cf9c410d59c2a7f",
+      "QuadNet": "3d9b7d90d987ba965eac5d28d3ca5c2609a325fb3cc1794ef86c77873b384950",
+      "QuadNetJoin": "e864d5e92aedcb24e8886c534fdbc0307924ce5a1fc2adbd42f057cdcfe3f77f",
+      "QuadWedge": "863451f659a6c812371ae703e1596445e5dd08db5e7fd0c529237d442ebe9e70",
+      "RadialCaps": "85ede8e3424349df8c54540f36b479334bda2259c6eb5681a9667a6ffeb0c593",
+      "RadialDistinct": "fb82053f8f5eca6937b7f55ce1519540d980b807bab4d7885a3cd49bc9fd51f5",
+      "RadialHull": "32f891fb744c2085f60820e179bf06a9ae9c92381b91c43503c6fcc92764db91",
+      "RadialLayers": "5c2b1b52b58fb30fe187ad6b7a12cd4c058161c1f2dde1f0378e9277694329ff",
+      "RadialMirror": "d7f79b18be2c6235b86d8d9fcd3bc0cc177267ac6d1c847351038fb8740cb51d",
+      "RadialPlanes": "9810d0db51f0fb14dbc372951a45d37efa26691ac6a76afa69ccd916c972fc14",
+      "RadialSection": "5a47c13ebb43a9f357e5b57660471ef90f00dd7d15f065329abb2fe1279c87e4",
+      "RadialSolid": "82cd731c402612d0207f070104000b3561b82cc6434c00d7ccf1824feec3ccfb",
+      "RadialSweep": "ed435c2597eaf2bca313b3bc53db9f107fc0af7cd779e21d59d857ffd56937d1",
+      "Rational": "dc16761fabcbae4021cacff670ce7fa634e75e7aa1d93344075786f5c715d1e3",
+      "RationalHeight": "b26e5e049ca9e5fd4a285530392cfcc425a88aefa0372ddef3d0eef928ad0b72",
+      "RationalMoves": "0c7d34c6e4d5da842a55ca9dfc08dd1d9985a5c308c7433004b987e3002a0bd0",
+      "RationalSlide": "01021e2ef704458dfad71511aef9e68f9a425dfc0f722190db3bf8f7b41a56b9",
+      "RationalVertex": "2be9d38eb4e671de0e221d86c7832a269f88b8b1188b1390624b6363b29f4aab",
+      "RealWeights": "2b0b87e8d6a061ef7ca7b1162c6a0ae550bc2b2874a2dba25203061d7a3755c9",
+      "RecoverFacets": "44b9cf7d5b36577bcf441a9eac23f6aee3dc2d2eb71ec3da9080099f548f055c",
+      "ReferenceAligned": "6e057e00f44f5beb637ab4fe7aa7ac38ca284019fb56494c35c4c3abb5b2e9f6",
+      "ReferenceProof": "cf580fc95bc4d499ae65b2d5176565b899a0b7977ac93e83265ae982a518bbf6",
+      "ReferenceRational": "a080368e7cadee6619774ba9fa5dc6294c37235239c5089d025a9778aa22b75c",
+      "Refinement": "1a9368a785e9828e9cce1e32dc68b20bbf52c313d6be7862802678e4a8d9e6f0",
+      "Reflection": "3df0f2717e1543b33cafbb2662ee95d5012b1da1bc5e8ef233d6d715db636574",
+      "ReflectionSpace": "9b81037e55ad403d7d4f85119ebc1316de80f19f85235a4257e2754fee1d8a5f",
+      "RegionRefinement": "508a2680312edbbd82751024a7b71b2c42506da08c9f7ce76e3ca231d8ead61a",
+      "RemainderMesh": "91448aa39a96d40536b55b3b18f28b7af36e66b2f637aaf9bec057e9c4149f72",
+      "RemainderRational": "1f80d790d101d9ea4e207f853b41e4b81622d263ffaf94f5d1dfb1d31fc6c2d6",
+      "ResidualBoundary": "11a29b73e7e38c3cf25601a8567401f19ac9b296a2f200229084b0da8fa889b3",
+      "ResidualDual": "3707dc55a22dfc59745d1b8e6c3e8853cc19911624fe71fc6ec13d6192516828",
+      "ResidualInterfaces": "d6722499c340b413e8328f2f9a98d2619f7894294ec70235bc1fc9f6d615c7d8",
+      "ResidualKernel": "0e47d41809fe2d8cdccae7a88f8b2915251e8221e97bf9f9f767061e0d6e10d0",
+      "Residue": "1486b66a757ff05e0fb390db82a1e9bc3b7c13f60cd2afc99f9c107e9720f6aa",
+      "ResidueFill": "16f9b986762dcb79adbfcd2013f2afd5e175285e0357c2a838a55c321868a2e8",
+      "RestBudget": "50d6efed7b10335c640f14de3e01e8fc3b8679702a51516ece2f008994eb8c4e",
+      "RetainedPorts": "869e7eaab860185f61595d1a6ab23739bcfd91fc1a96a0eb911965b68a5163e3",
+      "Retile": "92f3c35a0abf78f0fa67136fea24ad2b84c562647e0bddaeafecd9e599da63c2",
+      "Rim": "243bdd2aae7f4d0735aba4189db02477729c5496a9d798f3d8014e66ee3df5f3",
+      "RimHeight": "f9a007f329c7b3881fefa86a14ccefc4c5329a0432db1fb0c061479bf3c97e12",
+      "RimSeparation": "32db5e92580823736f4c53ac9a00b7921e62509ab7ee9652093723784f86139e",
+      "RouteConnected": "b325ebdc1bd0b5d0994ad411be432fef06a9b7d33c0cd9a01ef21c93a85c49a8",
+      "RouteFrames": "f915769de737977040e38db3102442ecb621805d3703984c084776f5ea213395",
+      "RouteLinks": "bd33cbe365b190f4ff2bc4900fc0e5d211276e494d3497a3fed03a65e5e6358d",
+      "RouteMarks": "3b9d1bac7751ebad2e63eedbf5724dfebd992d5a513ee7021198fbeee647fea8",
+      "RouteOpenings": "4011099b9b1f3d4d44664bd84ca92eb7b5bc4ac1001b9b00b649050ce993814b",
+      "RoutePhase": "5ae7b54a6675382ff18d7d5449834bea6e46e60e14811bdf494ec85a39d98962",
+      "RoutePieces": "44e3c61a9a0e95c4911e5174b42d4d534491a9501b18775c5156e8f1563ddbcf",
+      "RouteRational": "566ae867aa3af2c52922aec31aa37f5e934dca0f00f98748e21e9b9ef78e548f",
+      "RoutedReduction": "58836e9ff5724aa129459e492a992c1075d35092fc1418eec967a3109f1f7331",
+      "Routing": "19ef4f3c68452e52ba86b772609acd689b49813f8b5b6dff8705be8a2b48b8aa",
+      "SeamPair": "cb5f7c6cc9867a36b84da2cebe8ba607cebe7363ace2aacb76ea03b9c0ea15b7",
+      "SeamVertices": "557bdf1a0c20bcb6b359e8354f235b441c8fa72d6c96633328ddda6fee327830",
+      "SelectedEdges": "5b2c18f8fec34540c60f07a3132e2d775812dd8011cda3ac1378d6fdd04427ec",
+      "SelectedFaces": "c8b938c10af76e314bd212e87e02e46464151e70bbbf6f4b7c2769166e4243f6",
+      "SelectedRest": "e0f3208aa10ddb2b04ae34df2f2b3669714b14f6913c0c6cfd6059f340a3dd60",
+      "SharedCap": "dfadf1d6b9b76bf4d73400b82c6b09ee7b734c0da5d94850ced8cf0c323185ee",
+      "SharedWeights": "d3d690b1ccb5b6dac18533e94777fed64955d91cd7e7564766b126bdc30b81dd",
+      "SideRational": "60c99352d4cc56a16fdb24c738dfbed65157dbc9b0086ef2251dc2f9397d5994",
+      "SideSolid": "83dc3e407dca1eb4b45405a8a7248820b6e21453fdbe71694420afd6226d0d46",
+      "SimultaneousBoundary": "f14c0f268025e87239dbb8e35b216d3fcc32b6356e1bf867b3fcb2a978eb5f8c",
+      "SingletonPatch": "e845a68c6628071c105fa013f308b3092e0d91f43dff2251e8cd9bd909178c53",
+      "SingularBoundary": "d4fb00d39b0c43c292dc75aa4d32c3d0d7682197211c76e6d526da74ff039840",
+      "SingularChains": "11774802b1e8f7899d5c0728a26d5bc9063cc1d53ac5c55964c3ca28b0b40027",
+      "SingularData": "13a7357293758ecb319b65934e4b86932596a8b19ec7038d89f11eee90daf84b",
+      "SingularEdge": "b23beba7c8d50ef1962a9c8c3c74580aada65e4b3e89ca4d77e08ab72c726f74",
+      "SingularEvaluation": "6cded0f649063c2bb34dd3f4697fa96805ed92d85f8cf74233d78bc138f552ed",
+      "SingularHomology": "4eb65af1501ab664b07e952ad1bad2070d5cdfb23bf12ba1b5bef39568d379cd",
+      "SingularNecessity": "936197e1cba5eb9b62198f3f273c28f98c904f0a119a69887de181f9f7fa219a",
+      "SolidFrontier": "91d73933abdb09ea9e8803c98265155a6cad5b29ccca83e2540b9a0c866a60c3",
+      "SolidHex": "4acdbdfd29b6bf2f458ab94789574cc642e9fac0f07e8fad49240dd81f5772a3",
+      "StarCone": "976a021c3a81b44fcdcb1d00b2776fd75a528e449cc397c42e984057b4439996",
+      "StarLink": "9dc1fca05a76325972a7ee5ff8c21c4b2e11b380081a50834bbc5da61107abbc",
+      "StarSurface": "f28fa76efc93700c70162a708d801b0929f325a7cf4528a2bab4aac0a7fea819",
+      "StarVisibility": "393429752ac5e1ed5bdb41526f938ca31b33dd7323e1bc9793dfed0c7d588835",
+      "Stars": "f11f9e9cccbde5126a972f513950fc379b14d84c2094f2b81f8112d99667d09d",
+      "Stellar": "3d575a0ba1f395890fc94fd0b72cbba809f9d00f1a941c1990500e9377d16796",
+      "StellarMap": "d2efe99db40f717c4313652e7a82200a86db8d0bdd115f21ae67eb801e692ec3",
+      "StrictQuadrangle": "dced337ec5cfd78efd33b367788c2465feb272dee6edac0ef348492acf9d5286",
+      "SurfaceUnion": "2e45bfcece7e7f1b323e7a0fa6635331c409e5566cfa1aa9a15a42e1c1e964c5",
+      "Template": "a1e34b55f22266c1ed561290731f136880b2fe02feec3e70f10f89af4c5d46d5",
+      "TerminalCap": "5060769711b12b261cd885a6b3dfa5dc6cb86f2e572ea9dcc869d7fabb63db21",
+      "TerminalPair": "1f90e7e4a80d38b36b17814dbbc4767cbb4e6da583dc1b0be7c59b1dff4fe0b2",
+      "TetAgreement": "daf6cb2eabfd115d6ddd7b8fe849f5e732d9ad41d043c386f0c410c110ffcfd3",
+      "TetAssembly": "a410d19f671698799357458dcf8dfbd9a625f48a6952d5f4738098c721bd6b03",
+      "TetBatch": "4b43656e0c0dc21d6cbc9d19ddd6f6ba79e78b98462c3b6d3b5751b23b113b31",
+      "TetColor": "e30ed4bac95ce031743b2201cede1f5f38d291d4b67d4e07c9749f8b667b2962",
+      "TetInsertion": "73541e6a84ff0b933d5c94f05a56baf1c0338c481315c05bbf9e160dfbcb92de",
+      "TetPassage": "0096fce36f3ddb7afa793656f37699f4cd0f46decf8ecc8ece45adcc8aa40aa9",
+      "TetPlanes": "84ea2f94d6e2a9980fb1296d2fb81187affc10f4e34ae94540438ac05b133ce5",
+      "TetRank": "937d6f7cf99e7deeb4230002e87f444691a304fb06e6dac348d433a9bde2b412",
+      "TetRoute": "5a980f517a65e00ed25b58379bbfe08ac9fd5089a6681d28e29575f70be06849",
+      "TetSeal": "f6b049d70c6a4cc1b0079de0dc862e032a2876141c78afecde18519e9bc855da",
+      "TetSeed": "78c7f2cb69e1ba53abedb11043ca90021adf9c248cf84caa0d2e73af50a12e9f",
+      "TetSkin": "e51cfe8bf0a32462d3c43cfa85f5a9f7e6f79c87b41e15ff98f11c9a6eca1853",
+      "TetTransport": "ae1f159832f9f229232177fd6aee761c03468255add8ada98e2947ccb14c3e33",
+      "TheoremOne": "c765d183492175170eb836c568e4e94ffdf73d42dddcdd5d930406b60e0c5736",
+      "Thin": "3f9af8476b1fc6e79d34bd831a6ce259705a7981cead5197ff5d4e9edd88a041",
+      "ThinBarrier": "920dd999e0e9ff36ed0838d09ef53460c16d4889bdaa5fd0b7b91bd7aad71a6a",
+      "TileAlong": "43ea2e8b7210d5c321333277e19edf4475ec9aaeeb85a1df2ddbd42093a718f7",
+      "TileBoundary": "f361eb3b3672c82e56b26f53a2c62fc36f048b10fc85df2ebee632e451c63fd6",
+      "TileChunks": "2797b3c537ce9be85dea0024511f2d5276cbf5f6a9cec757fb63fbea20ac0930",
+      "TileCorners": "f1a5872fd3307f277bcc83bf22d60d93437da8ddbe6daa3691a2fe12f4c62cb8",
+      "TileData": "2e7b7a8b2b0ce93e63ca2e88cb316ab0c3b82ee0f2f9f29c9a424690db65b0cb",
+      "TileInside": "f37b0c44ced734ce2ed0af7f18827f12c352c90a742cbd3523ff8dfeb2f0db25",
+      "TileKeep": "40a8e1a3aa00897c4b3175e8b308762a89060d7e1b517dfc2c68b2499f6d1fe8",
+      "TileMesh": "7eac38290a0e35a701bc06aef70f29c5a481fffea4f4dd879b95c413fed8c000",
+      "TileMiss": "bf706b463d1336bc5120cb74eaa76e731e24fb80a1b8b1ccdee71ef7116a3c44",
+      "TileP0Border": "9677b896d278306e3d3cca3863f9ea117d7fa7cd49d588e64232dfc7017aa980",
+      "TileP0Data": "cdf54a79da85f0e271006e4943819d4f421d77d92bc0c99659fd0ec71cfda3e5",
+      "TileP0Faces": "a77615078a3bcda75c1db5d7728ed350106d6fae8de349dd4a825ff4c37177ea",
+      "TileP0Fill": "b8f9e7ba1ed53de5f1ed9d52d79c1dc957b599b97c4295a7341c68dc6645f842",
+      "TileP0Gaps": "4437946c0cf913191eb45954beac726d58a4f6b9182f525911a62affb3ce5458",
+      "TileP0Pairs": "e9db9af9a5da485278e712694964e354a50f7287aa84fc5881384b8e106bb780",
+      "TileP0Rows01": "b6c1cd70ffbd2ccebb01d6f82239109807840c21e22b0e35d9ec0bcf63a2e2a0",
+      "TileP0Rows02": "013a0eec5d9888c6f82f8580f9f87d3ef29aa2663413846c338b7b60a96704d0",
+      "TileP0Rows03": "8a8858633849d2e43b3fe9ab5e6053ae6bfdc081b2e59773c83efe0f85837916",
+      "TileP0Rows04": "121b84d6ec662099422a9ef2e9d0b3f591464212961669df0f5b9910c9a97716",
+      "TileP0Rows05": "3403b3c1b9ad475a501333f74e66b9ef3626f7adf16e83eb330c42672b1173fc",
+      "TileP0Rows06": "fd454f676df9ea29140821bd6a38976327784e9c468cb096189dd4b7f0ee1a5a",
+      "TileP0Rows07": "5dcbd08f631405a130cd8aeeec54ed36ec079fb781c0b1641ae69f9d78b0044d",
+      "TileP0Rows08": "154f592d6b77d7fd0c6085a4f1dc2e65793a58077cf6d8f9d1646ef72ab0ae6a",
+      "TileP0Rows09": "f936021959700eda57d1a6057af545f7e6e7f772674e1acb0157670e9962100d",
+      "TileP0Rows10": "b06a00b07293252c1a25bb57c39880b80555b16cf24539a2e114f20256de5993",
+      "TileP0Rows11": "a62eed8fb1f8b7916e6a06b68e4cc9a77a571aa5c86ddfb6adf2df573f35a19c",
+      "TileP0Rows12": "514ebca028f27b9adb2eab2b5fec3f3d042d7e3e84ad881d336f9cd855f74fdd",
+      "TileP0Skin": "1fce1568e25aa0ca8a85cf46bec9109326018189bcc4902c9b8d9d810662e87c",
+      "TileP1Border": "68b51f867db8c3487cc083497c0601e89448b701a2aae6f4d8c2bdad10d6ee7e",
+      "TileP1Data": "0d0a8e2c67cc8228f04dcfc72535942c008195301e0a91016a84d6d6420734a7",
+      "TileP1Faces": "f929723b1cef928f05e8c6bc0b634c34f9a9ef41a822954f3eb947cdacec38ed",
+      "TileP1Fill": "f4c06f6a8bfd921d0a77024479fb0c08e45d099dda48df08a4e37a0e7b9b0c3f",
+      "TileP1Gaps": "74c545b2c286d6c575a5a5f0a7af03157f8deae6a105f4f5518db58dbaf8daa6",
+      "TileP1Pairs": "eb52bb47058aba89eaacb6c7d6579e4dfbe2b5745ba6a3277474d5951b39670b",
+      "TileP1Rows01": "328ebcc4ad93bfa5a838d21bcd7a9396b78fbfe512a55b3033c618d641354c19",
+      "TileP1Rows02": "c76115a62145563c8ee07352223d55990db281ac9967aeb4f981571680696eb5",
+      "TileP1Rows03": "fc94050435d3f1360ce46020ee1388868c75c3eeec475821e061d77a418b0c2c",
+      "TileP1Rows04": "8377af79dd57a82ed47141489f0ec65c787ce7512738e455654d4b3fdd58a4c3",
+      "TileP1Rows05": "09a616be9ba26b2e159c1405a2d112e7573a44720925b0d1df7d314d2eb6fc0a",
+      "TileP1Rows06": "c60ba0ea22f92706f58ca3f56f02af7c86ff01ed3ee96b3823be2fa00c222ed5",
+      "TileP1Rows07": "e7227ecdef2678155554cc684029bfcaaca286b0f1a291c1df3e860c68d355aa",
+      "TileP1Rows08": "59a2f9d8b0ea733065a446d04d660b6f611236fd2b5a9b9c699625cdd3e74fbd",
+      "TileP1Rows09": "1f835110db7ff974343d9a76715fb35de8de13fff370de40b35017696956e98b",
+      "TileP1Rows10": "b7f9f56495b7ca319f923049bf46ba8533e6deacb69a27ed3c2b86246617f127",
+      "TileP1Skin": "051cdbe62faf84c7352ba673da207c6be39a63848d88fe1aa8afbe215cc1202a",
+      "TilePack": "b3bb00f17a6669c19b54fef6bf6e613782fba01e191be8be5a1578296b242662",
+      "TilePairs": "5ef93a98776a6bca75a391caffbb1924bfa1f0a92419b1c44406ed029bdea858",
+      "TilePreserved": "fbf296de8db40d867e810713a83e1c45f8cdb972a64b304a9a43c0b6f853dde8",
+      "TilePyrShapes": "713286ce6a8708114d8b2e51496c9bee66a8e520ee220854f7fc396ab3786492",
+      "TileResult": "8733e4c5f8b4d78602b8cc2594f736180749d13a2b989338ed31dbe66817d1b8",
+      "TileRings": "1f25fdb700c5e1ce8ac9febcc1b8d4f8b91099a53493ce1c18c85e6e96d60183",
+      "TileSeal": "1b1d636f95ef76395f5bff5d9a31d2f8aa1c5db90631f90bcbf2b44526a6eaad",
+      "TileSides": "e43ad1d0ca427815ed9ee47d385626bd059715ccde07f99c28b09df9e3c5bdae",
+      "TileSkinHigh": "5f579a724f73d73d120c2f4f851b73f499f416c80cdd3c68b1149d81d7ec7559",
+      "TileSkinLow": "4a1773f52af61fcf4e5fb421a09fb52c42085689d88af16f0dcccb45c0701b16",
+      "TileSplit": "ac239c0e18c26ed68979f457854b5f04ada94bb015132098be46db9117a8fc65",
+      "TileT0Border": "c419320779cdc6f09baf295498c7caf87f80c94710e85f5f0a6c33161c7d6d0b",
+      "TileT0Data": "7c88beaf65de366e4a1d56d5e164cd988feb0131fb745371446a40f5efc10079",
+      "TileT0Faces": "9960efdb3a9610993328adc334fe608f07c97f07b784fd3297afbdf0abb21c00",
+      "TileT0Fill": "284673f70e6b56bd77ada5e69a5193e4dc7265f4a235949b05548319bece9a57",
+      "TileT0Gaps": "a36a653ab1a5434833812a315cd439277a25510cd06e0d28a589f6def9301253",
+      "TileT0Pairs": "0818415d78bf6da89274a15c3c195f0d692ef0f67ff32f06692c861425d1fd41",
+      "TileT0Skin": "4d91fba02e155bc4c5a0e5d2917a02d54cec798912171dfe94f1ca40581837b6",
+      "TileT1Border": "784204ab8c345bde7a97cce97a1c2dbf572a1f95736838175b953fe6e40cf6c6",
+      "TileT1Data": "e246393ee5a8cd9a847a7359296d1ef31ac5c83c6339275045ef0ac33cda1adf",
+      "TileT1Faces": "05f439d277abf73f0e66032636f49437e2901ff96a9c5d69ccd81757fee07e14",
+      "TileT1Fill": "85b7dc85793ced647bb75fe4f6c2385d10aaddcb2cfd1cc8372ecef4d49597b4",
+      "TileT1Gaps": "ee958d07952c1d5e33dea3604a8de554857a96819a61623e91b990602dd10dee",
+      "TileT1Pairs": "07de6792aaac6d019c71c3acb941f0487f5b27807d2417821810f30a2dcb0c01",
+      "TileT1Skin": "b873c4a22436b76ea1aa3ee2c92afc284771fb3dd4d492d7ba8989f1577cbaa4",
+      "TileTetShapes": "d2756040f7e3f7b9390b24f79555e4a2ca03763cef293ee610d97032ed950670",
+      "TileTrace": "943e2ada29aa7fa678b62decee71a00fe8355c7671cb60274bfa968ef7c51ca0",
+      "TileTrim": "dcaac781ed8fdb88503270dae59838235a3bad0c508d16b19d40c5749d3094e6",
+      "TileWitness": "28d8f3ae0a328728c00d50a151afc7db25f6dceba57abab413f6442e8452f344",
+      "TraceAlign": "70256493f4deeeb5bc6e2a21f5c929d2f376ce833b355f0190a6f51fcf5f2dd4",
+      "TraceRational": "651f45ac6bb6c364821b8bf1b6dd757f8cef4b7661b62e2fc6060d64a6d890bb",
+      "TraceRings": "88a1171e2a17abd83300133bbd91e374cd06777cb9ddbb5f259869ab11939eda",
+      "TraceStage": "dea80daa461ebe9106589e7bc5d7190c9934b5bc6b5e8f624f9efd32c4f3f2e5",
+      "TransportEndpoints": "135a944d07c42d1bd8a77164c840d748ea6283f8d9e3fee3684265b5a60ad7f2",
+      "TransportFrames": "9313de1ea64ffb92473d92bb51cf5bbf7172b0ff4a5f7fb6c024db157ccf335e",
+      "TransportSplit": "0bbf0eeafc015b43c661d6c850945af15882489439ef488601755b3f92f3a430",
+      "TreeParity": "193d40d2747b434f01c3e755dbf5043a5f9fb154279309a6e7ebd7f66163fcc5",
+      "TriBudget": "880de9a38bf0842abd776dfd802607442365c09946221fd1e9623f375f55339c",
+      "TriangleNeighbors": "dc036fbbafc43912373f38df73cd0d8191c7f26ae2becf86bc16dc3e984a00ad",
+      "TrianglePlanes": "7f3c1cb9088c25e57e2fbf2d4425b99532c13b7088dc1654f1f2d05bc7ee3888",
+      "TriangleSides": "ce3fdb232e3e498e3f601613bf4e61cf55ee43213a163df0e88690adbcbc7545",
+      "TriangleSystem": "883a849ffb73656c32aca6e280aeab3c45d203c6c8d8692da94b5b026f88cbc4",
+      "TrimTets": "bf269d929b2fc1a7077272937d5482232dc706876e97258ddf18f4ef94dc4286",
+      "TurnAssembly": "48a39e3f84b52f27cd468bc7dbe7e813d59e2491af17a6bb14b1bacff049d310",
+      "TurnBands": "e466724912a8763d6b8838ad080849a10e5a1fea1c1ab6b9b7753cd0d97d66dd",
+      "TurnBatch": "564869aaa211e55c7c97f7e71f92bff1daf5c945511661b440a3137ae0c20574",
+      "TurnColor": "f67b476fbd57892d4cc9a676df04d8cced1747085471ad6210424b5c2a9f1d8e",
+      "TurnContact": "c12f2622011704315a8709d23b11305b9d91fefeb00b9d673a3b40451530085d",
+      "TurnInteriors": "504420658766dfb60dcb3246663a0a6f7234aea504585162c97e174db8203849",
+      "TurnPlanes": "fc28bf85f75282cfacf2e4d9fe1a536742a712bf0bcf21108563b1b11dbb69db",
+      "TurnRegion": "4f515955e102d5d734121b5403624f61dec77e2f8f9e2bbebda4233f1c48aa29",
+      "TurnRoof": "846e41eb844e60571f758ab760c6789302f4e55dc61ab73b8da94fa22aec6420",
+      "TurnSeed": "e723baa8d76a84969ba5bc9a956c01af60fb80d5285bb29d6ac2f48d1f6be7f4",
+      "TurnTransport": "252601de8453614ca126583bb1ad4515550ef9f1a961871d709f03fed75d6da6",
+      "Turns": "a4ba94932f703a1324fa952937fe118107c6ac63bfc9a7d1c1e042e8281db52c",
+      "TurnsReal": "c6f06663accdab34e9857e84765e83f45a08eeffa945ad2e9ada9ad37ad6bbfc",
+      "UnitedRest": "dc6c04ea91aa0e0daee81d79f9b2f13f99b44bc19e70a8b6dc2640716205fc10",
+      "Visibility": "24da302bab7b3f51da966e050dea1024b0731500165af78d0b57937e88978d94",
+      "VisibleLower": "465d3c4453e7ed46e8899ab4379194f6bb92c1ce58eca8d20109fa5c5c1c84e1",
+      "WedgeData": "f1e29fae3546e296e045f9edfb08eade20a331311f341b8d9a6b81d2e4b73bce",
+      "WedgeKernel": "bf7d21ebe3759c6b4ddd0a8e6dc72c0cb753099d3769f42ae48540208eed2109",
+      "WeightedCut": "53cf9cbacd7a951be67ff2650ad3c075152ae18c60d4ca2157de49a6e91f3b12",
+      "WeightedHalf": "a12a6d6e7f776135be0757ddf4336c895af4dd9cb8ca3ad4600b1a546671397e",
+      "WeightedHalfChart": "84dd5ca71c083038b406a1135467bb4607c3f5e7525a0750dddf9e76ba241da5",
+      "WeightedHalfFill22": "cfdb2adc185cb10cebd4562426fa176740abb44de87a5cc26faa95ed849bb314",
+      "WeightedHalfFill31": "91204c197ba60202492078a208806d90f0366b92c6364b8a92bd28b4ae43c1f1",
+      "WeightedHalfFill40": "1b0627b0c3cf12a7b0945c8a823078bacea581f6e3dcd6e00f7087de8ee243ae",
+      "WeightedHalfFit": "be3bc87f16b05f3f2024b190631500220d0d4d869abe2ad20fcf2eec6bad9533",
+      "WeightedHalfFitCases": "0999d2b7ecd211cc1b601a37277339dd66cddd50428d9150b61d7d479c012317",
+      "WeightedHalfFitColors": "ceb24aa167e9dad17860cb6d8045f8dbabf88bf1179a5d2607d54a221a99fbe6",
+      "WeightedHalfFitData": "dbf3465ae08409a1f5f48b5f4b6165cb67d765e8f89f6d5ccaff8b1b0d2d1753",
+      "WeightedHalfNet": "c0a3925dbabf1633548be077ee31c7a6c58b752cbb07f4c8e38d347cd85955b2",
+      "WeightedHalfNodes": "eb2cc805d6696bd4b56791a2660b08868eb66e2331d6c05ac62d3d548aedf5b9",
+      "WeightedHalfSplit": "5cea95e532d56a9e33f44d74bc9d320fbd6a61d3add12ac7fa427fd414c47c0c",
+      "WeightedHalfSplit22": "6d77794eeb06d69c302e3e3b811de0a96a25706507ce04a1f33120097730ec6b",
+      "WeightedHalfSplit31": "046028a3c358016eafc329a14e62da302092f4180878d2c02b3d44b02a0e97e9",
+      "WeightedHalfSplit40": "90b8370211d114fff2edcbb3d7684c104d5e3b647bf6d2508c4543585ade14df",
+      "WeightedHalfSplitFan": "c578afdca6360da91c76a8efe83386c933e1b578edd6c8a06a051f100ee5b45b",
+      "WeightedMedian": "2efe918914b65830166fcbcf2854cb6135fc646aa04044bba5c318198865b59a",
+      "WeightedTransport": "2bb50c1ba8fb4a8954801d0fc38050819eb000ee66be82152c03c67bc2be6346",
+      "WeightedTriangle": "287f17936da588d86db434072c54e646e0ad18b6fae4478087189cb74519edba",
+      "Weights": "b1c3239a632cd9a3be0240348719c28b8aae09a511c799b22f22f64cf313d717",
+      "WindowIsolation": "adacbe0e2fda08b4f2d7bf77d209c4507a0accdbc7f2c20065e77f61c43a2d5d"
+    },
+    "total": 519
+  },
+  "lean435": {
+    "files": 543,
+    "ledger": {
+      "PolyHexPart001": {
+        "log": "db8534e899c90063b1e3b4676052209af40b4573292b63bcdb9504febb2b40f6",
+        "object": "339565cee18c7e6043e55737688c358f68d4fd7b29229a3e755b5c0ad3fa3f00",
+        "parts": {
+          "PolyHexPart001.ir": "f53e5ad97986f2d311ddf18653b8206c2a66744640c03f0c33c2e142e4f3fae5",
+          "PolyHexPart001.ir.sig": "fb1dae8db2772ac2c54bc92430bf45d2d26e416afec9c9816ab79a06bd481823",
+          "PolyHexPart001.olean": "339565cee18c7e6043e55737688c358f68d4fd7b29229a3e755b5c0ad3fa3f00",
+          "PolyHexPart001.olean.private": "9ff38a21bcfc2e6ca5ebe6d68f6c690a2da9dafa3a4fd4cdf18632e3e57d9e2d",
+          "PolyHexPart001.olean.server": "8c5924595b8ee616d4dab4cb3a52eb43df202df9b3343e8a50f62fee75c29fff"
+        },
+        "record": {
+          "imports": {
+            "PolyHexPrelude001": "ab7d8016dc294ec5bd40d8a49271bea36d324b0de04dcefc012b98be9332f5ca",
+            "PolyHexPrelude003": "a9dcc9c8eb3ffe78c430b752a5aa2d02ca2d6d0257cf0dbd36fbee61a49fe91e",
+            "PolyHexPrelude004": "94341b81567b484cb7fb6042bf2ad85241c0d3d80b88ba04c8edf1bb6c436cd7"
+          },
+          "source": "c8e0b6d7c1d9cf8bb9911459cbfdfa8c5edaea22078aa2347e92a51e7db458f4"
+        }
+      },
+      "PolyHexPart002": {
+        "log": "a888148d365830a384bcfdacc11af70c4fb7c6b1f151f212642387a2165499e3",
+        "object": "ecd2dd2c626b022468a6b768de2947f964873f0b5488f0a0da904e3d573ceb99",
+        "parts": {
+          "PolyHexPart002.ir": "4977e4d56cef18097a749a0e821c85e8651d919db695be0e90d5a1cbcefaa9fb",
+          "PolyHexPart002.ir.sig": "54216aeb8cc2d5e5cee727be4597098c2ef41ccf786a67ff1158163228ef58c2",
+          "PolyHexPart002.olean": "ecd2dd2c626b022468a6b768de2947f964873f0b5488f0a0da904e3d573ceb99",
+          "PolyHexPart002.olean.private": "bc22228bb304350968f410f84ba95b2f8505841a850ab7525c56ae41e23bf254",
+          "PolyHexPart002.olean.server": "9e237ea8eed9d7a64efb6e580e5c525930091a9459569d29474828be83f93330"
+        },
+        "record": {
+          "imports": {
+            "PolyHexPart001": "339565cee18c7e6043e55737688c358f68d4fd7b29229a3e755b5c0ad3fa3f00",
+            "PolyHexPrelude001": "ab7d8016dc294ec5bd40d8a49271bea36d324b0de04dcefc012b98be9332f5ca",
+            "PolyHexPrelude003": "a9dcc9c8eb3ffe78c430b752a5aa2d02ca2d6d0257cf0dbd36fbee61a49fe91e",
+            "PolyHexPrelude004": "94341b81567b484cb7fb6042bf2ad85241c0d3d80b88ba04c8edf1bb6c436cd7",
+            "PolyHexPrelude005": "e613245e4c8398203d2e07ead4876301957014c9c3df407a7ff6bdd28f3b1de6"
+          },
+          "source": "314d23df274fdbe5432895fbe6d617779fbf7314b6f61dcbc5c5b5efe82b5872"
+        }
+      },
+      "PolyHexPart003": {
+        "log": "db912033f7f0f08b41d70cbd528b46503ff2ee0035b8b5afc4a905fda52bc003",
+        "object": "b117403876976b23d5ac5b23eba29441aa762720f0c02b294ae58859a6f1a981",
+        "parts": {
+          "PolyHexPart003.ir": "9e1a8ecf7363fd65a8e94bf61b0ef06913a9db83e831ba780a11c1cdf2a51911",
+          "PolyHexPart003.ir.sig": "4a84e2c75d5b37354c1a0c9c85cda9991923a315d7e0efff7315b886cef18caf",
+          "PolyHexPart003.olean": "b117403876976b23d5ac5b23eba29441aa762720f0c02b294ae58859a6f1a981",
+          "PolyHexPart003.olean.private": "aa69a1e818f7339c829ddc7799d715fc177a8d9298e278274bf7f01a93d8fd1e",
+          "PolyHexPart003.olean.server": "2051276c8264fb97613aa0151675b7cd51293b15adc5400bf2eb443f9136eec8"
+        },
+        "record": {
+          "imports": {
+            "PolyHexPart001": "339565cee18c7e6043e55737688c358f68d4fd7b29229a3e755b5c0ad3fa3f00",
+            "PolyHexPart002": "ecd2dd2c626b022468a6b768de2947f964873f0b5488f0a0da904e3d573ceb99",
+            "PolyHexPrelude001": "ab7d8016dc294ec5bd40d8a49271bea36d324b0de04dcefc012b98be9332f5ca",
+            "PolyHexPrelude002": "1e0e77ffb9d96f019dcb26f0d4a40596862f79fa66f5dc766371b5bd1bf8ef5c",
+            "PolyHexPrelude003": "a9dcc9c8eb3ffe78c430b752a5aa2d02ca2d6d0257cf0dbd36fbee61a49fe91e",
+            "PolyHexPrelude004": "94341b81567b484cb7fb6042bf2ad85241c0d3d80b88ba04c8edf1bb6c436cd7",
+            "PolyHexPrelude005": "e613245e4c8398203d2e07ead4876301957014c9c3df407a7ff6bdd28f3b1de6"
+          },
+          "source": "6b186d9eae786659c853aecce748f93fc046b982d36b8e6ee6efee51180ef295"
+        }
+      },
+      "PolyHexPart004": {
+        "log": "2107270f26e781bedb64eb85425aedaaaf816485c87ce1d107062921c6e0ddfc",
+        "object": "2f52012bd0ca269f0f572d48c952faad6a558ba8cd073197595cf184ff0fec16",
+        "parts": {
+          "PolyHexPart004.ir": "795b706798745dbd3fb2ed79f835f12bdb6afa046b5c9d3d307ef8e12f4fcaa4",
+          "PolyHexPart004.ir.sig": "d1fb35ea90e1bd0738c2473a55e1607542b96fd59bdff9e35ba7e5ba26abc975",
+          "PolyHexPart004.olean": "2f52012bd0ca269f0f572d48c952faad6a558ba8cd073197595cf184ff0fec16",
+          "PolyHexPart004.olean.private": "7a14daed976c26dd9c06523dbbff33341f18b99ef159fb2a3725614618e385fd",
+          "PolyHexPart004.olean.server": "531183131b1bc9770067ef7a3a83d44364e65da3b18e3fa154567077429d1a9d"
+        },
+        "record": {
+          "imports": {
+            "PolyHexPart001": "339565cee18c7e6043e55737688c358f68d4fd7b29229a3e755b5c0ad3fa3f00",
+            "PolyHexPart002": "ecd2dd2c626b022468a6b768de2947f964873f0b5488f0a0da904e3d573ceb99",
+            "PolyHexPart003": "b117403876976b23d5ac5b23eba29441aa762720f0c02b294ae58859a6f1a981",
+            "PolyHexPrelude002": "1e0e77ffb9d96f019dcb26f0d4a40596862f79fa66f5dc766371b5bd1bf8ef5c",
+            "PolyHexPrelude003": "a9dcc9c8eb3ffe78c430b752a5aa2d02ca2d6d0257cf0dbd36fbee61a49fe91e"
+          },
+          "source": "6a6e4bfad283ae28b312c18dfe5d79cfc6411bf32d32163afa297bfb72edad31"
+        }
+      },
+      "PolyHexPart005": {
+        "log": "36c1f8a585b043772ec23be3d67a13b80c71e8aba3c6c940053c7b270141560f",
+        "object": "fe2597be60dc9f3a70da8f58ed0a723dd502091ee826ec98e1a57022192f6d20",
+        "parts": {
+          "PolyHexPart005.ir": "bb64f1a5ae52c8a4257ee3f5ee665202cad37cf0f040a800d8510a75809091f0",
+          "PolyHexPart005.ir.sig": "e7d111727a3a13387199f099c13f72bdd3c466090ffeb61c8790193eb7716910",
+          "PolyHexPart005.olean": "fe2597be60dc9f3a70da8f58ed0a723dd502091ee826ec98e1a57022192f6d20",
+          "PolyHexPart005.olean.private": "3c04cd4a37ac817b46f03671f5feed65e1e13c2b91d319788dd87c8e456c65c4",
+          "PolyHexPart005.olean.server": "a2d95f30c29121c1b1b54fca2ef093ad8131cfa44829f94de30ccd2880f27951"
+        },
+        "record": {
+          "imports": {
+            "PolyHexPart002": "ecd2dd2c626b022468a6b768de2947f964873f0b5488f0a0da904e3d573ceb99",
+            "PolyHexPart003": "b117403876976b23d5ac5b23eba29441aa762720f0c02b294ae58859a6f1a981",
+            "PolyHexPart004": "2f52012bd0ca269f0f572d48c952faad6a558ba8cd073197595cf184ff0fec16",
+            "PolyHexPrelude002": "1e0e77ffb9d96f019dcb26f0d4a40596862f79fa66f5dc766371b5bd1bf8ef5c",
+            "PolyHexPrelude003": "a9dcc9c8eb3ffe78c430b752a5aa2d02ca2d6d0257cf0dbd36fbee61a49fe91e",
+            "PolyHexPrelude004": "94341b81567b484cb7fb6042bf2ad85241c0d3d80b88ba04c8edf1bb6c436cd7"
+          },
+          "source": "4be3abecbc26b0fdf102e86fa40cd77481a016984e8aaabd1584712d1749b81d"
+        }
+      },
+      "PolyHexPart006": {
+        "log": "959fb0ce432d1b00fddb4be222c44cbaf159b2867a79c08a3e022285465d0e6a",
+        "object": "b0c694d8e215ee6319f4bae5892e1db52bdee2674c258dce617193671be0b574",
+        "parts": {
+          "PolyHexPart006.ir": "5354132e2ba97f232b9e739d10baebbeca485d88c0e79e45915534230db5954f",
+          "PolyHexPart006.ir.sig": "32e51975c85f5e7812b47aea7e82a738fbe988174fe419dc6b0abacfc3da334b",
+          "PolyHexPart006.olean": "b0c694d8e215ee6319f4bae5892e1db52bdee2674c258dce617193671be0b574",
+          "PolyHexPart006.olean.private": "cf6369de8407e9601a400dc12867e340278d3d7b73191f3103881dd30d22f61f",
+          "PolyHexPart006.olean.server": "ce737f1d3ad01ec73fc1471ee16cc87e661d26a091628585ed5d0f4a8a40fe6b"
+        },
+        "record": {
+          "imports": {
+            "PolyHexPart003": "b117403876976b23d5ac5b23eba29441aa762720f0c02b294ae58859a6f1a981",
+            "PolyHexPart004": "2f52012bd0ca269f0f572d48c952faad6a558ba8cd073197595cf184ff0fec16",
+            "PolyHexPart005": "fe2597be60dc9f3a70da8f58ed0a723dd502091ee826ec98e1a57022192f6d20",
+            "PolyHexPrelude002": "1e0e77ffb9d96f019dcb26f0d4a40596862f79fa66f5dc766371b5bd1bf8ef5c",
+            "PolyHexPrelude003": "a9dcc9c8eb3ffe78c430b752a5aa2d02ca2d6d0257cf0dbd36fbee61a49fe91e",
+            "PolyHexPrelude004": "94341b81567b484cb7fb6042bf2ad85241c0d3d80b88ba04c8edf1bb6c436cd7"
+          },
+          "source": "4fe2902846e1b54f3cf17f5dfeb8a920357fd722a9e337ab7456541346d4337a"
+        }
+      },
+      "PolyHexPart007": {
+        "log": "1cfcb1f7ea54169c85b411c11b4abfd7fac84dba76d447705f66b371098fca36",
+        "object": "9f31abbcf9bede0c81e202d5fdc6aeb2dd813380fa49467994d3adfd9c1cabae",
+        "parts": {
+          "PolyHexPart007.ir": "3151ce74bd47501698be0970e65769be10a621e0cfdf4a82a2f1779bc8c7b409",
+          "PolyHexPart007.ir.sig": "c92cdba76abb449a9125744aaec0dcfb3fe446aef1282657eef4cb78ee860319",
+          "PolyHexPart007.olean": "9f31abbcf9bede0c81e202d5fdc6aeb2dd813380fa49467994d3adfd9c1cabae",
+          "PolyHexPart007.olean.private": "7245b28f1dd26e4ae1553c837f665256b41577e209709e49c5fd19caa1086be7",
+          "PolyHexPart007.olean.server": "4f4a01ba90daeb3174bd19e4f73c8381451d6b75c38d35d15c8a2f8f3a5e0a27"
+        },
+        "record": {
+          "imports": {
+            "PolyHexPart001": "339565cee18c7e6043e55737688c358f68d4fd7b29229a3e755b5c0ad3fa3f00",
+            "PolyHexPart002": "ecd2dd2c626b022468a6b768de2947f964873f0b5488f0a0da904e3d573ceb99",
+            "PolyHexPart004": "2f52012bd0ca269f0f572d48c952faad6a558ba8cd073197595cf184ff0fec16",
+            "PolyHexPart005": "fe2597be60dc9f3a70da8f58ed0a723dd502091ee826ec98e1a57022192f6d20",
+            "PolyHexPart006": "b0c694d8e215ee6319f4bae5892e1db52bdee2674c258dce617193671be0b574"
+          },
+          "source": "e6270fdeeeb1e667d6a2acd7130eba014ad15838b6181d277c7de5ff5a78e1a8"
+        }
+      },
+      "PolyHexPart008": {
+        "log": "5f34e29b33d520e9bfa4ed3cc9cce4a47ef3bfe09eab5e292bf929ada1ea7933",
+        "object": "9e13e1f4edcd7766c08bc42493773957e8ecbb211430f906db31eba35c454807",
+        "parts": {
+          "PolyHexPart008.ir": "fa17a916e903fabc9350c545b41fd46233f4a2a7a6359305535174bcb80e0e27",
+          "PolyHexPart008.ir.sig": "db6e626b0bf4652f350a04cd3e89be366de4a92743744353e4c7032c42ce41a8",
+          "PolyHexPart008.olean": "9e13e1f4edcd7766c08bc42493773957e8ecbb211430f906db31eba35c454807",
+          "PolyHexPart008.olean.private": "50e01227eaeac200319ee46da9235a777dbbb013c0d5341732925e8cc596b6fb",
+          "PolyHexPart008.olean.server": "bd8dd9de014974ea9b0b5f10b6b658f1cb66b833cba2b4b45c6cfdb1bc31e17f"
+        },
+        "record": {
+          "imports": {
+            "PolyHexPart002": "ecd2dd2c626b022468a6b768de2947f964873f0b5488f0a0da904e3d573ceb99",
+            "PolyHexPart004": "2f52012bd0ca269f0f572d48c952faad6a558ba8cd073197595cf184ff0fec16",
+            "PolyHexPart005": "fe2597be60dc9f3a70da8f58ed0a723dd502091ee826ec98e1a57022192f6d20",
+            "PolyHexPart006": "b0c694d8e215ee6319f4bae5892e1db52bdee2674c258dce617193671be0b574",
+            "PolyHexPart007": "9f31abbcf9bede0c81e202d5fdc6aeb2dd813380fa49467994d3adfd9c1cabae",
+            "PolyHexPrelude001": "ab7d8016dc294ec5bd40d8a49271bea36d324b0de04dcefc012b98be9332f5ca"
+          },
+          "source": "363fc353257b4fb71f53615e2c18b68a3672373562b17636d6f199dc88dd92af"
+        }
+      },
+      "PolyHexPart009": {
+        "log": "7a16ebc5a6af2ca402036405a3b81defa047b7b3e6a4441d8939e3cffa660c55",
+        "object": "d302721d49ce6766f0cf51684d7cab641ec84ea4e4e5942183c6ab3ed403ce25",
+        "parts": {
+          "PolyHexPart009.ir": "53374846bf382541da97701f6e0e4ffa88f53a9363d77529a9e49d2bc1494acc",
+          "PolyHexPart009.ir.sig": "a4e84b63eedd61c03650276637d5a49ec7ec249aecec630dc5c124877450b3cb",
+          "PolyHexPart009.olean": "d302721d49ce6766f0cf51684d7cab641ec84ea4e4e5942183c6ab3ed403ce25",
+          "PolyHexPart009.olean.private": "f443d71f5daa8dd01400dc1c59b15b291cecdad0fb4c12c7b9588092d41df41a",
+          "PolyHexPart009.olean.server": "0fe36c8368096a6586fa1020229a5c7b9dd2490384e99216181edc918831a26b"
+        },
+        "record": {
+          "imports": {
+            "PolyHexPart003": "b117403876976b23d5ac5b23eba29441aa762720f0c02b294ae58859a6f1a981",
+            "PolyHexPart004": "2f52012bd0ca269f0f572d48c952faad6a558ba8cd073197595cf184ff0fec16",
+            "PolyHexPart005": "fe2597be60dc9f3a70da8f58ed0a723dd502091ee826ec98e1a57022192f6d20",
+            "PolyHexPart006": "b0c694d8e215ee6319f4bae5892e1db52bdee2674c258dce617193671be0b574",
+            "PolyHexPart007": "9f31abbcf9bede0c81e202d5fdc6aeb2dd813380fa49467994d3adfd9c1cabae",
+            "PolyHexPart008": "9e13e1f4edcd7766c08bc42493773957e8ecbb211430f906db31eba35c454807",
+            "PolyHexPrelude002": "1e0e77ffb9d96f019dcb26f0d4a40596862f79fa66f5dc766371b5bd1bf8ef5c"
+          },
+          "source": "a70071d63004f59c2b9fa93028616ae712348c65abbf30bdcec0445c1227be59"
+        }
+      },
+      "PolyHexPart010": {
+        "log": "e0e8a4b77df50f8d984f2ae77d6d7c16e2e863f9e1c9a5f1e6c39bc11edbffc6",
+        "object": "f2f2a2df45029801af7b80b009874853c30ffe9123f0f95e92422e55ec5bdac6",
+        "parts": {
+          "PolyHexPart010.ir": "0bc1d32f8387e11c96c37343e9d2eb41f3202dee02c62959dafac645002b5e18",
+          "PolyHexPart010.ir.sig": "a8995961063dd17ff2cca91a002e875ed77ad881ff57a5c849cb8b90afbe25a2",
+          "PolyHexPart010.olean": "f2f2a2df45029801af7b80b009874853c30ffe9123f0f95e92422e55ec5bdac6",
+          "PolyHexPart010.olean.private": "74f563f6b3ecc60f22dc82c13121ee84007894c93da4fdc878346351c6e80e37",
+          "PolyHexPart010.olean.server": "6487210677c42d0a68f2f555c3d00efff4a1494dcc452634f30d0370dc621ad6"
+        },
+        "record": {
+          "imports": {
+            "PolyHexPart003": "b117403876976b23d5ac5b23eba29441aa762720f0c02b294ae58859a6f1a981",
+            "PolyHexPart005": "fe2597be60dc9f3a70da8f58ed0a723dd502091ee826ec98e1a57022192f6d20",
+            "PolyHexPart006": "b0c694d8e215ee6319f4bae5892e1db52bdee2674c258dce617193671be0b574",
+            "PolyHexPart007": "9f31abbcf9bede0c81e202d5fdc6aeb2dd813380fa49467994d3adfd9c1cabae",
+            "PolyHexPart008": "9e13e1f4edcd7766c08bc42493773957e8ecbb211430f906db31eba35c454807",
+            "PolyHexPart009": "d302721d49ce6766f0cf51684d7cab641ec84ea4e4e5942183c6ab3ed403ce25"
+          },
+          "source": "77ff69f6143e7e056b08bdf228dbf261b9c78fec45367af34a98c3a6f6e44fa1"
+        }
+      },
+      "PolyHexPart011": {
+        "log": "5016aaab1711e8956569c7a146fad6ce03b162e49406894ad11d82dabf4476dc",
+        "object": "ed9248ca989cdfc6d91c01cbb5b73689e7d2066795c21ac7bf7bd3f39609ef93",
+        "parts": {
+          "PolyHexPart011.ir": "6888f66218e88123fc5b60b2d1bce5854d7547896b763d5e1f495d2722689812",
+          "PolyHexPart011.ir.sig": "8f7dd95eaff2fec8019f72ff116bec805a70e5ce7f9dda528029d8e0b56e7b3f",
+          "PolyHexPart011.olean": "ed9248ca989cdfc6d91c01cbb5b73689e7d2066795c21ac7bf7bd3f39609ef93",
+          "PolyHexPart011.olean.private": "59757ed24eaa6517a8be918d9d353c7d5b7b32a2f97b046a476de2d957260d5d",
+          "PolyHexPart011.olean.server": "5982be8e25ee86671735cd57337846df6a7a6b424c5e61a748472b0ad64e47c6"
+        },
+        "record": {
+          "imports": {
+            "PolyHexPart003": "b117403876976b23d5ac5b23eba29441aa762720f0c02b294ae58859a6f1a981",
+            "PolyHexPart006": "b0c694d8e215ee6319f4bae5892e1db52bdee2674c258dce617193671be0b574",
+            "PolyHexPart007": "9f31abbcf9bede0c81e202d5fdc6aeb2dd813380fa49467994d3adfd9c1cabae",
+            "PolyHexPart008": "9e13e1f4edcd7766c08bc42493773957e8ecbb211430f906db31eba35c454807",
+            "PolyHexPart009": "d302721d49ce6766f0cf51684d7cab641ec84ea4e4e5942183c6ab3ed403ce25",
+            "PolyHexPart010": "f2f2a2df45029801af7b80b009874853c30ffe9123f0f95e92422e55ec5bdac6",
+            "PolyHexPrelude004": "94341b81567b484cb7fb6042bf2ad85241c0d3d80b88ba04c8edf1bb6c436cd7"
+          },
+          "source": "f608fa3e8922b9a3e91ceed7f77fbaadee1618621fb6efe508223abc4a82d28c"
+        }
+      },
+      "PolyHexPart012": {
+        "log": "70f9a23abaac03946c1b0569a9ab13fd17c4d2aaab4c9ec1bc47bb0de4220f87",
+        "object": "d876e3471784777d19a27da79f630627d11ef5ffb93a3b1e8c655015b6d46ed2",
+        "parts": {
+          "PolyHexPart012.ir": "39c2c1ad4a94f594dc0d013c64bcdc8288af2bef21273c794b2814f2c2212c58",
+          "PolyHexPart012.ir.sig": "02d4716d09ab423fcef2ac45983c2136fc3eb1eefa99a89077ebef366180b6b0",
+          "PolyHexPart012.olean": "d876e3471784777d19a27da79f630627d11ef5ffb93a3b1e8c655015b6d46ed2",
+          "PolyHexPart012.olean.private": "744b4f9e192f36b498cb9b6abfda7549d29b7ac14fb96763a87d0a5abad2c876",
+          "PolyHexPart012.olean.server": "117489da3e2d6090f22de6cf27065be9aa22a9645e927d72c32cb18a5f9215f3"
+        },
+        "record": {
+          "imports": {
+            "PolyHexPart010": "f2f2a2df45029801af7b80b009874853c30ffe9123f0f95e92422e55ec5bdac6"
+          },
+          "source": "f3ada33a4a7c66ecef64c16bcf92f2edd3bf0ab4609b2be083ddf229c861c002"
+        }
+      },
+      "PolyHexPart013": {
+        "log": "9ba23a52d9dbe7d286653127f264a62c10e033eebf2ba36443a2d714c29f2fab",
+        "object": "dbfe98d683dbb3f3a525ab2529a630402844d073b72f95634ebfa55f7f9944f7",
+        "parts": {
+          "PolyHexPart013.ir": "8060465da75ebb826b65ac19042fa177f3e439bbcad984a63e9c909b1e33a9ec",
+          "PolyHexPart013.ir.sig": "73408fff808183b7d07732bb3ac6cd83f738091fa5c30d63edac744cad5da12d",
+          "PolyHexPart013.olean": "dbfe98d683dbb3f3a525ab2529a630402844d073b72f95634ebfa55f7f9944f7",
+          "PolyHexPart013.olean.private": "8b7e847a09b2e7c352cd2db57d921b7d49c57f63f309b1378f69de52082b11df",
+          "PolyHexPart013.olean.server": "5e28c3a59a79455900b9c59e00b0bf080aceba1edffc9e2641b3d99d69c2fe3c"
+        },
+        "record": {
+          "imports": {
+            "PolyHexPart005": "fe2597be60dc9f3a70da8f58ed0a723dd502091ee826ec98e1a57022192f6d20",
+            "PolyHexPart008": "9e13e1f4edcd7766c08bc42493773957e8ecbb211430f906db31eba35c454807",
+            "PolyHexPart010": "f2f2a2df45029801af7b80b009874853c30ffe9123f0f95e92422e55ec5bdac6"
+          },
+          "source": "279752bb318f892eb3f0142df277ef693450e44f50acc9db8cdb7dd727f6a70b"
+        }
+      },
+      "PolyHexPart014": {
+        "log": "84429394e5057b20944b6f19a8156d13261bc7a27ad56931eb3d0d4ed55a13a0",
+        "object": "7afd02e8d7d5d294b6b775724c1766cdf15143e7070a8c52f56cfe065e4ad117",
+        "parts": {
+          "PolyHexPart014.ir": "0b68c05cd5e88548060b334db5159dcd5202d150359186b503e14afeba301894",
+          "PolyHexPart014.ir.sig": "fb2adbad23aab37fa061707a74b8716b37ef8dc769489e472a00b1126a928eed",
+          "PolyHexPart014.olean": "7afd02e8d7d5d294b6b775724c1766cdf15143e7070a8c52f56cfe065e4ad117",
+          "PolyHexPart014.olean.private": "e854ad4d0d8b60b519fd1298a319a893bf0b8116c9afb9b256a5434f6da66e45",
+          "PolyHexPart014.olean.server": "bf4ed511d318694501ccf3aa01d4b567a3dede826616947a55fe8d0ff97bc995"
+        },
+        "record": {
+          "imports": {
+            "PolyHexPart002": "ecd2dd2c626b022468a6b768de2947f964873f0b5488f0a0da904e3d573ceb99",
+            "PolyHexPart003": "b117403876976b23d5ac5b23eba29441aa762720f0c02b294ae58859a6f1a981",
+            "PolyHexPart004": "2f52012bd0ca269f0f572d48c952faad6a558ba8cd073197595cf184ff0fec16",
+            "PolyHexPart005": "fe2597be60dc9f3a70da8f58ed0a723dd502091ee826ec98e1a57022192f6d20",
+            "PolyHexPart006": "b0c694d8e215ee6319f4bae5892e1db52bdee2674c258dce617193671be0b574",
+            "PolyHexPart007": "9f31abbcf9bede0c81e202d5fdc6aeb2dd813380fa49467994d3adfd9c1cabae",
+            "PolyHexPart009": "d302721d49ce6766f0cf51684d7cab641ec84ea4e4e5942183c6ab3ed403ce25",
+            "PolyHexPart010": "f2f2a2df45029801af7b80b009874853c30ffe9123f0f95e92422e55ec5bdac6",
+            "PolyHexPart011": "ed9248ca989cdfc6d91c01cbb5b73689e7d2066795c21ac7bf7bd3f39609ef93"
+          },
+          "source": "3cb1ed471757a553064d576f26ea04600587e1921058deabfd7d537c46a0aa2f"
+        }
+      },
+      "PolyHexPart015": {
+        "log": "98ea63e0bb89216a622dcb6639dfa3a4a71abbfd0c8a1fd5cf70c2ff901b7b7d",
+        "object": "e3b0471de677c4b4a3a9b9b49d8a23b0cd282e4433de56791a29f1497bfbe46a",
+        "parts": {
+          "PolyHexPart015.ir": "d4b9943c16ca9a62dd5e1821ef555f84f302d59547f771bb0f65e023f90397c0",
+          "PolyHexPart015.ir.sig": "5e13f8045ff977f2fa5ceda9cd8a0a67fa7976102814715cfb4732aec38949e4",
+          "PolyHexPart015.olean": "e3b0471de677c4b4a3a9b9b49d8a23b0cd282e4433de56791a29f1497bfbe46a",
+          "PolyHexPart015.olean.private": "a67894d6f0c5c047799f0b6e359fb3c526cf52f7a458946d12107568b0c5aeb3",
+          "PolyHexPart015.olean.server": "742e46941fd66e38ca82da24460d9286e1d115843e257fa9285fa0685c72ad1f"
+        },
+        "record": {
+          "imports": {
+            "PolyHexPart007": "9f31abbcf9bede0c81e202d5fdc6aeb2dd813380fa49467994d3adfd9c1cabae",
+            "PolyHexPart010": "f2f2a2df45029801af7b80b009874853c30ffe9123f0f95e92422e55ec5bdac6",
+            "PolyHexPart011": "ed9248ca989cdfc6d91c01cbb5b73689e7d2066795c21ac7bf7bd3f39609ef93",
+            "PolyHexPart012": "d876e3471784777d19a27da79f630627d11ef5ffb93a3b1e8c655015b6d46ed2"
+          },
+          "source": "ecea49b09b363d89cd584ac59e583549a29b977978f8c43d41117d5eb1f3b7f4"
+        }
+      },
+      "PolyHexPart016": {
+        "log": "0d7f45ede001b7b59af83a36545d278425f87d26eb523857ed8db884aca6cd8d",
+        "object": "15566e581b1566c4d66a98f9fb7a080f51b2c53f397eb8f231d1cbfd922a067d",
+        "parts": {
+          "PolyHexPart016.ir": "814c7adf14c494959a5e2873d60992414fc9be2018a6f729c5cce62cbb1047c0",
+          "PolyHexPart016.ir.sig": "bd76c44bfd7a7b1143b1e34c92aea63bb184734ce0ddd05e48e216a3ec713bc9",
+          "PolyHexPart016.olean": "15566e581b1566c4d66a98f9fb7a080f51b2c53f397eb8f231d1cbfd922a067d",
+          "PolyHexPart016.olean.private": "82e804ded568f282a436f0b9d56a6eb757a834281b0ca5a144f249b91694b9e6",
+          "PolyHexPart016.olean.server": "94bb5a1ea6763498f254abfea709ac013dfc86256c549490c6d61d632625aa80"
+        },
+        "record": {
+          "imports": {
+            "PolyHexPart001": "339565cee18c7e6043e55737688c358f68d4fd7b29229a3e755b5c0ad3fa3f00",
+            "PolyHexPart003": "b117403876976b23d5ac5b23eba29441aa762720f0c02b294ae58859a6f1a981",
+            "PolyHexPart004": "2f52012bd0ca269f0f572d48c952faad6a558ba8cd073197595cf184ff0fec16",
+            "PolyHexPart006": "b0c694d8e215ee6319f4bae5892e1db52bdee2674c258dce617193671be0b574",
+            "PolyHexPart008": "9e13e1f4edcd7766c08bc42493773957e8ecbb211430f906db31eba35c454807",
+            "PolyHexPart009": "d302721d49ce6766f0cf51684d7cab641ec84ea4e4e5942183c6ab3ed403ce25",
+            "PolyHexPart010": "f2f2a2df45029801af7b80b009874853c30ffe9123f0f95e92422e55ec5bdac6",
+            "PolyHexPart011": "ed9248ca989cdfc6d91c01cbb5b73689e7d2066795c21ac7bf7bd3f39609ef93",
+            "PolyHexPart013": "dbfe98d683dbb3f3a525ab2529a630402844d073b72f95634ebfa55f7f9944f7",
+            "PolyHexPart014": "7afd02e8d7d5d294b6b775724c1766cdf15143e7070a8c52f56cfe065e4ad117"
+          },
+          "source": "efd010b793915b029797fbdea0aeac0e96341921ff3b250952cef57a58979f61"
+        }
+      },
+      "PolyHexPart017": {
+        "log": "efe4a423ea8c868cf8ed8b9733ace4c1af580a907f051161796de48afa34e95a",
+        "object": "f6b6b333d5ff9fa6320fe0d9cb2f70016cabd5b1fc6920e3df877b007ecd0872",
+        "parts": {
+          "PolyHexPart017.ir": "2501ca19dfd3a327ce7991c0973892fb129c4c995c26af9c8497e074a017e4f9",
+          "PolyHexPart017.ir.sig": "653052f117ca112bbecad655986eec7b54be8332e5744d0be72188d644811e6a",
+          "PolyHexPart017.olean": "f6b6b333d5ff9fa6320fe0d9cb2f70016cabd5b1fc6920e3df877b007ecd0872",
+          "PolyHexPart017.olean.private": "6065bf789e787e8b8e71c4fcd67148f6bc9e59384372202bc7c451b5c496c004",
+          "PolyHexPart017.olean.server": "9ef18dfd7664384a04e39e5d580cd28375e4e538f56f0115c57922b337b675e5"
+        },
+        "record": {
+          "imports": {
+            "PolyHexPart007": "9f31abbcf9bede0c81e202d5fdc6aeb2dd813380fa49467994d3adfd9c1cabae",
+            "PolyHexPart008": "9e13e1f4edcd7766c08bc42493773957e8ecbb211430f906db31eba35c454807",
+            "PolyHexPart010": "f2f2a2df45029801af7b80b009874853c30ffe9123f0f95e92422e55ec5bdac6",
+            "PolyHexPart011": "ed9248ca989cdfc6d91c01cbb5b73689e7d2066795c21ac7bf7bd3f39609ef93",
+            "PolyHexPart014": "7afd02e8d7d5d294b6b775724c1766cdf15143e7070a8c52f56cfe065e4ad117",
+            "PolyHexPart015": "e3b0471de677c4b4a3a9b9b49d8a23b0cd282e4433de56791a29f1497bfbe46a"
+          },
+          "source": "b117e4e2f755c519babf5427acde7dddbbb4cdce10b3749f572e3419500ab6a8"
+        }
+      },
+      "PolyHexPart018": {
+        "log": "e68ff52029afed134a313e594706fbe3cd6d5a3681df97c77d247d7f58fd83f5",
+        "object": "afcf280b8596228891193b1f176b175777524499ec066ebbe63ac47cfefe811e",
+        "parts": {
+          "PolyHexPart018.ir": "2a2d06f08bc7f400fb0c1cbaa669b81f3ec2545cde60f36784ae6f8e3ce1e25b",
+          "PolyHexPart018.ir.sig": "7df46c1fc8dfdee351a3e7cc53600462fcd1f08bceb8db4fbe1bb2aee293fb91",
+          "PolyHexPart018.olean": "afcf280b8596228891193b1f176b175777524499ec066ebbe63ac47cfefe811e",
+          "PolyHexPart018.olean.private": "c19281b56856b635f9f7dfdf9da8c0f9dc8793ce73ce3e6fc3aef1184c139d5d",
+          "PolyHexPart018.olean.server": "1b69d4e060af2cab11c7c8560f8b84b5de98975f7cbfb0a81efba6790b75c004"
+        },
+        "record": {
+          "imports": {
+            "PolyHexPart003": "b117403876976b23d5ac5b23eba29441aa762720f0c02b294ae58859a6f1a981",
+            "PolyHexPart007": "9f31abbcf9bede0c81e202d5fdc6aeb2dd813380fa49467994d3adfd9c1cabae",
+            "PolyHexPart008": "9e13e1f4edcd7766c08bc42493773957e8ecbb211430f906db31eba35c454807",
+            "PolyHexPart009": "d302721d49ce6766f0cf51684d7cab641ec84ea4e4e5942183c6ab3ed403ce25",
+            "PolyHexPart010": "f2f2a2df45029801af7b80b009874853c30ffe9123f0f95e92422e55ec5bdac6",
+            "PolyHexPart011": "ed9248ca989cdfc6d91c01cbb5b73689e7d2066795c21ac7bf7bd3f39609ef93",
+            "PolyHexPart014": "7afd02e8d7d5d294b6b775724c1766cdf15143e7070a8c52f56cfe065e4ad117",
+            "PolyHexPart016": "15566e581b1566c4d66a98f9fb7a080f51b2c53f397eb8f231d1cbfd922a067d",
+            "PolyHexPart017": "f6b6b333d5ff9fa6320fe0d9cb2f70016cabd5b1fc6920e3df877b007ecd0872"
+          },
+          "source": "d7e3a622d9dc4c7275574a8015c3dfc7f517246c8f503fae0f17a9449e7b5497"
+        }
+      },
+      "PolyHexPart019": {
+        "log": "d46327f50ff86389940026c7489a141e95fac04893408aa00bebf877a59aee5b",
+        "object": "9b9ba9355ef47778a4706c95811f972eca34c0df09740f6cd7db64baa52e95f3",
+        "parts": {
+          "PolyHexPart019.ir": "04be29d9195ab56b2a97306fee582180c592200ef36651bba932ab809f3ed018",
+          "PolyHexPart019.ir.sig": "25b0e4aa4273edcd5ba7bb3ea943145b728b05ae5578a52ad78945f93a5c195f",
+          "PolyHexPart019.olean": "9b9ba9355ef47778a4706c95811f972eca34c0df09740f6cd7db64baa52e95f3",
+          "PolyHexPart019.olean.private": "70c673bd248f87ff48f0cd3aaf46ce4be93139f655994cdc969750ef8bac5901",
+          "PolyHexPart019.olean.server": "77d0f363e653215592ace3dc57802e3b2a2f69fd94003a56836e35b69d1b0bda"
+        },
+        "record": {
+          "imports": {
+            "PolyHexPart010": "f2f2a2df45029801af7b80b009874853c30ffe9123f0f95e92422e55ec5bdac6",
+            "PolyHexPart017": "f6b6b333d5ff9fa6320fe0d9cb2f70016cabd5b1fc6920e3df877b007ecd0872"
+          },
+          "source": "fab662f0db7642a8f799d4e1f3c0efb148685113b8443c117201a1dc33c022b4"
+        }
+      },
+      "PolyHexPart020": {
+        "log": "77e098570e3cb55761d4cddc1740a227266b9fb9e9b2bf8065f7f6c2ab80e5c7",
+        "object": "958a6c2e5581fe68d365b5c0d32c532429d420b7c68e8ea946ccba53ca8fb346",
+        "parts": {
+          "PolyHexPart020.ir": "0d79c7fd4fd0047b834417724bb3b365b16605772993d703f17d4459782b9ae3",
+          "PolyHexPart020.ir.sig": "3a2ae1cae00b28234a99ea751c1c13b4377d71a24ae0eff5bc8bf05c99da5bfa",
+          "PolyHexPart020.olean": "958a6c2e5581fe68d365b5c0d32c532429d420b7c68e8ea946ccba53ca8fb346",
+          "PolyHexPart020.olean.private": "842d7e8ecdc3c8de679b1f81ce67a944e4efeadfc45e9de0172efc85fcb14644",
+          "PolyHexPart020.olean.server": "897bc84e85aac73bea49b9241615bd0718b439a104ea27f37acf0cd725cdd663"
+        },
+        "record": {
+          "imports": {
+            "PolyHexPart010": "f2f2a2df45029801af7b80b009874853c30ffe9123f0f95e92422e55ec5bdac6",
+            "PolyHexPart018": "afcf280b8596228891193b1f176b175777524499ec066ebbe63ac47cfefe811e"
+          },
+          "source": "d56210967df901efab99625daa59e4cf5c2464126ca9e0428a5a12cfe9d3127e"
+        }
+      },
+      "PolyHexPart021": {
+        "log": "61170669041ac18309d912b32dea44cb242a20def8fd4b1f20af7e98363e2b7f",
+        "object": "7b124a0a9e4c6a5741b40bdc82c99fb78a2e4a8166e6afcdd895ae39956a8e78",
+        "parts": {
+          "PolyHexPart021.ir": "17ea6b1b5d20ae7cf00d628526f8ded87f113cb502c6e7ea21b222ffe887cd69",
+          "PolyHexPart021.ir.sig": "296c752d088478b4d6acce2b4bc6e87f2f40cf84696609575945e6051f270d53",
+          "PolyHexPart021.olean": "7b124a0a9e4c6a5741b40bdc82c99fb78a2e4a8166e6afcdd895ae39956a8e78",
+          "PolyHexPart021.olean.private": "14bf0103863b16f120e017579b956d7f9911de3f66549ab8234e42f860c26e6b",
+          "PolyHexPart021.olean.server": "8c32bc9cb5b146092f5349d8ff1fccf399ecaf7e08217fa9c3d254b9f5d6381c"
+        },
+        "record": {
+          "imports": {
+            "PolyHexPart010": "f2f2a2df45029801af7b80b009874853c30ffe9123f0f95e92422e55ec5bdac6",
+            "PolyHexPart018": "afcf280b8596228891193b1f176b175777524499ec066ebbe63ac47cfefe811e"
+          },
+          "source": "e38e79eead7816b52e4ae516bb989e24aebb4a120d18cd6d17088c6d32617515"
+        }
+      },
+      "PolyHexPart022": {
+        "log": "db81c707e0594342457ba2cf00b3c392531d1e24f87eea5f4b27736dd083ce54",
+        "object": "71b3b842b21642d204f41036cad40af2ed4ec897e503f331ce410c0b16c4ed81",
+        "parts": {
+          "PolyHexPart022.ir": "2b7f9f332153c4067a0dd6cbcf055705fac749f66551fa2078726035d727c7e2",
+          "PolyHexPart022.ir.sig": "aaa92fd76c46de5bbbd50c18363505e9d4b3effc9554e6b03d8ca0f0bcf79fac",
+          "PolyHexPart022.olean": "71b3b842b21642d204f41036cad40af2ed4ec897e503f331ce410c0b16c4ed81",
+          "PolyHexPart022.olean.private": "575cb66fc6487ca009e6674519cf449e46d8677418241456262d70b1a184b62f",
+          "PolyHexPart022.olean.server": "839b2737cf9e6bde0e212ecb7fd0e9d9182cc9a0e0c767df5b8a60bf808ceeb6"
+        },
+        "record": {
+          "imports": {
+            "PolyHexPart010": "f2f2a2df45029801af7b80b009874853c30ffe9123f0f95e92422e55ec5bdac6",
+            "PolyHexPart018": "afcf280b8596228891193b1f176b175777524499ec066ebbe63ac47cfefe811e"
+          },
+          "source": "cfbcc871be1ee1b487ceeaf2457bbd5f3a69ed9a7cc29106c55ce49f25d37a59"
+        }
+      },
+      "PolyHexPart023": {
+        "log": "7ffb2d1c41ad7cdf07e1d73a27c7ec1fd4459d2e1e7aba738cd103192d4270ad",
+        "object": "91cc129582c800eb881e97af8886bfe473735f55ca7dfede8400c514273079a7",
+        "parts": {
+          "PolyHexPart023.ir": "7b0909c3d7699cdeb09010b7247f4d14d992af6227c9c4eded71ca86ebf423b4",
+          "PolyHexPart023.ir.sig": "10f903dd300292cb97397fe8b78425fb0c50a996e89a22d6460ec86bb318440b",
+          "PolyHexPart023.olean": "91cc129582c800eb881e97af8886bfe473735f55ca7dfede8400c514273079a7",
+          "PolyHexPart023.olean.private": "d10254796770bf96b6e13f9c351b2d2c310843ab5b79c4c239d2aa155fbbe879",
+          "PolyHexPart023.olean.server": "e1657aa2b92f04ee005bbe49ecb067e3cfa3b315b73656d48f8044bfcd17b634"
+        },
+        "record": {
+          "imports": {
+            "PolyHexPart003": "b117403876976b23d5ac5b23eba29441aa762720f0c02b294ae58859a6f1a981",
+            "PolyHexPart005": "fe2597be60dc9f3a70da8f58ed0a723dd502091ee826ec98e1a57022192f6d20",
+            "PolyHexPart007": "9f31abbcf9bede0c81e202d5fdc6aeb2dd813380fa49467994d3adfd9c1cabae",
+            "PolyHexPart010": "f2f2a2df45029801af7b80b009874853c30ffe9123f0f95e92422e55ec5bdac6",
+            "PolyHexPart014": "7afd02e8d7d5d294b6b775724c1766cdf15143e7070a8c52f56cfe065e4ad117",
+            "PolyHexPart015": "e3b0471de677c4b4a3a9b9b49d8a23b0cd282e4433de56791a29f1497bfbe46a",
+            "PolyHexPart016": "15566e581b1566c4d66a98f9fb7a080f51b2c53f397eb8f231d1cbfd922a067d",
+            "PolyHexPart018": "afcf280b8596228891193b1f176b175777524499ec066ebbe63ac47cfefe811e",
+            "PolyHexPart019": "9b9ba9355ef47778a4706c95811f972eca34c0df09740f6cd7db64baa52e95f3"
+          },
+          "source": "e26bb8c10a004ab6fc14de9404a649d4c82e09d5768cb16ee673037e65926dc5"
+        }
+      },
+      "PolyHexPart024": {
+        "log": "31beca505f741b965a53d9be463ea57cb3535cc92d5d2d4cebb37d2a6152883a",
+        "object": "f44bb8dc2f123a802e06811f9e8f85447ce9a8403897c71e7694d5222aa35cad",
+        "parts": {
+          "PolyHexPart024.ir": "008fc8991b181a218e4a5ecf828acd0a8df996bed2e69588a096b58cfbefe3a6",
+          "PolyHexPart024.ir.sig": "e9a55a76d1136e58ce0ec2d424a1e75a8349c59180d38eb17ed56c194dbf703f",
+          "PolyHexPart024.olean": "f44bb8dc2f123a802e06811f9e8f85447ce9a8403897c71e7694d5222aa35cad",
+          "PolyHexPart024.olean.private": "fabc7a8dbda791f7fbd553e48ccc04cda1a5c7181cb7a6519becfd510a1f55b3",
+          "PolyHexPart024.olean.server": "e4a5737321c35838edc4b49e6c70465a6e1b4c67d31f1e3afa25ddeb163d0dd2"
+        },
+        "record": {
+          "imports": {
+            "PolyHexPart010": "f2f2a2df45029801af7b80b009874853c30ffe9123f0f95e92422e55ec5bdac6",
+            "PolyHexPart019": "9b9ba9355ef47778a4706c95811f972eca34c0df09740f6cd7db64baa52e95f3"
+          },
+          "source": "2616a745dacac8926eda4974818431c24c2a69757151d3560df2a17dbeae0a35"
+        }
+      },
+      "PolyHexPart025": {
+        "log": "cdcc408fd23d781e0ec3aeec6b3be554b3cac6c337943cf97d76d8112214bb69",
+        "object": "df1fad53b26fd7a11c9ee64f32883ca6bd0dbda2d1c52b866344f8d0f8a11147",
+        "parts": {
+          "PolyHexPart025.ir": "ff33cd7f7a50dd3b60e7793a336d8f6146cc0ea8f292e3671986aa6139f95592",
+          "PolyHexPart025.ir.sig": "67fa138aa733bc8673d64461b3c23a855d3f3750a6ac9da7863fc4209e47967f",
+          "PolyHexPart025.olean": "df1fad53b26fd7a11c9ee64f32883ca6bd0dbda2d1c52b866344f8d0f8a11147",
+          "PolyHexPart025.olean.private": "1c9892a9ac42d004ae9ebeb93b250beb1da6d2de38d2954bf22ab12cbd0d9db0",
+          "PolyHexPart025.olean.server": "e23306043e0b3337d4ed8c69b6bc63968c9b9187b2601754cee02c8bdcab193c"
+        },
+        "record": {
+          "imports": {
+            "PolyHexPart005": "fe2597be60dc9f3a70da8f58ed0a723dd502091ee826ec98e1a57022192f6d20",
+            "PolyHexPart010": "f2f2a2df45029801af7b80b009874853c30ffe9123f0f95e92422e55ec5bdac6",
+            "PolyHexPart020": "958a6c2e5581fe68d365b5c0d32c532429d420b7c68e8ea946ccba53ca8fb346",
+            "PolyHexPart023": "91cc129582c800eb881e97af8886bfe473735f55ca7dfede8400c514273079a7"
+          },
+          "source": "b9c8c4f1c97c4c675737f1a7387cee731dcb4ed200d638951b7654b3aedf4fef"
+        }
+      },
+      "PolyHexPart026": {
+        "log": "63daeb6577bd421b52f2e6e44a6f8513ce1bf4ac5f3ef7202290d54a301b9026",
+        "object": "f9116f3901d1698c3393f3fcaa57919b6e73c23b07af08fba2a679527bc3699f",
+        "parts": {
+          "PolyHexPart026.ir": "8414fd7cc5542119ee14535db134eb796846e88638ff5d04665905871c42b8c7",
+          "PolyHexPart026.ir.sig": "1269f46787a70f5249d0593f32b4fda9b15b2a11586b5c95b7e5bd48942edf97",
+          "PolyHexPart026.olean": "f9116f3901d1698c3393f3fcaa57919b6e73c23b07af08fba2a679527bc3699f",
+          "PolyHexPart026.olean.private": "1a86429d42cc8465aff931c04c5008b7768c4c006c1ac5c4e35b22d964bbb572",
+          "PolyHexPart026.olean.server": "8b4b36a5ac8e973ed74b3db5fbdbd8b527760e4134c4966fe17570021c4a2e49"
+        },
+        "record": {
+          "imports": {
+            "PolyHexPart003": "b117403876976b23d5ac5b23eba29441aa762720f0c02b294ae58859a6f1a981",
+            "PolyHexPart004": "2f52012bd0ca269f0f572d48c952faad6a558ba8cd073197595cf184ff0fec16",
+            "PolyHexPart007": "9f31abbcf9bede0c81e202d5fdc6aeb2dd813380fa49467994d3adfd9c1cabae",
+            "PolyHexPart008": "9e13e1f4edcd7766c08bc42493773957e8ecbb211430f906db31eba35c454807",
+            "PolyHexPart010": "f2f2a2df45029801af7b80b009874853c30ffe9123f0f95e92422e55ec5bdac6",
+            "PolyHexPart011": "ed9248ca989cdfc6d91c01cbb5b73689e7d2066795c21ac7bf7bd3f39609ef93",
+            "PolyHexPart014": "7afd02e8d7d5d294b6b775724c1766cdf15143e7070a8c52f56cfe065e4ad117",
+            "PolyHexPart023": "91cc129582c800eb881e97af8886bfe473735f55ca7dfede8400c514273079a7"
+          },
+          "source": "f2c8bd5d159dc5cd5177d30afa70f203d89af497d4f4fc91a0049f3ddb71a521"
+        }
+      },
+      "PolyHexPart027": {
+        "log": "8a49cc10cad84458eeec0c92f94886e675eb49fa7b3ac1d1d67a2b389d276298",
+        "object": "142216027d4e274a7147b2e9d59635edea6567fd9f46603d2e0427f371cb2418",
+        "parts": {
+          "PolyHexPart027.ir": "623eabafe985a086c75128542b941be2693c4009db3cded3360abc261f9bfb89",
+          "PolyHexPart027.ir.sig": "9b7d8c198435b8a9617ca8906f26699d701a8e4e8d4c7fb82d25f0dfb8f8e85d",
+          "PolyHexPart027.olean": "142216027d4e274a7147b2e9d59635edea6567fd9f46603d2e0427f371cb2418",
+          "PolyHexPart027.olean.private": "4cf8b039a18feeea44bff768bfb1fcbca6e5d96b7c960da6a2710f4c21ac6061",
+          "PolyHexPart027.olean.server": "c8ff351c395bc36300b35462cdc66a4cd84a25cfcc28987dfb03f5e936ab94a6"
+        },
+        "record": {
+          "imports": {
+            "PolyHexPart010": "f2f2a2df45029801af7b80b009874853c30ffe9123f0f95e92422e55ec5bdac6",
+            "PolyHexPart024": "f44bb8dc2f123a802e06811f9e8f85447ce9a8403897c71e7694d5222aa35cad"
+          },
+          "source": "8dedb8880c87dc45c49e7f5b78126f04e4fb7ed76d99af2921582d9f62835604"
+        }
+      },
+      "PolyHexPart028": {
+        "log": "421672e09a475dcc353d6c90c243a3d493ae41d821bcbf450be97081222be916",
+        "object": "7ea900932fd051703b301ec39cb315de4515ba7b52553b6a73a644e61680374b",
+        "parts": {
+          "PolyHexPart028.ir": "62d448346ba5f851a58983d6f7e193e95cbe7b1d63051fa56e9d7b468b09ce4e",
+          "PolyHexPart028.ir.sig": "179373bd4797322a406248b2090d459a7861f243f0760258f464cb4285c28c26",
+          "PolyHexPart028.olean": "7ea900932fd051703b301ec39cb315de4515ba7b52553b6a73a644e61680374b",
+          "PolyHexPart028.olean.private": "d17770467e92b129a271426460bcc4951383dc51d693d93eaa48bfd5546a114a",
+          "PolyHexPart028.olean.server": "ff9cb33b14b5e2e91883e9e91471a7e5036d091cd87c541bc4f4fd4304a717d6"
+        },
+        "record": {
+          "imports": {
+            "PolyHexPart003": "b117403876976b23d5ac5b23eba29441aa762720f0c02b294ae58859a6f1a981",
+            "PolyHexPart004": "2f52012bd0ca269f0f572d48c952faad6a558ba8cd073197595cf184ff0fec16",
+            "PolyHexPart005": "fe2597be60dc9f3a70da8f58ed0a723dd502091ee826ec98e1a57022192f6d20",
+            "PolyHexPart006": "b0c694d8e215ee6319f4bae5892e1db52bdee2674c258dce617193671be0b574",
+            "PolyHexPart008": "9e13e1f4edcd7766c08bc42493773957e8ecbb211430f906db31eba35c454807",
+            "PolyHexPart010": "f2f2a2df45029801af7b80b009874853c30ffe9123f0f95e92422e55ec5bdac6",
+            "PolyHexPart014": "7afd02e8d7d5d294b6b775724c1766cdf15143e7070a8c52f56cfe065e4ad117",
+            "PolyHexPart025": "df1fad53b26fd7a11c9ee64f32883ca6bd0dbda2d1c52b866344f8d0f8a11147",
+            "PolyHexPart026": "f9116f3901d1698c3393f3fcaa57919b6e73c23b07af08fba2a679527bc3699f"
+          },
+          "source": "87b686b2371b5d99421e0b721caa70d739f8db790232e4382eca50f2e2b20a1e"
+        }
+      },
+      "PolyHexPart029": {
+        "log": "226541931bfb3b0cb1e0df634ffc73bb00401d6f048aa2ea8d737ee327e2cb49",
+        "object": "d44db05a544bb4c749632f6dc6818490de773b36df4bb07cf8faa754e64a4cea",
+        "parts": {
+          "PolyHexPart029.ir": "03230c8ef669ef11c91c8a577c991c942a4059d04594d3aa494b3f6f659d77ed",
+          "PolyHexPart029.ir.sig": "d733a847c9f8a1969833a31d9af44e2120f80120f4008ea657b7167d3249910d",
+          "PolyHexPart029.olean": "d44db05a544bb4c749632f6dc6818490de773b36df4bb07cf8faa754e64a4cea",
+          "PolyHexPart029.olean.private": "e43fd45e79dd7482fab0bb2a79aea3737a71c50ffaa3e32989de6a64ac99ccb8",
+          "PolyHexPart029.olean.server": "762e36654ec55a30b422733a5c11ada0f357d460d2035079fb76e4ca582928fc"
+        },
+        "record": {
+          "imports": {
+            "PolyHexPart001": "339565cee18c7e6043e55737688c358f68d4fd7b29229a3e755b5c0ad3fa3f00",
+            "PolyHexPart010": "f2f2a2df45029801af7b80b009874853c30ffe9123f0f95e92422e55ec5bdac6",
+            "PolyHexPart011": "ed9248ca989cdfc6d91c01cbb5b73689e7d2066795c21ac7bf7bd3f39609ef93",
+            "PolyHexPart017": "f6b6b333d5ff9fa6320fe0d9cb2f70016cabd5b1fc6920e3df877b007ecd0872",
+            "PolyHexPart026": "f9116f3901d1698c3393f3fcaa57919b6e73c23b07af08fba2a679527bc3699f",
+            "PolyHexPart027": "142216027d4e274a7147b2e9d59635edea6567fd9f46603d2e0427f371cb2418"
+          },
+          "source": "d8458a67940df4772bb18128c167b3f0d7ba9d23ab534f1135704d66020df00c"
+        }
+      },
+      "PolyHexPart030": {
+        "log": "434a0e40f8b3c49e77178d5bec7ed5f2c9af6d48da65392fbe61d67de1b703c6",
+        "object": "40f136bd9e6eb5002aac28ee32627027f450f1c063f6f6d02503726cfcbcff19",
+        "parts": {
+          "PolyHexPart030.ir": "accb44cec7bd64d33873d8c15393f7d8cd9c1f0bbd4c0934cc460aee8b2f7106",
+          "PolyHexPart030.ir.sig": "982367f98398e0751a2d02219cd5c94a94b7338f8a44128aec954943a6e18389",
+          "PolyHexPart030.olean": "40f136bd9e6eb5002aac28ee32627027f450f1c063f6f6d02503726cfcbcff19",
+          "PolyHexPart030.olean.private": "7e632c88baf99d9e68b594175f81a17fe574e6cca9657df2e4a64ec93afe3fb7",
+          "PolyHexPart030.olean.server": "3cd3e334ceb4e08180c788abde0c4bfe23f67c31d15e1f3de1fbec744924add0"
+        },
+        "record": {
+          "imports": {
+            "PolyHexPart005": "fe2597be60dc9f3a70da8f58ed0a723dd502091ee826ec98e1a57022192f6d20",
+            "PolyHexPart007": "9f31abbcf9bede0c81e202d5fdc6aeb2dd813380fa49467994d3adfd9c1cabae",
+            "PolyHexPart010": "f2f2a2df45029801af7b80b009874853c30ffe9123f0f95e92422e55ec5bdac6",
+            "PolyHexPart017": "f6b6b333d5ff9fa6320fe0d9cb2f70016cabd5b1fc6920e3df877b007ecd0872",
+            "PolyHexPart023": "91cc129582c800eb881e97af8886bfe473735f55ca7dfede8400c514273079a7",
+            "PolyHexPart028": "7ea900932fd051703b301ec39cb315de4515ba7b52553b6a73a644e61680374b",
+            "PolyHexPart029": "d44db05a544bb4c749632f6dc6818490de773b36df4bb07cf8faa754e64a4cea"
+          },
+          "source": "05e1f89a18beed1be3240b3a8cf68599fb04cbe28aea2d0d9dd25dfad62af5ec"
+        }
+      },
+      "PolyHexPart031": {
+        "log": "541cb98096700a6233a012fa74534c25448d69a009f095bb5c7488ca0fbd0fa3",
+        "object": "2a1a9320f71f65507ff409322d0221d85e5ce35c1b1be2db4a55fb242d821514",
+        "parts": {
+          "PolyHexPart031.ir": "3d68ad4d2fc2a1a2a1b3a9584226f7f5dd3698676e61f86b52e7cc608b467f70",
+          "PolyHexPart031.ir.sig": "e3994dad93962cf1148bf1c27a9ccafb3bf5cdb9d7c845897deee28d0baeb68c",
+          "PolyHexPart031.olean": "2a1a9320f71f65507ff409322d0221d85e5ce35c1b1be2db4a55fb242d821514",
+          "PolyHexPart031.olean.private": "5c13f0c2da3b3598bb811ddb5fb84da8e225e3a6fdf838c63053402a183f5584",
+          "PolyHexPart031.olean.server": "8be3133def6614b514633f826816e659fdb8c9d5684e5e3885d2b0c458eca13c"
+        },
+        "record": {
+          "imports": {
+            "PolyHexPart010": "f2f2a2df45029801af7b80b009874853c30ffe9123f0f95e92422e55ec5bdac6",
+            "PolyHexPart029": "d44db05a544bb4c749632f6dc6818490de773b36df4bb07cf8faa754e64a4cea"
+          },
+          "source": "dcb76e6cb47a3a993b23d639eadea949709fe5b12af59d953bd286cda5be61dd"
+        }
+      },
+      "PolyHexPart032": {
+        "log": "61682df7184536f4486a8e2d05bde21b89163fc4034f3130488e6aa1448ab6b5",
+        "object": "9e1eaf70c8709c1562552234b1ba8a06869c655247158b0bf22996d4d88e8e8c",
+        "parts": {
+          "PolyHexPart032.ir": "df80beeba6e445c391c8843ffb21104a702ec49553e192452c9382cc7aeded0a",
+          "PolyHexPart032.ir.sig": "e4716003777cb6859e82cd8c2b82b4eaeddf4f0fadfe38d250316dc82b731dd8",
+          "PolyHexPart032.olean": "9e1eaf70c8709c1562552234b1ba8a06869c655247158b0bf22996d4d88e8e8c",
+          "PolyHexPart032.olean.private": "aeb16a6be928201337610770f7ffdae3ac2843358c50bec3e71e3fd9b8316b76",
+          "PolyHexPart032.olean.server": "2221aa346cbb7172e60b84678acbafbfcd58937b994c50a79a9331f5b7fcd24c"
+        },
+        "record": {
+          "imports": {
+            "PolyHexPart007": "9f31abbcf9bede0c81e202d5fdc6aeb2dd813380fa49467994d3adfd9c1cabae",
+            "PolyHexPart010": "f2f2a2df45029801af7b80b009874853c30ffe9123f0f95e92422e55ec5bdac6",
+            "PolyHexPart011": "ed9248ca989cdfc6d91c01cbb5b73689e7d2066795c21ac7bf7bd3f39609ef93",
+            "PolyHexPart014": "7afd02e8d7d5d294b6b775724c1766cdf15143e7070a8c52f56cfe065e4ad117",
+            "PolyHexPart016": "15566e581b1566c4d66a98f9fb7a080f51b2c53f397eb8f231d1cbfd922a067d",
+            "PolyHexPart018": "afcf280b8596228891193b1f176b175777524499ec066ebbe63ac47cfefe811e",
+            "PolyHexPart026": "f9116f3901d1698c3393f3fcaa57919b6e73c23b07af08fba2a679527bc3699f",
+            "PolyHexPart028": "7ea900932fd051703b301ec39cb315de4515ba7b52553b6a73a644e61680374b",
+            "PolyHexPart029": "d44db05a544bb4c749632f6dc6818490de773b36df4bb07cf8faa754e64a4cea",
+            "PolyHexPart030": "40f136bd9e6eb5002aac28ee32627027f450f1c063f6f6d02503726cfcbcff19"
+          },
+          "source": "abdf21fc23731116732ffc486b7a8c77e8a00cb157b6e102299ea9df60c1a4b3"
+        }
+      },
+      "PolyHexPart033": {
+        "log": "a1cce212a433f7ed461921f63cc21647206a2d4517a9ff468002576364435f9c",
+        "object": "50fce0413fbca41132d86e87d6d69a6c85a2ed02b1ba94cd4af5c6f715b1930b",
+        "parts": {
+          "PolyHexPart033.ir": "6f9b95a434ab951ca4e9b35abe8e35c049be7522de82438f6cca3c64d7fddebd",
+          "PolyHexPart033.ir.sig": "52a29738c48d281f81d2d00e0451f455c87aa8d312ae15be678be385339056d5",
+          "PolyHexPart033.olean": "50fce0413fbca41132d86e87d6d69a6c85a2ed02b1ba94cd4af5c6f715b1930b",
+          "PolyHexPart033.olean.private": "565ab4a22e65c7580209857a7afcd825189aff64fd9c23d6b45e256293712257",
+          "PolyHexPart033.olean.server": "514d2baca546c3367181cc4687da6b3281ca027b9c5c3203a67f3a44e58d42dc"
+        },
+        "record": {
+          "imports": {
+            "PolyHexPart010": "f2f2a2df45029801af7b80b009874853c30ffe9123f0f95e92422e55ec5bdac6",
+            "PolyHexPart031": "2a1a9320f71f65507ff409322d0221d85e5ce35c1b1be2db4a55fb242d821514"
+          },
+          "source": "7b4a938f75465ed3875ecd088d79128f97f004adab5ab92ca1a7b0ccd01b7c15"
+        }
+      },
+      "PolyHexPart034": {
+        "log": "fe7f160f3b7fb01ac9c2378299035bb679360cf72e19c532a237f53c86a35ffd",
+        "object": "558b5ea7d48d805d85a0ffa52ae172306aab315359816a3d21cc169603e37697",
+        "parts": {
+          "PolyHexPart034.ir": "71c98bb0c8c77f5ef2a300f372a4971272cfd152a6264458ed763d83e886dded",
+          "PolyHexPart034.ir.sig": "0ba777367f77c50f6c93b7e27aabca901fe72d12413cad8d95c87224407adc84",
+          "PolyHexPart034.olean": "558b5ea7d48d805d85a0ffa52ae172306aab315359816a3d21cc169603e37697",
+          "PolyHexPart034.olean.private": "564c251af1ef5a4799db2af611bd303ad454498c8194da8ec0b2130aff9ea87a",
+          "PolyHexPart034.olean.server": "02fb09d952ce6a341781956308ba11a72eee6fc6e2ae5e589509d605e8e673ac"
+        },
+        "record": {
+          "imports": {
+            "PolyHexPart003": "b117403876976b23d5ac5b23eba29441aa762720f0c02b294ae58859a6f1a981",
+            "PolyHexPart008": "9e13e1f4edcd7766c08bc42493773957e8ecbb211430f906db31eba35c454807",
+            "PolyHexPart010": "f2f2a2df45029801af7b80b009874853c30ffe9123f0f95e92422e55ec5bdac6",
+            "PolyHexPart026": "f9116f3901d1698c3393f3fcaa57919b6e73c23b07af08fba2a679527bc3699f",
+            "PolyHexPart030": "40f136bd9e6eb5002aac28ee32627027f450f1c063f6f6d02503726cfcbcff19",
+            "PolyHexPart032": "9e1eaf70c8709c1562552234b1ba8a06869c655247158b0bf22996d4d88e8e8c"
+          },
+          "source": "a0546f1dd9d168a4031182d8810266539b056267b8afd409e6be1e46d6116217"
+        }
+      },
+      "PolyHexPart035": {
+        "log": "d76ca6161821cab5633a9cdad147717c23de9dfd02e2673fa404a67dcabfa809",
+        "object": "c6953b0ce24428766f45c1baf55ba2e6b4c6c2df30db01f0ca436401e542afb6",
+        "parts": {
+          "PolyHexPart035.ir": "e400fac46ddba2650486afe564ec0da315ccd4a5f7dd7a05661669cf8da713ee",
+          "PolyHexPart035.ir.sig": "a9d56f6d18b1fd5a31bbda84799f3c80c25daa3a7885bd2bc23845fbf92c478a",
+          "PolyHexPart035.olean": "c6953b0ce24428766f45c1baf55ba2e6b4c6c2df30db01f0ca436401e542afb6",
+          "PolyHexPart035.olean.private": "48fe7691197ec55dbde3cd97137ee9309a6b5073f9e600f5dac6daee00f5f88a",
+          "PolyHexPart035.olean.server": "cb7fd6d5956e5649ab0fc1c1868dda6d1b49029b8849ffb89add3d7fffc29b74"
+        },
+        "record": {
+          "imports": {
+            "PolyHexPart010": "f2f2a2df45029801af7b80b009874853c30ffe9123f0f95e92422e55ec5bdac6",
+            "PolyHexPart033": "50fce0413fbca41132d86e87d6d69a6c85a2ed02b1ba94cd4af5c6f715b1930b"
+          },
+          "source": "c6042fa19c8619ad6579ed98ce54d19962208f81aacb4f1fcea6dfef2a7ae720"
+        }
+      },
+      "PolyHexPart036": {
+        "log": "951d7b2a51d5ffe2652696ce8e7ca50ad062f88a44e185289fe03d64069dd2c6",
+        "object": "d70adac0b18d7a4f24be0c3507d776958370bb0d8297b0cf71e3846567e021a3",
+        "parts": {
+          "PolyHexPart036.ir": "d71ad5cd2c5d0f2bfecef9a2a9f2e0fdab6e708ec17320fd352b260adb339e16",
+          "PolyHexPart036.ir.sig": "4a18b704cd9ee3d86245add7e509fdfb40dbc3cb36671e8db040ba7cbf090e7f",
+          "PolyHexPart036.olean": "d70adac0b18d7a4f24be0c3507d776958370bb0d8297b0cf71e3846567e021a3",
+          "PolyHexPart036.olean.private": "3750f0bb41fadcd8ad3b12d50605360bf2a1b16406fb392b3b290123d1b7d7ac",
+          "PolyHexPart036.olean.server": "d25c02133747d9b681fdfbdc81b598c9e414edb6346f26a41a92ab4f4c3ae476"
+        },
+        "record": {
+          "imports": {
+            "PolyHexPart007": "9f31abbcf9bede0c81e202d5fdc6aeb2dd813380fa49467994d3adfd9c1cabae",
+            "PolyHexPart010": "f2f2a2df45029801af7b80b009874853c30ffe9123f0f95e92422e55ec5bdac6",
+            "PolyHexPart034": "558b5ea7d48d805d85a0ffa52ae172306aab315359816a3d21cc169603e37697"
+          },
+          "source": "09fb50c4d4f464f1a1ca9f4db15bd79ad8ddd965449fc0e4c4e2a27b7ff1c8a5"
+        }
+      },
+      "PolyHexPart037": {
+        "log": "bb020643d909fba2af8c70d1ce7b8d2bf3375efa73f93b1fd2f55ebf55dc1842",
+        "object": "b0bae1d3339e040f9fe1a08102e5d532c262123b3a424abf0078216808e1e8dd",
+        "parts": {
+          "PolyHexPart037.ir": "5a22cf906f56f23dce7fc0d5ce007c0dc10eae7f56387f3e79303cf1cf4fadaa",
+          "PolyHexPart037.ir.sig": "6dacef21294c222bd6e8f3fdd1e878bf165e2692371c50dc42ec6dce5f6bf5aa",
+          "PolyHexPart037.olean": "b0bae1d3339e040f9fe1a08102e5d532c262123b3a424abf0078216808e1e8dd",
+          "PolyHexPart037.olean.private": "8e31a20340fd3c25bc3c30d44b2e9ecbb4bc254cd5d6cef6610a0081cc9acb91",
+          "PolyHexPart037.olean.server": "e31948acefcffb3125910d8748c2ebd71b0f94e426830bcc0cf18eff5602721c"
+        },
+        "record": {
+          "imports": {
+            "PolyHexPart003": "b117403876976b23d5ac5b23eba29441aa762720f0c02b294ae58859a6f1a981",
+            "PolyHexPart010": "f2f2a2df45029801af7b80b009874853c30ffe9123f0f95e92422e55ec5bdac6",
+            "PolyHexPart025": "df1fad53b26fd7a11c9ee64f32883ca6bd0dbda2d1c52b866344f8d0f8a11147",
+            "PolyHexPart032": "9e1eaf70c8709c1562552234b1ba8a06869c655247158b0bf22996d4d88e8e8c",
+            "PolyHexPart035": "c6953b0ce24428766f45c1baf55ba2e6b4c6c2df30db01f0ca436401e542afb6",
+            "PolyHexPart036": "d70adac0b18d7a4f24be0c3507d776958370bb0d8297b0cf71e3846567e021a3"
+          },
+          "source": "f20c7b75139d2d9a991e0a43106dcc924752092e4b3d4174ecd1b2fc7afbfd4a"
+        }
+      },
+      "PolyHexPart038": {
+        "log": "21873aaf1774300842fcb31a016fca7bdd02790bfc2bc62f49c6ac0903468b0e",
+        "object": "eccf60b3cbafbee105f03c06375662cf6679897b79473022c7cbe18a4048a708",
+        "parts": {
+          "PolyHexPart038.ir": "067e1564305d643ecd36786165cabecd51a5598a7289e05b562d7dde35d37f5d",
+          "PolyHexPart038.ir.sig": "213ca171107117ecb328fc1cfcb8d4bd71bb2a7b0668092c7b59ce34a845e667",
+          "PolyHexPart038.olean": "eccf60b3cbafbee105f03c06375662cf6679897b79473022c7cbe18a4048a708",
+          "PolyHexPart038.olean.private": "8f2909916aaa1381e18ccbe058c58fa67102a9cafc1273926a0caeffce5db4f5",
+          "PolyHexPart038.olean.server": "ba774ad2d34d695f2743a12b99bacc56be3655d8ddb9479b71bebf9874803cd0"
+        },
+        "record": {
+          "imports": {
+            "PolyHexPart010": "f2f2a2df45029801af7b80b009874853c30ffe9123f0f95e92422e55ec5bdac6",
+            "PolyHexPart011": "ed9248ca989cdfc6d91c01cbb5b73689e7d2066795c21ac7bf7bd3f39609ef93",
+            "PolyHexPart030": "40f136bd9e6eb5002aac28ee32627027f450f1c063f6f6d02503726cfcbcff19",
+            "PolyHexPart032": "9e1eaf70c8709c1562552234b1ba8a06869c655247158b0bf22996d4d88e8e8c",
+            "PolyHexPart036": "d70adac0b18d7a4f24be0c3507d776958370bb0d8297b0cf71e3846567e021a3",
+            "PolyHexPart037": "b0bae1d3339e040f9fe1a08102e5d532c262123b3a424abf0078216808e1e8dd"
+          },
+          "source": "09785bc54e6609cb958131add292c5bd1f05c1157df65b2035212bd989568f2d"
+        }
+      },
+      "PolyHexPart039": {
+        "log": "0e266ad3c5b5cfe8d217c7939d60a0ebf863e8ec84b593728d6805b072072769",
+        "object": "70815c4c850cd714cc6174eb4043e3a88785df2640dac0a302c8cf3ca06be1a4",
+        "parts": {
+          "PolyHexPart039.ir": "3e5317c49fb9478612419bdc26464c133c98113bb401366dd93720a8f3d41a52",
+          "PolyHexPart039.ir.sig": "eca3c9451134e8105fa7bf1ff815da4eb132ad28b159f593110fa62df7755373",
+          "PolyHexPart039.olean": "70815c4c850cd714cc6174eb4043e3a88785df2640dac0a302c8cf3ca06be1a4",
+          "PolyHexPart039.olean.private": "76d1ba1c9268b64aeac58b0e55b97c157035fc1e26414d4c9265a629b63ffa3f",
+          "PolyHexPart039.olean.server": "56b4b8bf9c222387a3e76c6c8fdbb9923d4f8aada8d9493bc874cb894100cd01"
+        },
+        "record": {
+          "imports": {
+            "PolyHexPart004": "2f52012bd0ca269f0f572d48c952faad6a558ba8cd073197595cf184ff0fec16",
+            "PolyHexPart008": "9e13e1f4edcd7766c08bc42493773957e8ecbb211430f906db31eba35c454807",
+            "PolyHexPart009": "d302721d49ce6766f0cf51684d7cab641ec84ea4e4e5942183c6ab3ed403ce25",
+            "PolyHexPart010": "f2f2a2df45029801af7b80b009874853c30ffe9123f0f95e92422e55ec5bdac6",
+            "PolyHexPart018": "afcf280b8596228891193b1f176b175777524499ec066ebbe63ac47cfefe811e",
+            "PolyHexPart025": "df1fad53b26fd7a11c9ee64f32883ca6bd0dbda2d1c52b866344f8d0f8a11147",
+            "PolyHexPart030": "40f136bd9e6eb5002aac28ee32627027f450f1c063f6f6d02503726cfcbcff19",
+            "PolyHexPart032": "9e1eaf70c8709c1562552234b1ba8a06869c655247158b0bf22996d4d88e8e8c",
+            "PolyHexPart037": "b0bae1d3339e040f9fe1a08102e5d532c262123b3a424abf0078216808e1e8dd",
+            "PolyHexPart038": "eccf60b3cbafbee105f03c06375662cf6679897b79473022c7cbe18a4048a708"
+          },
+          "source": "ece0869494dd32e793cd352e9e64b2607c83f17b0d1d6175999abf337d3b574b"
+        }
+      },
+      "PolyHexPart040": {
+        "log": "afd0c7161fed95ff8ed781f58656767af5d07128c309123b637071eec524d5d9",
+        "object": "f0b46d8dffb91ac97c2f48ecf47901f0e2def8f31a9664649c407507ae6c791d",
+        "parts": {
+          "PolyHexPart040.ir": "495391581de76ad8c2b6e29c9d26ca3046527cb48235a84bfd471640ce8af670",
+          "PolyHexPart040.ir.sig": "fe6c13f8ae687982faf7a83f3b7f6fd4ce6188b6e1a63ba7881e8a974dc78f02",
+          "PolyHexPart040.olean": "f0b46d8dffb91ac97c2f48ecf47901f0e2def8f31a9664649c407507ae6c791d",
+          "PolyHexPart040.olean.private": "b03156c40889b7a943477f7545a9f7a719e083f0c0e8756e297e38a294eec57f",
+          "PolyHexPart040.olean.server": "10ae87f2f0271c8272c41640e5e78fc711a002d9df386dcf90aee3c2134498af"
+        },
+        "record": {
+          "imports": {
+            "PolyHexPart001": "339565cee18c7e6043e55737688c358f68d4fd7b29229a3e755b5c0ad3fa3f00",
+            "PolyHexPart002": "ecd2dd2c626b022468a6b768de2947f964873f0b5488f0a0da904e3d573ceb99",
+            "PolyHexPart004": "2f52012bd0ca269f0f572d48c952faad6a558ba8cd073197595cf184ff0fec16",
+            "PolyHexPart007": "9f31abbcf9bede0c81e202d5fdc6aeb2dd813380fa49467994d3adfd9c1cabae",
+            "PolyHexPart008": "9e13e1f4edcd7766c08bc42493773957e8ecbb211430f906db31eba35c454807",
+            "PolyHexPart026": "f9116f3901d1698c3393f3fcaa57919b6e73c23b07af08fba2a679527bc3699f",
+            "PolyHexPart032": "9e1eaf70c8709c1562552234b1ba8a06869c655247158b0bf22996d4d88e8e8c",
+            "PolyHexPart034": "558b5ea7d48d805d85a0ffa52ae172306aab315359816a3d21cc169603e37697",
+            "PolyHexPart036": "d70adac0b18d7a4f24be0c3507d776958370bb0d8297b0cf71e3846567e021a3",
+            "PolyHexPart037": "b0bae1d3339e040f9fe1a08102e5d532c262123b3a424abf0078216808e1e8dd",
+            "PolyHexPart038": "eccf60b3cbafbee105f03c06375662cf6679897b79473022c7cbe18a4048a708",
+            "PolyHexPart039": "70815c4c850cd714cc6174eb4043e3a88785df2640dac0a302c8cf3ca06be1a4",
+            "PolyHexPrelude001": "ab7d8016dc294ec5bd40d8a49271bea36d324b0de04dcefc012b98be9332f5ca"
+          },
+          "source": "316eef5e6a66824b59c84699c319148ff602cd85e59d5c5be640a21d748672d7"
+        }
+      },
+      "PolyHexPart041": {
+        "log": "9a9b3fede62062150fefe3b029bedf0a3298d85d859b2cf1cd95368b5ec05511",
+        "object": "b3077d480f97764fd09844258b0af3cd639016ee80ea46c08fcecb8cf51c4ef5",
+        "parts": {
+          "PolyHexPart041.ir": "d42e4b4b690c86ad0c12d3578ae9de0752b01a5492ebfd65838178761f88b4f0",
+          "PolyHexPart041.ir.sig": "9f1a90280743a70075d74ab4003a30c9e59c68dfeaf32fa221fdb6bd914ee1a9",
+          "PolyHexPart041.olean": "b3077d480f97764fd09844258b0af3cd639016ee80ea46c08fcecb8cf51c4ef5",
+          "PolyHexPart041.olean.private": "e4056e845f209ffe87b0ec18e21bfeb2f1898aa9fd9af1be759eb414d6bf04e5",
+          "PolyHexPart041.olean.server": "5729d0f503904c483208a487004d34d2a1bea271033de3a156d61fe7586566e0"
+        },
+        "record": {
+          "imports": {
+            "PolyHexPart002": "ecd2dd2c626b022468a6b768de2947f964873f0b5488f0a0da904e3d573ceb99",
+            "PolyHexPart003": "b117403876976b23d5ac5b23eba29441aa762720f0c02b294ae58859a6f1a981",
+            "PolyHexPart004": "2f52012bd0ca269f0f572d48c952faad6a558ba8cd073197595cf184ff0fec16",
+            "PolyHexPart006": "b0c694d8e215ee6319f4bae5892e1db52bdee2674c258dce617193671be0b574",
+            "PolyHexPart007": "9f31abbcf9bede0c81e202d5fdc6aeb2dd813380fa49467994d3adfd9c1cabae",
+            "PolyHexPart008": "9e13e1f4edcd7766c08bc42493773957e8ecbb211430f906db31eba35c454807",
+            "PolyHexPart009": "d302721d49ce6766f0cf51684d7cab641ec84ea4e4e5942183c6ab3ed403ce25",
+            "PolyHexPart026": "f9116f3901d1698c3393f3fcaa57919b6e73c23b07af08fba2a679527bc3699f",
+            "PolyHexPart036": "d70adac0b18d7a4f24be0c3507d776958370bb0d8297b0cf71e3846567e021a3",
+            "PolyHexPart038": "eccf60b3cbafbee105f03c06375662cf6679897b79473022c7cbe18a4048a708",
+            "PolyHexPart039": "70815c4c850cd714cc6174eb4043e3a88785df2640dac0a302c8cf3ca06be1a4",
+            "PolyHexPart040": "f0b46d8dffb91ac97c2f48ecf47901f0e2def8f31a9664649c407507ae6c791d"
+          },
+          "source": "21f4e1abc8f079af9c298ad71de46c83f5b44b6f457977676debf266ca30fefa"
+        }
+      },
+      "PolyHexPart042": {
+        "log": "e6caccb6c2b3d02b49d371f0d74d63bf8518c9ae3c0c1efe6cb0d651f95e0fba",
+        "object": "cb3e891fde02b6627b5703ba4954e4905a364a0a8ffbe1dd07acaef79fba1f62",
+        "parts": {
+          "PolyHexPart042.ir": "56780e825518d7f32f0c830110628c3a391406fe1a1c45ff1aa84795b24f835e",
+          "PolyHexPart042.ir.sig": "506eaab1d15bd3b14adbf8ddef384054aa4a929c054410ae24bb94cce16ed619",
+          "PolyHexPart042.olean": "cb3e891fde02b6627b5703ba4954e4905a364a0a8ffbe1dd07acaef79fba1f62",
+          "PolyHexPart042.olean.private": "a0b9ae3a3d82edc5839b6e71dea66f11a51a46182b9d2ede34783f06417b5b75",
+          "PolyHexPart042.olean.server": "ed619ac0dc0e20e5c489af26a4dbc1e7c933e98dd67b942ed5f8e6b615af4f46"
+        },
+        "record": {
+          "imports": {
+            "PolyHexPart003": "b117403876976b23d5ac5b23eba29441aa762720f0c02b294ae58859a6f1a981",
+            "PolyHexPart004": "2f52012bd0ca269f0f572d48c952faad6a558ba8cd073197595cf184ff0fec16",
+            "PolyHexPart005": "fe2597be60dc9f3a70da8f58ed0a723dd502091ee826ec98e1a57022192f6d20",
+            "PolyHexPart006": "b0c694d8e215ee6319f4bae5892e1db52bdee2674c258dce617193671be0b574",
+            "PolyHexPart008": "9e13e1f4edcd7766c08bc42493773957e8ecbb211430f906db31eba35c454807",
+            "PolyHexPart014": "7afd02e8d7d5d294b6b775724c1766cdf15143e7070a8c52f56cfe065e4ad117",
+            "PolyHexPart016": "15566e581b1566c4d66a98f9fb7a080f51b2c53f397eb8f231d1cbfd922a067d",
+            "PolyHexPart023": "91cc129582c800eb881e97af8886bfe473735f55ca7dfede8400c514273079a7",
+            "PolyHexPart025": "df1fad53b26fd7a11c9ee64f32883ca6bd0dbda2d1c52b866344f8d0f8a11147",
+            "PolyHexPart026": "f9116f3901d1698c3393f3fcaa57919b6e73c23b07af08fba2a679527bc3699f",
+            "PolyHexPart028": "7ea900932fd051703b301ec39cb315de4515ba7b52553b6a73a644e61680374b",
+            "PolyHexPart030": "40f136bd9e6eb5002aac28ee32627027f450f1c063f6f6d02503726cfcbcff19",
+            "PolyHexPart040": "f0b46d8dffb91ac97c2f48ecf47901f0e2def8f31a9664649c407507ae6c791d",
+            "PolyHexPart041": "b3077d480f97764fd09844258b0af3cd639016ee80ea46c08fcecb8cf51c4ef5"
+          },
+          "source": "2622a6fb15c73c1821957034956e6a9aa0cab5d54f6000a7be527bff283c0bce"
+        }
+      },
+      "PolyHexPart043": {
+        "log": "1bcdf7bd9d21aeb63b4375b9372c1f9a87ca78ce20bb96d765061a364366dd95",
+        "object": "31a3b21d4b39703d116f3f1a3dfcca6c553dc9faf838676f45271f5ea2e61740",
+        "parts": {
+          "PolyHexPart043.ir": "1cbd4439dd07f309c1df5a3d0d771df037aa1939680a6b22335ba3af963aa876",
+          "PolyHexPart043.ir.sig": "28d4868ec4be1ea88dc75e87580b0b1a0f36ce666b48b9e067d6b9840b6229cb",
+          "PolyHexPart043.olean": "31a3b21d4b39703d116f3f1a3dfcca6c553dc9faf838676f45271f5ea2e61740",
+          "PolyHexPart043.olean.private": "ebe4e27798adc23e5ff4f3b5acfa19fea63892fe12b75f9d4d4dbd863769daa3",
+          "PolyHexPart043.olean.server": "99138a2879c8bc28ae711abe21ff71574827fef352709b95a23b3de660385b93"
+        },
+        "record": {
+          "imports": {
+            "PolyHexPart004": "2f52012bd0ca269f0f572d48c952faad6a558ba8cd073197595cf184ff0fec16",
+            "PolyHexPart005": "fe2597be60dc9f3a70da8f58ed0a723dd502091ee826ec98e1a57022192f6d20",
+            "PolyHexPart006": "b0c694d8e215ee6319f4bae5892e1db52bdee2674c258dce617193671be0b574",
+            "PolyHexPart008": "9e13e1f4edcd7766c08bc42493773957e8ecbb211430f906db31eba35c454807",
+            "PolyHexPart013": "dbfe98d683dbb3f3a525ab2529a630402844d073b72f95634ebfa55f7f9944f7",
+            "PolyHexPart014": "7afd02e8d7d5d294b6b775724c1766cdf15143e7070a8c52f56cfe065e4ad117",
+            "PolyHexPart018": "afcf280b8596228891193b1f176b175777524499ec066ebbe63ac47cfefe811e",
+            "PolyHexPart021": "7b124a0a9e4c6a5741b40bdc82c99fb78a2e4a8166e6afcdd895ae39956a8e78",
+            "PolyHexPart022": "71b3b842b21642d204f41036cad40af2ed4ec897e503f331ce410c0b16c4ed81",
+            "PolyHexPart023": "91cc129582c800eb881e97af8886bfe473735f55ca7dfede8400c514273079a7",
+            "PolyHexPart028": "7ea900932fd051703b301ec39cb315de4515ba7b52553b6a73a644e61680374b",
+            "PolyHexPart029": "d44db05a544bb4c749632f6dc6818490de773b36df4bb07cf8faa754e64a4cea",
+            "PolyHexPart037": "b0bae1d3339e040f9fe1a08102e5d532c262123b3a424abf0078216808e1e8dd",
+            "PolyHexPart039": "70815c4c850cd714cc6174eb4043e3a88785df2640dac0a302c8cf3ca06be1a4",
+            "PolyHexPart040": "f0b46d8dffb91ac97c2f48ecf47901f0e2def8f31a9664649c407507ae6c791d",
+            "PolyHexPart041": "b3077d480f97764fd09844258b0af3cd639016ee80ea46c08fcecb8cf51c4ef5",
+            "PolyHexPart042": "cb3e891fde02b6627b5703ba4954e4905a364a0a8ffbe1dd07acaef79fba1f62"
+          },
+          "source": "a23e89d74de924763d68efd81e46490de4842e14984bd25fc094ab8a8e1c660e"
+        }
+      },
+      "PolyHexPart044": {
+        "log": "8dbfca93ccaf8afc0b3669cab3d7f7d0a28c2f3221c4dc420ddb806658811f42",
+        "object": "b13d99112faf23dc9812c7360e74522542061aa551632b07bb321f7b3cdf0558",
+        "parts": {
+          "PolyHexPart044.ir": "75ea759db3ea8cdbcc89f6e2028983019479bb036ad03df560f1823aead488dd",
+          "PolyHexPart044.ir.sig": "b934a0bad672bec5a6083328090f3730f12b747f4f95a9d18d4d4e72ba5c8e0b",
+          "PolyHexPart044.olean": "b13d99112faf23dc9812c7360e74522542061aa551632b07bb321f7b3cdf0558",
+          "PolyHexPart044.olean.private": "4189e060b5137bb5ad784f00b55c52396852b00c816d98918d5b1ae19fe3a99c",
+          "PolyHexPart044.olean.server": "f0d1774994c6b29a05f3d8fdcca174a250594f57c66a9613c95e68ef2880babc"
+        },
+        "record": {
+          "imports": {
+            "PolyHexPart005": "fe2597be60dc9f3a70da8f58ed0a723dd502091ee826ec98e1a57022192f6d20",
+            "PolyHexPart009": "d302721d49ce6766f0cf51684d7cab641ec84ea4e4e5942183c6ab3ed403ce25",
+            "PolyHexPart010": "f2f2a2df45029801af7b80b009874853c30ffe9123f0f95e92422e55ec5bdac6",
+            "PolyHexPart012": "d876e3471784777d19a27da79f630627d11ef5ffb93a3b1e8c655015b6d46ed2",
+            "PolyHexPart013": "dbfe98d683dbb3f3a525ab2529a630402844d073b72f95634ebfa55f7f9944f7",
+            "PolyHexPart014": "7afd02e8d7d5d294b6b775724c1766cdf15143e7070a8c52f56cfe065e4ad117",
+            "PolyHexPart026": "f9116f3901d1698c3393f3fcaa57919b6e73c23b07af08fba2a679527bc3699f",
+            "PolyHexPart030": "40f136bd9e6eb5002aac28ee32627027f450f1c063f6f6d02503726cfcbcff19",
+            "PolyHexPart041": "b3077d480f97764fd09844258b0af3cd639016ee80ea46c08fcecb8cf51c4ef5",
+            "PolyHexPart043": "31a3b21d4b39703d116f3f1a3dfcca6c553dc9faf838676f45271f5ea2e61740",
+            "PolyHexPrelude004": "94341b81567b484cb7fb6042bf2ad85241c0d3d80b88ba04c8edf1bb6c436cd7"
+          },
+          "source": "058f6d894b7dc0b470f5744f92b41f12fa2dc5d28f72993a9abde6061edc8453"
+        }
+      },
+      "PolyHexPart045": {
+        "log": "a981910cc21e760032ff0abf283460a37a13c1ee17cc5018e4f3c0099a768954",
+        "object": "2924c32d8a3b8f52de4b3b974805a8385a472f46200a1cd0da9ce240899825a8",
+        "parts": {
+          "PolyHexPart045.ir": "0fd0a7de4070d849ae41e1c1bb41224257d0d98da78069e5739cf1de1b9d4d86",
+          "PolyHexPart045.ir.sig": "b0cde740f9e0db9608c14bf07d3afae35413c9f05f2ac2dc56c90352809858cd",
+          "PolyHexPart045.olean": "2924c32d8a3b8f52de4b3b974805a8385a472f46200a1cd0da9ce240899825a8",
+          "PolyHexPart045.olean.private": "377404bd1213c37cc9808512a1bbfdfc058076756dd880561ebce26cbbca77f6",
+          "PolyHexPart045.olean.server": "0e3068a48a65183023d2b7fed0ff596a2c220e505615bbc9a275db70d1eddefa"
+        },
+        "record": {
+          "imports": {
+            "PolyHexPart004": "2f52012bd0ca269f0f572d48c952faad6a558ba8cd073197595cf184ff0fec16",
+            "PolyHexPart005": "fe2597be60dc9f3a70da8f58ed0a723dd502091ee826ec98e1a57022192f6d20",
+            "PolyHexPart013": "dbfe98d683dbb3f3a525ab2529a630402844d073b72f95634ebfa55f7f9944f7",
+            "PolyHexPart014": "7afd02e8d7d5d294b6b775724c1766cdf15143e7070a8c52f56cfe065e4ad117",
+            "PolyHexPart018": "afcf280b8596228891193b1f176b175777524499ec066ebbe63ac47cfefe811e",
+            "PolyHexPart032": "9e1eaf70c8709c1562552234b1ba8a06869c655247158b0bf22996d4d88e8e8c",
+            "PolyHexPart043": "31a3b21d4b39703d116f3f1a3dfcca6c553dc9faf838676f45271f5ea2e61740",
+            "PolyHexPart044": "b13d99112faf23dc9812c7360e74522542061aa551632b07bb321f7b3cdf0558",
+            "PolyHexPrelude001": "ab7d8016dc294ec5bd40d8a49271bea36d324b0de04dcefc012b98be9332f5ca"
+          },
+          "source": "7635e1f80278c5c93300f51caa7ca210b5c679b5c94fb8c7be91899ab1ec4f8f"
+        }
+      },
+      "PolyHexPart046": {
+        "log": "a3b3d90742c3be2db4eb5cc86685b513031a681d683ed66d9ba9c8ea993ef220",
+        "object": "8c6f9b9b559cca28e09366074e49fe3e35a40d47cfe56292808f8d6aca36712f",
+        "parts": {
+          "PolyHexPart046.ir": "e811796b1bdaae6611b52c48427661dc28b4005dd3b98896895d7cf5b589246c",
+          "PolyHexPart046.ir.sig": "0216452cf447096d2153d77f52162800120b6f64ed4bf52abe87be5a4af6e7c1",
+          "PolyHexPart046.olean": "8c6f9b9b559cca28e09366074e49fe3e35a40d47cfe56292808f8d6aca36712f",
+          "PolyHexPart046.olean.private": "cb0421258784ed7ccf19febe7b2df069762d5d4a8f18d3a7f4b7f56c85a268a8",
+          "PolyHexPart046.olean.server": "2d4590af02805a03d00c45bf55110b8779a8252ff2e43eb1c919be7b7672d1e7"
+        },
+        "record": {
+          "imports": {
+            "PolyHexPart010": "f2f2a2df45029801af7b80b009874853c30ffe9123f0f95e92422e55ec5bdac6",
+            "PolyHexPart045": "2924c32d8a3b8f52de4b3b974805a8385a472f46200a1cd0da9ce240899825a8"
+          },
+          "source": "63e0195d31e8d3a821469ec9db7c8dc880314d242848a7e013e59f8705db9f60"
+        }
+      },
+      "PolyHexPart047": {
+        "log": "2038aaac9de633dcde5a943ce8fcae51b642f3133669b12f7af5789f4cd806c8",
+        "object": "dcf7b70fb9d6fd44f81b69f26048125c037917b1254fba0b013363510405a0ff",
+        "parts": {
+          "PolyHexPart047.ir": "0143c9e2d13c7711d51db9330173c87145a476a2f52ef61fdca73e49828eca47",
+          "PolyHexPart047.ir.sig": "341a3db34b22fdbbd66c2884b24f6ccf42f5377770657b2e421b3f30b49300bb",
+          "PolyHexPart047.olean": "dcf7b70fb9d6fd44f81b69f26048125c037917b1254fba0b013363510405a0ff",
+          "PolyHexPart047.olean.private": "3fee403633e57caf8840cea398b6cdb545be3d1ab3ecc2a69ecfc099c0c60b68",
+          "PolyHexPart047.olean.server": "da3e5406846b8aee8390b28f3641906a596b05064e8f89e88bae59e066df18db"
+        },
+        "record": {
+          "imports": {
+            "PolyHexPart003": "b117403876976b23d5ac5b23eba29441aa762720f0c02b294ae58859a6f1a981",
+            "PolyHexPart004": "2f52012bd0ca269f0f572d48c952faad6a558ba8cd073197595cf184ff0fec16",
+            "PolyHexPart005": "fe2597be60dc9f3a70da8f58ed0a723dd502091ee826ec98e1a57022192f6d20",
+            "PolyHexPart011": "ed9248ca989cdfc6d91c01cbb5b73689e7d2066795c21ac7bf7bd3f39609ef93",
+            "PolyHexPart030": "40f136bd9e6eb5002aac28ee32627027f450f1c063f6f6d02503726cfcbcff19",
+            "PolyHexPart042": "cb3e891fde02b6627b5703ba4954e4905a364a0a8ffbe1dd07acaef79fba1f62",
+            "PolyHexPart043": "31a3b21d4b39703d116f3f1a3dfcca6c553dc9faf838676f45271f5ea2e61740",
+            "PolyHexPart044": "b13d99112faf23dc9812c7360e74522542061aa551632b07bb321f7b3cdf0558",
+            "PolyHexPart045": "2924c32d8a3b8f52de4b3b974805a8385a472f46200a1cd0da9ce240899825a8",
+            "PolyHexPart046": "8c6f9b9b559cca28e09366074e49fe3e35a40d47cfe56292808f8d6aca36712f"
+          },
+          "source": "0e3b6428f69457f6f0f5d47b079b233ca010961017c7fc1e1832e14cc89c0652"
+        }
+      },
+      "PolyHexPart048": {
+        "log": "d0f040fd9f1c0c97a534b2a105561c2dd7320eb0593940e07c4def3d1d6b63db",
+        "object": "7e09fb46e79b41fe8dc3ad32c074fa5b94be6bd9c2af221e6483fff840734425",
+        "parts": {
+          "PolyHexPart048.ir": "2bd68700be069a9efa8a1c227eb3465c42fef49e9cf4c867f00d87fca8177406",
+          "PolyHexPart048.ir.sig": "40615bc9b137eed42c7825d06b70739b75a6dece53e15306187f0fded8b59042",
+          "PolyHexPart048.olean": "7e09fb46e79b41fe8dc3ad32c074fa5b94be6bd9c2af221e6483fff840734425",
+          "PolyHexPart048.olean.private": "414272d6d7e64113e768dfe7722c72f81708bc52561dd03634d251cdb75e0701",
+          "PolyHexPart048.olean.server": "a493d76adb7e5a07ea419e23f354afd6d2e4be6c36bf025a12e4a0337754f33f"
+        },
+        "record": {
+          "imports": {
+            "PolyHexPart005": "fe2597be60dc9f3a70da8f58ed0a723dd502091ee826ec98e1a57022192f6d20",
+            "PolyHexPart006": "b0c694d8e215ee6319f4bae5892e1db52bdee2674c258dce617193671be0b574",
+            "PolyHexPart010": "f2f2a2df45029801af7b80b009874853c30ffe9123f0f95e92422e55ec5bdac6",
+            "PolyHexPart014": "7afd02e8d7d5d294b6b775724c1766cdf15143e7070a8c52f56cfe065e4ad117",
+            "PolyHexPart026": "f9116f3901d1698c3393f3fcaa57919b6e73c23b07af08fba2a679527bc3699f",
+            "PolyHexPart028": "7ea900932fd051703b301ec39cb315de4515ba7b52553b6a73a644e61680374b",
+            "PolyHexPart030": "40f136bd9e6eb5002aac28ee32627027f450f1c063f6f6d02503726cfcbcff19",
+            "PolyHexPart036": "d70adac0b18d7a4f24be0c3507d776958370bb0d8297b0cf71e3846567e021a3",
+            "PolyHexPart040": "f0b46d8dffb91ac97c2f48ecf47901f0e2def8f31a9664649c407507ae6c791d",
+            "PolyHexPart041": "b3077d480f97764fd09844258b0af3cd639016ee80ea46c08fcecb8cf51c4ef5",
+            "PolyHexPart042": "cb3e891fde02b6627b5703ba4954e4905a364a0a8ffbe1dd07acaef79fba1f62",
+            "PolyHexPart043": "31a3b21d4b39703d116f3f1a3dfcca6c553dc9faf838676f45271f5ea2e61740",
+            "PolyHexPart045": "2924c32d8a3b8f52de4b3b974805a8385a472f46200a1cd0da9ce240899825a8",
+            "PolyHexPart047": "dcf7b70fb9d6fd44f81b69f26048125c037917b1254fba0b013363510405a0ff"
+          },
+          "source": "fb1e42954e69c17d3a67c3916feaedc4bd3f05ae5a278a77a9d34e208b53dc29"
+        }
+      },
+      "PolyHexPart049": {
+        "log": "4b3500750e1cf5b11d8fddea4f79c888e91b178f51bdc239cbbc898582f81e62",
+        "object": "8d09527c88d9578cf311bd8723a1bb1452eef3f7b7543d916173e8e4879c0fc9",
+        "parts": {
+          "PolyHexPart049.ir": "bca5d9452509513630ee0307137eaccf9d20c7a4fbb7287d959e065bab32a39b",
+          "PolyHexPart049.ir.sig": "616f66f24a6d8f5524b560d7279f32c2fccf3404e8cf5633318b1c055bc2acad",
+          "PolyHexPart049.olean": "8d09527c88d9578cf311bd8723a1bb1452eef3f7b7543d916173e8e4879c0fc9",
+          "PolyHexPart049.olean.private": "07c13c587b291d0966778619d2894242bb596cef31f92a5a9ed8ad36eaa904c2",
+          "PolyHexPart049.olean.server": "5bf9347c873f14718e776e67bf0a43f4768bc4434528ef423eda60a33f749d45"
+        },
+        "record": {
+          "imports": {
+            "PolyHexPart048": "7e09fb46e79b41fe8dc3ad32c074fa5b94be6bd9c2af221e6483fff840734425"
+          },
+          "source": "f9569a8d70ae9122cb43a14b68fabb63ac768323d2ae9591b90b64f41b3a1607"
+        }
+      },
+      "PolyHexPart050": {
+        "log": "58f5069fbeb46e04f055ac1dedbbb127f749a6455cf712ab2bc96fac4a018257",
+        "object": "c5c136f76348f7a5dbd57aadc325993edeaee70487ea105342f51bcaec6b2f8f",
+        "parts": {
+          "PolyHexPart050.ir": "5b327719a7e6d94aa49a9d5a93649b94bc73b08259f1a8144bc64fae9614d9b6",
+          "PolyHexPart050.ir.sig": "e60441dc43e5b1eda1ff45a8e7425f2e529d3a5620d368f8666e1693d6908ba2",
+          "PolyHexPart050.olean": "c5c136f76348f7a5dbd57aadc325993edeaee70487ea105342f51bcaec6b2f8f",
+          "PolyHexPart050.olean.private": "00d670489d09398797b47358537d32b586af7bb606d1869a1a0cff2861be216c",
+          "PolyHexPart050.olean.server": "6a913855d34ea1884c37349d8533b282f9bc909a21ae43365cb9c0bd83e8b1c8"
+        },
+        "record": {
+          "imports": {
+            "PolyHexPart003": "b117403876976b23d5ac5b23eba29441aa762720f0c02b294ae58859a6f1a981",
+            "PolyHexPart016": "15566e581b1566c4d66a98f9fb7a080f51b2c53f397eb8f231d1cbfd922a067d",
+            "PolyHexPart025": "df1fad53b26fd7a11c9ee64f32883ca6bd0dbda2d1c52b866344f8d0f8a11147",
+            "PolyHexPart039": "70815c4c850cd714cc6174eb4043e3a88785df2640dac0a302c8cf3ca06be1a4",
+            "PolyHexPart048": "7e09fb46e79b41fe8dc3ad32c074fa5b94be6bd9c2af221e6483fff840734425",
+            "PolyHexPrelude002": "1e0e77ffb9d96f019dcb26f0d4a40596862f79fa66f5dc766371b5bd1bf8ef5c",
+            "PolyHexPrelude004": "94341b81567b484cb7fb6042bf2ad85241c0d3d80b88ba04c8edf1bb6c436cd7"
+          },
+          "source": "9127510644ef8e4fce9a1105adb9e9b4cec03c71751ca2d29d87c55f75c6a9c9"
+        }
+      },
+      "PolyHexPart051": {
+        "log": "f8b467b2745033b00511f87d0aa6279bb8a52a8ef8b482cdff97f433c509d4aa",
+        "object": "7267b10bf68de1c5a64d0eb3a08c6ea437324982f5464197d156455713c3ea3a",
+        "parts": {
+          "PolyHexPart051.ir": "fca2e9f5b5ac60f6003197e663910206bab906113ed87f4c43e3e2b1bc7ad457",
+          "PolyHexPart051.ir.sig": "5a131d810f42a599d460fec4a9f34211e6c81bd6836104b2bc53d58257651342",
+          "PolyHexPart051.olean": "7267b10bf68de1c5a64d0eb3a08c6ea437324982f5464197d156455713c3ea3a",
+          "PolyHexPart051.olean.private": "226d19a4e34ae40ecb1852b92008f19c4bdc4bb639983d1e1fdf5247b4f0f4c0",
+          "PolyHexPart051.olean.server": "608d4b4310419464bf7a0d5aae4bc624c807157714d6c9c041a9e6281e3fddff"
+        },
+        "record": {
+          "imports": {
+            "PolyHexPart050": "c5c136f76348f7a5dbd57aadc325993edeaee70487ea105342f51bcaec6b2f8f"
+          },
+          "source": "a8d920522c395eb8efb9bba57c1150dea5152a050e85a914399203bc2ef1abeb"
+        }
+      },
+      "PolyHexPart052": {
+        "log": "a1d298f51fd56c91671c889630419293f0196c60447a0fb7b889c17bce982a33",
+        "object": "616ab28d3ac4b6c94ed1b4ea2b09ccaf4c3b5022e7c15ae09d1be8a32e21cc83",
+        "parts": {
+          "PolyHexPart052.ir": "423149f1b638556e23519eba3ce758c9de9ad8dde802164956c0d4592ee57a7a",
+          "PolyHexPart052.ir.sig": "e13fecb30aebc854a1c98f6e16a42e78402e88af45d844b013089fb4d5568c99",
+          "PolyHexPart052.olean": "616ab28d3ac4b6c94ed1b4ea2b09ccaf4c3b5022e7c15ae09d1be8a32e21cc83",
+          "PolyHexPart052.olean.private": "9e1ab9688764fa34fdc101717991a832bbdab4a2bb803d88b0d5dc3698ca6c80",
+          "PolyHexPart052.olean.server": "75579ad18d1c425acccade17e9670d2452ee40c19d24a10467481a778f35f57c"
+        },
+        "record": {
+          "imports": {
+            "PolyHexPart049": "8d09527c88d9578cf311bd8723a1bb1452eef3f7b7543d916173e8e4879c0fc9",
+            "PolyHexPart051": "7267b10bf68de1c5a64d0eb3a08c6ea437324982f5464197d156455713c3ea3a"
+          },
+          "source": "4fe8a783a6ae44c9881ae017ad19c767319b76fac8e5f1a11f3d18fa1608f86a"
+        }
+      },
+      "PolyHexPart053": {
+        "log": "e1a45fe8d82c779381b0090640416f5fa3fac6b98400c8c3934893d1f8adc269",
+        "object": "ef96335c0f730764147795d2a630e9ad1f810b0d0ecb80fbcf105ab4147d62ff",
+        "parts": {
+          "PolyHexPart053.ir": "cbbf923c490a5ae88a3c23ef0822e14460a8eb78dd7acdd03559f40e3cc051dc",
+          "PolyHexPart053.ir.sig": "b805cad96a60d7cab61c73c04899940bcde5ce7c8391ae5fec4797aae29be436",
+          "PolyHexPart053.olean": "ef96335c0f730764147795d2a630e9ad1f810b0d0ecb80fbcf105ab4147d62ff",
+          "PolyHexPart053.olean.private": "fb0a7d2d43341d5bc48274122579941e49f7c5237d1296ef17dd2e6ce2f188f0",
+          "PolyHexPart053.olean.server": "98ef3b3d9ff7e139190eed34d4d2c3891f274607717ff313ea0af0a8129e5d8e"
+        },
+        "record": {
+          "imports": {
+            "PolyHexPart052": "616ab28d3ac4b6c94ed1b4ea2b09ccaf4c3b5022e7c15ae09d1be8a32e21cc83"
+          },
+          "source": "3cd18a044cb94f9d3d58048af5b0342750cd9a823a1697faf0e2de243e3fc165"
+        }
+      },
+      "PolyHexPrelude001": {
+        "log": "1f686025a3909de19eade851d955b1b73dc7b02d6117b4ad2e6e6ee6bbcdd649",
+        "object": "ab7d8016dc294ec5bd40d8a49271bea36d324b0de04dcefc012b98be9332f5ca",
+        "parts": {
+          "PolyHexPrelude001.ir": "4c78bc86860cd9be8468b1860bda524bf9efe231097910a54792e00a75e095e7",
+          "PolyHexPrelude001.ir.sig": "408f2033b51042f5db0f535144b96a5a446f48ed9fe11c623d0b3fabc3183971",
+          "PolyHexPrelude001.olean": "ab7d8016dc294ec5bd40d8a49271bea36d324b0de04dcefc012b98be9332f5ca",
+          "PolyHexPrelude001.olean.private": "e85a7566f001f2b4e90ef100078bc7a85a128b28d49ecf02e44b11a74e76ccc2",
+          "PolyHexPrelude001.olean.server": "9a6dd8e4187d4bd2077cc56c43d2aaf59c0492e4f5dbdf09310b1f3b952f6cf6"
+        },
+        "record": {
+          "imports": {},
+          "source": "51d9b373cf8ab8a1951e2bea7167ee419ea2117046ea2df292a23b4db2bccca8"
+        }
+      },
+      "PolyHexPrelude002": {
+        "log": "bfcaf90bdef47857fd2cd53ab8a1a2a2ab6d84a03e9058ef6af9da616ce075c8",
+        "object": "1e0e77ffb9d96f019dcb26f0d4a40596862f79fa66f5dc766371b5bd1bf8ef5c",
+        "parts": {
+          "PolyHexPrelude002.ir": "eaac1cba7d0db3df400f5e6e61d95a8128d505d77ec2ca1f78f57ac013b48f0d",
+          "PolyHexPrelude002.ir.sig": "b2c4897636c82d240b11543a450bef552a4b23b65bcd28b97f5322ca25cacbd6",
+          "PolyHexPrelude002.olean": "1e0e77ffb9d96f019dcb26f0d4a40596862f79fa66f5dc766371b5bd1bf8ef5c",
+          "PolyHexPrelude002.olean.private": "eb4ddf8c29c731ba77bcbb2addf9dc022d113f549cd7ecda27f0638f7a69b452",
+          "PolyHexPrelude002.olean.server": "3fc90155b6666bc0494e89d6e4f2a1beded7f9fdced46471e45ad3c4280ece47"
+        },
+        "record": {
+          "imports": {},
+          "source": "be4afcdcafffcbe7275631121639be0a807df197b55ee1de9a3af5768a51354f"
+        }
+      },
+      "PolyHexPrelude003": {
+        "log": "e38dc9670cbc3a1a6edc01db2d177fee8e3eb9d1ad8a6ffb22a6401933f042c3",
+        "object": "a9dcc9c8eb3ffe78c430b752a5aa2d02ca2d6d0257cf0dbd36fbee61a49fe91e",
+        "parts": {
+          "PolyHexPrelude003.ir": "9712afd0739a1f8be35bf5189bc18cbec26cb9d5427f38f05c764920ac41e61d",
+          "PolyHexPrelude003.ir.sig": "0eabac4961a740bd5f1c6448053dcc6e0b5b520f451f2ce99b92d3bb438c6f79",
+          "PolyHexPrelude003.olean": "a9dcc9c8eb3ffe78c430b752a5aa2d02ca2d6d0257cf0dbd36fbee61a49fe91e",
+          "PolyHexPrelude003.olean.private": "7c74b1bc92e4181345748b0a44a25d443ad4f6f772558db8447584c81b9d16f3",
+          "PolyHexPrelude003.olean.server": "21a6959ab8633ba2a0b98b708c4d105e3cdc8b17d418fdda5fd8264b0cb63387"
+        },
+        "record": {
+          "imports": {
+            "PolyHexPrelude001": "ab7d8016dc294ec5bd40d8a49271bea36d324b0de04dcefc012b98be9332f5ca"
+          },
+          "source": "8bb46c488177e1951029d3bb78e5ebbc70e3c3ab2fa7c817720098bd29d8eba6"
+        }
+      },
+      "PolyHexPrelude004": {
+        "log": "621854db0f678e5c359415e4f8df94cfe0ed49f3fafede21b4065646dbd42b57",
+        "object": "94341b81567b484cb7fb6042bf2ad85241c0d3d80b88ba04c8edf1bb6c436cd7",
+        "parts": {
+          "PolyHexPrelude004.ir": "7333731ecb37ab2ba62ae213c4267ad393ed9f0f4fc53eabc5451c5e2f4d2f73",
+          "PolyHexPrelude004.ir.sig": "ee0948c3cf145c89fbc50a8640f82687884d0f45d9dbc85de39294e4af46ac32",
+          "PolyHexPrelude004.olean": "94341b81567b484cb7fb6042bf2ad85241c0d3d80b88ba04c8edf1bb6c436cd7",
+          "PolyHexPrelude004.olean.private": "2643a3320f83ecbba943605fcd53881df2c7dae04b8af89beecd76a43d73c722",
+          "PolyHexPrelude004.olean.server": "20e69987f7beda4370193e7663bd33640fc83edf68d38a325518adf5d60c18a0"
+        },
+        "record": {
+          "imports": {
+            "PolyHexPrelude001": "ab7d8016dc294ec5bd40d8a49271bea36d324b0de04dcefc012b98be9332f5ca",
+            "PolyHexPrelude002": "1e0e77ffb9d96f019dcb26f0d4a40596862f79fa66f5dc766371b5bd1bf8ef5c",
+            "PolyHexPrelude003": "a9dcc9c8eb3ffe78c430b752a5aa2d02ca2d6d0257cf0dbd36fbee61a49fe91e"
+          },
+          "source": "33b6457aab6e297d7720f8234683f2d895e797c9b587707319fd407a340de8ec"
+        }
+      },
+      "PolyHexPrelude005": {
+        "log": "a46a20047270c13e183bcc5e0967fcd66b7ee9073aaf230c7721ad0dd8dabbfb",
+        "object": "e613245e4c8398203d2e07ead4876301957014c9c3df407a7ff6bdd28f3b1de6",
+        "parts": {
+          "PolyHexPrelude005.ir": "6a83eb3c12ca984beff251311a3855cfc945fa6814287504ce3517ab96b10029",
+          "PolyHexPrelude005.ir.sig": "22d5a4f4694387059eb1e6e53316fbbf0a18410f96e0a4110e9e2bfea0ea6aab",
+          "PolyHexPrelude005.olean": "e613245e4c8398203d2e07ead4876301957014c9c3df407a7ff6bdd28f3b1de6",
+          "PolyHexPrelude005.olean.private": "3480449145f7f63fec15f45980745c9a8f0bda0e858d2730a590c1bb430ecfae",
+          "PolyHexPrelude005.olean.server": "bc024d8efdc74942c472f24b51d89014dedcc2220fca6438b482f86c3046dec9"
+        },
+        "record": {
+          "imports": {
+            "PolyHexPrelude003": "a9dcc9c8eb3ffe78c430b752a5aa2d02ca2d6d0257cf0dbd36fbee61a49fe91e",
+            "PolyHexPrelude004": "94341b81567b484cb7fb6042bf2ad85241c0d3d80b88ba04c8edf1bb6c436cd7"
+          },
+          "source": "8f63c01f272f8a97d30c415b5c1434d3b9b3c565abf36bdd8e62184c8f2deda0"
+        }
+      }
+    },
+    "source_sha256": {
+      "PolyHexPart001": {
+        "CubicalAssembly": "38e2596361d2f36b065c6b832ba15b793f4102554ccc68f3e4f87ad6a040c44d",
+        "ForestPairs": "bde72cd9cba9c328f533534dfc7b133541394490f0412423ff7a93fed4fe4b07",
+        "ForestPhase": "6408488b46414e5e6366e2df24975fc012122aae86d32b510f0c9bdbdb96c039",
+        "Projection": "973efa6cdcf45d67a774ff1a53bfa9d6d2d3b3972f832e5dfef5adec81f81065",
+        "Stellar": "9312b98c011fffd5b51d9c7555f1a33dff27ed197e11711ae66a6831eb3ef946",
+        "StellarMap": "46cdcc8214c17d964a9b50bb40e677e776c8d477e7a6f25386ee0166f65fa976",
+        "ToppFlat": "037bc4bd5fe2c3ec4159e2dac83a866cd99dd72395c66c91438aa2a1c7682f40",
+        "ToppPath": "7fe1dc937f85005426e0071f01338e6f5a7a04500ab2b7247426e1f3fdd86d00"
+      },
+      "PolyHexPart002": {
+        "Aperture": "6bf7971604d2460ff901920a008de4fc90de4ce495417029bc9af4c206917c2b",
+        "Frame": "22837769bb24e2b30d161bef2e086c297351396c8d4a4a9d238cbcdf86e2abaf",
+        "LocalSplit": "90f61cb1625f70ab883d2b4c0698e2b10f88fa1c51c9134e4e3e092a173c2456",
+        "Oriented": "2eff30f5188b5a29013ab9be8353e969cc8e6e956013c2e5dd2b4681b848ed6e",
+        "ProjectInterior": "4c51290f1867e7a4c6a302db7a6c8c39c4c0fd73a47a6928a6e7ea805bacf590",
+        "ProjectionMesh": "9dff7c9bcd6cfd15b77e84797f70efcca58ec29f94481a2f8e8ff7dcf3c802e3",
+        "PyramidSymmetry": "558389cfbe900a18dc3d6b97c18f601d8c873379b287448fb316eee65b9fda1c",
+        "SingularNecessity": "5df5f797b9e213dc0843350d9e0fb5814a4f55218fb6fe39d4069d3c5aade842"
+      },
+      "PolyHexPart003": {
+        "ApertureCover": "f1f575c0956d2dd180f739ef7ac24208a50128f7a8b58435227b791aca1af1ea",
+        "Cochains": "a6cdd1359a73966df72e551d121c0f9b76ae0e9d6afe479157cd48453d992c88",
+        "CubeDomain": "ab12ebf41429ee2bcf574879a93ca11859330df0c9fe9284904470a88df2c4c6",
+        "CubeSides": "cc36b3e8bbab956a0ba5a099ec29f064cf7fde72bbafd76d93905da7f95fe6af",
+        "CycleBoundary": "a20f6a010051c363f44a481a25ffcab074119f51c7146edebba71ad3e235d118",
+        "ExactSkin": "7f9452cefcc8805f96220459ede5d1ae1e0509ae9d38240ae5801bc8299c3223",
+        "Extension": "bc98caf0f64c96228b6ad10febc13e2675f5f9c89d51759f5e942473e344b1a1",
+        "FacetPairs": "95371277426b41cc00e921a7916b9f7412dfa24a7cc2adfac254a3279839c039",
+        "LocalKernel": "f750ccaae5ab5ce5f068e75617f2810efe0f0e3746a1e83c517e6aaadde3dd2d",
+        "Prescribed": "5f1af2c348c025eda63da0c6f36f783be112fc96575713f38469c70b8b98077f",
+        "ProjectFaces": "a41bf1a96b39a2157d8b582a67ddae0390f3d48c3cc083f4bb2131423df368ff",
+        "Rational": "e994e32673ba2ed42357b4c322eef1aba8a981067bf7eae63a01ee863524f2b5",
+        "SelectedEdges": "248a4c6c764576baa72ca408cc42ed0ee6c966f86d282c7baa44ebdef2295e59",
+        "TheoremOne": "7330bfaf8d9456e592f65b0232e402c0c3e314d90d6635a98cb62c030260ac1e",
+        "ToppTarget": "d279bdd9831c390032acfe4e36d7be777719821ef67f5bd2debb08299d0c93af",
+        "WedgeData": "79bc3bb9302159ee4dbb81a886b6c369d63f4c8ab43c10f313c9e5067775faee"
+      },
+      "PolyHexPart004": {
+        "Center": "6c4d9a59938cee92f808ee498c84a0ebc0e0779d8a1c111eeeb7851bbd478f90",
+        "Charts": "9aa81c99f987028984aa01ea5854030f61fd297938473b4add4d3fdb7d725b5c",
+        "ConeSimplex": "eed142a58957fbfbbf41d77aae9b88931e24ba6c13384f705e212d141e7d8c66",
+        "CubeFaces": "1178a37b56c371c617a8fb7040250f05f5eb2ce7b1c9e04d989a0bb55c7f0f95",
+        "CubeQuads": "a583391ca72d8b92d8d51047b30dc665f5035fe503ed226931f54a87b18a5b84",
+        "CycleBounds": "cb5a9b20d0bfdd574899455561cb5c243a0a6215488ff9a2dfa937fb6dbcd7e5",
+        "HatData": "22b021ec3a29361587ed185c6b895e804aee7599a2dce668d474e09f7f6bc8d2",
+        "MappedRest": "8a080f70c133ba5af45d98dd2132ea9bc86acb61b0b18a2ebf77a2f59f0e7d17",
+        "PlaneCut": "56617673eb15376005e1eb9b350ef373edf9c602ead070512acf5963723720f9",
+        "PyramidFaces": "942b8000cf67f6c476b4b260595b25bd4524868b53e535c75795d3a638501f16",
+        "QuadWedge": "4068d6ee19ef7548b2c99eb84ebc58fccb41b9efbf5b739790d6d4d610258c8f",
+        "RationalHeight": "4865e14a3053e7763740ae47fac7511c5c959b9c029365ab85322d468963d7d1",
+        "SolidHex": "bb890dade59df7313fda4d08909e136fd8ba276bcd075615c8c3e9923145a5d5",
+        "WedgeKernel": "b2ea06c4274f27068af92063f82eca45ec8ff50836194d89a8fe34bd5fc075e8",
+        "WeightedCut": "fdfe545dfaee08ffd5667366fc760466c75390c8dfb59532964cd7a638dc1cc3"
+      },
+      "PolyHexPart005": {
+        "Along": "44dfaedc738dac99f445ce48e7616de1a110ac106e8e291be1c3484acf81898c",
+        "ApertureFaces": "97afd5d449d42c2708e887121479e6cd88b79f9bae972a9e3532b996bf9028d9",
+        "CubeOutput": "d5bf109b3ba9ad08ea34cc2b4a38580c85d0a4c206e55ac814dee8b17f3a66f2",
+        "CycleEdges": "f53a38d6e91d82b7d7541383222651420b052576ede9d985cb2ee3149bf1d20e",
+        "CycleOrientation": "b9b4a2f92f8a058879042aa7ed37462c6233be1aff9d9d77c6e2f1e9bb778533",
+        "FacetGeometry": "49114cebf91b08151d2cf3770730eb76efc569f401380bcc5c15bbe4bcecdfba",
+        "FacetMultiplicity": "437295fd0c10cd61048ce45885f41fbeff5cd01ad58ecd8661534ff88ec21fea",
+        "HalfFacets": "0d8adb5dd2e883ba829bb617c472ffa38bb0f209d7e823580d6726f002f8b629",
+        "HexBasis": "4f270b35aa5d7d74adcbfeea8ce8d31d5e0ebe06cb5bf6577e2055b8f961dcec",
+        "HexSupport": "070242aca562cb04252b29f4e6b9ca9fb1fae453769842f2fc9ef223f3e73092",
+        "HullVertices": "95b39fa3fc5c2c6823a0889b6bc565fd2d4f8ff2b8411a28df90c6361471ce5b",
+        "LinearSolid": "2d33437a9e3a4f4ec413d1bd14f31394658255f7ba8c86f51c72ae0c2e37cf93",
+        "LocalToGlobal": "475e8d28e032d3dd66ff95de8ac6e7f81545d32faa06e847d53e5efa8b9fb45e",
+        "MappedSkin": "6add85c1713a76827390acbbeb7412a11da70c0209a3ea9fa6cf44c22cc28cc3",
+        "MovingLines": "366bb7087b5be8326c6d185838b9a42973c2d328858cbc6f9f336672a68e5773",
+        "PlaneCheck": "235eb1b3e75cebede1e8e001adf207dd9ac2d70dd750c58466359eec5808c44e",
+        "PreserveFaces": "d5bc6a29e4b475a0bacac02b16f2be2d03eded3eaef83d5f979c60a51cb1e58d",
+        "RationalVertex": "6f45bc1e2681a63f2338cbee0d33f7089c5d1a040d70595cc852258c3667be1d",
+        "ReflectionSpace": "4725c3cd93eb82a6cb98e090522d3e6a6cd9bf6e8c5fac905bfbe4c380ef834a",
+        "TurnBands": "1192c6a9ba7af85c017afc163e45dff98beeca0345316795b6ba419198aeb982"
+      },
+      "PolyHexPart006": {
+        "BoundaryTriangles": "2256a994e29ab97fc66216770b0e910e64b7daca925fd743db9fe011d8a0b199",
+        "ConeGrid": "ca0531f149fabc897b7d4bcc4cabb3d3bae77a4f8fce57107133a546597c556c",
+        "CubePosetWalk": "97561adda67f1a81a4e8a2915e260a7e47b309b81c8f7fbf90e50e4628b723ec",
+        "FacetSlots": "ea64f385a9b1842f8a6a5bcb9241095734537b14c6adf91496e8501f5261e90f",
+        "FlagContact": "2deb1711b573a8651f89b3e8ddf4a85b9872e4192b7f46eb8c8dd9f5a00187fe",
+        "FlagCover": "75a49689f93f33f43acadad0667310f6f97afcfd73a7ecc24a543d0fa2ed9b92",
+        "FlagPurity": "13430174e23bd488cccd0c2540f195d0e999982561ccef6fb14465d5788cf37d",
+        "FoldPlanes": "a69e0b0356bcc098eb120dc51e8db6b5e07103727771a6fbef3c7dbb2a885ba4",
+        "HexDiagonal": "d1cf602bb12e8a0e0f7d8773061e70dae178fe68b99f901f2e12e8a9b8197ce7",
+        "HexExpose": "8430c71e5a890e0514269e93adf64d616e01b4a22c2740cfe2e7b146d3b0f39b",
+        "HexTangent": "9fed1a14b6e5e5a7e44ba87639cbb7c1b5b83cc04ed64043f77cc41635ecb751",
+        "KernelMarks": "8c5f5033366203adca2746f77e1ca0f4278c9ea3d77f90d8f775321ad5cacdc4",
+        "SharedCap": "073d887800428282ad8d643df1c2590cacb4c75aaee3c36878a279f64a4362cf",
+        "TerminalCap": "5be6b8e70690c09b29ac40e77f1d8b49caca4525c5343da2e8c59abf85a59eeb",
+        "TetRank": "00c73e0f15d2166db3c5d4350d6b517edad7d7ce7aad0f6c2a2af9c2cb2cd9b4",
+        "TurnPlanes": "15e1cb8e045fab615c5c40de908502bb4334536f8782f3ff71f7b7d2933ab5a5"
+      },
+      "PolyHexPart007": {
+        "BeltHull": "87baff5e63924aba5041731531e50916442241a0ecc1ae74dc562ff9baef3877",
+        "BeltProfile": "e327f92a5968adf295268e097db4c0dba0b5e280fd94fe4c93ef6f826737a4b4",
+        "CubePosetWalls": "2b28bbdeb8f707aea187dc4daa3f7295842e86fb3d38a6fc5733f6f8c4b010a2",
+        "FanContacts": "894adab4e4026febe1a33f80a40dff17ef6b5362d42836631df56236a70e9d1c",
+        "HexLattice": "63f1f1edeae8106ebde126e4985e4dc44cc6743c1c59edc9abe8abc9a265da2a",
+        "KernelStart": "cf762debc1993ec5c4cfea81633e3ea0179ebcda5c5676159f9d00c83b20581c",
+        "LayerExtreme": "9f071669c135afa06ad1010fee471f8f118d1364f0519d41bdd86a8d74628e06",
+        "LayerHull": "cc40f7838e9b20bda72c7ff0cba84eaa93b417daae5d422067fd527622328005",
+        "OpeningChart": "b2457df1bfbe1015f0fc3b92682d56d03c6179d31a880a7f22c599909b13fc63",
+        "PlanarFan": "f2248f5989883f563d882973c55338b5a14ccebfb5675b392e9c5acd5ffaac39",
+        "RadialHull": "babacbefdcd59c90690a147a0268c82592c096e03978456e38d057a049dbe3b5",
+        "RadialMirror": "9a4c88670f0ab62b78fa768ccb8fc75dd1db816d8b027e77959916cf550719f4",
+        "SolidFrontier": "769c607e8f2e6bb3b6c418bdc50b1cfd5db1921e42f8f0985be89f588a20f2ef",
+        "StarCone": "0332c9ce6a7ce2b4aa1353273064a92d92072050bc251b341caf961f411f4bb2",
+        "TileData": "785dd3f2a37c22a3dfe2490c6d795adf3fa7e8c170ad8c64fdda36d30870ade6",
+        "TriBudget": "6cd8a2948dcbd8c5a7b2c7070b85440e55431ab508bdeb65c0e196ad4dce9952",
+        "TrianglePlanes": "bbed18b1807ee02e445c2f58d569c7c8c1dc209a537b72b5030c3c6c5b16f6cc",
+        "TurnContact": "77cbca6a2404611b242036782c6a291bc64a171566eb6271d86617a915a1eaf5",
+        "TurnRoof": "896ead9f94e5bc9ee1cc40b06e99c1764a092230a8bfead990e3d5b9bec73686",
+        "WeightedMedian": "968366dd591a54eefecf56e548ee044db27b70eadf9f8161394810f029c913e3"
+      },
+      "PolyHexPart008": {
+        "AutomaticAssembly": "1bcd633f6318383d8a200d4f2acaef849f73283b6af528accc6a92fa9afffe3c",
+        "BandBoundary": "35ea68445709da6b6dce3a4cff38da1db95aca87e743c5dbc054e8b9d687ba1e",
+        "CompatibleTransport": "c6b6d4cfe9f1fc41712df8c62bd2c85cefc4a03c55a1e94b893facce2563505f",
+        "CubeFacesIff": "eba54bba2828a07e6c11ecba4140d0e2fb75e933f60f4df2531d44de4ac0af64",
+        "CubeRun": "56edc685fb23cec7e932eb4e0c207fb8a93d65da9b94a3731f3fa0aafb9a52c8",
+        "CutGrid": "449342181f4dd6ea52fd668f98cad7966af3665c4bb2ca7e9949243a2f17988f",
+        "EdgeLink": "3093dda05e16a18216712d5853b109796f2ddefdd5c769ce91aa296eb176fc27",
+        "FacetTransport": "a49ee85595b68a347ba12eb2d7eeef1cadc5a431295251de715428aab388030f",
+        "FanInterpolation": "f6adc721d6440e0ef3652ff117db5600b22081ffd0c81e56795ca0f77f7d174a",
+        "ForestMarks": "ca88d91336cab0ec475a75a4a5ee6baf73e3f716cfb6032284215b6104ce8c27",
+        "HexCertificate": "01eda379acd94401dbeae2a8ca4960f9127c9841b680b1f170fc6cd54b54eedc",
+        "OpeningCharts": "4d36e2c4cfbe03b5e1c8924e42eed2ca880d80051c087340d336a9b0bad00b22",
+        "PassageOrder": "fbfd08e9cde9b9a46f8af15c81b498b2b0eccdb044708b3eeac019a90823aeae",
+        "PlanarRays": "717140f437bc7beaeae9339b50a643aa6c4c2d416f7dc4f63e37bf460a5f15eb",
+        "PlanarSides": "56a89c1bb0231afedeaec6a1c29355834a44dddfed593d288390241681e6df09",
+        "RadialDistinct": "01d79eb044d7d3bf779d86d5b1dda62e723ae9d1a74da5aec07ae4b1b29e76ce",
+        "TetInsertion": "b8ebc070cd6cc1cfc67f29361cad9c5a51d6cc17b43b4428a84638278a564eaf",
+        "TileInside": "e2a2c34dedf144f3daf616364a73aa038cbb2da00253be0651c202aa3a7ed9e3",
+        "TileSeal": "80e06c6e3456c93335c438a4da489a531685c493b96006956445e739fbc5c018",
+        "TileSplit": "b00d56c55900f8f4d74c2aa5216cfefdcdbf64c2bd4473d3ff191de703c106cb"
+      },
+      "PolyHexPart009": {
+        "CapInterior": "27a6c3f22178e0d07bf9f8ce0d9968b0ef77b131611c7661d38b7d01f1166f9d",
+        "CapRelative": "f6c0543dd4f53a4f82429f7714746085bdea8111f3ce698690bf03a5d8f5b49c",
+        "CleanGrid": "4f9dab6f848dafd9f33185e2b549a32f930b588caca6eeb2b2e198eabdab2a96",
+        "CubePosetConverse": "0a92be1a35ac2876b930c613497e8fed19c90d09467d09bb19e33a1fd0216ca8",
+        "FanHeight": "6f07fefb89ffb8b5b11c07dc3b24e123f6a83078cea9067a1d8e7c766b18e62d",
+        "GenericHeight": "8da7e34c221d20c4f8909afede37b20fe6d179be8a4e61af937dbc21d868bca8",
+        "HalfTemplateQuad": "0c157ab7306f0fe13bef9c57be91a1c86c9be474fcb9a6bfb41f30c4cea76282",
+        "InitialGrid": "24c77ad65ddae5a833752b4a5f722022b3308f9fc49222407c49a6cc3da5d417",
+        "LiftFaces": "2ba26ad3481d0cdccaee8e894398f6308c7614dc8e4e52e154eb5113f236d3c2",
+        "LowerDual": "ccb2fddf315e79fa325e3bb18ec0aec24a89493e7ccecf93d165cc83bfe7e1fb",
+        "MirrorBandModel": "d524bbfd7a18567197a5f7035c5da12658e250114af5e24ead24fe1015e72d67",
+        "NoncollinearSites": "dbcc7d07ff6117780d93d74f3225b1dcfcac879c8c0ccaa5422ad00248ac319b",
+        "OpeningFaces": "92bcfe6500b9d25dde554f2b5ee320e802a5126f271815f28d78f764c84d115e",
+        "OpeningMatch": "6291ca21490f9bc6225299bb4e0c7bad720c35c1dd0d5ecfd524381613777f00",
+        "RadialPlanes": "bebd2db3f605833bde0bf287527d782ead37355edddcc52cb489a43b2e51058d",
+        "Refinement": "4a9a30c49feefeb238c32e1dd50b2756026ff9129749ab8abb76c94aea3b0c61",
+        "RegionRefinement": "db63d3ecb39e50d577ba3cca9bd198c5a5cde71fd77073af925e900a57565459",
+        "RimSeparation": "90ee9765c908d5b31728e4dba2b01ec7749d549e13a57d78977ddda24207657f",
+        "StrictQuadrangle": "97ae26ae5e2252fca9bdad6e8bab5803adeb4c705790f0f5fe73b2c6bebe6489",
+        "Thin": "0c647f06151a646c21268eb09c271b1fc59c24ef903f0a94d247d3d02248fc25",
+        "TilePairs": "1ba2008f3736147f2cc550ae9ed8a468edac14777e60a023030d41675dc61e06"
+      },
+      "PolyHexPart010": {
+        "CubeMeshIff": "d02f658b68fb70f327a3effd09abb5f1c3cc6fa2a1b067117653ca608937abd8",
+        "HalfTemplate": "99c348ada7b4d99689c1ac8b989754285ce894c93539269202f478648efa5bd5",
+        "HexFilling": "f48faa2c8cc488c374205882fdbddc3c3a8014634826e69162c4cd7ec526e69e",
+        "LowerHull": "bcbffd5d63917901d8360667584ec05e9b0dce44da4eee3416e068535b7e269a",
+        "MirrorBandHull": "e98977a6d00a3ea15600c714942d7b26585b3ec875c20374a32db3121ccf9498",
+        "PatchContact": "d466bc603393c4295b2f2b124daca67bc9d5d9d371335d30d723886f1d7c5b15",
+        "PerturbHeight": "cea3cdb56b8fe4097a1b73ac0afedca566cfd9208324e0d0b9bcf592494dd43f",
+        "QuadNet": "dc9728b3079e8c2564c18d3b48e2a5b795c9b836a5b9ff13f2d96c81f01511ed",
+        "RadialSolid": "a2b391822f9f5a96a756a8373bdb6cc597339104380f725860ba8a2743e2ac5f",
+        "RecoverFacets": "62d296635e008e0b6f2375f174dbe5c8585817f036dd122ab5235d8c6a1add63",
+        "RimHeight": "05e2939d7920382fadbb19291a4b699d4db21ff392d00e89d8bab02fab772bb3",
+        "StarLink": "19f9b31c77e1aa7094b04d209dfc68db786610d8cb86ebbb64931a08e326ed8b",
+        "ThinBarrier": "f292a552a6db06190814d078a5e90f1e75da1ec2bd59b210615206f11d3a3121",
+        "TileChunks": "3d573a3ed3e17589c30de2df06cfed159abfbe7452f11dddf32da662db620f46",
+        "TileP0Data": "14ff1fcaf2bca664432cd9652ef86e6e55dd82e38963bbe05b17d3da486839c1",
+        "TileP1Data": "514fcf7767f36f2dbac472943debb9fea3e2de7e2eb6f62bd846f7fd5c6d3f2f",
+        "TileT0Data": "0ed35f09b654b3e78e1e5ab9dc0cd2cb07b062170e07512ba72c0882d66479b8",
+        "TileT1Data": "35037694356c5cf3c04782979eaffe5edac367f38eec0461021c4b279724a2ef"
+      },
+      "PolyHexPart011": {
+        "BeltHex": "0444d1a8af3a9f2010bd722c724abcc3eedf6f12ac9e0baa207d70a7db3635f2",
+        "Cleanup": "48a691c8a02fafd445cb04d19162e95c86d182b24e488d4dce0b3d44def511b1",
+        "CompatibleRefinement": "7c790a723bc946fecdb44ded16a7c8e5bb871105cc8b9bb7055d59a0acf06f1b",
+        "CubeMeshSkin": "c7989205d926220f725b939520a998b045a65d76ec84dfb422f304d267bdf8a8",
+        "FillingAssembly": "cc714081a48c0480b4b17c62fbe701bc75a02cb4d1512ca7461441359ab46cdc",
+        "FillingMap": "347af251fe0f39891e0d99de052fec50bb04ec2d4c741ab03d273f21179bfb3a",
+        "HalfTemplateNodes": "fedd53e38d821ba017c83f68e7e5c10de8a9e1508408bde96454520514d661e0",
+        "IncidentQuad": "7da1182765c339f316e42f0fa414c6e8f59fd21dae39a9460fb7ecccee3f2acd",
+        "InsertMeet": "8bff2c45497359f49cc5bcc53171221eba83bf06fb22c7f5d2917e5311e63b31",
+        "RadialLayers": "c7745cb8c2fe7944b94098f4eaf1334f155d745b5421a031b0e006abbbb3c1ca",
+        "Rim": "4e8f502e36f6330b963908715c53705eb0d2c3b95f3137ab02fab281ace48322",
+        "StarSurface": "89c7f8271f0cd639e395d782d933450c24d4d2fa1718179c59a4d1a4ec32404a",
+        "StarVisibility": "beed096fda7d9c5e262fcb4cb4dbca21b3d26458426462a3d51d3d3597720fb0"
+      },
+      "PolyHexPart012": {
+        "TileP0Rows01": "c3b8957ba7a4e001e44ac8f6e2e041d4c0ea40bc80f04a8fc30ddd632f66177d",
+        "TileP0Skin": "3a70c57f77653eaabd36d61c6745a519b50fdba269e2ed48c374cff9b7681a08"
+      },
+      "PolyHexPart013": {
+        "TileP1Rows01": "3525798561fb60053f01774287f088d6bcdd64201c25bbd12cb1a93ec59a3f72",
+        "TileP1Skin": "d47b92027301aad3fe1ff2d83b689876e74319a0c884798c9e8005aaaedc79c9",
+        "TilePyrShapes": "f6237b651bf3bd02339f0926deba5c84de0d1c97bf5230f220693b0a81f04036",
+        "TileT0Pairs": "dd9a575eb440b6eefd5b154e86e52bb28a14bcbb16f14494d749791829fa69aa",
+        "TileT0Skin": "079b960c2c33f3cdd0e09aba2f5db73831813bfc97c597a376e5668156efca03"
+      },
+      "PolyHexPart014": {
+        "BoundaryQuadContact": "00baeb0a49903f2745d2ebd7ee229aed4ce81d4d433d7dfb9ee3eb9299feaed0",
+        "CompatibleHat": "cb0e1c57298fe97729f9c7355c5f2e23c7d68b3367081a7735ccd893ebdb7b51",
+        "CycleTheorem": "3c78e98b7c4a99621fef512811b6e94c0eeb165a6cb9d79e7d491004f53361ed",
+        "DiagonalCenter": "a39cd7555e8aae194ca36d009fa49b737e134a32d0f9dcb98d30ba89e28da8d4",
+        "LinkTriangle": "cd35ff2e0cc792a5f393dfad8f8f18d1283ce7823589841e6f9b3ba8d567ae10",
+        "Puncture": "775a6c6a5d3f55e4694d2c4d2bef998e7e96698f24890dacdc656d04ec78b6af",
+        "RationalMoves": "b3fc25e2b7b62559627ba03c9859af9ceb7e6b172ecba52927be1b74a844e239",
+        "Retile": "95070c6d946748559d4a55295ad067b7f161da07d0d0901bf4e50ad201a3eea6",
+        "SeamVertices": "0442acee2670cbc4400d88aefd9e3ae2fc25ab68ab3ce535cf19bbfc1541105b",
+        "TetSeal": "20d6ba94d52255ea7c0026c4ff079b49f1cc1a7c4472d642926b584ef6940a56",
+        "TileT1Pairs": "722f750e52c5794b87309365558aca4afa6d4b580c5f10d93c5bb4d5397260b6",
+        "TileT1Skin": "eec8d02156aa91c389d27740d0160f20d81ca36b99db212f6629764c46f4a8f9",
+        "VisibleLower": "ca0f44a53856101ad9f0c9d47deb2fe3e50ec717c7f367e2da1de9f62922cbcd",
+        "WeightedHalfSplit": "93ab61ae54a5271e494cf6ab64c2a377d9aa968da478f2050cb7e0b0761fb244"
+      },
+      "PolyHexPart015": {
+        "BeltContact": "d76c9de8a130283ad85136c829612c6a78fa2522093b6de73e3feb9c4293f479",
+        "HalfTemplateBoundary": "3ee0362c0fc2b12fb715c981322d59769a69b4d6e6b245a85fc72c4505e8f3f8",
+        "RadialSweep": "6e752a82ec46199d8a6ca04752f54a58b7f4a2786c96bf325fee353b75c827d3",
+        "TileP0Rows02": "01a3bce9e17c1b8656ded4be1ed6691f59616db0e906a51caff2db414bbf8014"
+      },
+      "PolyHexPart016": {
+        "BoundaryApex": "6c468fadd7de1264834ce43d28870997a6e5aedebb86e8f03b628598ac6b2202",
+        "BoundaryQuadGrid": "e06762cfad070da08f4ca23a11322fb2678e67c06fed85972a5f58b220d4a4d7",
+        "ConePreservation": "d9ca33202382f9a0a71336529e729b48e28a02f3c9dd32aee37268b8bd7ac211",
+        "DiagonalEdge": "87fe680541e103a608d78523fc71e092500f2341617be9011680f51354c8e067",
+        "GlobalSeparator": "599fa0b61e285d073aa5ed77dee8f0cb9cb17c503c4766dd82cc1446074e594f",
+        "InsertGrid": "c9416050fbb3bd2a2cde9904a781d000a4aeeda427ebd0816809f51a2b2d93bf",
+        "TileMesh": "188e45fc6f1e3bcbca281b35c670e6501138991bbdb8c5af9829f08f432e5f45",
+        "TileP1Rows02": "7d5ff65807d00c6b6e51d2074625a11444107742bfbc461879e7e6a659796d68",
+        "ToppPrimal": "cc148738139a87fb93d2ea2a64a8de20ab8bedbfaaf51ebd7e660b153780ec5c"
+      },
+      "PolyHexPart017": {
+        "BeltLayers": "f28f0021579a7e3e3fcc33b75f4c48d431a2c1addd14d405fb9af9a574013e52",
+        "HalfTemplateTrace": "192b0c3a2420e0ab79426e2cbf817578ab87c081c6a7f3e4122a6ce5020dba5a",
+        "RadialCaps": "bd0cfbe526b272518bb77c9cbb2dacdbae0251afdc56b194c3d25cba999f2a6a",
+        "RadialSection": "48f912cafc63d9cdd3dd6fd6c9d5e5aed9050759021810da1d6431aa27de37f6",
+        "SeamPair": "0415f5261b1f43c81c6439ddf1bf4d6c1491aabac1153ea47435f6f415e15cab",
+        "SingularChains": "b059418afe91193fb90c6b09308ed87c561f19e643fd7744cf510f1e8e219abf",
+        "SurfaceUnion": "759a9d2710ae6b6f9f0be545ceab63a71554da5299e0cf14c7b4ad9fe983f6e9",
+        "TileP0Rows03": "7ee8c3ef4d3aba1e2bfec6030a2e65522aadaf2175cc79c665197044ecf3088f"
+      },
+      "PolyHexPart018": {
+        "ColorSeparation": "0dcbec15aab0a606019de3adaa88c1e0a1d6f5ea79be07e0f7eb4e2d39babb46",
+        "ExtractFan": "22521a784323ec67d6737f6f090064ae1120203f633765fef5764f3c42b638a8",
+        "InsertBase": "0939eeb5d09b183265d62a2b3e56d44f5f1465299f185f3f306ddf287c02ef48",
+        "LocalExceptions": "e602ec3ce664224c48f06282e87780f343204937ca71910429b73d1c0aae0480",
+        "PyramidStep": "da5774bf858a59148661c690a618913142a5ca3e740cfa9a8437f6e9dbe5dc63",
+        "SingularEvaluation": "814795be47cec335600ede34d2ec7b2ecd6d72e9aee243cce92885d8d5a1833c",
+        "TileMiss": "00baf915fff3b52f41112a5ab4d16cc94dcf974df56577a27f86b82f26eeaaa5",
+        "TileP1Rows03": "77f69fd307a6695ff460b1e9df68b5a829a094a1642d2a3645af1d282c22953a",
+        "TileWitness": "a11f12b5a2f4c89e00d75d7e34b7e743d3cb41f042c72b03bceb51d60c4c4e9b",
+        "ToppHalf": "357fcd9577174b40a3461ff393658b55f3b7d967b5e11556f2c6839268d37616",
+        "WeightedHalfNodes": "658112a9184dca655b9a3eff054f5c49d5013c55f5851ba0f0e6a43e4b172a30"
+      },
+      "PolyHexPart019": {
+        "BeltFaces": "56826ee954851f8354b3732bfbb2bd4dc08eddd1e768c24edbd5a2d294e12917",
+        "LayerPair": "84966a50bd1769ebba4b17af843820a41d1dcf016eff22ea261cf267f86844ab",
+        "TileP0Rows04": "6e041b00043f4a98ca6cf61e396a1dda59274542760045b98cdc771589c198d2"
+      },
+      "PolyHexPart020": {
+        "TileP1Rows04": "dfc05785c7ba9978d10d65f62bf57006ac95029288de08919c61af3ba760833f",
+        "ToppChart": "f78469ba7ed9bff795df6291dcdffd32b1ff00b9d5bc26fff73ece707a41ef89"
+      },
+      "PolyHexPart021": {
+        "TileP0Faces": "3fc6418aa642f9ac278281cb1343dad3e7b171bb157cd8c02af91820c6a39ba4"
+      },
+      "PolyHexPart022": {
+        "TileP1Faces": "a4257fe523927e6542b53268b9be647c5530b9115858e704a585f955e73db420"
+      },
+      "PolyHexPart023": {
+        "AllPeaks": "4e66877eff53fea97673d8f894d476ec8649da57eb2bfd5a2c59d50f8be15cfd",
+        "BeltInterface": "e6398c6c2d8182e5b0e7b577d44cf95737df7363032052fe552026a6eb5a4c87",
+        "CenterSplit": "20d2d4c0f1e7368af90e10a47adf62deece9c4c7af587079a52112acbf7e0265",
+        "PlanarReduction": "30b42c329af06f3f6908c3a5c5b13f574bc1ff5af08f74219ae27f9164954384",
+        "PyramidCost": "dc50be896363777c355f12a6f4e94ad2a5e6aaa6fdeab312d8feb7a74aa9fd77",
+        "SideSolid": "0d8e9924b5985f83c1aba98c8e87818791fe1fedf3677569e4f3a32a7944bda6",
+        "SingularBoundary": "89121cd3cfb53921162e6ed9463ca68e847756aabd07a791937c781c8d29f812",
+        "TileT0Faces": "119aef9bf2f6af44eb82fba5af466fecee98842a1fd6fbd6aa2e398f7842bb96",
+        "TileT1Faces": "f061d8f0feb43912d1d2f44278495cd569c7759af42a11833eaf08da3cd44ce5",
+        "WeightedHalfChart": "b89657e68d41518ca18057addbc808857b49a40f0caad6c5218be97ee9599623"
+      },
+      "PolyHexPart024": {
+        "TileP0Rows05": "66e817407dd50c6c018616896f13a364d04b4ccfd3bb262c5b82fd0c40aed32a"
+      },
+      "PolyHexPart025": {
+        "CenterContact": "12c6ea33e47dec3230c2ed0640de49482d546cec8544bbece8e69b5a329abf53",
+        "HatLines": "e2c9aa72f11ed414385a5b70de2da838f6be4ed620f05c02a3a41364a51ecd9c",
+        "PeakIntersection": "c575202c6cf5144ba27cdb7b27b86c896c1f2e4605c64ffd46ae8fbab07d40ad",
+        "PyramidCharge": "4aff8122627ee119e63efe5df937b5e0747b0bc346ba3d080b57ac78f8679119",
+        "TileP1Rows05": "6ecc9aa057640b85fa3e031c66e35593a4b94cca300572b63e8fa822e1ef399c",
+        "ToppDual": "7d584f0a505597ee6505ce553f03ca16675966d4b5ab58f368b14ad6ed41331b"
+      },
+      "PolyHexPart026": {
+        "BoundaryStart": "0c5ff11705cb7072c32e0e87852362918a1a87495b50f6682f408259fd28b924",
+        "MirrorBandPlanes": "b687a153cab1cec79fb5292caa31327a31f54b2ec26dd29519efa1cfa4d1d10e",
+        "MirrorTetBase": "74e20c829c17c7720fdc61b16e7755659782897a1c1f5a4445ddffddcc7484ba",
+        "PanelSystem": "16f31f8cca496487d3eb4f57af877e7bb059249f16371d7a22edc02e8665c6a7",
+        "SideRational": "33d08b2682069f550e0b05de7eee77560ae76282a10ef14061597ccea6e1d792",
+        "SingletonPatch": "968a668311cc33a5cfcbb69967d601d3c36b67a4f2c6ae1afe26b0dfa234236a",
+        "SingularHomology": "772febfc0c7f6bddd61213fe0dbd166f18631bc33d08c6e6eaa66727c12eb8a1",
+        "TetPassage": "8c9faa0586fc48bf75287551870330d4a1b1c9cbb4c5dfbe4176e32f81c8d896",
+        "TransportSplit": "57601dd4b25322f3e42e18d9c2eecb2df9dbef21285f1efee02312dc0da816ab",
+        "WeightedHalf": "a4eec1f31e328fe10140421931b83a63f078e15d83c8d6c235840e5428105cd8"
+      },
+      "PolyHexPart027": {
+        "TileP0Rows06": "eefbe5d021dc5f3db16806c6c387a82689a81f01ce798e0ca72c34000164736f"
+      },
+      "PolyHexPart028": {
+        "CycleHomology": "e72e23e69ae8c5b16a00e28007d22e09304d2c6414e71f64ba4573c4c6be2fff",
+        "MirrorBandFrame": "a2ad2553b1d8db0d0a5c029362e5d852b1e4984a62dfdb85f1cd24fbcf07f41e",
+        "MirrorTetHull": "2c3ef1012c8643018bc3bca3d8153b6a4d4f0f9e767c1b551e5b5781296ccb20",
+        "PeakFaces": "810c906a0517f3dc521d963e1a4f8115c9caf005b327cea323cbed0bba1fb906",
+        "PyramidBudget": "4ef7c03c3110285d7d109761446a8fad434b1ece2045bf801b6e1671d0966ea1",
+        "RationalSlide": "0386380567005ff43444b06a51d2fb71b86f68a5e275997acebb23f4c5fd49b1",
+        "TetPlanes": "23216ab2522e9ea6bb986f9e7333a44b1f43b0b2cac1434c894cdef9e42627bd",
+        "TileP1Rows06": "0097e47de38080063dcadcebb59fcf5f3702d67be3d405f7acad1ca553430833",
+        "TileTetShapes": "95798e8ee161ca2bb0d58d9ed9975b8279bc173dedff66777ea695edf83d9e3f",
+        "WeightedHalfNet": "e00b4e5f5100099f0daec7171007b462736e58ee9fc3469849522d969b88a882"
+      },
+      "PolyHexPart029": {
+        "BeltRational": "269226f2bf7fb68fb9539218ac8e6545a7ade360a798c798e0e9abb70ca09cdc",
+        "PanelContacts": "9cd60e0581eea98652b95d3bb3bfe5eee288d7bdc98e3729a3ac26f032eae069",
+        "PanelRational": "91a286f85adc8d3427874600ad1b39579139f519de2cf6c1c436a72f5ac60720",
+        "QuadNetJoin": "8a5bd0b0e225eef4efacb959c52fab11105cdf2da1fec5920c955ef81e007e67",
+        "TileP0Rows07": "8287784e7e840aa18b0b455377b06cc06e16bd7a4f836bdfde6b0f5a1667e294"
+      },
+      "PolyHexPart030": {
+        "HomologyTheorem": "328b116750f7a4d165eab05cb1e9bf125f6e0adebf6bdc11eb4063aee0152e22",
+        "MirrorBandChart": "571723b382110dcbe3385f73d2be1be8b8c6b4f072bb5b0cb741a0e48fe6f38e",
+        "MirrorTetFaces": "ecc8d0568cff6e5bc3a97b20a983c4627c5a569ca04872193947915ea6d7934a",
+        "MirrorTetMap": "646a37a4f2d8561967b71f7fe86c7b8313de76ef5e483039bcf06ce7ca4e418b",
+        "PanelMesh": "34617a469aa6c01a60438964a7899c35fc337495f3126574641f5bdf1f1f4ffd",
+        "PeakCount": "3c9f17341a9f3553695866dfe1e38c5acdf7dc88e223c65cfee43b0afb04358f",
+        "PeakLateral": "1a9029c598cfbcbf054c66aeeeae16f7f48c540c7579d89f2954b3cb4dc0a5c6",
+        "TileP1Rows07": "32855acf90ba8bf01fafc7a9011906b3a1d66cbfbb4fd85c3a19c8c0d7f205c0",
+        "WeightedTriangle": "9406e423ff34fdf1c50b04b7eeb79e878aa241aa0b24d17c90dced8a92a1ef6c"
+      },
+      "PolyHexPart031": {
+        "TileP0Rows08": "fc3c2af1968fb2c862ef5ca7b97f20b51e1b2b5c933e5c4317abcbf528be1b03"
+      },
+      "PolyHexPart032": {
+        "MirrorTetSeams": "33658308d34862c232cfe639e92c87329a688bfcea8fc3491d95fff3bef270c1",
+        "PanelSeal": "03b819b28330363930f9f4bb05f35ac85456bd4f0da2130ad49b38863d0b315c",
+        "PeakExclusion": "d20c1ffe728502068fc8fa08ebb38c938e75150fc5b937e034daf3ffe59f6522",
+        "PeakSideFacets": "28f8368a04cd9bbb384eafb3836a3603da03d438f0d79d974749020e27a604dc",
+        "PieceSkin": "d5ce30bd4236aeb267a83df7961fc447dfe7fec64d9211fb4b05c80095a570af",
+        "PyramidPlacement": "f117aafeb7ebe3434c9907904e10cae61151ff3e5798551fd20ae9d5708d16c9",
+        "TileP1Rows08": "b92f99d616dcd1d32c92816f749865acd3172f846e15089473c96a791185e60c",
+        "WeightedTransport": "739f1cfc3564425f0f0696d345aa8008a64f84eccd40a78177ae3ce00852c6bb"
+      },
+      "PolyHexPart033": {
+        "TileP0Rows09": "f16b9fafd22d8c7b82070e518c75dab564b31e141a95c07a4a0786be96b1941f"
+      },
+      "PolyHexPart034": {
+        "CarriedEdges": "0bfb70ff1e6ac31082adcdcc5e8ad1c940ba730c361b6b7dec180c42ee534438",
+        "CoarseRegions": "1be2f9df5836f241db9c4101b7dde47562627c896a5b17c224d0f08bc413b228",
+        "MirrorTetRim": "c189eee854290f405375ecab5450065b457254a6394b8f3195ed91835c217ffa",
+        "PeakMixed": "34a5bdbfeda36dbdbda4f6981001cf90878148898a007ae9285c04408d28ee68",
+        "TileP1Rows09": "c19913031b5f74dac4534944df00a1dff3c5c1219c385c68d3a04ca988000d2a",
+        "TransportEndpoints": "13f23c0a576d00fb2b14b4e1d0be1a84f7c04ab9fdc868965055504264e63aaf",
+        "TransportFrames": "6a4bf4693cee20d8012754745ca413aa87f6138f44de91fdd714360f849df1d8",
+        "WeightedHalfSplit31": "d0c6510deef6e6bd807013b1534027c3e5caec50976da4d0934c87558efeb20f"
+      },
+      "PolyHexPart035": {
+        "TileP0Rows10": "5ac9cb775640e544fab5e09234d1f9e82445ece77e724bc13c31b03e9ec3854a"
+      },
+      "PolyHexPart036": {
+        "CoarseMesh": "f3bc1bf295735baeb21b139970cf105531f1f36d11d396bf16e31f03127c469e",
+        "FaceRule": "97184c6ddeaf991ba65ae259e0fc0c8a94d8f98483af2e0fd558d3a0c7583f03",
+        "MirrorTetCuts": "d92fa29b9e64cd3a99244e7f5de69b37852a2413419aafd4193e8c661e00edee",
+        "TileP1Rows10": "8742aed9148ddb0a625557cd3ac234c2108acfbe0fbbeaa02cd7c8defd1a9423",
+        "TriangleNeighbors": "473b27e8e61db065bccca486623f0c72be3068e6978863636a893c8bd6bd435d",
+        "WeightedHalfSplit40": "a4ade13a8b73b3f18a73757332210f50dff101e1c57cdebf364c5d54ff2f278e"
+      },
+      "PolyHexPart037": {
+        "CenterRegions": "21ce29afc9f0ed33f2b8b5179238dc5d1686a3b2a671f3d8a3dab7b601844fee",
+        "PeakNeighbor": "eedc35b09d707a391ec2ea8bd7a902589b28a527f3215f1580c01e4724d4ea09",
+        "ResidualKernel": "f2fa2e7105f17183da7f8fa6b39595b7b55dc245296e6600379157432ebac862",
+        "TileP0Rows11": "1dd4703d1c92c60302cb2edc80687a6789243634f4dea278d20035c2f1890d64",
+        "TileP1Pairs": "611aff035b6b302a901ca0d762cc79a01fa7d4582b9bc04bc8ac5065d1f5b0bd"
+      },
+      "PolyHexPart038": {
+        "CenterSkin": "ca61051aa0e7a13a8748ac0e912c90a56c87e4739d39efd108c932897e0254e9",
+        "CoarseFill": "dea527ec5037b63c8b55e16046f128adf3225e9cccc4c9befcee9a65dc0f6421",
+        "FaceTraces": "d7c3b8b92fef6d89a50c71841111148cfd585df597f731035610220d2edd60ef",
+        "MirrorTetFill": "4a5b6768599ede2dd73b14de936d3a15b87b9bda52bdd3a3cd1cf14b80bbcb64",
+        "MirrorTetPanels": "14a5972da9437007dab89a06d5032de58de21a35d5fddfcc68940e9c5ae2c2cd",
+        "PeakUnique": "aff5201fda0a3963a9fc9a8d6c4bd63c6fc9e6f59074a71b34162ebca5de32ba",
+        "TileP0Rows12": "ffd9f1d03c38b1531da32ecdd095841139aecbe1cbcff1750e045d88d638c476",
+        "TriangleSides": "7c5338f519c152f49192fa018175d274ad44738ef90358087b2213d83b8ffa59",
+        "WeightedHalfSplitFan": "2a405f1154190442b27db6fccb2be827df8bc94590d0e418894a47c09d54aa9b"
+      },
+      "PolyHexPart039": {
+        "CenterFill": "53b381f4377539c88aa9c7da08277b93495589572d2e0d08c6c5e08751b14a60",
+        "CommonVertices": "dc814f08443aab1c169517d0a5bc557df614d395f67afd4b31b333d8fab00ffa",
+        "DualConnectivity": "75cc72c2806a3f04fef981488fd5f65f21fcea64a2b25eacfd02a35dc066d00f",
+        "MarkedContacts": "264c9b47f82fb458ebf2e4c864a07e675a5d1e9eb2f8f7764dfbf85dc0518119",
+        "MirrorTetRings": "d379d0ac775c7900feba9d0b11961907b9fb04f71a0a852b90562afa4454c8d7",
+        "MirrorTetTemplates": "86519ae3a5d960aa11112b93e8ee2ab417f61fe72f3fb48e93d5a8514aa86df7",
+        "PieceCharts": "25c984dd9b439c79172b6d570dcbe3dcff9a3510a6d511eb66c2e0642eba3ec8",
+        "PrivateBase": "8dd4c19d13aa953b6fa01531aaf030144d3a3bad1e34cb1213c32735f52ec7e4",
+        "ResidualDual": "442dcafa4fe9a8830e5ff8510197bd2f0224b169030f13231bff905fa583c594",
+        "TileP0Pairs": "a1f9e71c49bbff04e51a93ec95e447d6af04e5591953d59c6471845b11998cf3",
+        "WeightedHalfSplit22": "3a8700ad3a9ee9a657c657ac0d71402b33d95735e1760327ad9e14f9a6d96205"
+      },
+      "PolyHexPart040": {
+        "ActualPaths": "1258f654312eb0ed6c67f0f2b74483c012fbda066486b60155fb385b95635165",
+        "AttachedTree": "bfcbb9b1e69fb8a6dd7c2029343dd47dd2f280f53cc0c1e8a07f299ad9c46b23",
+        "CoarseReduction": "e066c398443ecf48619491e2cf6a833f56430b3676df0ed721a366ff86a1cbbc",
+        "DualTree": "c51a614d7fdd6bd3d4d286e49831cfe052feaaf5640138eb4165e7c005f71457",
+        "ExchangeFill": "2ae4a4c13fe356b3094e8d2ea0d4f08728c3c5e98d9a42aad6297e294a1a4f0c",
+        "MirrorTetCount": "95eae12cba0646b0fb3cd3247a040fae347e5d758ef41da9f8ff3f87eb3b97a8",
+        "MirrorTetPair": "5fa1df43d16ac7b1aa15a23145f9d0dfedc7bc607d969cf1befd06d34052340b",
+        "MirrorTetStandard": "da874f775860bada8bb70a54e422d49926bf4523d1f0799faae5deb954b839b0",
+        "ParentCount": "5fb1c09953104e4431716c6d938b0a8af2f3910336dbd557d1c2fe3a5569cd67",
+        "PassagePorts": "83392c2fc33a7cb38c2bd29dea7afe47ec64ae17257bc92676abed329a08ee03",
+        "PiecePlacement": "80a9249a7e47c64b2c35e23c7efd3fd9985aeebfeb941442b393536db64e63b1",
+        "PortMarks": "d59b9a966f7d7448872bfaa23e44dc24ee18b272071850fa019824cf3353fb0e",
+        "PyramidChart": "2b8ab9af331bb1135125430bec296daab3875f0d1ab11ddd8e791c25a898233e",
+        "RetainedPorts": "055d86f96011e70e18d308e19a764438ce6749026734a0c9d45a184ca3f4f1e8",
+        "RouteFrames": "e069bcdcd61617dfeb2948fe61e6fd10c0222e372cabc2794565cde320644668",
+        "RouteLinks": "2e85af994479814ae5fe12b7419b47d199d580dc3572532cadd19ff5a75c6e5c",
+        "RouteMarks": "1b945f0d9e700bfd134a9ed9587ec540ec624e98d2a3d40255ca29f0f3d9a6ba",
+        "RoutePhase": "c6a94fb920d3d800439c4b4664409f3b758f6743dc79b37820583f3eb1c069df",
+        "RoutePieces": "5c60216dcf9e0e1c8b377009e533036b609b4e77fb1953e026fb2f433c3e8075",
+        "TetAgreement": "bbfdfb7a15473b0f46817be8a5eb9d73c7dea62c37bf82732419fd4bba53afdc",
+        "TreeParity": "eca62fecc3aaaef33738bb15d4aedca665e1182a16b0c15580c24974c67643b8",
+        "WeightedHalfFill22": "1fddb6dbf0c917c5e8c8ab50a60f69297343c235bec496c0a8782429bfbe3e65",
+        "WeightedHalfFill31": "6c8148b564dd167c645a9243f6e6d2aa1c9176d7b2356afb1cb0982f2a88cf86",
+        "WeightedHalfFill40": "cecb290d528fe75371c8e2539d6e6416c9abec1299ccc2b02ebf7a611cfe6181"
+      },
+      "PolyHexPart041": {
+        "OpeningKeys": "db4567c3416f88d4156f8278ab0499f2593d47b445989270a7701e253f7492e8",
+        "OpeningRemainder": "d94cf137e0bff8c6566dcf31ec86ba740581919eac8d2cdd790c0dd74d47b92d",
+        "OpeningTraces": "b32f9729d414169960560d9677b39fdb4ee1be00d35190c5448d83478d27e26e",
+        "PassageBatch": "7d58b42d5d4028e9b313579d0747fb57521911ee7ddb93735002d278b27886d9",
+        "PassageCharts": "65cf5bcf5369dc042792c55508acaf816a000b7d00e8a8728a24814533f243b3",
+        "Residue": "007f1206f14cee1a6006dd98ac323e7b45cc1f031a71ea85615e3f6877e2461e",
+        "RouteConnected": "8d5f5e8419d73fd6c75ee87507d866bdd2751a51fd35f7dd4027f60793645375",
+        "RouteOpenings": "8580e672190bf832bfe2db963a56e94b857fdd3efeb163b39787cf2a17399e50",
+        "RoutedReduction": "01174f7a9808266b377df3f13843dd6753f46f00548b675412a1e3291532aaa2",
+        "SelectedFaces": "e4ab2102c815035fad2f618c46090849de4d611f6877911dbbf535aceb041f4b",
+        "TetRoute": "5d3d9c8bec31637d7ec9c8eb8d3e8d836e2c688caaa78eac4a5f6c36379811fc",
+        "TetTransport": "f17a77fa6e485330f1c920610ee8824826c7e6d57e06aa1b1c51cf724f0811c1",
+        "TurnAssembly": "42d8b5579e41150d1cb70b52ecce7dfab55fd206d1d00fc81ea1a067a043f34a",
+        "TurnRegion": "fb21549c7ce1bb9a56d1e46a2b4bd52540047c641c809cdc318b2e5a2f5f54ae",
+        "TurnTransport": "03bb6b63257c016c934cd8345fc0da2b81a393e4d220ca8bb951dc508258747b",
+        "WeightedHalfFit": "144b6561b8cb41f13490ef42fa163da0e5d4efc89367c1ac5055378935b477ae",
+        "WeightedHalfFitCases": "b6a6677760095a697aa803ee1cb6c625ff42f6043eb46e6bcd78f1e200b2048f",
+        "WeightedHalfFitColors": "09883af2bd8e6bef69f0222b90cd5de1c5df4b34688af7cf25ce47e32dbf514a",
+        "WeightedHalfFitData": "a696c235b80e210448b67607289d73f52a7a8812aefa2106bb5a898a68043977",
+        "WindowIsolation": "a314d3e71065c8056c5c280a63cb85b1a19c42530620300c8006f9f384c8e409"
+      },
+      "PolyHexPart042": {
+        "BatchContacts": "a2aabeea9280110783d4182f4e14199b5e074b3a997e9e2a0c356fd5af956566",
+        "BoundaryCycleClass": "d7e153847449b6045c19dbdb12c494ab9162280dfef9c6f6be4b48a78ce5abcc",
+        "BoundaryFiniteMesh": "fbf2287d67955933cdd3fd3be54cbfeefd92160edc948c7cf0fb5649b8bf57bf",
+        "BoundaryFiniteSkin": "591ed67d6d92f67bd402abb518eaa6e7ec306bb6857264c7b0ad21738e58387a",
+        "BoundaryPhase": "343c77944966f47a71ece530ce5d559e9684a09ff0ad3958910f38ff1ad44873",
+        "BoundaryPolyhedral": "37fb8f01b224dde4ecba18c26d7ea782b75faff17e256520d8241facc7cf3c3d",
+        "ChartRational": "7b4aed2dc4f81f16a0270f040f5cb5bea65753203e7cfbb23eae921b9909853d",
+        "EndCaps": "1828c1c47a745a316f8e11661689cce7cd58610588620cd7a450e84fff6ce23b",
+        "HexFrontier": "7f6168a5f7f61121fdee978db29cad6a8ded1a1d463156d83b0636bc0deed5b0",
+        "LateralRest": "fd4d63185140e54d40bcbaf1de69efa768afd9cad53d336df4243e69b17f00ee",
+        "MirrorBandGrid": "d5eaf5feb11c4f4e60c363e41b73a73e9d27c708787e8a8a173211cdb14f59ab",
+        "OpeningPhase": "3b1eaaa6006bd629f083ca7d01a1d02fd4614288249ca5e51dc97b01699e331d",
+        "PlacedChannels": "0b661fb8db7c80263774c85899659a89d41e0cdc453dd99a16c8fe996ed805c2",
+        "RouteRational": "cf2e9b9a5992fbbb5619ff5671a0c456f4ddedd75a0103e1249bef1d766919a5",
+        "TetAssembly": "f84fd92c0fb74aabf9a6cefb1d763e4fac00e4304dd3a0296b3dc78fc2053575",
+        "TetBatch": "fe587263eea49238b167427c7ee79e3d7e5a1bcc5396cabf449d23e280321bc9",
+        "TetSkin": "2965dc7a743ac092351351cb22493f9d7de893bbe96fe03fd9cf856b298e24d5",
+        "TileTrim": "0b7198999169e5512a7c4dc0bfdb231578572789581da14b35fca1e0efb20948",
+        "TrimTets": "fcd9750a4aa0ff2baf651ad3b54ffc0433e92a1b5430bbd946f49f2178d7ca22",
+        "TurnBatch": "f69d04166b22dd0eb3cbae95122156252d1aa59a52603ab450843e959ecc892f",
+        "TurnInteriors": "9dfdf4472d790bf3f4a333640c66acbd06c160be3006e3015bc5087494ae1d49"
+      },
+      "PolyHexPart043": {
+        "BoundaryFiniteTets": "cfdf016af1f009ce2077244e4c55b6378c167a82a7c42d5f8d1971cd4f97a182",
+        "CanonicalPlacement": "2a45c188413b3460d9baebbe9818eb0823ab87d6c8233acc7cf2b1cad186d8e0",
+        "ChannelCount": "38bce253621c0fdf53289314b5a13ea359d4a86c1e9f61fac2f008a28ae9bb0c",
+        "ChannelLinks": "cde66511984e707cdc4ad1f4e82612d1f1f5bec74ba875a98ba063cea0af467c",
+        "ChannelMesh": "b67ecf9623b3ce14c2ce715c5852769a8e89c68b1fc18200be649992baf7bd43",
+        "ChannelRegions": "2efd38742275de5f7d1f2dafa8dc82a1f434c80125193b96082565eb3b9ee42e",
+        "LocalRest": "245c9327da4cfa7baef5f4d13324442aec85617411044045b088421163bea569",
+        "MirrorBandIncidence": "07923038daffe4465c1e9ac6be692c2f584f4e8b8e2c0a64cc8ef96d3e93bfe4",
+        "MirrorBandRim": "47abf5fa20b2c2b896b30c641bc4b46e45e2cc9ae107a74f0117066183348f3c",
+        "MirrorBandSites": "5b03ad13d77fdbe3d0e3275d3ee8ff3d36d4b9913024e8a3d51ac0f9cb467d2c",
+        "MirrorBandSplit": "6d6f4289cbf997fa8bdeaf645018379f7061d6005e5c595087ea3308671bdfa6",
+        "PlacedCaps": "d318ad3dfa971d2180238c93e6290ec2dce145bcad6618c7175e21ff5325558d",
+        "PlacedSides": "4078ab1f9abbed152cc246bfbd8e35829dff88b44f3e2a4e20d5eec647e14a60",
+        "ResidualBoundary": "5a7457aecd70abe343d2d692ca1ac3998d38ceb4ddee9f76a0032c3e147199b3",
+        "ResidualInterfaces": "5f8a99145193114c3609f4f5a7bfa5c1cbcd2aaf5d022890a17ea580a53e812d",
+        "TerminalPair": "20dffe0d1db71121d722dd5d26b3f05c6f1d97338bd105c38d2bcaa9d6a94120",
+        "TileAlong": "afc11f5cd8f2f7e593bb00e75a6729573e83fd53a991167d37f44358860b6dc5",
+        "TileP0Fill": "13e9707673b909810e29f50c55183d8daf73285f4770138372ecf33c37aa634f",
+        "TileP1Fill": "f018d0ad8c1e19f04d1263172513916c9a83bbe459f8faef89a2c544bc2f44b1",
+        "TilePack": "283f8dc856e21fec2684855216997f1876ef1eca03bd6d581d7327d6dbcdb8be",
+        "TileSkinHigh": "90ba04cbf18f5f3804f24347dd755c768ff4cc9894d9428ecd7cf3bddb279831",
+        "TileSkinLow": "d7a31f94c635ff56435ee8e826e29b5a564fe22a35b198ca83c292c747a8c3c7",
+        "TileT0Fill": "7d6c19de005f56e16028dea625c57c31fcca8ff6fefb5ed351b9bafcff3bd3ef",
+        "TileT1Fill": "54ae998e34344e6d1cd9fceb689d4c061031ff662af61265d3a8cb0ce083c675",
+        "TileTrace": "de4f75ebabb48d135b5f6853eba748e891a91ef046a13e73d6dfaa8f211b1074",
+        "TraceRings": "1501ec2481fa401aa8cfec41ed6c87b43649b1fc3bac1e98a9149507af8a3060"
+      },
+      "PolyHexPart044": {
+        "ChannelReduction": "79b276dff42717ce2015987befd1b2811c3e35256aece5bb15db4fb72a9b16c2",
+        "MirrorBandJoin": "83c74cb7f0c5f7e66918cfbe6c345407ecbd44df2f7250b3fecab43e6ff59d6b",
+        "MirrorBandWeights": "7832668235aa3b286721749585ebbf6d7f0590737e86bcc1b90f6e3022449076",
+        "SelectedRest": "94bc88fa225be7e2b2c0cf74b7e2e009b551831110151c37f604c26137dd191f",
+        "TileBoundary": "88b2001f04f9e03abd432debf03821c3cd7cf95a621fcc94eb91f389dd59f893",
+        "TileKeep": "68c63532ff641d56fa5312c857d342eb2312fe7f61a1caf1822458364805f84d",
+        "TileP0Border": "3b059f0c67fa65e551b4be4e238114f03113c85b67b550d6c81bfb5286a59294",
+        "TileRings": "e67dbfd202ad79c7dd79ce1c8b77d78a6f4ec563965dff4ec1abff078c737794",
+        "TileSides": "e5bed3426cd81082dd125e4dff21eed0e15e4e05532e43a3f1396cc758580c5c"
+      },
+      "PolyHexPart045": {
+        "MirrorBandFill": "4bf25360517ac798a50ea0f66d67406584b0b725e6d998d1dc5451be188b63cc",
+        "PhysicalColors": "0d6f7ae1bdfa1c331d7628a21c59973ee6af99ee08ab2f8f6a316644f791aced",
+        "ReferenceProof": "fad69f0b6ee979204c23255eb73c402eece9874256ea6d03c3070d1eecbf21e0",
+        "RestBudget": "0dc729411c6a8f7c1197432f8bfec07166a2f5efba9e109bf4c0941f349f0880",
+        "TileCorners": "ab05f4c2d4e499b3de6f2201a8b952f8c6cf6d881ddb30785bf12b8f1a12a3ca",
+        "TileP1Border": "869d339ac09cb767430d2b85f1574e985dd8e9cc307af186879c80ec294d9e0e",
+        "TileResult": "41c18f51346bae43d5f8c42193282a5c7d4afce0f7f19d40ff4f88d936819797",
+        "TileT0Border": "ecdd7f9d921abcf2f67df4bde256f4ef7f7c1e0446e67d6b1b56d1c48b316a5c",
+        "TileT1Border": "477dcb8be95e0434a02504ad98b5df1191a4032ea0c6c877436fe34acc965a25",
+        "TraceStage": "4d7e4aaa88dd2acf1d303c4cda10dee9352eef571003bbb7e3e2f199ce237d85"
+      },
+      "PolyHexPart046": {
+        "TileP0Gaps": "5f330d237c7085b35b8ff1d4afd9a5495fed366e0944f41e87af7862e2f74ba1",
+        "TileP1Gaps": "c1c8b891ec0bc9dcd22cbafc873ff82d02ffd70c0e8562d502d25fcc71fa28b4",
+        "TileT0Gaps": "7786b91cab4273c374a7208a1e47628ab88961dc0d7c703a8d5aabf4a991d806",
+        "TileT1Gaps": "c8ead53ab6483695302c06927a9448320e3cc172ef3436c8389e74235f673737"
+      },
+      "PolyHexPart047": {
+        "ChannelFilling": "be5f6d031ffa8dd44defbe5bf1c58262afe2e058977a0cab56ff85eef520785d",
+        "ColumnColor": "56a02e44b4a8f7322299064b52244e2a24a5e04e6ec5e9966f69ba213ec48f36",
+        "GlobalAlong": "cd17291f82ea7c4c07c4d3ccf69a166f9feb5f254b25a699d784bb1470ccab68",
+        "MirrorBandAllocation": "32499a6ba4f76b511427ba92e38d7efeb31b39f1b71153667865260f7d932d76",
+        "MirrorBandContacts": "a8f16597f291b603d4935ac109d65996495799af678e8b5291a6c5c58f9a4508",
+        "MirrorBandFits": "c3c81ba18aad488ce43533b5ad565941a8d6051d6ba36ba44973fd5f16513c3e",
+        "MirrorBandFrustum": "f3d8860a7be141147efdd5adf9cc1f3d8a8b3ed05fd83ae1d8e1ec2bae4b068a",
+        "MirrorBandSource": "c7647e3410ac21e882f078af1471325ea3afdd20b0812d8797b83b23bdc4d46a",
+        "MirrorBandTransfer": "49d43345e4c66c753648434c3073777ffb84f5d96a9f4f0b075bfd359e6f97de",
+        "MixedReduction": "17a0e8d64d6df7288a8a05c93a05a505058811debe00e7323eb8c1087543c22f",
+        "MixedRegions": "e8fed51fb3d7b1f3707d890b845930e6f80e9900e5d44cb67d3d717101e29ea1",
+        "PieceColor": "2cd82508d46c6ffe4869c7021ab6872fc1f27f4252c93605314884541584b574",
+        "ReferenceAligned": "d7fa791862e8cba947d366ed188cee3a90343965cfce20387dcb678943cd6f8e",
+        "ReferenceRational": "946464468732813d18f4d2ef6f40ff9c718375f296093bc96614dedca5b772c3",
+        "RemainderMesh": "d5cec7dbd78dfc6f24e543dd4b56a1251a2e1184c74e0dbb8f5271cb63cc0374",
+        "TetColor": "cedf3a2c8d35a03b9f45b4b37a4c7c99f424117dc64a34191f9d48434feb3dc0",
+        "TetSeed": "71d8773d8878ac5a907c9f96f68c3e236d9cb867b3d5d153b4e1e00cb34b876f",
+        "TilePreserved": "a23d8423393b01d6d203eca106723a93275aba72700ecd10124f85d37f181d7b",
+        "TraceAlign": "5e5fa2689b8498c6d3470a4af888df975b6ce7a33a60ac8106b5a1924e30cc47",
+        "TurnColor": "0ce7b37cd927ef1af92020512377951886581b9449d82991a791a1b8cd6fed86",
+        "TurnSeed": "f81a900f1a96f0288d1762060a3a53a84ad70a30dee83b96c20413e4e5f50a83",
+        "UnitedRest": "11b2a2cfd7d81cd0465d082cadbca3c6b801783a3ce1785f99615f6663e3add0"
+      },
+      "PolyHexPart048": {
+        "BoundaryJoint": "0963fb1ff44c7ee54da4f92fb27783e20b6f9dfb7484836d4b6085897fc0890c",
+        "BoundaryUnnumbered": "6c0b69ff3964995ea0e31958ecbac9bfbd5db6cab711012f694efcdcbd28507d",
+        "ChannelComplete": "41ee6ea7e63a0b0024b84601d35af649477422d48ec4a2d18230b4ba0c17fad0",
+        "ChannelRational": "73830517878da8d7f6540734c897ada3fd6b548970efb7dbbb9b0adfa4636572",
+        "ColorFrustum": "6ea17637c1805ef51297c22d949178730e096a0ee9165c65557068d5c5731857",
+        "ColorRealized": "e07a05916a5bcd6ea1b5d997f824935696c08f6dfc6b422571b56a16e325dd16",
+        "ColorRings": "7498da3ada32831ffcf5d8de0642309286ea0521acecc61dd9111f42462a7949",
+        "ColoredChannels": "83fe9a57634a4b05ce84e7c051c9deef0dfb81485e227d4c7b2a8b5ad2805211",
+        "CubePrescribed": "bf6208025b88164dbf4afc97a5fe7d4a5d89ff227be13a8ea52d46de0cf7b767",
+        "FilledChannels": "9ea20e59b693a07d2fe0db483cad5ba0022dcac7a124de2409bd2e265e9cb364",
+        "FittedChannels": "5f0752a4d0fa95a0c33fe6e0b82535d5fff5ceb5058a6fc6a3bb8de593d77839",
+        "MirrorBandIntegers": "c6f5b1a9f60db05431e37d52e34a9951cb3dfdb348210fe5f479ace0e5c13a1a",
+        "MirrorBandLateral": "0531a6936e7e7b0e5fddd3c69a6a8b60e6a1bd8cb00a78c864be84d99da41109",
+        "MirrorBandPanels": "b7c79edde33bca3179b9f540783977a58bc15a9a4dae44b36850c99d05ec8ecb",
+        "MirrorBandRealized": "6a830e83bbd994c886699f969003e533bef8aa465f43fae1155f3b050ff9c9c9",
+        "MirrorBandReferences": "1817525703999f71108f847288c8de64c1015ef158f256b5884505783aa5328d",
+        "MirrorBandRest": "29818a75b8152e4226db09e579e72b380a699efc7f07f0eec1f5000d57d29004",
+        "MirrorBandTemplateRest": "2b2bef777a19259996b9a305387268e7d9893e4462eb43d18a857ac9d5aa3fb7",
+        "MirrorBandTraces": "da6c9430d8d89fd001cb34c37241a901f5d1927db98422aefd5e681dd641c7f3",
+        "PrescribedBoundary": "0e49a767d0011db25e145df7793ca1e54d16c913f241f8416831b30de57bb914",
+        "RemainderRational": "60ae32705c3dc22f8e84a004e7f1dad9a626e9d244a6b40eef43ae772aa635ff",
+        "ResidueFill": "fbe5dbfb390009de62cdc14687f92bb632519cc8594224ce48acc98137722fda",
+        "SharedWeights": "1d626a7ef51c4c25137c56ecda37b257e3ca6198e7a3b78791530bd57d4db435",
+        "SimultaneousBoundary": "dfb023bd6d48d79bc5f1cbc9a3d2f3009e5d75312d62ad9b86f3d6da1f3d38bc",
+        "TraceRational": "cbfb6077c5ad0fa7fe9faa04ae59281dba861b5582f7cf698819faa4bf970e58"
+      },
+      "PolyHexPart049": {
+        "CheckScope": "a4eb7d1a35522c853d7d55e16426a14d907c9ae43db3e4f1d777ff06b4991634"
+      },
+      "PolyHexPart050": {
+        "CloseTrace": "4340b579dc9826a42a5ed71715276fee35f116467426e36b6430e145255a27bd",
+        "EvenBoundary": "aed791471e161c5b357c87f51df71454328f70defec54545c44b92ab6b1a1716",
+        "FaceSums": "f08c9353c46a10fc2b8af4910668debb9fcd025fb321939188bd29ae7a7bdc45",
+        "IncidentCells": "c5d6f2d7ef19604c6c4130a86bbecc167c1d1c622f3004b39d2f72e9f701149e",
+        "InsideFaces": "b49a82d0c86de22ca0d3c34c38a9b15d67eba7aa2fb16b22431faa87b0a9ecf7",
+        "PanelCycle": "883ef66295c8b3410dd50bd7086f01dcfdf02f1ebfdd99cb48c9c599c130f21a",
+        "TetPotential": "4b22018593a1e8add8f243359eeecfa9e7e4e803b820a919d3def4b7f4cb840f",
+        "ToppOwners": "9ea44ff5c37f0eb4cb4d3241091c37adf9f85fadc729515db1a04363dc38bacd",
+        "ToppPoint": "bb974e3c322d64bd137b8545387fd227401051e1cab990727c5e3cc550de1140",
+        "ToppRim": "600e76c94227aa9a0106e7960abb97496e6a4955f2898c3113ad129f104b58ac",
+        "ToppTrace": "b709c9862e38c12254805ce5c5169f18779a3b96b8ac5cf521d05cb5e285838a"
+      },
+      "PolyHexPart051": {
+        "TOPP27": "2593d90b4fb225f27b8f8e78457ee19facb9a93e659cca0420b2e71f105933d7"
+      },
+      "PolyHexPart052": {
+        "TOPP27Geometry": "27c799ebf8e5afbe529394fcfbb5d65c2480ba2c29a3e067cbe17383c4697875"
+      },
+      "PolyHexPart053": {
+        "CheckTOPP27": "25d40696262014000426f7bacd469b79e33547093d8973e0f352834b746fd103"
+      },
+      "PolyHexPrelude001": {
+        "CellCount": "e9ddc647282096952f18007dd81873f7577c54d4a51fb158dd17a7f4b2af0f9f",
+        "ForestWalk": "817b9e88fe8eaa6261bedf5bf86ccef301e79d5eafd1f9669ad41a4f1df818a2",
+        "Gluing": "a5dc1609c691c8d49d83161b52b44dc76e465de1659b17942cc9526702936bec",
+        "Marks": "0a441f1b1c44187514631667dbd9f3b8c706dcbc16dec75db0a2b05d7a2af44d",
+        "Parity": "7b22ad492bbdb0c3db677170ac28097d04425394f335c6c12e3ba4540da83af2"
+      },
+      "PolyHexPrelude002": {
+        "Cone": "3f77b729792b1187390f29491f1829b986afa6520136678d96b7a571b2ff62fa",
+        "FaceDuality": "2613f96edbc2922402404ede10f3a1a65ab177414bca28baa4f949a0cbfc8891",
+        "Matching": "d1bef4748f7d74675511e84a44c020874f02d5ad87153c4c3d8d9f80d460cebb",
+        "Projective": "7466ddee9b64a10f6ecda7a8d3b7ee2dbc28b805a2601ff6149480b557f90ab5",
+        "Routing": "61317da35908e9b3ecc1e5c8c6ef4bf323c402b727947c1bd091ec52c2f18e46",
+        "Template": "9d8549a90e1abd946f69121455a180f04409841216b9e8f1cdc789a1447e799a"
+      },
+      "PolyHexPrelude003": {
+        "Assembly": "3412a76ecdb24de041ba0d3363ed48f28589eab09e16ac373f14dacedd19590a",
+        "BitExtension": "1bad4e03346b336fe5918edd6d5f5f3741860aa99780785c8b31a044eca3fd15",
+        "Boundary": "48f0d9e995edcc1194cacc6ac2e5bebf2a5be00a6004bfbf03e8159a7a5cc00c",
+        "Cubical": "06538fe0288e6611427ae636b2e2d0d748338faf6a5d4951b0086d39d7a0fbba",
+        "Reflection": "aff1be50783a21d6e8a4e324d45cce3e53fe675a68a5577c6587c8338436aa80",
+        "Turns": "d2c7044e347ea8885cebaef298bb566523b069d8bd7cb4ce470b43c51c2262b9",
+        "Weights": "901d81f57009e37c72c575319b4510ae984dc5bb63fd3b7430cbf93c742be6fa"
+      },
+      "PolyHexPrelude004": {
+        "CubeExample": "507a7323b5c6d14c66bf076075cef82055c76a8419da4ef0082bff9eda09358c",
+        "Dyadic": "b584cb59ddaffb9e5682e5632e84cf75052529cf101e45cf7a516471653fb9a7",
+        "Necessity": "9109aaa0134c1269ff2acbb7e1ff9793fc5fb241275b564a12226747d169179b",
+        "PanelAlgebra": "fa8a41d680a7297dad07dc2b7e35f2abea7fc47eece2c1aada7d8e0d670c27a3",
+        "RealWeights": "4798a5432b6e45a88a4fe254053d8514fff1ba1e25b4e806394a9cd3a133fc67",
+        "SingularEdge": "e095ba02a6ad22a26c78cef2f09f6390794d48db1103c47e317352a6daf04119",
+        "Stars": "8a0f2908a52b85dc869a24ed8e796018ead7f9cfe42b8a0126a0bc4b9bfe0a4b",
+        "TurnsReal": "0d3a8023488d8a98a1bc1005ce42225e19534cb89445784b669961b3f981bd02",
+        "Visibility": "d2c839105311193dd6270cb434e665009801095d906200762a70a70561cbe344"
+      },
+      "PolyHexPrelude005": {
+        "FromSingular": "8f0303a19dc01ea50aaf53a81415c24cbf6a2dab83971725510d192b46b65209",
+        "SingularData": "2d146263c3a59f1f8630b4999870bd4c11b9f37ac63108ad97e622e297b19c81",
+        "TriangleSystem": "85c504199d7d4da5316cfee7b528945a464a15b2edc8911710eab5cc12f435e0"
+      }
+    },
+    "total": 543,
+    "units": 58
+  },
+  "original_version": "8fe17ddfab4b0023354323992360499fb28b931d",
+  "status": "Checkpoint hashes only. See independent kernel logs for replay status."
+}

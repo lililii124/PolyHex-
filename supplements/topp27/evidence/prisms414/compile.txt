@@ -1,0 +1,4 @@
+'PolyHex.ScopeTests.prism_simply_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.ScopeTests.concave_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.ScopeTests.marked_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.ScopeTests.straight_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
