@@ -13,6 +13,8 @@ A mesh exists if and only if both conditions hold.
 1. The total number of boundary quadrilaterals is even.
 2. Every mod-two cycle of boundary edges that bounds a two-chain in the solid has even length.
 
+For **simply connected** solids, the second condition holds automatically, even when the boundary has several components. The [TOPP 27 supplement](supplements/topp27/) proves that every even-degree subset of boundary edges has even size. It includes the [Lean theorem](supplements/topp27/lean/TOPP27.lean), [geometric scope](supplements/topp27/Scope.md) and [replay instructions](supplements/topp27/README.md#reproduce-from-source).
+
 ## Lean proof of Theorem 1
 
 [Download the proof package](https://github.com/lililii124/PolyHex-/releases/download/v1.2.0/PolyHex-Lean-v1.2.0.zip) · [Proof guide](formal/STATUS.md) · [Formal statement](formal/TheoremOne.lean) · [Proof](formal/PrescribedBoundary.lean) · [Kernel replay](kernel-replay.txt)

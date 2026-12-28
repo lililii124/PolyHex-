@@ -1,0 +1,3 @@
+'PolyHex.Topp.surface_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Topp.realise_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Topp.closed_tet' depends on axioms: [propext, Classical.choice, Quot.sound]

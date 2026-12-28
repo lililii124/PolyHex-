@@ -1,0 +1,3 @@
+'PolyHex.Topp.patchPotential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Topp.flux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Topp.solveBoundary' depends on axioms: [propext, Classical.choice, Quot.sound]

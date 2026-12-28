@@ -1,0 +1,9 @@
+{
+  "Lean": "4.14.0",
+  "example_sha256": "b1908a239b409856ec1e2d0c224c159b67a7debd72b4808714efe132c4266821",
+  "scope_sha256": "f6efc29a39c3ca9591209e64907ceb3e56a192fe2c5613db097b3158b38928e2",
+  "compiled_sha256": "b8646efd9f77dd1bcc59d347bdd77d39f38a8abf8cc62521189cebb8bf0ef942",
+  "import_sha256": "becfdeebabd5d2cd948cb160a33034a2b63dd4980e947c4a13a58659478c32cf",
+  "output": "'PolyHex.Prescribed.Unnumbered.topp27_explicit_geometry' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "status": "PASS"
+}

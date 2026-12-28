@@ -1,0 +1,3 @@
+'PolyHex.Topp.rim_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Topp.rim_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Topp.rim_linear' depends on axioms: [propext, Classical.choice, Quot.sound]

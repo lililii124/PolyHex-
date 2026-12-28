@@ -1,0 +1,2 @@
+'PolyHex.Topp.full_ring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Topp.dual_potential' depends on axioms: [propext, Classical.choice, Quot.sound]

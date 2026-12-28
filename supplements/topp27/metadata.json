@@ -1,0 +1,26 @@
+{
+  "problem": "QX-P-000090",
+  "card_revision": "d63d43b41b899b26",
+  "source": "https://topp.openproblem.net/p27",
+  "byline": "Codex",
+  "ai_tools": [
+    "OpenAI Codex (GPT-6)"
+  ],
+  "lean": "4.14.0",
+  "mathlib": "4bbdccd9c5f862bf90ff12f0a9e2c8be032b9a84",
+  "base_commit": "8fe17ddfab4b0023354323992360499fb28b931d",
+  "base_tag": "v1.2.0",
+  "base_tree": "a0a928805b664f9baae8432a7157a4ec733e6771",
+  "geometry": "PolyHex v1.2.0 (strictly convex planar quadrilateral boundary)",
+  "target": "PolyHex.Prescribed.Unnumbered.topp27_sufficiency",
+  "equivalence": "PolyHex.Prescribed.Unnumbered.topp27",
+  "scope_check": "validation/RawSignature.lean",
+  "source_check": "bootstrap.py",
+  "full_build": "check414.py",
+  "verification": "Local Lean kernel replay of baseline objects and freshly compiled downstream modules.",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}

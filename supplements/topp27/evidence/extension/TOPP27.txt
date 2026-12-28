@@ -1,0 +1,13 @@
+'PolyHex.Prescribed.Unnumbered.alternates_of_simply_connected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolyHex.Prescribed.Unnumbered.all_boundary_cycles_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Unnumbered.boundary_parity_of_simply_connected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolyHex.Prescribed.Unnumbered.cycles_iff_even_of_simply_connected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolyHex.Prescribed.Unnumbered.topp27' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Unnumbered.topp27_sufficiency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Prescribed.Unnumbered.topp27_simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]

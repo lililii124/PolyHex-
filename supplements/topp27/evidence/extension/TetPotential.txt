@@ -1,0 +1,3 @@
+'PolyHex.Topp.commonVertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Topp.selector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyHex.Topp.integrateTets' depends on axioms: [propext, Classical.choice, Quot.sound]
