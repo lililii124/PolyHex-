@@ -2,7 +2,7 @@
 
 [Two-page mathematical note](PolyHex-Minima.pdf) · [LaTeX](PolyHex-Minima.tex) · [Lean statement](MeshMinima.lean) · [Expanded formula](CheckMinima.lean) · [Combined replay](kernel-replay.txt)
 
-This anonymous supplement builds on [PolyHex v1.2.0](https://github.com/lililii124/PolyHex-/tree/v1.2.0), commit `8fe17ddfab4b0023354323992360499fb28b931d`. It leaves the original theorem, library and release unchanged. The supplement was developed with AI assistance.
+This supplement builds on [PolyHex v1.2.0](https://github.com/lililii124/PolyHex-/tree/v1.2.0), commit `8fe17ddfab4b0023354323992360499fb28b931d`. It leaves the original theorem, library and release unchanged. The supplement was developed with AI assistance.
 
 ## What is proved
 

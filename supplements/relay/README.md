@@ -2,7 +2,7 @@
 
 [Chinese guide](README.zh-CN.md) · [Axial construction](Axis.md) · [General bound](Pure.md) · [Exact cell checks](axis-report.json) · [Tests](tests.json) · [Counting lemmas](PrismCounts.lean)
 
-This anonymous research supplement studies smaller convex, planar-faced hexahedral meshes with the original boundary complex kept intact. It includes AI-assisted derivations and code. The geometric arguments are open for independent review. The [v1.2.0 proof](../../formal/README.md) and its bound of $385568T$ remain unchanged.
+This supplement studies smaller convex, planar-faced hexahedral meshes with the original boundary complex kept intact. It includes AI-assisted derivations and code. The geometric arguments are open for independent review. The [v1.2.0 proof](../../formal/README.md) and its bound of $385568T$ remain unchanged.
 
 ## The warped bicuboid
 

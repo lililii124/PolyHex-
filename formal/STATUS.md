@@ -1,6 +1,6 @@
 # The prescribed boundary theorem in Lean 4.14.0
 
-The proof of [Theorem 1 of the anonymous manuscript](../paper/statement.tex)
+The proof of [Theorem 1 of the PolyHex paper](../paper/statement.tex)
 ends in [PrescribedBoundary.lean](PrescribedBoundary.lean). The declaration
 `PolyHex.Prescribed.prescribed_boundary` has type
 `PolyHex.Prescribed.TheoremOne` with no arguments. Its proof supplies

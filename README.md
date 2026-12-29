@@ -40,7 +40,7 @@ To rebuild the proof and compare the results with the published records, install
 python -B replay_targets.py --mathlib /path/to/mathlib4 --lean lean -j 3
 ```
 
-**Review status.** The anonymous paper, including its account of the original six Lean modules, predates this formal proof. The proof and verification tools were developed with AI assistance. Independent review of the translation into Lean, mathematical context and originality remains welcome. Sections 1–9 give the general construction. Section 10 treats the worked examples separately. Section 12 describes AI assistance with the manuscript.
+**Review status.** The mathematical text of the paper, including its account of the original six Lean modules, predates this formal proof. The proof and verification tools were developed with AI assistance. Independent review of the translation into Lean, mathematical context and originality remains welcome. Sections 1–9 give the general construction. Section 10 treats the worked examples separately. Section 12 describes AI assistance with the manuscript.
 
 ## Minimum mesh sizes
 
@@ -83,7 +83,7 @@ The [cycle test](formal/BoundaryCycleClass.lean) ranges over the entire boundary
 | [v1.1.0](https://github.com/lililii124/PolyHex-/releases/tag/v1.1.0) | PH-002 · 32 pages | Revised proofs, two exact meshes, additional size bounds and six Lean modules |
 | [v1.0.0](https://github.com/lililii124/PolyHex-/releases/tag/v1.0.0) | PH-001 · 23 pages | Original argument, first bicuboid mesh and checks |
 
-PH-003 records the formal proof of PH-002. The PDF is byte-for-byte identical to the v1.1.0 manuscript. The SHA-256 records identify specific versions. They do not establish authorship or academic priority.
+PH-003 records the formal proof of PH-002. The PDF in the v1.2.0 release is byte-for-byte identical to the v1.1.0 manuscript. The [current PDF](PolyHex.pdf) updates the running headers and links the title page to [TOPP Problem 27](https://topp.openproblem.net/p27) and the [Lean supplement](supplements/topp27/). The mathematical text is unchanged. The SHA-256 records identify specific versions. They do not establish authorship or academic priority.
 
 ## What changed in the v1.1.0 manuscript
 
